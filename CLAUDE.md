@@ -23,6 +23,9 @@ uv run pytest -m "not sarsop"                  # skip tests that call the SARSOP
 uv run python scripts/run_toy.py               # Iteration 0: figures/toy_policy.png, results/toy_*.csv
 uv run python scripts/run_iter1.py             # Iteration 1: 9 scenarios -> results/iter1_*, figures/iter1_* (~2 min)
 uv run python scripts/run_iter1.py --quick     # main scenario only -> results/quick, figures/quick (gitignored)
+uv run python scripts/fetch_data.py            # one-off: public datasets into data/ (gitignored, ~280 MB)
+uv run python scripts/realism_check.py         # realism checks -> results/realism/ (see results/realism_findings.md)
+uv run python scripts/run_iter2.py [--quick]   # Iteration 2, calibrated model, 12 scenarios (~1 h) -> results/iter2_*
 ```
 
 ## Code map
@@ -33,6 +36,9 @@ uv run python scripts/run_iter1.py --quick     # main scenario only -> results/q
   - `sarsop.py` writes `.pomdpx`, runs `tools/sarsop/pomdpsol.exe` and parses the policy and the final bounds. Check `converged` and `relative_gap`; a timed-out run still returns a policy.
   - `qmdp.py`, `fib.py` (upper bounds) and `baws.py` (lower bound) are the hand-written baselines.
 - `src/canary/models/`: `tiger.py` is the solver ground truth (1.933 at γ = 0.75, 19.371 at 0.95); `toy.py` is the two-state Iteration 0 model.
+- `src/canary/static_policies.py`: industry static-threshold gates (Flagger, Argo, CodeDeploy alarm, SLO burn rate, Kayenta-style). They judge raw window telemetry delivered through `Policy.see_telemetry`.
+- `src/canary/experiment.py`: the shared pipeline (solve, check, tune baselines on seed A, report on seed B, figures) used by `run_iter1.py` and `run_iter2.py`.
+- Realism options (`TelemetryParams.latency_drift`, `error_rate_cv`, the `silent` health, `CanaryParams.inflight_cost`) default to the Iteration 1 behaviour. Their calibrated values and sources are in `scripts/run_iter2.py` and `results/realism_findings.md`.
 - Finding from Iteration 0: QMDP over-holds rather than never holding. It assumes the state is revealed after one step, so waiting looks almost free. Some research notes predict the opposite.
 
 ## Language and stack: Python (user decision)
@@ -47,7 +53,7 @@ As of 2026-11-11 the machine had no Python or LaTeX installed (only `uv`, Git, W
 
 ## Model (from the proposal, sharpened by research)
 
-- State: hidden health h ∈ {healthy, regression, critical} × observed stage c ∈ {1, 5, 10, 25, 50, 100 %, RolledBack}. Health is static within a rollout and stage is fully observed, so the belief is a point on a 3-simplex per stage — exploit this (exact/grid VI per stage is feasible and gives an upper bound to check solvers against).
+- State: hidden health h ∈ {healthy, regression, critical, silent} × observed stage c ∈ {1, 5, 10, 25, 50, 100 %, RolledBack}. Health is static within a rollout and stage is fully observed, so the belief is a point on a 3-simplex per stage — exploit this (exact/grid VI per stage is feasible and gives an upper bound to check solvers against).
 - Actions: progress, hold, rollback. Completing 100 % and RolledBack are absorbing terminals.
 - Observations: telemetry generated from request exposure (canary requests ∝ stage share); error counts Binomial/Negative-Binomial, latency log-normal (use median/mean log-latency, not p99, at small stages). Offline solvers use a discretised alphabet built from likelihood-ratio/z statistics, not raw metric bins.
 - Baselines must be *tuned* versions of real tool logic (Flagger/Argo-style thresholds, Kayenta-style scoring, SLO burn-rate, SPRT, belief-threshold), not naive thresholds — see the plan's baseline table (B0–B7).
