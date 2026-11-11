@@ -40,6 +40,7 @@ from canary.solvers.fib import fib
 from canary.solvers.qmdp import qmdp
 
 ROOT = Path(__file__).resolve().parent.parent
+RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 SEED_TUNE, SEED_EVAL = 1001, 2002
 ACTION_COLORS = {"progress": "#eda100", "hold": "#e87ba4", "rollback": "#008300"}
 INK = "#1f1f1e"
@@ -121,9 +122,16 @@ def disagreement(model, params, alphas, theta: float) -> dict:
     return {"sarsop_vs_b7_disagreement": out}
 
 
-def hold_counts(episodes) -> dict:
-    return {f"{cm.HEALTH[h]}_mean_holds": float(np.mean([e.holds for e in episodes if e.health == h]))
-            for h in range(3)}
+class RecordingAlphaPolicy(AlphaVectorPolicy):
+    """SARSOP policy that also records P(bad) after every belief update."""
+
+    def reset(self, model) -> None:
+        super().reset(model)
+        self.trace: list[float] = []
+
+    def observe(self, action: int, observation: int) -> None:
+        super().observe(action, observation)
+        self.trace.append(p_bad(self.b))
 
 
 def policy_maps(model, params, alphas, path: Path) -> None:
@@ -154,16 +162,9 @@ def policy_maps(model, params, alphas, path: Path) -> None:
 def belief_traces(model, params, alphas, path: Path, n: int = 12) -> None:
     fig, ax = plt.subplots(figsize=(7, 3.6))
     for i in range(n):
-        pol = AlphaVectorPolicy(alphas, name="SARSOP")
-        trace = []
-        orig_observe = pol.observe
-
-        def observe(a, o, _pol=pol, _trace=trace, _orig=orig_observe):
-            _orig(a, o)
-            _trace.append(p_bad(_pol.b))
-
-        pol.observe = observe  # record P(bad) after every belief update
+        pol = RecordingAlphaPolicy(alphas, name="SARSOP")
         ep = sim.run_episode(model, params, pol, health=1, seed=SEED_EVAL, episode=i)
+        trace = pol.trace
         ax.plot(range(len(trace) + 1), [1 - params.prior[0]] + trace, lw=1.5, color="#2a78d6", alpha=0.7)
         ax.plot(len(trace), trace[-1] if trace else 1 - params.prior[0], "o", ms=4,
                 color=ACTION_COLORS["rollback" if ep.outcome == "rollback" else "progress"])
@@ -202,8 +203,24 @@ def run_scenario(p_bad_total: float, requests: float, n_tune: int, n_eval: int, 
         and result.upper <= checks["fib"] + tol
         and checks["fib"] <= checks["qmdp"] + tol
     )
+    failures = []
+    if not checks["bounds_ordered"]:
+        failures.append("bound ordering violated")
     if not result.converged or result.relative_gap > 1e-3:
-        raise SystemExit(f"SARSOP not converged for P(bad)={p_bad_total}, R={requests}")
+        failures.append(f"SARSOP not converged (relative gap {result.relative_gap:.1e})")
+        checks["failed_checks"] = failures
+        return [], checks  # do not evaluate an unconverged policy; keep the other scenarios
+
+    # Solver check: inside its own model, the policy's Monte Carlo return must match its value.
+    own = sim.run(model, params, AlphaVectorPolicy(result.policy, name="SARSOP"), n_eval, SEED_EVAL,
+                  observations="model")
+    own_summary = sim.summarise(own, params.prior)
+    checks["sarsop_mc_return_model"] = own_summary["return"]
+    checks["sarsop_mc_se_model"] = own_summary["return_se"]
+    checks["mc_matches_bound"] = bool(abs(own_summary["return"] - result.lower)
+                                      <= 1.96 * own_summary["return_se"] + 1e-3)
+    if not checks["mc_matches_bound"]:
+        failures.append("Monte Carlo return does not match SARSOP value")
 
     tuned = tune(model, params, n_tune)
     policies = [AlphaVectorPolicy(result.policy, name="SARSOP"),
@@ -218,60 +235,77 @@ def run_scenario(p_bad_total: float, requests: float, n_tune: int, n_eval: int, 
                      "sarsop_minus_policy": diff, "se_paired": se})
 
     sarsop_summary = rows[0]
-    checks["sarsop_mc_return"] = sarsop_summary["return"]
-    checks["sarsop_mc_se"] = sarsop_summary["return_se"]
-    checks["mc_matches_bound"] = bool(abs(sarsop_summary["return"] - result.lower)
-                                      <= 1.96 * sarsop_summary["return_se"] + 1e-3)
+    checks["sarsop_telemetry_return"] = sarsop_summary["return"]
+    checks["sarsop_telemetry_se"] = sarsop_summary["return_se"]
     checks.update(check_vertices(model, params, result.policy))
     checks.update(check_rays(model, params, result.policy))
+    if checks["vertex_failures"]:
+        failures.append(f"vertex test: {checks['vertex_failures']}")
+    if checks["max_action_switches_on_rays"] > 2:
+        failures.append(f"non-monotone policy: {checks['max_action_switches_on_rays']} switches on a ray")
     b7 = tuned["B7 belief-threshold"]
     checks.update(disagreement(model, params, result.policy, b7.theta))
-    checks["sarsop_holds"] = hold_counts(runs["SARSOP"])
+    checks["sarsop_holds"] = {f"{h}_mean_holds": sarsop_summary[f"{h}_mean_holds"] for h in cm.HEALTH}
     checks["truncated_rate_max"] = max(r[f"{h}_truncated_rate"] for r in rows for h in cm.HEALTH)
+    if checks["truncated_rate_max"] > 0:
+        failures.append(f"episodes truncated (rate {checks['truncated_rate_max']:.3f})")
     checks["tuned_baselines"] = {fam: pol.name for fam, pol in tuned.items()}
-    best_baseline = max((r for r in rows[3:]), key=lambda r: r["return"])
+    solvers = {"SARSOP", "QMDP", "FIB"}
+    best_baseline = max((r for r in rows if r["policy"] not in solvers), key=lambda r: r["return"])
     checks["best_baseline"] = best_baseline["policy"]
     checks["sarsop_minus_best_baseline"] = best_baseline["sarsop_minus_policy"]
     checks["sarsop_minus_best_baseline_se"] = best_baseline["se_paired"]
+    checks["failed_checks"] = failures
     checks["seconds"] = time.perf_counter() - t0
 
     if main:
-        (ROOT / "figures").mkdir(exist_ok=True)
-        policy_maps(model, params, result.policy, ROOT / "figures" / "iter1_policy_maps.png")
-        belief_traces(model, params, result.policy, ROOT / "figures" / "iter1_belief_traces.png")
+        policy_maps(model, params, result.policy, FIGURES / "iter1_policy_maps.png")
+        belief_traces(model, params, result.policy, FIGURES / "iter1_belief_traces.png")
     return rows, checks
 
 
 def main() -> None:
+    global RESULTS, FIGURES
     parser = argparse.ArgumentParser()
-    parser.add_argument("--quick", action="store_true", help="main scenario only, fewer episodes")
+    parser.add_argument("--quick", action="store_true",
+                        help="main scenario only, fewer episodes; writes to results/quick and figures/quick")
     args = parser.parse_args()
     n_tune, n_eval = (100, 300) if args.quick else (300, 2000)
     grid = [(0.15, 3e4)] if args.quick else list(itertools.product((0.02, 0.15, 0.25), (1e4, 3e4, 1e5)))
+    if args.quick:
+        RESULTS, FIGURES = RESULTS / "quick", FIGURES / "quick"
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
 
     all_rows, all_checks = [], []
     for p, r in grid:
-        main_scenario = (p, r) == (0.15, 3e4)
-        rows, checks = run_scenario(p, r, n_tune, n_eval, main_scenario)
+        rows, checks = run_scenario(p, r, n_tune, n_eval, main=(p, r) == (0.15, 3e4))
         all_rows += rows
         all_checks.append(checks)
+        # Write after every scenario so a late failure does not lose earlier results.
+        pd.DataFrame(all_rows).to_csv(RESULTS / "iter1_table.csv", index=False, float_format="%.5f")
+        (RESULTS / "iter1_checks.json").write_text(json.dumps(all_checks, indent=2, default=str))
         print(f"\nP(bad)={p} R={r:.0e}: SARSOP [{checks['sarsop_lower']:.4f}, {checks['sarsop_upper']:.4f}] "
-              f"FIB {checks['fib']:.4f} QMDP {checks['qmdp']:.4f} ordered={checks['bounds_ordered']} "
-              f"MC={checks['sarsop_mc_return']:.4f}±{1.96 * checks['sarsop_mc_se']:.4f} "
-              f"({checks['seconds']:.0f}s)")
+              f"FIB {checks['fib']:.4f} QMDP {checks['qmdp']:.4f}")
+        for failure in checks["failed_checks"]:
+            print(f"  CHECK FAILED: {failure}")
+        if not rows:
+            continue
+        print(f"  model-sampled MC {checks['sarsop_mc_return_model']:.4f} "
+              f"+/- {1.96 * checks['sarsop_mc_se_model']:.4f}; telemetry return "
+              f"{checks['sarsop_telemetry_return']:.4f} ({checks['seconds']:.0f}s)")
         print(f"  best baseline {checks['best_baseline']}: SARSOP - it = "
-              f"{checks['sarsop_minus_best_baseline']:+.4f} ± {1.96 * checks['sarsop_minus_best_baseline_se']:.4f}")
-        print(f"  holds {checks['sarsop_holds']}  vertex failures {checks['vertex_failures']}  "
-              f"ray switches {checks['max_action_switches_on_rays']}")
+              f"{checks['sarsop_minus_best_baseline']:+.4f} +/- {1.96 * checks['sarsop_minus_best_baseline_se']:.4f}")
+        print(f"  SARSOP holds {checks['sarsop_holds']}")
 
-    (ROOT / "results").mkdir(exist_ok=True)
     table = pd.DataFrame(all_rows)
-    table.to_csv(ROOT / "results" / "iter1_table.csv", index=False, float_format="%.5f")
-    (ROOT / "results" / "iter1_checks.json").write_text(json.dumps(all_checks, indent=2, default=str))
     cols = ["p_bad", "requests", "policy", "return", "return_se", "false_rollback_rate",
             "escape_rate_regression", "escape_rate_critical", "healthy_mean_steps",
             "sarsop_minus_policy", "se_paired"]
-    print("\n" + table[(table.p_bad == 0.15) & (table.requests == 3e4)][cols].to_string(index=False))
+    main_rows = table[(table.p_bad == 0.15) & (table.requests == 3e4)] if len(table) else table
+    print("\n" + main_rows[cols].to_string(index=False))
+    failed = sum(bool(c["failed_checks"]) for c in all_checks)
+    print(f"\n{failed} of {len(all_checks)} scenarios have failed checks (see iter1_checks.json)")
 
 
 if __name__ == "__main__":

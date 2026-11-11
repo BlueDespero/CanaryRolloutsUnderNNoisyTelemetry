@@ -225,3 +225,7 @@ docs/dm.pdf
 # Downloaded third-party binaries (SARSOP, mixed Apache-2.0/zlib/GPL-2.0) and data
 tools/
 data/
+
+# Smoke-test outputs of run_iter1.py --quick
+results/quick/
+figures/quick/
