@@ -265,7 +265,13 @@ def run_scenario(
     checks.update(disagreement(model, params, result.policy, b7.theta))
     checks["sarsop_holds"] = {f"{h}_mean_holds": sarsop_summary.get(f"{h}_mean_holds")
                               for h in cm.HEALTH if f"{h}_mean_holds" in sarsop_summary}
-    checks["truncated_rate_max"] = max(r.get(f"{h}_truncated_rate", 0.0) for r in rows for h in cm.HEALTH)
+    # QMDP and FIB are bounds, not candidate policies: they can wait forever for information
+    # they assume will arrive (the toy's over-holding). Report that, but check the others.
+    def truncated(r):
+        return max(r.get(f"{h}_truncated_rate", 0.0) for h in cm.HEALTH)
+
+    checks["bound_policies_truncated"] = {r["policy"]: truncated(r) for r in rows if r["policy"] in ("QMDP", "FIB")}
+    checks["truncated_rate_max"] = max(truncated(r) for r in rows if r["policy"] not in ("QMDP", "FIB"))
     if checks["truncated_rate_max"] > 0:
         failures.append(f"episodes truncated (rate {checks['truncated_rate_max']:.3f})")
     checks["tuned_baselines"] = {fam: pol.name for fam, pol in tuned.items()}
