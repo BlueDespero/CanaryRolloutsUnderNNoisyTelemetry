@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Solo final project for Stanford AA228/CS238 (Decision Making Under Uncertainty), Autumn 2026: model the progress/hold/rollback decision in a staged canary rollout as a POMDP, solve it, and show it beats tuned industry heuristics in a credible simulator. The submitted proposal is `docs/AA228_CS238_Project_Proposal___Cezary_Troska.pdf`.
+
+## Current state
+
+Iterations 0–1 are being implemented. The approved plan for them is `docs/plans/iterations-0-1.md`; the justified parameter values are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
+- `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
+- `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
+
+When code lands, add the build/test/run commands (including how to run a single test) and the experiment/figure-regeneration commands here.
+
+## Language and stack: Python (user decision)
+
+The user wants the project in **Python, not Julia**. The plan report has been updated accordingly; `research_notes/Canary rollout POMDP project plan/solver_software.md` still describes the superseded Julia stack. The Python/Windows findings are in `research_notes/Python POMDP solvers on Windows/`.
+- The model is tiny (21 states, 3 actions, ~10 observation symbols): an explicit NumPy model (T[a,s,s'], O[a,s',o], R[s,a]). **SARSOP is the main solver.** Only the Bayes filter, QMDP, FIB and the BAWS lower bound are hand-written; they are baselines and bounds. Own PBVI and exact VI were deliberately dropped. `pomdp-toolkit` (dev-only) is a fallback cross-check. Validate everything on Tiger first.
+- SARSOP: the prebuilt Windows `pomdpsol.exe` from the JuliaBinaryWrappers SARSOP_jll release (`SARSOP.v0.96.1.x86_64-w64-mingw32-cxx11.tar.gz`) plus `libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll` from CompilerSupportLibraries_jll. **Only `.pomdpx` input works** (its `.pomdp` parser crashes); policy output is XML. Licence is mixed (Apache-2.0 from ZMDP, zlib for the pomdpx parser, GPL-2.0 for the rest): run it as a subprocess and keep the binary out of the repo.
+- `pomdp_py` has only Linux wheels; on native Windows it needs MSVC Build Tools to compile (venv/conda don't help). If needed (optional POMCP stretch), use it inside WSL2 with Python 3.12.
+- Use `uv` with Python 3.12 (no system Python; only the Microsoft Store alias). pytest for tests, matplotlib + mpltern for figures. Windows long paths are disabled, so keep `UV_CACHE_DIR` short if a build hits the 260-character limit.
+
+As of 2026-11-11 the machine had no Python or LaTeX installed (only `uv`, Git, WSL); the paper is expected to be written on Overleaf.
+
+## Model (from the proposal, sharpened by research)
+
+- State: hidden health h ∈ {healthy, regression, critical} × observed stage c ∈ {1, 5, 10, 25, 50, 100 %, RolledBack}. Health is static within a rollout and stage is fully observed, so the belief is a point on a 3-simplex per stage — exploit this (exact/grid VI per stage is feasible and gives an upper bound to check solvers against).
+- Actions: progress, hold, rollback. Completing 100 % and RolledBack are absorbing terminals.
+- Observations: telemetry generated from request exposure (canary requests ∝ stage share); error counts Binomial/Negative-Binomial, latency log-normal (use median/mean log-latency, not p99, at small stages). Offline solvers use a discretised alphabet built from likelihood-ratio/z statistics, not raw metric bins.
+- Baselines must be *tuned* versions of real tool logic (Flagger/Argo-style thresholds, Kayenta-style scoring, SLO burn-rate, SPRT, belief-threshold), not naive thresholds — see the plan's baseline table (B0–B7).
+- Evaluation: seeded Monte Carlo with common random numbers across policies, results ± standard error, split by true health state.
+
+## Course rules that constrain how Claude helps
+
+- AI-written code is allowed if the student reviews and understands it. **Prose for the status update, final paper, and peer reviews must be the student's own** — Claude may critique, check against the rubric, or generate tables/figures, but must not draft that prose.
+- The separate course assignment Project 3 requires hand-typed code; never produce code intended to be pasted into it.
+- An AI-use disclosure is required in the paper, so keep the audit trail: commits carry the Co-Authored-By trailer, and transcripts should be exported (`/export`) per iteration since local transcripts expire after 30 days.
+- Deadlines (5pm Pacific, 72-hour penalty-free grace then zero): status update Fri 13 Nov, Project 3 Fri 20 Nov, final paper (4–6 pages) Fri 4 Dec, peer reviews Fri 11 Dec 2026.
+
+## Questions for course staff
+
+Whenever research or coding hits a decision that course staff or experienced POMDP researchers could settle better than we can, append it to `docs/staff-questions.md`. Typical examples are formulation choices, acceptability of synthetic evaluation, and course-policy ambiguity. Give the decision, the options, our default, why their expertise helps, and the date and source. Don't decide such things silently. The user picks which ones go into the status update or an Ed post.
+
+## Git
+
+- Small commits, one logical change each, each passing the tests.
+- Subject: imperative mood, capitalized, no trailing period, 50 characters or fewer. Blank line, then a body wrapped at 72 columns that explains what and why (cite the textbook algorithm or source).
+- No `type:` prefixes.
+- One branch per iteration (`iter-0`, `iter-1`, ...), reviewed with `/code-review` before merging to `master`.
+
+## Working with the docs
+
+- `docs/dm.pdf` is *Algorithms for Decision Making* (~12 MB). It is gitignored (local only, never commit it), so it won't show in `@` autocomplete or Grep results; open it with Read by its path. Read it by page range, never whole. Relevant parts: ch. 19–21 (beliefs, exact and offline belief-state planning), ch. 22 (online planning), ch. 14 (policy validation); exercise 20.5 is the closest structural template. `textbook_methods.md` in the research notes gives section, algorithm and page numbers.
+- Environment is Windows 11 (PowerShell primary, Git Bash available); quote paths that contain spaces, such as the research folders.
