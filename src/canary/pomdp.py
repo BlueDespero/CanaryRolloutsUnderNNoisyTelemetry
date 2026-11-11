@@ -14,6 +14,13 @@ from dataclasses import dataclass, field
 import numpy as np
 
 
+def _frozen(values, dtype) -> np.ndarray:
+    """A private read-only copy, so a validated model cannot change behind its back."""
+    arr = np.array(values, dtype=dtype, copy=True)
+    arr.setflags(write=False)
+    return arr
+
+
 @dataclass(frozen=True)
 class TabularPOMDP:
     T: np.ndarray
@@ -28,15 +35,13 @@ class TabularPOMDP:
 
     def __post_init__(self) -> None:
         set_ = object.__setattr__
-        set_(self, "T", np.asarray(self.T, dtype=float))
-        set_(self, "O", np.asarray(self.O, dtype=float))
-        set_(self, "R", np.asarray(self.R, dtype=float))
-        set_(self, "b0", np.asarray(self.b0, dtype=float))
+        for name in ("T", "O", "R", "b0"):
+            set_(self, name, _frozen(getattr(self, name), float))
         set_(self, "states", tuple(self.states))
         set_(self, "actions", tuple(self.actions))
         set_(self, "observations", tuple(self.observations))
         mask = np.zeros(len(self.states), bool) if self.terminal is None else self.terminal
-        set_(self, "terminal", np.asarray(mask, dtype=bool))
+        set_(self, "terminal", _frozen(mask, bool))
 
     @property
     def n_states(self) -> int:
@@ -65,11 +70,11 @@ class TabularPOMDP:
             if (arr < -atol).any():
                 raise ValueError(f"{name} has negative probabilities")
             sums = arr.sum(axis=-1)
-            if not np.allclose(sums, 1.0, atol=atol):
+            if not np.allclose(sums, 1.0, rtol=0.0, atol=atol):
                 worst = np.unravel_index(np.abs(sums - 1).argmax(), sums.shape)
                 raise ValueError(f"{name} rows must sum to 1; row {worst} sums to {sums[worst]}")
         for s in np.flatnonzero(self.terminal):
-            if not np.allclose(self.T[:, s, s], 1.0, atol=atol):
+            if not np.allclose(self.T[:, s, s], 1.0, rtol=0.0, atol=atol):
                 raise ValueError(f"terminal state {self.states[s]!r} is not absorbing")
-            if not np.allclose(self.R[s], 0.0, atol=atol):
+            if not np.allclose(self.R[s], 0.0, rtol=0.0, atol=atol):
                 raise ValueError(f"terminal state {self.states[s]!r} has non-zero reward")

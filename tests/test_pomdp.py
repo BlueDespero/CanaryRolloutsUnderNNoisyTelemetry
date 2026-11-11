@@ -48,22 +48,38 @@ def test_invalid_models_raise(overrides, message):
         make(**overrides).validate()
 
 
+def with_change(name, index, value):
+    arr = getattr(make(), name).copy()
+    arr[index] = value
+    return make(**{name: arr})
+
+
 def test_row_that_does_not_sum_to_one_raises():
-    m = make()
-    m.T[0, 0, 0] = 0.5
+    with pytest.raises(ValueError, match="T rows must sum to 1"):
+        with_change("T", (0, 0, 0), 0.5).validate()
+
+
+def test_tolerance_is_absolute():
+    # 1 + 9e-6 passes numpy's default rtol of 1e-5 but not the requested atol of 1e-9.
+    m = with_change("T", (0, 0, 0), 0.9 + 9e-6)
     with pytest.raises(ValueError, match="T rows must sum to 1"):
         m.validate()
 
 
 def test_non_absorbing_terminal_raises():
-    m = make()
-    m.T[0, 2] = [0.5, 0.0, 0.5]
     with pytest.raises(ValueError, match="not absorbing"):
-        m.validate()
+        with_change("T", (0, 2), [0.5, 0.0, 0.5]).validate()
 
 
 def test_rewarded_terminal_raises():
-    m = make()
-    m.R[2, 0] = 1.0
     with pytest.raises(ValueError, match="non-zero reward"):
-        m.validate()
+        with_change("R", (2, 0), 1.0).validate()
+
+
+def test_model_does_not_alias_or_expose_mutable_arrays():
+    T = make().T.copy()
+    m = make(T=T)
+    T[0, 0, 0] = 0.0  # caller edits its own array afterwards
+    m.validate()
+    with pytest.raises(ValueError):
+        m.T[0, 0, 0] = 0.0
