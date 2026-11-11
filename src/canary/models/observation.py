@@ -110,6 +110,23 @@ def symbol_probabilities(params: TelemetryParams, share: float, floor: float = 0
     return P / P.sum(axis=1, keepdims=True)
 
 
+@dataclass(frozen=True)
+class Telemetry:
+    """Raw canary telemetry for one analysis window, as a monitoring system reports it."""
+
+    requests: int
+    errors: int
+    latency_shift: float  # mean log-latency relative to the known healthy baseline
+
+    @property
+    def error_rate(self) -> float:
+        return self.errors / self.requests if self.requests else 0.0
+
+    @property
+    def latency_ratio(self) -> float:
+        return float(np.exp(self.latency_shift))
+
+
 def sample_window(
     params: TelemetryParams, share: float, health: int, rng: np.random.Generator
 ) -> tuple[int, float]:

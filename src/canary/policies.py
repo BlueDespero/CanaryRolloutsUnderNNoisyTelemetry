@@ -4,7 +4,9 @@ All policies share one interface, driven by the simulator:
 
 * ``reset(model)`` at the start of an episode;
 * ``act(stage)`` returns an action index, given the observed stage;
-* ``observe(action, observation)`` after every step.
+* ``observe(action, observation)`` after every step;
+* ``see_telemetry(telemetry)`` with the raw window (requests, errors, latency
+  shift) just before ``observe``, for rules that threshold raw metrics.
 
 Each baseline only uses information its real counterpart has. Threshold rules
 see the telemetry symbols; only belief-based policies run the Bayes filter.
@@ -40,6 +42,9 @@ class Policy:
 
     def observe(self, action: int, observation: int) -> None:  # pragma: no cover - interface
         raise NotImplementedError
+
+    def see_telemetry(self, telemetry) -> None:
+        """Raw window telemetry, delivered before ``observe``; ignored unless a policy needs it."""
 
 
 class _BeliefTracking(Policy):

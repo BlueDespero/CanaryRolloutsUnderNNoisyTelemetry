@@ -90,8 +90,9 @@ def run_episode(
             o = _sample(model.O[a, s_next], float(rng.random()))
         else:
             share = params.stages[next_stage]
-            o = obs.classify(params.telemetry, share,
-                             *obs.sample_window(params.telemetry, share, health, rng))
+            errors, shift = obs.sample_window(params.telemetry, share, health, rng)
+            o = obs.classify(params.telemetry, share, errors, shift)
+            policy.see_telemetry(obs.Telemetry(params.telemetry.n_requests(share), errors, shift))
         policy.observe(a, o)
         s = s_next
     return Episode(health, episode, total, max_steps, holds, "truncated", s % C)
