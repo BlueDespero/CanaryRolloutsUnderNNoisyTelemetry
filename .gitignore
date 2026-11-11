@@ -221,3 +221,7 @@ __marimo__/
 
 # Copyrighted textbook kept locally for reference only; do not publish
 docs/dm.pdf
+
+# Downloaded third-party binaries (SARSOP, mixed Apache-2.0/zlib/GPL-2.0) and data
+tools/
+data/

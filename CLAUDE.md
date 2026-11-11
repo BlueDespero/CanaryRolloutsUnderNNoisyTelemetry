@@ -12,7 +12,26 @@ Iterations 0–1 are being implemented. The approved plan for them is `docs/plan
 - `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
 - `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
 
-When code lands, add the build/test/run commands (including how to run a single test) and the experiment/figure-regeneration commands here.
+## Commands
+
+```
+uv sync                                        # create .venv from uv.lock (Python 3.12)
+uv run python scripts/fetch_sarsop.py          # one-off: SARSOP binaries into tools/sarsop/ (gitignored)
+uv run pytest                                  # all tests; SARSOP tests skip if the binary is absent
+uv run pytest tests/test_sarsop.py::test_pomdpx_round_trip   # a single test
+uv run pytest -m "not sarsop"                  # skip tests that call the SARSOP binary
+uv run python scripts/run_toy.py               # Iteration 0: figures/toy_policy.png, results/toy_*.csv
+```
+
+## Code map
+
+- `src/canary/pomdp.py`: `TabularPOMDP` with arrays `T[a,s,s']`, `O[a,s',o]`, `R[s,a]`, and `validate()`. Every model and solver uses these conventions.
+- `src/canary/belief.py`: the Bayes filter used by every simulated policy.
+- `src/canary/solvers/`: each solver returns `AlphaVectors` (`value(b)`, `action(b)`).
+  - `sarsop.py` writes `.pomdpx`, runs `tools/sarsop/pomdpsol.exe` and parses the policy and the final bounds. Check `converged` and `relative_gap`; a timed-out run still returns a policy.
+  - `qmdp.py`, `fib.py` (upper bounds) and `baws.py` (lower bound) are the hand-written baselines.
+- `src/canary/models/`: `tiger.py` is the solver ground truth (1.933 at γ = 0.75, 19.371 at 0.95); `toy.py` is the two-state Iteration 0 model.
+- Finding from Iteration 0: QMDP over-holds rather than never holding. It assumes the state is revealed after one step, so waiting looks almost free. Some research notes predict the opposite.
 
 ## Language and stack: Python (user decision)
 

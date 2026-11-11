@@ -1,0 +1,10 @@
+solver,action,p_bad_from,p_bad_to
+SARSOP,progress,0.0000,0.0225
+SARSOP,hold,0.0250,0.9000
+SARSOP,rollback,0.9025,1.0000
+QMDP,progress,0.0000,0.0075
+QMDP,hold,0.0100,0.9725
+QMDP,rollback,0.9750,1.0000
+FIB,progress,0.0000,0.0075
+FIB,hold,0.0100,0.9725
+FIB,rollback,0.9750,1.0000
