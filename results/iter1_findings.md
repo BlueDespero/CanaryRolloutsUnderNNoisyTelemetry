@@ -58,3 +58,18 @@ These decisions belong to the user and to course staff. They are logged in `docs
 | E. Velocity pressure: a larger time cost, or a deadline (finite horizon) | Reward only | Rewards faster ramps, so the trade-off becomes speed vs safety, as in the proposal |
 
 **Recommendation:** A plus C as the core of Iteration 2, with D as the sweep axis. Keep B for the robustness evaluation. All five keep the stack and the test harness; only the model and the parameters change.
+
+## Addendum (12 Nov): industry static-threshold gates
+
+These gates were added after the user asked for a comparison with industry-standard static thresholds. They threshold *raw* window metrics (`src/canary/static_policies.py`) and were rerun on the same 9 scenarios. Each is reported with its documented default and its best tuned configuration.
+
+| Gate | SARSOP minus gate (return) | Regression escape | Notes |
+|---|---|---|---|
+| Flagger default (success ≥ 99%, threshold 10) | +0.10 | 100% | A 0.3% error regression never crosses 1% |
+| Argo example (success ≥ 95%, failureLimit 3) | +0.12 | 100% | Also lets **42%** of 5%-error criticals ship |
+| CodeDeploy alarm default (errors > 1%) | +0.10 | 98% | |
+| SLO burn rate (14.4× / 6×) | +0.10 | 98% | |
+| **Best tuned raw-metric gate** in each scenario | **+0.006 to +0.016** (paired SE ≤ 0.0008), significant in 9/9 | ≈ 0 | Pays with 2–3% false rollbacks or about 9 steps to ship instead of 5 |
+| Kayenta-style score (uses the statistical flags) | +0.002 | 0% | Near-tie, like B1 and B7 |
+
+**Conclusion:** on this model, POMDP planning beats the fixed raw-metric thresholds production tools ship with, by about 50% against their defaults and 3–8% against the best-tuned versions. The near-ties are only with rules that already run a statistical test or a belief (B1, B7, Kayenta). The model is known to be optimistic (`results/realism_findings.md`), so iteration 2 repeats this comparison on the data-calibrated model.
