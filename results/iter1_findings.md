@@ -5,22 +5,27 @@ Produced by `uv run python scripts/run_iter1.py`. Numbers: `results/iter1_table.
 **Setup:**
 - **Scenarios:** 9, combining P(bad) ∈ {0.02, 0.15, 0.25} with R ∈ {1e4, 3e4, 1e5} requests per window. The other parameters follow the justified table.
 - **Baselines:** tuned on seed set A (300 episodes per health state), reported on seed set B (2,000 per health state) with common random numbers.
+- **Evaluation:** reported numbers use **raw simulated telemetry** (Binomial errors and Normal latency, classified into symbols), not the planning model's floored observation table. The model-sampled run is used only to check SARSOP against its own computed value. This follows the iteration 1 code review; the first run of this file used model-sampled symbols, which favoured SARSOP.
 
-## Correctness checks: all pass
+## Correctness checks: pass, with one flagged warning
 
 | Check | Result |
 |---|---|
 | Bound order BAWS ≤ SARSOP lower ≤ SARSOP upper ≤ FIB ≤ QMDP at b0 | Holds in 9/9 scenarios |
 | SARSOP convergence | Relative gap 1.5e-4 to 5.5e-4, about 10 s per scenario including evaluation |
-| Monte Carlo return vs SARSOP's computed value | Within the 95% CI in 9/9 |
+| Monte Carlo return in SARSOP's own model vs its computed value | Within the 95% CI in 9/9 |
 | Vertex test (certain healthy → progress, certain bad → rollback, every stage) | No failures |
 | Episodes truncated at `max_steps` | 0 |
-| Action switches along rays from healthy to bad | 2 in 7 scenarios, 3 in 2 (P(bad) 0.15 with R 1e4 and 3e4). A mild non-monotonicity, to be inspected |
+| Action switches along rays from healthy to bad | **Flagged:** 3 switches (more than the expected 2) in 2 scenarios (P(bad) 0.15 with R 1e4 and 3e4). A mild non-monotonicity, to be inspected in iteration 2 |
 | `.pomdpx` round trip, permutation invariance, Tiger values | Pass (test suite) |
 
 ## Early-warning result: the model is degenerate. It is not buggy; it is too easy and mis-costed
 
-1. **Policies tie.** SARSOP's paired advantage over the best tuned baseline is at most 0.0026 ± 0.0006 (P(bad) 0.15, R 1e4) on returns of 0.18–0.24, i.e. about 1%. In 4 of the 9 scenarios it is not significant. The best baseline is the myopic belief threshold B7 in 7 scenarios and Flagger-style B1 (k=1, N=3) in 2.
+1. **Policies tie.** SARSOP's paired advantage over the best tuned baseline ranges from −0.0003 to +0.0029, on returns of 0.18–0.24.
+   - **Significantly better** only at the lowest traffic (R = 1e4): +0.0027 ± 0.0005 and +0.0029 ± 0.0006 (about 1.5%), plus +0.0008 at P(bad) 0.02.
+   - **Tied** at R = 3e4.
+   - **Slightly worse** than the myopic belief threshold B7 at R = 1e5 (−0.0002 to −0.0003). The planning model's 1e-3 floor makes SARSOP more cautious than the real telemetry warrants.
+   - **Best baseline:** B7 in 7 scenarios, Flagger-style B1 (k=1, N=3) in 2.
 2. **QMDP is essentially optimal.** FIB − SARSOP ≤ 0.0017, and QMDP's simulated return equals SARSOP's within 0.0001. There is almost no value of information left to exploit.
 3. **Nothing escapes.** Every policy except the fixed schedule rolls back 100% of regressions and criticals. Detection at 25% is certain, so the only differences are a few steps of time cost.
 4. **"Hold" is used, but only as a cheap confirmation.** SARSOP holds about 0.4–1.2 windows per regression release and almost never on healthy ones.

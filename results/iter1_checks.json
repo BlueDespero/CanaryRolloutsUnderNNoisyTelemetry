@@ -6,7 +6,7 @@
     "sarsop_upper": 0.235008,
     "sarsop_relative_gap": 0.0004255174291938529,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.03751690000353847,
+    "sarsop_seconds": 0.03716560000248137,
     "fib": 0.2352160737412031,
     "qmdp": 0.23521607374120299,
     "baws": -8.333333333333325,
@@ -18,33 +18,36 @@
       "50%": 0.14082004459056904
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.23496140411703767,
-    "sarsop_mc_se": 1.8083751140638874e-05,
+    "sarsop_mc_return_model": 0.23496140411703767,
+    "sarsop_mc_se_model": 1.8083751140638874e-05,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.23482529402723376,
+    "sarsop_telemetry_se": 0.00013554996915711066,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
-      "1%": 0.2318548387096774,
-      "5%": 0.592741935483871,
-      "10%": 0.7963709677419355,
-      "25%": 0.5161290322580645,
-      "50%": 0.8326612903225806
+      "1%": 0.4657258064516129,
+      "5%": 0.6794354838709677,
+      "10%": 0.8084677419354839,
+      "25%": 0.5443548387096774,
+      "50%": 0.8084677419354839
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.0405,
-      "regression_mean_holds": 0.7015,
-      "critical_mean_holds": 1.0105
+      "healthy_mean_holds": 0.043,
+      "regression_mean_holds": 0.673,
+      "critical_mean_holds": 1.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
       "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
-      "B1 flagger": "B1 flagger (k=1, N=5)",
-      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
     },
-    "best_baseline": "B7 belief-threshold (theta=0.9)",
-    "sarsop_minus_best_baseline": 0.0017626632402592476,
-    "sarsop_minus_best_baseline_se": 0.00016676034277792677,
-    "seconds": 11.853197500000533
+    "best_baseline": "B7 belief-threshold (theta=0.7)",
+    "sarsop_minus_best_baseline": 0.0008489289346792424,
+    "sarsop_minus_best_baseline_se": 0.00016000518219030815,
+    "failed_checks": [],
+    "seconds": 13.4954730999998
   },
   {
     "p_bad": 0.02,
@@ -53,7 +56,7 @@
     "sarsop_upper": 0.23515,
     "sarsop_relative_gap": 0.0002934297257069349,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.028561099999933504,
+    "sarsop_seconds": 0.03567190000103437,
     "fib": 0.2352160737412031,
     "qmdp": 0.23521607374120299,
     "baws": -8.333333333333325,
@@ -65,33 +68,36 @@
       "50%": 0.15528007492431564
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.23512937415390492,
-    "sarsop_mc_se": 1.6461209482905153e-06,
+    "sarsop_mc_return_model": 0.23512937415390492,
+    "sarsop_mc_se_model": 1.6461209482905153e-06,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.2351342208774575,
+    "sarsop_telemetry_se": 4.6703440419495777e-07,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
-      "1%": 0.3689516129032258,
-      "5%": 0.5846774193548387,
-      "10%": 0.3487903225806452,
-      "25%": 0.5221774193548387,
-      "50%": 0.8346774193548387
+      "1%": 0.8266129032258065,
+      "5%": 0.842741935483871,
+      "10%": 0.7721774193548387,
+      "25%": 0.7661290322580645,
+      "50%": 0.8024193548387096
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.001,
-      "regression_mean_holds": 0.5375,
-      "critical_mean_holds": 1.005
+      "healthy_mean_holds": 0.0,
+      "regression_mean_holds": 0.5175,
+      "critical_mean_holds": 1.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
       "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
-      "B1 flagger": "B1 flagger (k=1, N=5)",
-      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.3)"
     },
-    "best_baseline": "B7 belief-threshold (theta=0.9)",
-    "sarsop_minus_best_baseline": 0.00020146496243613463,
-    "sarsop_minus_best_baseline_se": 0.00013347849793341629,
-    "seconds": 10.551254900001368
+    "best_baseline": "B7 belief-threshold (theta=0.3)",
+    "sarsop_minus_best_baseline": 0.0004826963492016444,
+    "sarsop_minus_best_baseline_se": 0.00026624420007612636,
+    "failed_checks": [],
+    "seconds": 12.259161300000414
   },
   {
     "p_bad": 0.02,
@@ -100,7 +106,7 @@
     "sarsop_upper": 0.235171,
     "sarsop_relative_gap": 0.00015308009916180352,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.027748200001951773,
+    "sarsop_seconds": 0.03311269999903743,
     "fib": 0.23521607374120304,
     "qmdp": 0.23521607374120299,
     "baws": -8.333333333333325,
@@ -112,33 +118,36 @@
       "50%": 0.15559044874090416
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.23515766198934565,
-    "sarsop_mc_se": 2.1984712056757263e-06,
+    "sarsop_mc_return_model": 0.23515766198934565,
+    "sarsop_mc_se_model": 2.1984712056757263e-06,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.23516377534299754,
+    "sarsop_telemetry_se": 2.763051797206359e-07,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
-      "1%": 0.5262096774193549,
-      "5%": 0.8266129032258065,
-      "10%": 0.8931451612903226,
-      "25%": 0.8709677419354839,
-      "50%": 0.8508064516129032
+      "1%": 0.9173387096774194,
+      "5%": 0.9173387096774194,
+      "10%": 0.9213709677419355,
+      "25%": 0.8770161290322581,
+      "50%": 0.8306451612903226
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.002,
-      "regression_mean_holds": 1.1595,
-      "critical_mean_holds": 1.012
+      "healthy_mean_holds": 0.0,
+      "regression_mean_holds": 1.1565,
+      "critical_mean_holds": 1.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
       "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
       "B1 flagger": "B1 flagger (k=1, N=5)",
-      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.1)"
     },
-    "best_baseline": "B7 belief-threshold (theta=0.9)",
-    "sarsop_minus_best_baseline": 0.0004195938875515663,
-    "sarsop_minus_best_baseline_se": 0.0002279682505841506,
-    "seconds": 9.615645500001847
+    "best_baseline": "B7 belief-threshold (theta=0.1)",
+    "sarsop_minus_best_baseline": -4.8135348450270115e-05,
+    "sarsop_minus_best_baseline_se": 1.858352243727319e-07,
+    "failed_checks": [],
+    "seconds": 11.375244899998506
   },
   {
     "p_bad": 0.15,
@@ -147,7 +156,7 @@
     "sarsop_upper": 0.202433,
     "sarsop_relative_gap": 0.0004890506982556599,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.04062999999950989,
+    "sarsop_seconds": 0.03869660000054864,
     "fib": 0.20355423548495993,
     "qmdp": 0.20355423548495982,
     "baws": -8.333333333333325,
@@ -159,9 +168,11 @@
       "50%": 0.6743190223033145
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.20242023083746674,
-    "sarsop_mc_se": 0.0001167677674626074,
+    "sarsop_mc_return_model": 0.20242023083746674,
+    "sarsop_mc_se_model": 0.0001167677674626074,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.20231813159688686,
+    "sarsop_telemetry_se": 0.0001399675122084314,
     "vertex_failures": [],
     "max_action_switches_on_rays": 3,
     "sarsop_vs_b7_disagreement": {
@@ -172,9 +183,9 @@
       "50%": 0.5786290322580645
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.083,
-      "regression_mean_holds": 0.539,
-      "critical_mean_holds": 0.996
+      "healthy_mean_holds": 0.0855,
+      "regression_mean_holds": 0.5405,
+      "critical_mean_holds": 1.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
@@ -183,9 +194,12 @@
       "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
     },
     "best_baseline": "B1 flagger (k=1, N=3)",
-    "sarsop_minus_best_baseline": 0.0026294202232889407,
-    "sarsop_minus_best_baseline_se": 0.00029902557948931387,
-    "seconds": 10.849524099998234
+    "sarsop_minus_best_baseline": 0.0027343142476932963,
+    "sarsop_minus_best_baseline_se": 0.00027756077837780426,
+    "failed_checks": [
+      "non-monotone policy: 3 switches on a ray"
+    ],
+    "seconds": 13.10931289999644
   },
   {
     "p_bad": 0.15,
@@ -194,7 +208,7 @@
     "sarsop_upper": 0.203059,
     "sarsop_relative_gap": 0.0004727689981728709,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.03383720000056201,
+    "sarsop_seconds": 0.033341300000756746,
     "fib": 0.20355423548495993,
     "qmdp": 0.20355423548495982,
     "baws": -8.333333333333325,
@@ -206,33 +220,38 @@
       "50%": 0.7313852718267695
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.202926805988165,
-    "sarsop_mc_se": 0.00011594692708169348,
+    "sarsop_mc_return_model": 0.202926805988165,
+    "sarsop_mc_se_model": 0.00011594692708169348,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.20305501391605738,
+    "sarsop_telemetry_se": 3.978010110847514e-06,
     "vertex_failures": [],
     "max_action_switches_on_rays": 3,
     "sarsop_vs_b7_disagreement": {
-      "1%": 0.6008064516129032,
-      "5%": 0.6612903225806451,
-      "10%": 0.8205645161290323,
+      "1%": 0.5100806451612904,
+      "5%": 0.5725806451612904,
+      "10%": 0.8084677419354839,
       "25%": 0.8487903225806451,
-      "50%": 0.8165322580645161
+      "50%": 0.842741935483871
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.004,
-      "regression_mean_holds": 0.4125,
-      "critical_mean_holds": 0.9975
+      "healthy_mean_holds": 0.0035,
+      "regression_mean_holds": 0.421,
+      "critical_mean_holds": 1.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
       "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
-      "B1 flagger": "B1 flagger (k=1, N=5)",
-      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
     },
-    "best_baseline": "B7 belief-threshold (theta=0.7)",
-    "sarsop_minus_best_baseline": 0.0009980401965694974,
-    "sarsop_minus_best_baseline_se": 0.00038336268064376747,
-    "seconds": 9.990888999996969
+    "best_baseline": "B7 belief-threshold (theta=0.9)",
+    "sarsop_minus_best_baseline": 0.00020172014305285796,
+    "sarsop_minus_best_baseline_se": 0.00023522549493648967,
+    "failed_checks": [
+      "non-monotone policy: 3 switches on a ray"
+    ],
+    "seconds": 12.061674500000663
   },
   {
     "p_bad": 0.15,
@@ -241,7 +260,7 @@
     "sarsop_upper": 0.203201,
     "sarsop_relative_gap": 0.0002608254880635307,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.03552539999873261,
+    "sarsop_seconds": 0.033794300001318334,
     "fib": 0.20355423548495988,
     "qmdp": 0.20355423548495982,
     "baws": -8.333333333333325,
@@ -253,9 +272,11 @@
       "50%": 0.7320632275081348
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.20319600174734742,
-    "sarsop_mc_se": 2.797774003579464e-06,
+    "sarsop_mc_return_model": 0.20319600174734742,
+    "sarsop_mc_se_model": 2.797774003579464e-06,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.20321029961637072,
+    "sarsop_telemetry_se": 8.199588582861142e-07,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
@@ -266,9 +287,9 @@
       "50%": 0.8225806451612904
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.0025,
-      "regression_mean_holds": 0.822,
-      "critical_mean_holds": 0.999
+      "healthy_mean_holds": 0.0,
+      "regression_mean_holds": 0.814,
+      "critical_mean_holds": 1.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
@@ -277,9 +298,10 @@
       "B7 belief-threshold": "B7 belief-threshold (theta=0.5)"
     },
     "best_baseline": "B7 belief-threshold (theta=0.5)",
-    "sarsop_minus_best_baseline": 0.00037251550664071844,
-    "sarsop_minus_best_baseline_se": 0.00028047988325844553,
-    "seconds": 9.372038400000747
+    "sarsop_minus_best_baseline": -0.00031271299542540284,
+    "sarsop_minus_best_baseline_se": 1.2352778107226868e-06,
+    "failed_checks": [],
+    "seconds": 11.280497600000672
   },
   {
     "p_bad": 0.25,
@@ -288,7 +310,7 @@
     "sarsop_upper": 0.177632,
     "sarsop_relative_gap": 0.0005460727796794143,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.047425599997950485,
+    "sarsop_seconds": 0.04757679999966058,
     "fib": 0.1791989752878498,
     "qmdp": 0.17919897528784975,
     "baws": -8.333333333333325,
@@ -300,9 +322,11 @@
       "50%": 0.9431105204222405
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.17777513973122389,
-    "sarsop_mc_se": 0.00014493692720542832,
+    "sarsop_mc_return_model": 0.17777513973122389,
+    "sarsop_mc_se_model": 0.00014493692720542832,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.17779259057666602,
+    "sarsop_telemetry_se": 0.00013742272707189108,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
@@ -313,9 +337,9 @@
       "50%": 0.8266129032258065
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.1045,
-      "regression_mean_holds": 0.461,
-      "critical_mean_holds": 0.0015
+      "healthy_mean_holds": 0.1055,
+      "regression_mean_holds": 0.479,
+      "critical_mean_holds": 0.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
@@ -324,9 +348,10 @@
       "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
     },
     "best_baseline": "B1 flagger (k=1, N=3)",
-    "sarsop_minus_best_baseline": 0.0026313864967991945,
-    "sarsop_minus_best_baseline_se": 0.00031984307880744434,
-    "seconds": 10.612232300001779
+    "sarsop_minus_best_baseline": 0.0029162512473526127,
+    "sarsop_minus_best_baseline_se": 0.0003003288985505469,
+    "failed_checks": [],
+    "seconds": 12.834708900001715
   },
   {
     "p_bad": 0.25,
@@ -335,7 +360,7 @@
     "sarsop_upper": 0.178518,
     "sarsop_relative_gap": 0.0005545659261251848,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.035538299998734146,
+    "sarsop_seconds": 0.03420230000119773,
     "fib": 0.1791989752878498,
     "qmdp": 0.17919897528784975,
     "baws": -8.333333333333325,
@@ -347,9 +372,11 @@
       "50%": 1.0164360808571133
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.1784987518359691,
-    "sarsop_mc_se": 0.00014425590570234527,
+    "sarsop_mc_return_model": 0.1784987518359691,
+    "sarsop_mc_se_model": 0.00014425590570234527,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.17872446112881857,
+    "sarsop_telemetry_se": 5.274762572079894e-06,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
@@ -360,8 +387,8 @@
       "50%": 0.8084677419354839
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.0035,
-      "regression_mean_holds": 0.3695,
+      "healthy_mean_holds": 0.003,
+      "regression_mean_holds": 0.382,
       "critical_mean_holds": 0.0
     },
     "truncated_rate_max": 0.0,
@@ -371,9 +398,10 @@
       "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
     },
     "best_baseline": "B7 belief-threshold (theta=0.9)",
-    "sarsop_minus_best_baseline": 0.0009283011125118159,
-    "sarsop_minus_best_baseline_se": 0.0003286261634987744,
-    "seconds": 9.856804300001386
+    "sarsop_minus_best_baseline": 0.0003313448598535918,
+    "sarsop_minus_best_baseline_se": 0.0002210658976606822,
+    "failed_checks": [],
+    "seconds": 11.705096200003027
   },
   {
     "p_bad": 0.25,
@@ -382,7 +410,7 @@
     "sarsop_upper": 0.178759,
     "sarsop_relative_gap": 0.0002797061966110489,
     "sarsop_converged": true,
-    "sarsop_seconds": 0.03462809999837191,
+    "sarsop_seconds": 0.033186700002261205,
     "fib": 0.17919897528784978,
     "qmdp": 0.17919897528784975,
     "baws": -8.333333333333325,
@@ -394,9 +422,11 @@
       "50%": 1.01728037136912
     },
     "bounds_ordered": true,
-    "sarsop_mc_return": 0.17884941122842826,
-    "sarsop_mc_se": 0.00010166717673857943,
+    "sarsop_mc_return_model": 0.17884941122842826,
+    "sarsop_mc_se_model": 0.00010166717673857943,
     "mc_matches_bound": true,
+    "sarsop_telemetry_return": 0.178967089117979,
+    "sarsop_telemetry_se": 1.3665980971435238e-06,
     "vertex_failures": [],
     "max_action_switches_on_rays": 2,
     "sarsop_vs_b7_disagreement": {
@@ -407,9 +437,9 @@
       "50%": 0.8225806451612904
     },
     "sarsop_holds": {
-      "healthy_mean_holds": 0.0015,
-      "regression_mean_holds": 0.8135,
-      "critical_mean_holds": 0.003
+      "healthy_mean_holds": 0.0,
+      "regression_mean_holds": 0.814,
+      "critical_mean_holds": 0.0
     },
     "truncated_rate_max": 0.0,
     "tuned_baselines": {
@@ -418,8 +448,9 @@
       "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
     },
     "best_baseline": "B7 belief-threshold (theta=0.7)",
-    "sarsop_minus_best_baseline": 0.00012506985117763158,
-    "sarsop_minus_best_baseline_se": 0.0001744752899612838,
-    "seconds": 8.985451399999874
+    "sarsop_minus_best_baseline": -0.00017664046374489618,
+    "sarsop_minus_best_baseline_se": 2.0308649231785336e-06,
+    "failed_checks": [],
+    "seconds": 10.983760999999504
   }
 ]
