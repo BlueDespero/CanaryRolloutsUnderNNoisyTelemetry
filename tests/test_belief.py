@@ -36,10 +36,10 @@ def test_posterior_moves_toward_state_that_explains_observation():
     assert b.sum() == pytest.approx(1.0)
 
 
-def test_impossible_observation_falls_back_to_prediction():
+def test_impossible_observation_raises():
     m = sensor_model(accuracy=1.0)
-    b = belief.update(m, np.array([1.0, 0.0]), a=0, o=1)  # 'alarm' is impossible in 'good'
-    np.testing.assert_allclose(b, [1.0, 0.0])
+    with pytest.raises(ValueError, match="zero probability"):
+        belief.update(m, np.array([1.0, 0.0]), a=0, o=1)  # 'alarm' is impossible in 'good'
 
 
 def test_observation_probabilities_sum_to_one():
