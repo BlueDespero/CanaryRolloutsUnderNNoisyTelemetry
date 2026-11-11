@@ -107,10 +107,11 @@ def run(
     max_steps: int = 2000,
     observations: str = "telemetry",
 ) -> list[Episode]:
-    """``n`` episodes for each true health state (3n in total)."""
+    """``n`` episodes for each true health state with non-zero prior probability."""
     return [
         run_episode(model, params, policy, h, seed, i, max_steps, observations)
-        for h in range(3)
+        for h in range(len(cm.HEALTH))
+        if params.prior[h] > 0
         for i in range(n)
     ]
 
@@ -121,6 +122,8 @@ def summarise(episodes: list[Episode], prior) -> dict[str, float]:
     overall, overall_var = 0.0, 0.0
     for h, name in enumerate(cm.HEALTH):
         eps = [e for e in episodes if e.health == h]
+        if not eps:
+            continue
         ret = np.array([e.ret for e in eps])
         se = ret.std(ddof=1) / np.sqrt(len(ret))
         overall += prior[h] * ret.mean()
@@ -147,7 +150,7 @@ def paired_difference(a: list[Episode], b: list[Episode], prior) -> tuple[float,
     if [(e.health, e.episode) for e in a] != [(e.health, e.episode) for e in b]:
         raise ValueError("paired_difference needs the same (health, episode) sequence in both runs")
     mean, var = 0.0, 0.0
-    for h in range(3):
+    for h in sorted({e.health for e in a}):
         d = np.array([x.ret - y.ret for x, y in zip(a, b) if x.health == h])
         mean += prior[h] * d.mean()
         var += prior[h] ** 2 * d.var(ddof=1) / len(d)

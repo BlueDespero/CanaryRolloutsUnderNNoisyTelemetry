@@ -12,14 +12,14 @@ def s(h, c):
     return cm.state_index(P, h, c)
 
 
-def test_model_is_valid_with_21_states_and_10_observations():
+def test_model_is_valid_with_28_states_and_10_observations():
     M.validate()
-    assert (M.n_states, M.n_actions, M.n_observations) == (21, 3, 10)
-    assert M.terminal.sum() == 6
-    np.testing.assert_allclose(M.b0[[s(0, 0), s(1, 0), s(2, 0)]], P.prior)
+    assert (M.n_states, M.n_actions, M.n_observations) == (28, 3, 10)
+    assert M.terminal.sum() == 8
+    np.testing.assert_allclose(M.b0[[s(h, 0) for h in range(4)]], P.prior)
 
 
-@pytest.mark.parametrize("h", range(3))
+@pytest.mark.parametrize("h", range(4))
 def test_transitions_keep_health_and_move_stage(h):
     for c in range(len(P.stages)):
         assert M.T[cm.PROGRESS, s(h, c), s(h, c + 1)] == 1.0
@@ -51,3 +51,20 @@ def test_observations_come_from_the_landing_stage():
     assert not np.allclose(M.O[cm.HOLD, s(1, 0)], M.O[cm.HOLD, s(1, 1)])
     np.testing.assert_array_equal(M.O[:, s(0, DONE), cm.TERMINAL_SYMBOL], 1.0)
     assert (M.O[:, s(0, 0), cm.TERMINAL_SYMBOL] == 0).all()
+
+
+def test_silent_faults_emit_healthy_telemetry_but_cost_at_completion():
+    for c in range(len(P.stages)):
+        np.testing.assert_allclose(M.O[cm.HOLD, s(3, c)], M.O[cm.HOLD, s(0, c)])
+    last = len(P.stages) - 1
+    assert M.R[s(3, last), cm.PROGRESS] == pytest.approx(-P.silent_cost_ratio - P.time_cost)
+
+
+def test_inflight_cost_applies_to_bad_releases_only():
+    from dataclasses import replace
+
+    m = cm.canary_pomdp(replace(P, inflight_cost=0.01))
+    assert m.R[s(0, 1), cm.HOLD] == pytest.approx(M.R[s(0, 1), cm.HOLD])
+    for h in (1, 2, 3):
+        assert m.R[s(h, 1), cm.HOLD] == pytest.approx(M.R[s(h, 1), cm.HOLD] - 0.01)
+        assert m.R[s(h, 1), cm.ROLLBACK] == pytest.approx(M.R[s(h, 1), cm.ROLLBACK])

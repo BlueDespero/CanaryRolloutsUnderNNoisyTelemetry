@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from canary import belief as bayes
-from canary.models.canary import HOLD, PROGRESS, ROLLBACK, TERMINAL_SYMBOL
+from canary.models.canary import HEALTH, HOLD, PROGRESS, ROLLBACK, TERMINAL_SYMBOL
 from canary.pomdp import TabularPOMDP
 from canary.solvers.alpha import AlphaVectors
 
@@ -27,8 +27,8 @@ ALL_NORMAL = 0  # symbol index of err-normal/lat-normal
 
 
 def p_bad(b: np.ndarray) -> float:
-    """P(regression or critical) under a canary-model belief (health-major state layout)."""
-    return float(b[len(b) // 3:].sum())
+    """P(release is not healthy) under a canary-model belief (health-major state layout)."""
+    return float(1.0 - b[: len(b) // len(HEALTH)].sum())
 
 
 class Policy:

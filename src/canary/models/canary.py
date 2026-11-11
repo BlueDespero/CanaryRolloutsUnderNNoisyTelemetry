@@ -1,7 +1,8 @@
 """The 21-state canary rollout POMDP (Iteration 1).
 
-States are (health, stage) pairs: health in {healthy, regression, critical} is
-hidden and static within a rollout; stage in {1, 5, 10, 25, 50, 100%,
+States are (health, stage) pairs: health in {healthy, regression, critical,
+silent} is hidden and static within a rollout (a silent fault is bad but leaves
+the monitored telemetry unchanged); stage in {1, 5, 10, 25, 50, 100%,
 RolledBack} is observed. 100% and RolledBack are absorbing with zero reward.
 
 Actions: progress (next stage; from 50% the release completes at 100%), hold
@@ -38,11 +39,13 @@ OBSERVATIONS = obs.SYMBOLS + ("terminal",)
 class CanaryParams:
     telemetry: obs.TelemetryParams = field(default_factory=obs.TelemetryParams)
     stages: tuple[float, ...] = (0.01, 0.05, 0.10, 0.25, 0.50)  # live stages; 100% completes
-    prior: tuple[float, float, float] = (0.85, 0.11, 0.04)  # bundle of ~80-160 changes
+    prior: tuple[float, ...] = (0.85, 0.11, 0.04, 0.0)  # healthy/regression/critical/silent
     step_minutes: float = 5.0  # one analysis window per decision
     critical_mitigation_minutes: float = 60.0  # outage length if a critical reaches 100%
     regression_cost_ratio: float = 1.0  # regression at 100% relative to critical (swept 0.1-3)
     healthy_completion: float = 0.25  # value of shipping a healthy release (free, bounded)
+    silent_cost_ratio: float = 1.0  # silent fault reaching 100%, relative to critical (assumption)
+    inflight_cost: float = 0.0  # per step a bad release stays deployed (hold or progress)
     false_rollback: float = 0.03  # extra cost of rolling back a healthy release
     time_cost: float = 0.001  # per step on hold and progress
     residual_rollback_minutes: float = 5.0  # exposure while traffic shifts back
@@ -88,7 +91,7 @@ def rolled_back_stage(params: CanaryParams) -> int:
 
 def belief(params: CanaryParams, stage: int, health_probs) -> np.ndarray:
     """Full belief vector with health distribution ``health_probs`` at a known stage."""
-    b = np.zeros(3 * n_stages(params))
+    b = np.zeros(len(HEALTH) * n_stages(params))
     for h, p in enumerate(health_probs):
         b[state_index(params, h, stage)] = p
     return b
@@ -98,11 +101,13 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
     params = params or CanaryParams()
     C, live = n_stages(params), len(params.stages)
     done, back = done_stage(params), rolled_back_stage(params)
-    S, A, Z = 3 * C, len(ACTIONS), len(OBSERVATIONS)
+    S, A, Z = len(HEALTH) * C, len(ACTIONS), len(OBSERVATIONS)
     T, O, R = np.zeros((A, S, S)), np.zeros((A, S, Z)), np.zeros((S, A))
-    completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0)
+    completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0,
+                  -params.silent_cost_ratio)
 
-    for h in range(3):
+    for h in range(len(HEALTH)):
+        inflight = params.inflight_cost if h != 0 else 0.0
         for c in range(C):
             s = state_index(params, h, c)
             if c >= live:  # absorbing outcome: self-loop, zero reward
@@ -119,17 +124,18 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
                 R[s, PROGRESS] = completion[h] - params.time_cost
             else:
                 R[s, PROGRESS] = (
-                    -params.exposure(h, params.stages[nxt], params.step_minutes) - params.time_cost
+                    -params.exposure(h, params.stages[nxt], params.step_minutes)
+                    - params.time_cost - inflight
                 )
             T[HOLD, s, s] = 1.0
-            R[s, HOLD] = -params.exposure(h, share, params.step_minutes) - params.time_cost
+            R[s, HOLD] = -params.exposure(h, share, params.step_minutes) - params.time_cost - inflight
             T[ROLLBACK, s, state_index(params, h, back)] = 1.0
             R[s, ROLLBACK] = -params.exposure(h, share, params.residual_rollback_minutes) - (
                 params.false_rollback if h == 0 else 0.0
             )
 
     terminal = np.zeros(S, bool)
-    for h in range(3):
+    for h in range(len(HEALTH)):
         terminal[[state_index(params, h, done), state_index(params, h, back)]] = True
     return TabularPOMDP(
         T=T, O=O, R=R, gamma=params.gamma, b0=belief(params, 0, params.prior),
