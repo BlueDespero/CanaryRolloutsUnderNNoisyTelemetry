@@ -1,4 +1,4 @@
-policy,ship_good,ship_bad,rollback_good,rollback_bad,truncated,mean_return,se_return,mean_holds
-SARSOP,0.8425,0.0134,0.0054,0.1388,0.0000,0.3708,0.0076,4.4993
-QMDP,0.8455,0.0056,0.0024,0.1464,0.0000,0.3353,0.0051,6.0252
-FIB,0.8455,0.0056,0.0024,0.1464,0.0000,0.3353,0.0051,6.0252
+policy,ship_good,ship_bad,rollback_good,rollback_bad,truncated,mean_return,se_return,mean_holds,sarsop_minus_policy,se_paired_diff
+SARSOP,0.8449,0.0147,0.0052,0.1351,0.0000,0.3675,0.0079,4.4278,0.0000,0.0000
+QMDP,0.8474,0.0068,0.0027,0.1431,0.0000,0.3355,0.0054,5.9233,0.0320,0.0050
+FIB,0.8474,0.0068,0.0027,0.1431,0.0000,0.3355,0.0054,5.9233,0.0320,0.0050

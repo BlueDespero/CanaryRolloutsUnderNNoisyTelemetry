@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from canary import belief as bayes
-from canary.models.toy import BAD, DONE, GOOD, HOLD, ROLLED_BACK, belief, toy_canary
+from canary.models.toy import DONE, GOOD, HOLD, belief, toy_canary
 from canary.solvers import sarsop
 from canary.solvers.fib import fib
 from canary.solvers.qmdp import qmdp
@@ -42,24 +42,33 @@ def action_intervals(name: str, actions: np.ndarray, labels: tuple[str, ...]) ->
     return rows
 
 
+def sample(p: np.ndarray, u: float) -> int:
+    """Inverse-CDF draw, so a shared uniform gives every policy the same random outcome."""
+    return min(int(np.searchsorted(np.cumsum(p), u, side="right")), len(p) - 1)
+
+
 def simulate(model, policy, n: int, seed: int, max_steps: int = 500) -> dict:
-    """Roll the policy out from the prior; the same seed gives every policy the same releases."""
-    rng = np.random.default_rng(seed)
+    """Roll the policy out from the prior with generic sampling of T and O.
+
+    Episode i always uses the uniforms of ``default_rng((seed, i))``, so every
+    policy faces the same releases and the same telemetry noise (common random
+    numbers). The outcome bookkeeping is specific to the toy's states.
+    """
     outcomes = {"ship_good": 0, "ship_bad": 0, "rollback_good": 0, "rollback_bad": 0, "truncated": 0}
     returns, holds = np.empty(n), np.empty(n)
     for i in range(n):
-        s = rng.choice(2, p=model.b0[:2] / model.b0[:2].sum())
-        obs_noise = rng.random(max_steps)
+        u = np.random.default_rng((seed, i)).random((max_steps + 1, 2))
+        s0 = s = sample(model.b0, u[0, 0])
         b, total, k = model.b0.copy(), 0.0, 0
         for t in range(max_steps):
             a = policy.action(b)
             total += model.gamma**t * model.R[s, a]
-            s_next = int(np.argmax(model.T[a, s]))  # deterministic transitions in the toy
-            if s_next in (DONE, ROLLED_BACK):
-                kind = "ship" if s_next == DONE else "rollback"
-                outcomes[f"{kind}_{'good' if s == GOOD else 'bad'}"] += 1
+            s = sample(model.T[a, s], u[t + 1, 0])
+            if model.terminal[s]:
+                kind = "ship" if s == DONE else "rollback"
+                outcomes[f"{kind}_{'good' if s0 == GOOD else 'bad'}"] += 1
                 break
-            o = int(obs_noise[t] < model.O[a, s_next, 1])
+            o = sample(model.O[a, s], u[t + 1, 1])
             b = bayes.update(model, b, a, o)
             k += a == HOLD
         else:
@@ -68,7 +77,7 @@ def simulate(model, policy, n: int, seed: int, max_steps: int = 500) -> dict:
     row = {k: v / n for k, v in outcomes.items()}
     row.update(mean_return=returns.mean(), se_return=returns.std(ddof=1) / np.sqrt(n),
                mean_holds=holds.mean())
-    return row
+    return row, returns
 
 
 def main() -> None:
@@ -76,6 +85,9 @@ def main() -> None:
     result = sarsop.solve(model, precision=1e-5, timeout=60)
     print(f"SARSOP bounds at b0: [{result.lower:.5f}, {result.upper:.5f}], "
           f"converged={result.converged}, {result.seconds:.2f}s")
+    if not result.converged or result.relative_gap > 1e-3:
+        raise SystemExit(f"SARSOP did not converge (relative gap {result.relative_gap:.2e}); "
+                         "refusing to write results from an unconverged policy")
     policies = {"SARSOP": result.policy, "QMDP": qmdp(model), "FIB": fib(model)}
 
     values = {n: np.array([p.value(belief(x)) for x in GRID]) for n, p in policies.items()}
@@ -89,8 +101,14 @@ def main() -> None:
     thresholds.to_csv(ROOT / "results" / "toy_thresholds.csv", index=False, float_format="%.4f")
     print(thresholds.to_string(index=False))
 
-    sims = pd.DataFrame([{"policy": n, **simulate(model, p, n=20_000, seed=228)}
-                         for n, p in policies.items()])
+    runs = {n: simulate(model, p, n=20_000, seed=228) for n, p in policies.items()}
+    rows = []
+    for n, (row, returns) in runs.items():
+        # Paired with SARSOP episode by episode (common random numbers), so the SE is tight.
+        diff = runs["SARSOP"][1] - returns
+        rows.append({"policy": n, **row, "sarsop_minus_policy": diff.mean(),
+                     "se_paired_diff": diff.std(ddof=1) / np.sqrt(len(diff))})
+    sims = pd.DataFrame(rows)
     sims.to_csv(ROOT / "results" / "toy_simulation.csv", index=False, float_format="%.4f")
     print(sims.to_string(index=False))
 
