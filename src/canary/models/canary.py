@@ -1,0 +1,138 @@
+"""The 21-state canary rollout POMDP (Iteration 1).
+
+States are (health, stage) pairs: health in {healthy, regression, critical} is
+hidden and static within a rollout; stage in {1, 5, 10, 25, 50, 100%,
+RolledBack} is observed. 100% and RolledBack are absorbing with zero reward.
+
+Actions: progress (next stage; from 50% the release completes at 100%), hold
+(stay and watch one more analysis window), rollback.
+
+Timing: the reward and the observation of a step belong to the stage the canary
+runs at *after* the action, i.e. the window just served. The first decision is
+taken on the prior alone, so a blind "progress" from 1% is allowed.
+
+Rewards are in units of "full-outage minutes" (one minute with 100% of requests
+failing), divided by the cost of a critical bug reaching 100%, so that outcome
+is -1 (DMU15 §3.1.6). Every value and its source is in
+``reports/Canary POMDP parameters and risks.md``. Latency degradation is not
+charged; only excess errors are.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from canary.models import observation as obs
+from canary.pomdp import TabularPOMDP
+
+HEALTH = obs.HEALTH
+PROGRESS, HOLD, ROLLBACK = range(3)
+ACTIONS = ("progress", "hold", "rollback")
+TERMINAL_SYMBOL = len(obs.SYMBOLS)  # observation emitted on entering 100% or RolledBack
+OBSERVATIONS = obs.SYMBOLS + ("terminal",)
+
+
+@dataclass(frozen=True)
+class CanaryParams:
+    telemetry: obs.TelemetryParams = field(default_factory=obs.TelemetryParams)
+    stages: tuple[float, ...] = (0.01, 0.05, 0.10, 0.25, 0.50)  # live stages; 100% completes
+    prior: tuple[float, float, float] = (0.85, 0.11, 0.04)  # bundle of ~80-160 changes
+    step_minutes: float = 5.0  # one analysis window per decision
+    critical_mitigation_minutes: float = 60.0  # outage length if a critical reaches 100%
+    regression_cost_ratio: float = 1.0  # regression at 100% relative to critical (swept 0.1-3)
+    healthy_completion: float = 0.25  # value of shipping a healthy release (free, bounded)
+    false_rollback: float = 0.03  # extra cost of rolling back a healthy release
+    time_cost: float = 0.001  # per step on hold and progress
+    residual_rollback_minutes: float = 5.0  # exposure while traffic shifts back
+    gamma: float = 0.995
+    obs_floor: float = 1e-3
+
+    @property
+    def excess_error(self) -> np.ndarray:
+        """Error rate above healthy, per health state (the fraction of requests harmed)."""
+        p = np.asarray(self.telemetry.error_rate)
+        return p - p[0]
+
+    @property
+    def cost_unit(self) -> float:
+        """Full-outage minutes of a critical bug reaching 100% (the -1 anchor)."""
+        return self.excess_error[2] * self.critical_mitigation_minutes
+
+    def exposure(self, health: int, share: float, minutes: float) -> float:
+        """Normalised cost of serving ``share`` of traffic for ``minutes`` at this health."""
+        return self.excess_error[health] * share * minutes / self.cost_unit
+
+
+def n_stages(params: CanaryParams) -> int:
+    return len(params.stages) + 2  # live stages + 100% + RolledBack
+
+
+def state_index(params: CanaryParams, health: int, stage: int) -> int:
+    return health * n_stages(params) + stage
+
+
+def state_names(params: CanaryParams) -> tuple[str, ...]:
+    labels = [f"{s:.0%}" for s in params.stages] + ["100%", "RolledBack"]
+    return tuple(f"{h}@{c}" for h in HEALTH for c in labels)
+
+
+def done_stage(params: CanaryParams) -> int:
+    return len(params.stages)
+
+
+def rolled_back_stage(params: CanaryParams) -> int:
+    return len(params.stages) + 1
+
+
+def belief(params: CanaryParams, stage: int, health_probs) -> np.ndarray:
+    """Full belief vector with health distribution ``health_probs`` at a known stage."""
+    b = np.zeros(3 * n_stages(params))
+    for h, p in enumerate(health_probs):
+        b[state_index(params, h, stage)] = p
+    return b
+
+
+def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
+    params = params or CanaryParams()
+    C, live = n_stages(params), len(params.stages)
+    done, back = done_stage(params), rolled_back_stage(params)
+    S, A, Z = 3 * C, len(ACTIONS), len(OBSERVATIONS)
+    T, O, R = np.zeros((A, S, S)), np.zeros((A, S, Z)), np.zeros((S, A))
+    completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0)
+
+    for h in range(3):
+        for c in range(C):
+            s = state_index(params, h, c)
+            if c >= live:  # absorbing outcome: self-loop, zero reward
+                T[:, s, s] = 1.0
+                O[:, s, TERMINAL_SYMBOL] = 1.0
+                continue
+            share = params.stages[c]
+            symbols = obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
+            O[:, s, : len(obs.SYMBOLS)] = symbols[h]
+
+            nxt = c + 1
+            T[PROGRESS, s, state_index(params, h, nxt)] = 1.0
+            if nxt == done:
+                R[s, PROGRESS] = completion[h] - params.time_cost
+            else:
+                R[s, PROGRESS] = (
+                    -params.exposure(h, params.stages[nxt], params.step_minutes) - params.time_cost
+                )
+            T[HOLD, s, s] = 1.0
+            R[s, HOLD] = -params.exposure(h, share, params.step_minutes) - params.time_cost
+            T[ROLLBACK, s, state_index(params, h, back)] = 1.0
+            R[s, ROLLBACK] = -params.exposure(h, share, params.residual_rollback_minutes) - (
+                params.false_rollback if h == 0 else 0.0
+            )
+
+    terminal = np.zeros(S, bool)
+    for h in range(3):
+        terminal[[state_index(params, h, done), state_index(params, h, back)]] = True
+    return TabularPOMDP(
+        T=T, O=O, R=R, gamma=params.gamma, b0=belief(params, 0, params.prior),
+        states=state_names(params), actions=ACTIONS, observations=OBSERVATIONS,
+        terminal=terminal,
+    )
