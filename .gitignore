@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Copyrighted textbook kept locally for reference only; do not publish
+docs/dm.pdf
