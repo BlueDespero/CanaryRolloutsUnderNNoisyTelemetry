@@ -66,3 +66,31 @@ def test_value_invariant_to_state_and_observation_order():
         observations=tuple(m.observations[i] for i in o),
     )
     assert sarsop.solve(permuted).lower == pytest.approx(sarsop.solve(m).lower, abs=1e-3)
+
+
+SAMPLE_LOG = """\
+ 0.02    32      900      19.3709    19.3725    0.00155165  5        21
+ 0.021   33      936      19.3711    19.3721    0.000976551 8        21
+-------------------------------------------------------------------------------
+
+SARSOP finishing ...
+  target precision reached
+  target precision  : 0.001000
+  precision reached : 0.000977
+
+-------------------------------------------------------------------------------
+ Time   |#Trial |#Backup |LBound    |UBound    |Precision  |#Alphas |#Beliefs
+-------------------------------------------------------------------------------
+ 0.021   33      936      19.3711    19.3721    0.000976551 5        21
+-------------------------------------------------------------------------------
+ 9.9     1       2        3.0        4.0        5.0         6        7
+"""
+
+
+def test_parse_bounds_reads_the_final_summary_row_not_the_last_numeric_line():
+    assert sarsop.parse_bounds(SAMPLE_LOG) == (19.3711, 19.3721)
+
+
+def test_parse_bounds_rejects_output_without_summary():
+    with pytest.raises(RuntimeError, match="final bounds"):
+        sarsop.parse_bounds(" 0.02 32 900 19.37 19.38 0.001 5 21\n")

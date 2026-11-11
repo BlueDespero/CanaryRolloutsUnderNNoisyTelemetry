@@ -10,6 +10,7 @@ reproducible without a seed.
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import tempfile
@@ -23,7 +24,11 @@ import numpy as np
 from canary.pomdp import TabularPOMDP
 from canary.solvers.alpha import AlphaVectors
 
-SARSOP_DIR = Path(__file__).resolve().parents[3] / "tools" / "sarsop"
+# Repository checkout layout (src/canary/solvers -> repo root). Override with CANARY_SARSOP_DIR
+# when the package is not run from an editable checkout.
+SARSOP_DIR = Path(
+    os.environ.get("CANARY_SARSOP_DIR", Path(__file__).resolve().parents[3] / "tools" / "sarsop")
+)
 _STATE, _ACTION, _OBS = "s", "a", "o"
 
 
@@ -136,7 +141,21 @@ class SarsopResult:
         return self.gap / max(abs(self.upper), abs(self.lower), 1e-12)
 
 
-_ROW = re.compile(r"^\s*[\d.]+\s+\d+\s+\d+\s+(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+)\s", re.M)
+_SUMMARY = re.compile(
+    # The summary table SARSOP prints after "SARSOP finishing": header, rule, one data row
+    # "Time #Trial #Backup LBound UBound Precision #Alphas #Beliefs".
+    r"SARSOP finishing.*?\|LBound\s*\|UBound\s*\|[^\n]*\n-+\n"
+    r"\s*\S+\s+\d+\s+\d+\s+(\S+)\s+(\S+)\s",
+    re.S,
+)
+
+
+def parse_bounds(log: str) -> tuple[float, float]:
+    """Lower and upper bound at b0 from the summary table SARSOP prints when it finishes."""
+    match = _SUMMARY.search(log)
+    if match is None:
+        raise RuntimeError(f"could not find SARSOP's final bounds in its output:\n{log}")
+    return float(match.group(1)), float(match.group(2))
 
 
 def solve(
@@ -159,19 +178,20 @@ def solve(
         model_path, policy_path = Path(tmp, "model.pomdpx"), Path(tmp, "out.policy")
         write_pomdpx(model, model_path)
         start = time.perf_counter()
-        run = subprocess.run(
-            [str(binary), str(model_path), "--precision", repr(precision),
-             "--timeout", repr(timeout), "--output", str(policy_path)],
-            capture_output=True, text=True, cwd=tmp,
-        )
+        try:
+            # pomdpsol checks --timeout only between iterations, so also bound the process.
+            run = subprocess.run(
+                [str(binary), str(model_path), "--precision", repr(precision),
+                 "--timeout", repr(timeout), "--output", str(policy_path)],
+                capture_output=True, text=True, cwd=tmp, timeout=2 * timeout + 30,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"pomdpsol did not exit within {2 * timeout + 30:.0f}s") from exc
         seconds = time.perf_counter() - start
         if run.returncode != 0 or not policy_path.is_file():
             raise RuntimeError(f"pomdpsol failed ({run.returncode}):\n{run.stdout}\n{run.stderr}")
         policy = read_policy(policy_path)
-    rows = _ROW.findall(run.stdout)
-    if not rows:
-        raise RuntimeError(f"could not parse SARSOP bounds from output:\n{run.stdout}")
-    lower, upper = (float(x) for x in rows[-1])
+    lower, upper = parse_bounds(run.stdout)
     return SarsopResult(
         policy=policy, lower=lower, upper=upper,
         converged="target precision reached" in run.stdout,
