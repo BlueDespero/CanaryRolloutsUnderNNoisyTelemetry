@@ -32,12 +32,12 @@ Raw material for the 1-page status update. Course policy requires the written up
   - Flagger-style, fixed-schedule and belief-threshold baselines, tuned on separate seeds;
   - a seeded simulator with common random numbers;
   - 9 scenarios: P(bad) 0.02/0.15/0.25 × traffic 1e4/3e4/1e5 requests per window.
-- **Correctness checks all pass:**
+- **Correctness checks pass (one warning: a mildly non-monotone policy in 2 of 9 scenarios):**
   - bound ordering;
   - Monte Carlo return = SARSOP value;
   - SARSOP relative gap < 6e-4;
   - certain-bad → rollback and certain-healthy → progress at every stage.
-- **Main finding (early warning):** SARSOP beats the best tuned baseline by only ≤ 0.0026 on returns of about 0.2 (~1%), and QMDP is near-optimal.
+- **Main finding (early warning), evaluated on raw simulated telemetry:** SARSOP beats the best tuned baseline only at the lowest traffic (+0.003 on returns of about 0.2, ~1.5%). It ties at medium traffic, and at high traffic a myopic belief-threshold rule is slightly better. QMDP is near-optimal.
   - Every policy catches every bad release by 25%, so the problem collapses into a "screen at each stage" funnel.
   - The policy maps (`figures/iter1_policy_maps.png`) show that the reward makes it nearly free to keep canarying a 97%-likely regression at low stages.
   - The planned fix is latent-onset faults plus a cost for keeping a suspected-bad release in flight (`results/iter1_findings.md`). This is the strongest question for staff (entry 18 in `docs/staff-questions.md`).
