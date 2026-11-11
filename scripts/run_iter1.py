@@ -38,6 +38,7 @@ from canary.solvers import sarsop
 from canary.solvers.baws import baws
 from canary.solvers.fib import fib
 from canary.solvers.qmdp import qmdp
+from canary.static_policies import ArgoStatic, CodeDeployAlarm, FlaggerStatic, KayentaScore, SloBurnRate
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
@@ -59,6 +60,21 @@ def baseline_grid():
         yield FlaggerThreshold(passes=k, failures=n, name=f"B1 flagger (k={k}, N={n})")
     for theta in (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9):
         yield BeliefThreshold(theta=theta, name=f"B7 belief-threshold (theta={theta})")
+    # Industry static-threshold gates on raw telemetry (src/canary/static_policies.py).
+    for ok, lat, n in itertools.product((0.99, 0.995, 0.999), (1.1, 1.5), (1, 2, 5, 10)):
+        yield FlaggerStatic(min_success=ok, max_latency_ratio=lat, threshold=n,
+                            name=f"Flagger static (success>={ok}, latency<={lat}x, threshold {n})")
+    for ok, limit in itertools.product((0.95, 0.99, 0.995), (0, 1, 3)):
+        yield ArgoStatic(min_success=ok, failure_limit=limit,
+                         name=f"Argo static (success>={ok}, failureLimit {limit})")
+    for bake, err, lat in itertools.product((1, 2), (0.002, 0.005, 0.01), (1.1, 1.5)):
+        yield CodeDeployAlarm(bake_windows=bake, max_error_rate=err, max_latency_ratio=lat,
+                              name=f"CodeDeploy alarm (bake {bake}, errors>{err}, latency>{lat}x)")
+    for slo, (fast, slow) in itertools.product((0.999, 0.995), ((14.4, 6.0), (6.0, 3.0), (3.0, 1.5))):
+        yield SloBurnRate(slo=slo, rollback_burn=fast, hold_burn=slow,
+                          name=f"SLO burn rate (SLO {slo}, rollback {fast}x, hold {slow}x)")
+    for fail, ok in ((75.0, 95.0), (25.0, 95.0), (75.0, 50.0)):
+        yield KayentaScore(fail_below=fail, pass_at=ok, name=f"Kayenta score (fail<{fail}, pass>={ok})")
 
 
 def family(name: str) -> str:
@@ -78,7 +94,14 @@ def tune(model, params, n: int) -> dict[str, object]:
 
 def defaults() -> list:
     """Documented tool defaults, reported alongside the tuned versions."""
-    return [FlaggerThreshold(passes=1, failures=10, name="B1 flagger default (k=1, N=10)")]
+    return [
+        FlaggerThreshold(passes=1, failures=10, name="B1 flagger default (k=1, N=10)"),
+        FlaggerStatic(name="Flagger static default (success>=0.99, latency<=1.5x, threshold 10)"),
+        ArgoStatic(name="Argo static default (success>=0.95, failureLimit 3)"),
+        CodeDeployAlarm(name="CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)"),
+        SloBurnRate(name="SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)"),
+        KayentaScore(name="Kayenta score default (fail<75, pass>=95)"),
+    ]
 
 
 def simplex_grid(m: int = 30) -> np.ndarray:
