@@ -25,11 +25,28 @@ Raw material for the 1-page status update. Course policy requires the written up
 - **Finding that contradicts an earlier assumption:** QMDP *over*-holds. It assumes the state is revealed after one step, so waiting looks almost free. The optimal policy commits earlier and accepts slightly more risk for speed.
 - **Parameter set:** a justified parameter set for the 21-state model. The draft values made the 1% stage detect every regression in one window, so "hold" would have had no value. The revised values give per-window regression detection of 0.18 / 0.71 / 0.92 / 1.0 at 1 / 5 / 10 / 25%.
 
+## Accomplished (Iteration 1, 12 Nov)
+
+- **Model and pipeline:**
+  - the 21-state model, built from the justified parameters;
+  - Flagger-style, fixed-schedule and belief-threshold baselines, tuned on separate seeds;
+  - a seeded simulator with common random numbers;
+  - 9 scenarios: P(bad) 0.02/0.15/0.25 × traffic 1e4/3e4/1e5 requests per window.
+- **Correctness checks pass (one warning: a mildly non-monotone policy in 2 of 9 scenarios):**
+  - bound ordering;
+  - Monte Carlo return = SARSOP value;
+  - SARSOP relative gap < 6e-4;
+  - certain-bad → rollback and certain-healthy → progress at every stage.
+- **Main finding (early warning), evaluated on raw simulated telemetry:** SARSOP beats the best tuned baseline only at the lowest traffic (+0.003 on returns of about 0.2, ~1.5%). It ties at medium traffic, and at high traffic a myopic belief-threshold rule is slightly better. QMDP is near-optimal.
+  - Every policy catches every bad release by 25%, so the problem collapses into a "screen at each stage" funnel.
+  - The policy maps (`figures/iter1_policy_maps.png`) show that the reward makes it nearly free to keep canarying a 97%-likely regression at low stages.
+  - The planned fix is latent-onset faults plus a cost for keeping a suspected-bad release in flight (`results/iter1_findings.md`). This is the strongest question for staff (entry 18 in `docs/staff-questions.md`).
+
 ## Revised timeline
 
 | Dates | Work |
 |---|---|
-| 14–17 Nov | Iteration 1: full 21-state model, threshold baselines (fixed schedule, Flagger-style, belief threshold), early-warning checks |
+| 14–17 Nov | Iteration 1 follow-up: reformulate (latent-onset faults + in-flight cost) based on the degeneracy found on 12 Nov; re-run the checks |
 | 18–22 Nov | Iteration 2: calibrate from public data (NASA-HTTP errors, RCAEval faults, Perfherder effect sizes). Lighter week: Project 3 is due 20 Nov |
 | 23–29 Nov | Iteration 3: all tuned baselines incl. SPRT and Kayenta-style; robustness and Pareto sweeps; code freeze 29 Nov |
 | 30 Nov – 4 Dec | Paper |

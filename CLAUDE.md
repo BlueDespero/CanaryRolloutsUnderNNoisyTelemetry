@@ -21,6 +21,8 @@ uv run pytest                                  # all tests; SARSOP tests skip if
 uv run pytest tests/test_sarsop.py::test_pomdpx_round_trip   # a single test
 uv run pytest -m "not sarsop"                  # skip tests that call the SARSOP binary
 uv run python scripts/run_toy.py               # Iteration 0: figures/toy_policy.png, results/toy_*.csv
+uv run python scripts/run_iter1.py             # Iteration 1: 9 scenarios -> results/iter1_*, figures/iter1_* (~2 min)
+uv run python scripts/run_iter1.py --quick     # main scenario only -> results/quick, figures/quick (gitignored)
 ```
 
 ## Code map

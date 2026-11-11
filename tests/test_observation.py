@@ -1,0 +1,67 @@
+import numpy as np
+import pytest
+
+from canary.models import observation as obs
+
+PARAMS = obs.TelemetryParams()
+STAGES = (0.01, 0.05, 0.10, 0.25, 0.50, 1.00)
+
+
+def detection(P: np.ndarray) -> np.ndarray:
+    """P(at least one signal flagged | health) = 1 - P(normal/normal)."""
+    return 1 - P[:, 0]
+
+
+@pytest.mark.parametrize(
+    "share, regression, false_alarm",
+    # Telemetry research table (recommended values): det regression / FA per window.
+    [(0.01, 0.179, 0.026), (0.05, 0.711, 0.041), (0.10, 0.919, 0.034), (0.25, 1.000, 0.044)],
+)
+def test_detection_rates_match_research(share, regression, false_alarm):
+    det = detection(obs.symbol_probabilities(PARAMS, share))
+    assert det[1] == pytest.approx(regression, abs=0.01)
+    assert det[0] == pytest.approx(false_alarm, abs=0.01)
+    assert det[2] == pytest.approx(1.0, abs=1e-3)
+
+
+@pytest.mark.parametrize("share", STAGES)
+def test_rows_are_distributions(share):
+    for floor in (0.0, 1e-3):
+        P = obs.symbol_probabilities(PARAMS, share, floor=floor)
+        assert P.shape == (3, 9)
+        assert (P >= 0).all()
+        np.testing.assert_allclose(P.sum(axis=1), 1.0, atol=1e-12)
+
+
+def test_floor_bounds_the_likelihood_ratio():
+    P = obs.symbol_probabilities(PARAMS, 0.5, floor=1e-3)
+    assert P.min() >= 1e-3 * 0.99
+    assert np.log(P.max(axis=0) / P.min(axis=0)).max() < np.log(1 / 1e-3) + 0.01
+
+
+def test_severe_errors_separate_critical_from_regression_at_high_stages():
+    errors, _ = obs.channel_probabilities(PARAMS, 0.5)
+    assert errors[1, 2] < 0.02  # regression rarely looks critical
+    assert errors[2, 2] > 0.99  # critical almost always does
+
+
+@pytest.mark.parametrize("share", (0.01, 0.10, 0.50))
+def test_analytic_probabilities_match_monte_carlo(share):
+    rng = np.random.default_rng(1)
+    P = obs.symbol_probabilities(PARAMS, share)
+    n = 20_000
+    for h in range(3):
+        counts = np.bincount(
+            [obs.classify(PARAMS, share, *obs.sample_window(PARAMS, share, h, rng)) for _ in range(n)],
+            minlength=9,
+        )
+        se = np.sqrt(P[h] * (1 - P[h]) / n)
+        assert np.all(np.abs(counts / n - P[h]) <= 5 * se + 1e-4)
+
+
+def test_information_grows_with_stage():
+    prior = np.array([0.85, 0.11, 0.04])
+    info = [obs.mutual_information(prior, obs.symbol_probabilities(PARAMS, s)) for s in STAGES[:4]]
+    assert all(a < b for a, b in zip(info, info[1:]))
+    entropy = -(prior * np.log2(prior)).sum()
+    assert info[-1] <= entropy + 1e-9
