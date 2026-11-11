@@ -3,6 +3,12 @@
 * **Stratified by true health:** each health state gets the same number of
   episodes, and the overall figures are prior-weighted (AFDM eq. 14.4). Rare
   critical releases then get enough samples.
+* **Observations** come from the raw-telemetry generator by default
+  (``observations="telemetry"``): Binomial errors and Normal latency are sampled,
+  then classified into symbols, so the evaluation does not use the planning
+  model's floored observation table. ``observations="model"`` samples symbols
+  from the model's own O instead; use it only to check a solver against its
+  computed value.
 * **Common random numbers:** an episode's randomness is keyed by
   (seed, health, episode, stage, visit). Two policies that watch the same stage
   for the n-th time see the same telemetry, even though their trajectories
@@ -16,6 +22,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from canary.models import canary as cm
+from canary.models import observation as obs
 from canary.policies import Policy
 from canary.pomdp import TabularPOMDP
 
@@ -23,6 +30,7 @@ from canary.pomdp import TabularPOMDP
 @dataclass(frozen=True)
 class Episode:
     health: int
+    episode: int
     ret: float  # discounted return
     steps: int
     holds: int
@@ -40,10 +48,10 @@ class _StageNoise:
     def __init__(self, key: tuple[int, ...]):
         self.key, self.streams = key, {}
 
-    def draw(self, stage: int) -> float:
+    def generator(self, stage: int) -> np.random.Generator:
         if stage not in self.streams:
             self.streams[stage] = np.random.default_rng((*self.key, stage))
-        return float(self.streams[stage].random())
+        return self.streams[stage]
 
 
 def run_episode(
@@ -54,7 +62,10 @@ def run_episode(
     seed: int,
     episode: int,
     max_steps: int = 2000,
+    observations: str = "telemetry",
 ) -> Episode:
+    if observations not in ("telemetry", "model"):
+        raise ValueError(f"unknown observation mode {observations!r}")
     C = cm.n_stages(params)
     done, back = cm.done_stage(params), cm.rolled_back_stage(params)
     noise = _StageNoise((seed, health, episode))
@@ -73,11 +84,17 @@ def run_episode(
         if next_stage in (done, back):
             policy.observe(a, cm.TERMINAL_SYMBOL)
             outcome = "complete" if next_stage == done else "rollback"
-            return Episode(health, total, t + 1, holds, outcome, stage)
-        o = _sample(model.O[a, s_next], noise.draw(next_stage))
+            return Episode(health, episode, total, t + 1, holds, outcome, stage)
+        rng = noise.generator(next_stage)
+        if observations == "model":
+            o = _sample(model.O[a, s_next], float(rng.random()))
+        else:
+            share = params.stages[next_stage]
+            o = obs.classify(params.telemetry, share,
+                             *obs.sample_window(params.telemetry, share, health, rng))
         policy.observe(a, o)
         s = s_next
-    return Episode(health, total, max_steps, holds, "truncated", s % C)
+    return Episode(health, episode, total, max_steps, holds, "truncated", s % C)
 
 
 def run(
@@ -87,10 +104,11 @@ def run(
     n: int,
     seed: int,
     max_steps: int = 2000,
+    observations: str = "telemetry",
 ) -> list[Episode]:
     """``n`` episodes for each true health state (3n in total)."""
     return [
-        run_episode(model, params, policy, h, seed, i, max_steps)
+        run_episode(model, params, policy, h, seed, i, max_steps, observations)
         for h in range(3)
         for i in range(n)
     ]
@@ -125,11 +143,11 @@ def summarise(episodes: list[Episode], prior) -> dict[str, float]:
 
 def paired_difference(a: list[Episode], b: list[Episode], prior) -> tuple[float, float]:
     """Prior-weighted mean of (a - b) returns over matched episodes, with its standard error."""
+    if [(e.health, e.episode) for e in a] != [(e.health, e.episode) for e in b]:
+        raise ValueError("paired_difference needs the same (health, episode) sequence in both runs")
     mean, var = 0.0, 0.0
     for h in range(3):
-        da = np.array([e.ret for e in a if e.health == h])
-        db = np.array([e.ret for e in b if e.health == h])
-        d = da - db
+        d = np.array([x.ret - y.ret for x, y in zip(a, b) if x.health == h])
         mean += prior[h] * d.mean()
         var += prior[h] ** 2 * d.var(ddof=1) / len(d)
     return float(mean), float(np.sqrt(var))

@@ -21,29 +21,57 @@ def test_deterministic_schedule_return_matches_hand_computation():
     assert ep.ret == pytest.approx(expected)
 
 
-class Recorder(Policy):
-    """Holds at 1% for three windows, then rolls back, recording what it saw."""
+class Scripted(Policy):
+    """Plays a fixed action sequence and records (stage reached, observation) pairs."""
 
-    name = "recorder"
+    name = "scripted"
+
+    def __init__(self, actions):
+        self.actions = actions
 
     def reset(self, model):
-        self.seen = []
+        self.t, self.stage, self.seen = 0, 0, []
 
     def act(self, stage):
-        return cm.HOLD if len(self.seen) < 3 else cm.ROLLBACK
+        self.stage = stage
+        a = self.actions[min(self.t, len(self.actions) - 1)]
+        self.t += 1
+        return a
 
     def observe(self, action, observation):
-        self.seen.append(observation)
+        landed = self.stage + 1 if action == cm.PROGRESS else self.stage
+        self.seen.append((landed, observation))
 
 
-def test_common_random_numbers_give_same_telemetry_per_stage_visit():
-    a, b = Recorder(), Recorder()
-    sim.run_episode(M, P, a, health=1, seed=7, episode=3)
-    sim.run_episode(M, P, b, health=1, seed=7, episode=3)
-    assert a.seen == b.seen
-    c = Recorder()
-    sim.run_episode(M, P, c, health=1, seed=7, episode=4)
-    assert len(c.seen) == 4  # different episode, independent noise (no assertion on values)
+@pytest.mark.parametrize("mode", ["telemetry", "model"])
+def test_common_random_numbers_follow_stage_visits_across_trajectories(mode):
+    # A holds twice at 1% before progressing; B progresses at once. Their trajectories
+    # differ in timing, but their first window at 5% must be the same draw.
+    a = Scripted([cm.HOLD, cm.HOLD, cm.PROGRESS, cm.ROLLBACK])
+    b = Scripted([cm.PROGRESS, cm.HOLD, cm.ROLLBACK])
+    for pol in (a, b):
+        sim.run_episode(M, P, pol, health=1, seed=7, episode=3, observations=mode)
+    first_at_5 = [next(o for c, o in pol.seen if c == 1) for pol in (a, b)]
+    assert first_at_5[0] == first_at_5[1]
+
+
+def test_telemetry_mode_never_emits_floor_only_symbols_for_healthy_high_stages():
+    # With the planning model's 1e-3 floor, a healthy release at 50% could emit
+    # err-severe symbols; raw telemetry essentially never does.
+    severe_errors = {6, 7, 8}
+    pol = Scripted([cm.PROGRESS] * 4 + [cm.HOLD] * 50 + [cm.ROLLBACK])
+    seen = []
+    for i in range(20):
+        sim.run_episode(M, P, pol, health=0, seed=3, episode=i, observations="telemetry")
+        seen += [o for c, o in pol.seen if c == 4]
+    assert not severe_errors & set(seen)
+
+
+def test_paired_difference_rejects_misaligned_runs():
+    a = sim.run(M, P, FixedSchedule(windows=1), n=5, seed=1)
+    b = sim.run(M, P, FixedSchedule(windows=1), n=6, seed=1)
+    with pytest.raises(ValueError, match="same"):
+        sim.paired_difference(a, b, P.prior)
 
 
 def test_summary_and_paired_difference():
