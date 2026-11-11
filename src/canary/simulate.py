@@ -1,0 +1,135 @@
+"""Seeded Monte Carlo evaluation of rollout policies on the canary model.
+
+* **Stratified by true health:** each health state gets the same number of
+  episodes, and the overall figures are prior-weighted (AFDM eq. 14.4). Rare
+  critical releases then get enough samples.
+* **Common random numbers:** an episode's randomness is keyed by
+  (seed, health, episode, stage, visit). Two policies that watch the same stage
+  for the n-th time see the same telemetry, even though their trajectories
+  diverge, so differences between policies have small paired standard errors.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from canary.models import canary as cm
+from canary.policies import Policy
+from canary.pomdp import TabularPOMDP
+
+
+@dataclass(frozen=True)
+class Episode:
+    health: int
+    ret: float  # discounted return
+    steps: int
+    holds: int
+    outcome: str  # "complete", "rollback" or "truncated"
+    stage: int  # live stage index the release was at when the episode ended
+
+
+def _sample(p: np.ndarray, u: float) -> int:
+    return min(int(np.searchsorted(np.cumsum(p), u, side="right")), len(p) - 1)
+
+
+class _StageNoise:
+    """One random stream per (episode, stage): the k-th draw is the k-th visit's noise."""
+
+    def __init__(self, key: tuple[int, ...]):
+        self.key, self.streams = key, {}
+
+    def draw(self, stage: int) -> float:
+        if stage not in self.streams:
+            self.streams[stage] = np.random.default_rng((*self.key, stage))
+        return float(self.streams[stage].random())
+
+
+def run_episode(
+    model: TabularPOMDP,
+    params: cm.CanaryParams,
+    policy: Policy,
+    health: int,
+    seed: int,
+    episode: int,
+    max_steps: int = 2000,
+) -> Episode:
+    C = cm.n_stages(params)
+    done, back = cm.done_stage(params), cm.rolled_back_stage(params)
+    noise = _StageNoise((seed, health, episode))
+    policy.reset(model)
+    s = cm.state_index(params, health, 0)
+    total, holds = 0.0, 0
+    for t in range(max_steps):
+        stage = s % C
+        a = policy.act(stage)
+        total += model.gamma**t * model.R[s, a]
+        holds += a == cm.HOLD
+        s_next = int(np.argmax(model.T[a, s]))
+        if model.T[a, s, s_next] != 1.0:
+            raise ValueError("the canary simulator expects deterministic transitions")
+        next_stage = s_next % C
+        if next_stage in (done, back):
+            policy.observe(a, cm.TERMINAL_SYMBOL)
+            outcome = "complete" if next_stage == done else "rollback"
+            return Episode(health, total, t + 1, holds, outcome, stage)
+        o = _sample(model.O[a, s_next], noise.draw(next_stage))
+        policy.observe(a, o)
+        s = s_next
+    return Episode(health, total, max_steps, holds, "truncated", s % C)
+
+
+def run(
+    model: TabularPOMDP,
+    params: cm.CanaryParams,
+    policy: Policy,
+    n: int,
+    seed: int,
+    max_steps: int = 2000,
+) -> list[Episode]:
+    """``n`` episodes for each true health state (3n in total)."""
+    return [
+        run_episode(model, params, policy, h, seed, i, max_steps)
+        for h in range(3)
+        for i in range(n)
+    ]
+
+
+def summarise(episodes: list[Episode], prior) -> dict[str, float]:
+    """Per-health metrics and prior-weighted overall return, with standard errors."""
+    out: dict[str, float] = {}
+    overall, overall_var = 0.0, 0.0
+    for h, name in enumerate(cm.HEALTH):
+        eps = [e for e in episodes if e.health == h]
+        ret = np.array([e.ret for e in eps])
+        se = ret.std(ddof=1) / np.sqrt(len(ret))
+        overall += prior[h] * ret.mean()
+        overall_var += prior[h] ** 2 * se**2
+        rolled = [e for e in eps if e.outcome == "rollback"]
+        out[f"{name}_return"] = ret.mean()
+        out[f"{name}_return_se"] = se
+        out[f"{name}_rollback_rate"] = len(rolled) / len(eps)
+        out[f"{name}_complete_rate"] = np.mean([e.outcome == "complete" for e in eps])
+        out[f"{name}_truncated_rate"] = np.mean([e.outcome == "truncated" for e in eps])
+        out[f"{name}_mean_steps"] = np.mean([e.steps for e in eps])
+        out[f"{name}_mean_holds"] = np.mean([e.holds for e in eps])
+        out[f"{name}_rollback_stage"] = np.mean([e.stage for e in rolled]) if rolled else np.nan
+    out["return"] = overall
+    out["return_se"] = float(np.sqrt(overall_var))
+    out["false_rollback_rate"] = out["healthy_rollback_rate"]
+    out["escape_rate_regression"] = out["regression_complete_rate"]
+    out["escape_rate_critical"] = out["critical_complete_rate"]
+    return out
+
+
+def paired_difference(a: list[Episode], b: list[Episode], prior) -> tuple[float, float]:
+    """Prior-weighted mean of (a - b) returns over matched episodes, with its standard error."""
+    mean, var = 0.0, 0.0
+    for h in range(3):
+        da = np.array([e.ret for e in a if e.health == h])
+        db = np.array([e.ret for e in b if e.health == h])
+        d = da - db
+        mean += prior[h] * d.mean()
+        var += prior[h] ** 2 * d.var(ddof=1) / len(d)
+    return float(mean), float(np.sqrt(var))
