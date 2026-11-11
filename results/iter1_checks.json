@@ -1,0 +1,425 @@
+[
+  {
+    "p_bad": 0.02,
+    "requests": 10000.0,
+    "sarsop_lower": 0.234908,
+    "sarsop_upper": 0.235008,
+    "sarsop_relative_gap": 0.0004255174291938529,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.03751690000353847,
+    "fib": 0.2352160737412031,
+    "qmdp": 0.23521607374120299,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.04908799286287314,
+      "5%": 0.059244514326930564,
+      "10%": 0.07395012664165024,
+      "25%": 0.11059643917606307,
+      "50%": 0.14082004459056904
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.23496140411703767,
+    "sarsop_mc_se": 1.8083751140638874e-05,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.2318548387096774,
+      "5%": 0.592741935483871,
+      "10%": 0.7963709677419355,
+      "25%": 0.5161290322580645,
+      "50%": 0.8326612903225806
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.0405,
+      "regression_mean_holds": 0.7015,
+      "critical_mean_holds": 1.0105
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=5)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.9)",
+    "sarsop_minus_best_baseline": 0.0017626632402592476,
+    "sarsop_minus_best_baseline_se": 0.00016676034277792677,
+    "seconds": 11.853197500000533
+  },
+  {
+    "p_bad": 0.02,
+    "requests": 30000.0,
+    "sarsop_lower": 0.235081,
+    "sarsop_upper": 0.23515,
+    "sarsop_relative_gap": 0.0002934297257069349,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.028561099999933504,
+    "fib": 0.2352160737412031,
+    "qmdp": 0.23521607374120299,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.05278883159033305,
+      "5%": 0.08797488387118738,
+      "10%": 0.1190515481372724,
+      "25%": 0.15110851043426612,
+      "50%": 0.15528007492431564
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.23512937415390492,
+    "sarsop_mc_se": 1.6461209482905153e-06,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.3689516129032258,
+      "5%": 0.5846774193548387,
+      "10%": 0.3487903225806452,
+      "25%": 0.5221774193548387,
+      "50%": 0.8346774193548387
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.001,
+      "regression_mean_holds": 0.5375,
+      "critical_mean_holds": 1.005
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=5)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.9)",
+    "sarsop_minus_best_baseline": 0.00020146496243613463,
+    "sarsop_minus_best_baseline_se": 0.00013347849793341629,
+    "seconds": 10.551254900001368
+  },
+  {
+    "p_bad": 0.02,
+    "requests": 100000.0,
+    "sarsop_lower": 0.235135,
+    "sarsop_upper": 0.235171,
+    "sarsop_relative_gap": 0.00015308009916180352,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.027748200001951773,
+    "fib": 0.23521607374120304,
+    "qmdp": 0.23521607374120299,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.07395012664165024,
+      "5%": 0.14082004459056904,
+      "10%": 0.15468697957806346,
+      "25%": 0.15499992723965245,
+      "50%": 0.15559044874090416
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.23515766198934565,
+    "sarsop_mc_se": 2.1984712056757263e-06,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.5262096774193549,
+      "5%": 0.8266129032258065,
+      "10%": 0.8931451612903226,
+      "25%": 0.8709677419354839,
+      "50%": 0.8508064516129032
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.002,
+      "regression_mean_holds": 1.1595,
+      "critical_mean_holds": 1.012
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=5)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.9)",
+    "sarsop_minus_best_baseline": 0.0004195938875515663,
+    "sarsop_minus_best_baseline_se": 0.0002279682505841506,
+    "seconds": 9.615645500001847
+  },
+  {
+    "p_bad": 0.15,
+    "requests": 10000.0,
+    "sarsop_lower": 0.202334,
+    "sarsop_upper": 0.202433,
+    "sarsop_relative_gap": 0.0004890506982556599,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.04062999999950989,
+    "fib": 0.20355423548495993,
+    "qmdp": 0.20355423548495982,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.2503578152074112,
+      "5%": 0.3066657547024902,
+      "10%": 0.38324233007633446,
+      "25%": 0.5545032333897644,
+      "50%": 0.6743190223033145
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.20242023083746674,
+    "sarsop_mc_se": 0.0001167677674626074,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 3,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.5625,
+      "5%": 0.530241935483871,
+      "10%": 0.3649193548387097,
+      "25%": 0.42338709677419356,
+      "50%": 0.5786290322580645
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.083,
+      "regression_mean_holds": 0.539,
+      "critical_mean_holds": 0.996
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
+    },
+    "best_baseline": "B1 flagger (k=1, N=3)",
+    "sarsop_minus_best_baseline": 0.0026294202232889407,
+    "sarsop_minus_best_baseline_se": 0.00029902557948931387,
+    "seconds": 10.849524099998234
+  },
+  {
+    "p_bad": 0.15,
+    "requests": 30000.0,
+    "sarsop_lower": 0.202963,
+    "sarsop_upper": 0.203059,
+    "sarsop_relative_gap": 0.0004727689981728709,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.03383720000056201,
+    "fib": 0.20355423548495993,
+    "qmdp": 0.20355423548495982,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.2700496949134648,
+      "5%": 0.4515470472300948,
+      "10%": 0.5906769700588346,
+      "25%": 0.7128989693767207,
+      "50%": 0.7313852718267695
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.202926805988165,
+    "sarsop_mc_se": 0.00011594692708169348,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 3,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.6008064516129032,
+      "5%": 0.6612903225806451,
+      "10%": 0.8205645161290323,
+      "25%": 0.8487903225806451,
+      "50%": 0.8165322580645161
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.004,
+      "regression_mean_holds": 0.4125,
+      "critical_mean_holds": 0.9975
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=5)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.7)",
+    "sarsop_minus_best_baseline": 0.0009980401965694974,
+    "sarsop_minus_best_baseline_se": 0.00038336268064376747,
+    "seconds": 9.990888999996969
+  },
+  {
+    "p_bad": 0.15,
+    "requests": 100000.0,
+    "sarsop_lower": 0.203148,
+    "sarsop_upper": 0.203201,
+    "sarsop_relative_gap": 0.0002608254880635307,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.03552539999873261,
+    "fib": 0.20355423548495988,
+    "qmdp": 0.20355423548495982,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.38324233007633446,
+      "5%": 0.6743190223033145,
+      "10%": 0.7261599779923241,
+      "25%": 0.7312417572458695,
+      "50%": 0.7320632275081348
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.20319600174734742,
+    "sarsop_mc_se": 2.797774003579464e-06,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.7036290322580645,
+      "5%": 0.7318548387096774,
+      "10%": 0.8508064516129032,
+      "25%": 0.8568548387096774,
+      "50%": 0.8225806451612904
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.0025,
+      "regression_mean_holds": 0.822,
+      "critical_mean_holds": 0.999
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=5)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.5)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.5)",
+    "sarsop_minus_best_baseline": 0.00037251550664071844,
+    "sarsop_minus_best_baseline_se": 0.00028047988325844553,
+    "seconds": 9.372038400000747
+  },
+  {
+    "p_bad": 0.25,
+    "requests": 10000.0,
+    "sarsop_lower": 0.177535,
+    "sarsop_upper": 0.177632,
+    "sarsop_relative_gap": 0.0005460727796794143,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.047425599997950485,
+    "fib": 0.1791989752878498,
+    "qmdp": 0.17919897528784975,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.3648670406043382,
+      "5%": 0.442707476456601,
+      "10%": 0.5475179888855186,
+      "25%": 0.781722138557104,
+      "50%": 0.9431105204222405
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.17777513973122389,
+    "sarsop_mc_se": 0.00014493692720542832,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.43951612903225806,
+      "5%": 0.4032258064516129,
+      "10%": 0.4213709677419355,
+      "25%": 0.780241935483871,
+      "50%": 0.8266129032258065
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.1045,
+      "regression_mean_holds": 0.461,
+      "critical_mean_holds": 0.0015
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
+    },
+    "best_baseline": "B1 flagger (k=1, N=3)",
+    "sarsop_minus_best_baseline": 0.0026313864967991945,
+    "sarsop_minus_best_baseline_se": 0.00031984307880744434,
+    "seconds": 10.612232300001779
+  },
+  {
+    "p_bad": 0.25,
+    "requests": 30000.0,
+    "sarsop_lower": 0.178419,
+    "sarsop_upper": 0.178518,
+    "sarsop_relative_gap": 0.0005545659261251848,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.035538299998734146,
+    "fib": 0.1791989752878498,
+    "qmdp": 0.17919897528784975,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.3918927362699915,
+      "5%": 0.6408319132275284,
+      "10%": 0.83120108519444,
+      "25%": 0.991222133436851,
+      "50%": 1.0164360808571133
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.1784987518359691,
+    "sarsop_mc_se": 0.00014425590570234527,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.11895161290322581,
+      "5%": 0.09274193548387097,
+      "10%": 0.07056451612903226,
+      "25%": 0.11290322580645161,
+      "50%": 0.8084677419354839
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.0035,
+      "regression_mean_holds": 0.3695,
+      "critical_mean_holds": 0.0
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.9)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.9)",
+    "sarsop_minus_best_baseline": 0.0009283011125118159,
+    "sarsop_minus_best_baseline_se": 0.0003286261634987744,
+    "seconds": 9.856804300001386
+  },
+  {
+    "p_bad": 0.25,
+    "requests": 100000.0,
+    "sarsop_lower": 0.178709,
+    "sarsop_upper": 0.178759,
+    "sarsop_relative_gap": 0.0002797061966110489,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.03462809999837191,
+    "fib": 0.17919897528784978,
+    "qmdp": 0.17919897528784975,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.5475179888855186,
+      "5%": 0.9431105204222405,
+      "10%": 1.0086059710893227,
+      "25%": 1.0164740798467493,
+      "50%": 1.01728037136912
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return": 0.17884941122842826,
+    "sarsop_mc_se": 0.00010166717673857943,
+    "mc_matches_bound": true,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.4334677419354839,
+      "5%": 0.46774193548387094,
+      "10%": 0.6592741935483871,
+      "25%": 0.7237903225806451,
+      "50%": 0.8225806451612904
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.0015,
+      "regression_mean_holds": 0.8135,
+      "critical_mean_holds": 0.003
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.7)",
+    "sarsop_minus_best_baseline": 0.00012506985117763158,
+    "sarsop_minus_best_baseline_se": 0.0001744752899612838,
+    "seconds": 8.985451399999874
+  }
+]
