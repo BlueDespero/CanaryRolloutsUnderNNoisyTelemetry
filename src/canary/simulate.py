@@ -139,9 +139,10 @@ def summarise(episodes: list[Episode], prior) -> dict[str, float]:
         out[f"{name}_rollback_stage"] = np.mean([e.stage for e in rolled]) if rolled else np.nan
     out["return"] = overall
     out["return_se"] = float(np.sqrt(overall_var))
-    out["false_rollback_rate"] = out["healthy_rollback_rate"]
-    out["escape_rate_regression"] = out["regression_complete_rate"]
-    out["escape_rate_critical"] = out["critical_complete_rate"]
+    # Headline rates; NaN for health states the scenario's prior excludes.
+    out["false_rollback_rate"] = out.get("healthy_rollback_rate", np.nan)
+    for name in cm.HEALTH[1:]:
+        out[f"escape_rate_{name}"] = out.get(f"{name}_complete_rate", np.nan)
     return out
 
 

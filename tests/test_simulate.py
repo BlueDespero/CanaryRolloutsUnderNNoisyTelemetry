@@ -84,3 +84,13 @@ def test_summary_and_paired_difference():
     diff, se = sim.paired_difference(eps_a, eps_b, P.prior)
     assert diff == pytest.approx(s["return"] - sim.summarise(eps_b, P.prior)["return"])
     assert se > 0 and np.isfinite(se)
+
+
+def test_summary_reports_silent_escapes_and_tolerates_missing_healths():
+    from dataclasses import replace
+
+    p = replace(P, prior=(0.9, 0.0, 0.0, 0.1))  # only healthy and silent releases
+    m = cm.canary_pomdp(p)
+    s = sim.summarise(sim.run(m, p, FixedSchedule(windows=1), n=20, seed=2), p.prior)
+    assert s["escape_rate_silent"] == 1.0  # nothing can tell a silent fault apart
+    assert np.isnan(s["escape_rate_regression"]) and np.isnan(s["escape_rate_critical"])
