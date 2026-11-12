@@ -16,6 +16,9 @@ ratio of about 1:3.
 
 Writes results/iter2_table.csv, results/iter2_checks.json and figures/iter2_*.png.
 Usage: uv run python scripts/run_iter2.py [--quick]
+       uv run python scripts/run_iter2.py --retry-unconverged [--timeout 1800]
+           re-solves only scenarios whose SARSOP run did not converge, with a longer
+           time limit, and replaces their rows in the existing results.
 """
 
 from __future__ import annotations
@@ -65,6 +68,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true",
                         help="main scenario only, fewer episodes; writes to results/quick and figures/quick")
+    parser.add_argument("--retry-unconverged", action="store_true")
+    parser.add_argument("--timeout", type=float, default=300.0, help="SARSOP time limit in seconds")
     args = parser.parse_args()
     n_tune, n_eval = (100, 300) if args.quick else (200, 1500)
     if args.quick:
@@ -73,13 +78,22 @@ def main() -> None:
     FIGURES.mkdir(parents=True, exist_ok=True)
 
     all_rows, all_checks = [], []
-    for sc in scenarios(args.quick):
+    todo = scenarios(args.quick)
+    if args.retry_unconverged:
+        all_checks = json.loads((RESULTS / "iter2_checks.json").read_text())
+        all_rows = pd.read_csv(RESULTS / "iter2_table.csv").to_dict("records")
+        retry = [c for c in all_checks if any("not converged" in f for f in c["failed_checks"])]
+        keys = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
+        all_checks = [c for c in all_checks if c not in retry]
+        todo = keys
+    for sc in todo:
         knobs = {k: sc[k] for k in MAIN}
         figures = None
         if sc["varied"] == "main":
             figures = {"policy_maps": FIGURES / "iter2_policy_maps.png",
                        "belief_traces": FIGURES / "iter2_belief_traces.png"}
-        rows, checks = run_scenario(realistic_params(**knobs), sc, n_tune, n_eval, figures)
+        rows, checks = run_scenario(realistic_params(**knobs), sc, n_tune, n_eval, figures,
+                                    sarsop_timeout=args.timeout)
         all_rows += rows
         all_checks.append(checks)
         pd.DataFrame(all_rows).to_csv(RESULTS / "iter2_table.csv", index=False, float_format="%.5f")

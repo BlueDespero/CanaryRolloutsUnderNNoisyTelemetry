@@ -105,15 +105,37 @@ def check_vertices(model, params, alphas) -> dict:
     return {"vertex_failures": bad}
 
 
-def check_rays(model, params, alphas, steps: int = 101) -> dict:
-    """Count action switches along rays from certain-healthy toward each bad vertex (<= 2 expected)."""
-    worst = 0
+def action_margin(alphas, b: np.ndarray) -> tuple[int, float]:
+    """Greedy action and how much it beats the best alternative action at belief ``b``."""
+    values = np.full(3, -np.inf)
+    for a in range(3):
+        mask = alphas.actions == a
+        if mask.any():
+            values[a] = (alphas.alphas[mask] @ b).max()
+    best = int(values.argmax())
+    return best, float(values[best] - np.delete(values, best).max())
+
+
+def check_rays(model, params, alphas, steps: int = 101, margin: float = 1e-3) -> dict:
+    """Count action switches along rays from certain-healthy toward bad beliefs (<= 2 expected).
+
+    Beliefs where the chosen action beats the runner-up by less than ``margin`` are
+    near-ties (within solver precision) and are skipped; switches among them are not
+    a structural property of the policy. Both counts are reported.
+    """
+    worst, worst_raw = 0, 0
+    healthy = np.eye(len(cm.HEALTH))[0]
+    targets = [np.eye(len(cm.HEALTH))[h] for h in range(1, len(cm.HEALTH)) if params.prior[h] > 0]
+    targets.append(np.array([0, 0.73, 0.27, 0]))
     for c in range(len(params.stages)):
-        for target in (np.array([0, 1, 0]), np.array([0, 0, 1]), np.array([0, 0.73, 0.27])):
-            acts = [alphas.action(cm.belief(params, c, (1 - t) * np.array([1, 0, 0]) + t * target))
-                    for t in np.linspace(0, 1, steps)]
-            worst = max(worst, int(np.sum(np.diff(acts) != 0)))
-    return {"max_action_switches_on_rays": worst}
+        for target in targets:
+            decided = [action_margin(alphas, cm.belief(params, c, (1 - t) * healthy + t * target))
+                       for t in np.linspace(0, 1, steps)]
+            raw = [a for a, _ in decided]
+            clear = [a for a, m in decided if m >= margin]
+            worst_raw = max(worst_raw, int(np.sum(np.diff(raw) != 0)))
+            worst = max(worst, int(np.sum(np.diff(clear) != 0)) if len(clear) > 1 else 0)
+    return {"max_action_switches_on_rays": worst, "max_action_switches_incl_near_ties": worst_raw}
 
 
 def disagreement(model, params, alphas, theta: float) -> dict:
@@ -192,6 +214,7 @@ def run_scenario(
     n_tune: int,
     n_eval: int,
     figures: dict[str, Path] | None = None,
+    sarsop_timeout: float = 300.0,
 ) -> tuple[list[dict], dict]:
     """Solve one scenario, check the solution, tune baselines on SEED_TUNE and report on SEED_EVAL.
 
@@ -200,7 +223,7 @@ def run_scenario(
     """
     model = cm.canary_pomdp(params)
     t0 = time.perf_counter()
-    result = sarsop.solve(model, precision=1e-4, timeout=300)
+    result = sarsop.solve(model, precision=1e-4, timeout=sarsop_timeout)
     q, f, lo = qmdp(model), fib(model), baws(model)
     b0 = model.b0
     checks = {
