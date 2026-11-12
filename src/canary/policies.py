@@ -14,6 +14,7 @@ see the telemetry symbols; only belief-based policies run the Bayes filter.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -142,3 +143,72 @@ class FlaggerThreshold(Policy):
             self.failed += 1
 
 
+@dataclass
+class SprtPolicy(Policy):
+    """B6, a per-stage Wald sequential probability ratio test (Wald 1945).
+
+    Window by window it adds up how much more likely the evidence is under
+    "bad" than under "healthy", and decides when that sum crosses a limit: at
+    or above ``log((1 - beta) / alpha)`` roll back, at or below
+    ``log(beta / (1 - alpha))`` progress, in between hold.
+
+    "Bad" (H1) is the prior-weighted mix of the *visible* bad states, regression and
+    critical: a test against regression alone would ignore the severe-error symbols
+    a critical bug produces (their floored probabilities are equal under healthy and
+    regression). Silent faults look healthy, so no telemetry test can include them.
+    The likelihoods come from the planning model's (floored) observation table, as
+    for the belief-based policies.
+
+    The sum restarts at 0 after each progress; the landing window's observation is
+    the first evidence at the new stage. With no observation yet the sum is 0, which
+    lies between the limits, so the first step holds, like ``FlaggerThreshold``.
+    Sequential tests of this kind are what the plan's baseline table cites for
+    production canary analysis (Uber, arXiv:1905.10493).
+    """
+
+    alpha: float = 0.05
+    beta: float = 0.2
+    name: str = "B6 SPRT"
+
+    @property
+    def upper(self) -> float:
+        return math.log((1 - self.beta) / self.alpha)
+
+    @property
+    def lower(self) -> float:
+        return math.log(self.beta / (1 - self.alpha))
+
+    def reset(self, model: TabularPOMDP) -> None:
+        self.model = model
+        self.n_stages = model.n_states // len(HEALTH)
+        self.llr = 0.0
+        self.stage = 0
+        # H1 weights: the prior of regression and critical (stage-0 slice of b0).
+        C = self.n_stages
+        w = np.array([model.b0[HEALTH.index(h) * C] for h in ("regression", "critical")])
+        self.bad_weights = w / w.sum() if w.sum() > 0 else np.array([1.0, 0.0])
+
+    def act(self, stage: int) -> int:
+        self.stage = stage
+        if self.llr >= self.upper:
+            return ROLLBACK
+        if self.llr <= self.lower:
+            return PROGRESS
+        return HOLD
+
+    def observe(self, action: int, observation: int) -> None:
+        if action == PROGRESS:
+            self.llr = 0.0
+            self.stage += 1
+        if observation == TERMINAL_SYMBOL:
+            return
+        self.llr += self.log_ratio(action, observation)
+
+    def log_ratio(self, action: int, observation: int) -> float:
+        """log P(o | bad) - log P(o | healthy) at the current stage."""
+        C, O = self.n_stages, self.model.O
+        s_ok = HEALTH.index("healthy") * C + self.stage
+        s_bad = [HEALTH.index(h) * C + self.stage for h in ("regression", "critical")]
+        p_bad = float(self.bad_weights @ O[action, s_bad, observation])
+        # Guard against log(0) for models built without an observation floor.
+        return math.log(max(p_bad, 1e-12)) - math.log(max(float(O[action, s_ok, observation]), 1e-12))
