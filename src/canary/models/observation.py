@@ -80,8 +80,13 @@ class Thresholds:
     latency_severe: float
 
 
-_GH_X, _GH_W = np.polynomial.hermite_e.hermegauss(40)  # nodes for a standard normal
-_GH_W = _GH_W / _GH_W.sum()
+# Integration grid for the per-window rate variation, z ~ N(0, 1). As a function of z,
+# P(K >= k | rate(z)) is nearly a step at large n, which Gauss-Hermite quadrature
+# integrates badly: with 40 nodes it was 5 percentage points off at log-sd 1.5. A dense
+# midpoint grid keeps the error below about 1e-3 for any step position.
+_Z = np.linspace(-8.0, 8.0, 3201)
+_Z_W = stats.norm.pdf(_Z)
+_Z_W = _Z_W / _Z_W.sum()
 
 
 def _error_tail(params: TelemetryParams, n: int, p: np.ndarray, k: np.ndarray) -> np.ndarray:
@@ -90,8 +95,8 @@ def _error_tail(params: TelemetryParams, n: int, p: np.ndarray, k: np.ndarray) -
     s = params.error_rate_cv
     if s == 0:
         return stats.binom.sf(k - 1, n, p)
-    rates = np.clip(p[..., None] * np.exp(-s**2 / 2 + s * _GH_X), 0, 1)  # (..., nodes)
-    return (stats.binom.sf(np.expand_dims(k, -1) - 1, n, rates) * _GH_W).sum(axis=-1)
+    rates = np.clip(p[..., None] * np.exp(-s**2 / 2 + s * _Z), 0, 1)  # (..., grid)
+    return (stats.binom.sf(np.expand_dims(k, -1) - 1, n, rates) * _Z_W).sum(axis=-1)
 
 
 @lru_cache(maxsize=1024)  # params is a frozen (hashable) dataclass; thresholds are pure

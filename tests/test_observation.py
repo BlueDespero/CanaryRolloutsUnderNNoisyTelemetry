@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -88,14 +90,16 @@ def test_drift_makes_small_regressions_harder_to_see():
     assert noisy < clean - 0.2
 
 
-@pytest.mark.parametrize("share", (0.01, 0.25))
-def test_noisy_analytic_probabilities_match_monte_carlo(share):
+@pytest.mark.parametrize("share, cv", [(0.01, None), (0.25, None), (0.5, 1.5)])
+def test_noisy_analytic_probabilities_match_monte_carlo(share, cv):
+    # cv 1.5 at 50%: Gauss-Hermite quadrature was 5 points off for critical severe alarms.
+    params = NOISY if cv is None else replace(NOISY, error_rate_cv=cv)
     rng = np.random.default_rng(2)
-    P = obs.symbol_probabilities(NOISY, share)
+    P = obs.symbol_probabilities(params, share)
     n = 20_000
     for h in range(3):
         counts = np.bincount(
-            [obs.classify(NOISY, share, *obs.sample_window(NOISY, share, h, rng)) for _ in range(n)],
+            [obs.classify(params, share, *obs.sample_window(params, share, h, rng)) for _ in range(n)],
             minlength=9,
         )
         se = np.sqrt(P[h] * (1 - P[h]) / n)
