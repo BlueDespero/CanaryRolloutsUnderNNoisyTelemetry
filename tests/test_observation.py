@@ -100,3 +100,13 @@ def test_noisy_analytic_probabilities_match_monte_carlo(share):
         )
         se = np.sqrt(P[h] * (1 - P[h]) / n)
         assert np.all(np.abs(counts / n - P[h]) <= 5 * se + 2e-3)
+
+
+def test_sampling_consumes_the_same_randomness_for_any_parameters():
+    """Common random numbers across sweeps: the stream position after a window is fixed."""
+    after = []
+    for params, share, h in ((PARAMS, 0.01, 0), (NOISY, 0.5, 2), (obs.TelemetryParams(requests_per_window=1e5), 0.25, 1)):
+        rng = np.random.default_rng(9)
+        obs.sample_window(params, share, h, rng)
+        after.append(rng.random())
+    assert after[0] == after[1] == after[2]

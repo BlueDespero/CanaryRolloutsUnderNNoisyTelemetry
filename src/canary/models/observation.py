@@ -100,8 +100,12 @@ def thresholds(params: TelemetryParams, share: float) -> Thresholds:
     if n < 1:
         raise ValueError(f"stage share {share} gives no canary requests")
     p0, p_reg, p_crit = params.error_rate[:3]
-    ks = np.arange(n + 2)
-    tail = _error_tail(params, n, np.full(ks.shape, p0), ks)  # P(K >= k | healthy)
+    # Only counts up to well past the healthy mean can be the flag threshold; searching
+    # all of 0..n would cost millions of Binomial evaluations at large n.
+    spread = np.exp(4 * params.error_rate_cv)  # covers the rate variation's upper tail
+    k_max = min(n + 1, int(np.ceil(n * p0 * spread + 12 * np.sqrt(n * p0 * spread) + 20)))
+    ks = np.arange(k_max + 1)
+    tail = _error_tail(params, n, p0, ks)  # P(K >= k | healthy)
     k_flag = int(ks[np.argmax(tail <= params.alpha)]) if (tail <= params.alpha).any() else n + 1
     k_severe = max(k_flag, int(np.ceil(n * np.sqrt(p_reg * p_crit))))
     se = params.latency_se(n)
@@ -160,16 +164,21 @@ class Telemetry:
 def sample_window(
     params: TelemetryParams, share: float, health: int, rng: np.random.Generator
 ) -> tuple[int, float]:
-    """Draw raw telemetry (error count, mean log-latency shift) for one window."""
+    """Draw raw telemetry (error count, mean log-latency shift) for one window.
+
+    Every window consumes exactly one uniform and three standard normals, whatever
+    the parameters. The error count uses the inverse CDF rather than numpy's
+    variable-draw Binomial sampler, so the random stream stays aligned across policies
+    and parameter settings (common random numbers).
+    """
     n = params.n_requests(share)
     s = params.error_rate_cv
-    # Always draw both standard normals so the random stream stays aligned across
-    # parameter settings (common random numbers in sweeps).
-    z_rate, z_drift = rng.standard_normal(2)
-    rate_noise = -s**2 / 2 + s * z_rate
-    drift = params.latency_drift * z_drift
-    errors = int(rng.binomial(n, min(params.error_rate[health] * np.exp(rate_noise), 1.0)))
-    shift = float(rng.normal(params.delta[health] + drift, params.sigma_log / np.sqrt(n)))
+    u_err = rng.random()
+    z_rate, z_drift, z_lat = rng.standard_normal(3)
+    rate = min(params.error_rate[health] * np.exp(-s**2 / 2 + s * z_rate), 1.0)
+    errors = int(stats.binom.ppf(u_err, n, rate))
+    shift = float(params.delta[health] + params.latency_drift * z_drift
+                  + params.sigma_log / np.sqrt(n) * z_lat)
     return errors, shift
 
 
