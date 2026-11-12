@@ -29,19 +29,19 @@
 
 \section{Problem}
 
-\note{$\sim$80 words. Goal from the proposal: progress / hold / roll back per canary stage, beat
-static thresholds in a credible simulator. Changes: health hidden and static, stage observed
-(mixed observability); new ``silent'' health state, a bad release invisible to metrics (21 of 30
-faults in RCAEval RE3); telemetry from $n = \text{share} \times R$ requests per 5-min window, over-dispersed
-Binomial errors and drifting log-normal latency, discretised to 9 symbols; costs in outage
-minutes, critical at 100\% $= -1$.}
+\note{$\sim$80 words. Keywords only; write your own sentences. Goal (proposal \S1): progress / hold /
+rollback per stage; success = credible simulator + beat static thresholds. Changes: health hidden +
+static; stage observed (mixed observability); new state silent = bad, invisible to metrics (RCAEval
+RE3: 21/30 faults); $n = \text{share} \times R$ requests / 5-min window; Binomial errors + per-window
+rate wobble (real counts 2--4$\times$ over-dispersed); log-normal latency + drift; 9 symbols; costs in
+outage minutes, critical at 100\% $= -1$.}
 
 \section{Progress}
 
-\note{$\sim$90 words. SARSOP via a prebuilt binary, checked on Tiger; QMDP/FIB baselines; toy:
-QMDP over-holds. First model: every policy caught every bad release by 25\%, SARSOP $\le$1\% ahead
-$\Rightarrow$ simulator too easy. Four public datasets showed 70\% of faults invisible, window drift
-2--9$\times$ sampling noise, 2--4$\times$ over-dispersed errors, no delayed onset. Calibrated model:
+\note{$\sim$90 words. Keywords only. SARSOP (prebuilt binary), Tiger check passed; QMDP/FIB
+baselines. Toy: QMDP over-holds. Iteration 1: all policies catch all bad releases by 25\%; SARSOP gain
+$\le$1\% $\to$ simulator too easy. Public data (4 sets): 70\% faults invisible; drift 2--9$\times$
+sampling noise; errors 2--4$\times$ over-dispersed; no delayed onset. Calibrated model:
 Table~\ref{tab:main}.}
 
 \begin{table}[h]
@@ -66,12 +66,11 @@ QMDP / FIB                   & $-0.228$ & $+0.376 \pm 0.001$ & 0\%     & 0\%    
 \vspace{-1em}
 \end{table}
 
-\note{$\sim$70 words. SARSOP beats every baseline in all 10 evaluated sweep scenarios, by
-$+0.0026$ to $+0.0106$ (2--8\%) over the best tuned rule; it ships more regressions than tuned Flagger
-but ends bad releases and finishes healthy ones faster. The gain needs noisy windows: remove drift
-or error-rate variation and the myopic belief threshold ties ($+0.0006$, $+0.0010$) and SARSOP stops
-holding. It shrinks to $+0.0026 \pm 0.0015$ without the assumed in-flight cost. Silent faults ship
-under every policy. Limitation: tested only in the world it planned for.}
+\note{$\sim$70 words. Keywords only. Gain over best tuned rule: $+0.0026$ to $+0.0106$ (2--8\%), all 10
+evaluated scenarios. vs tuned Flagger: more regressions shipped (4.3 vs 1.3\%), faster rollback, faster
+healthy ship. No drift or no error wobble $\to$ belief threshold ties ($+0.0006$, $+0.0010$), SARSOP
+never holds. No in-flight cost $\to$ $+0.0026 \pm 0.0015$. Silent faults: shipped by all. Limitation:
+same world for planning and testing.}
 
 \section{Revised Timeline}
 
@@ -89,15 +88,14 @@ under every policy. Limitation: tested only in the world it planned for.}
 
 \section{Feedback Requested}
 
-\note{$\sim$50 words, two questions, each ``I plan X because Y; would you recommend Z?''.
-(1) Is a calibrated simulator plus a misspecified one and real-traffic false-alarm replay enough
-evidence without real canary data? (2) Scalar reward, or a constrained POMDP capping the escape rate,
-given SARSOP trades 4.3\% shipped regressions for speed?}
+\note{$\sim$50 words, two questions in your phrasing (pattern: plan X because Y; recommend Z?).
+Topics: (1) evidence: simulator + misspecified worlds + real-traffic false alarms, no real canary
+data; (2) scalar reward vs constrained POMDP capping escape rate; SARSOP ships 4.3\% regressions.}
 
 \section{AI Disclosure}
 
-\note{$\sim$25 words. Claude Code (Fable 5.2, Opus 5.5): source research, code and tests (reviewed
-by me), running experiments; commits carry a Co-Authored-By trailer; text is my own.}
+\note{$\sim$25 words. Facts: Claude Code (Fable 5.2, Opus 5.5); research, code + tests (reviewed),
+experiments; Co-Authored-By trailers; text own.}
 
 \vspace{0.3em}
 \noindent{\footnotesize\textbf{References.}
