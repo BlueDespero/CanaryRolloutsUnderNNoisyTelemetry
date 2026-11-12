@@ -39,6 +39,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
+import scipy.special._ufuncs as scu
 from scipy import stats
 
 HEALTH = ("healthy", "regression", "critical", "silent")  # silent: bad, but telemetry looks healthy
@@ -161,6 +162,16 @@ class Telemetry:
         return float(np.exp(self.latency_shift))
 
 
+def binom_ppf(u: float, n: int, p: float) -> int:
+    """Smallest k with Binomial(n, p) CDF(k) >= u, for 0 <= u < 1.
+
+    The kernel behind ``stats.binom.ppf`` (scipy's private ufunc), called directly:
+    the public wrapper's argument checks took ~65 us per call and dominated the
+    simulator. ``tests/test_observation.py`` checks that both agree exactly.
+    """
+    return int(scu._binom_ppf(u, n, p)) if u > 0 else 0
+
+
 def sample_window(
     params: TelemetryParams, share: float, health: int, rng: np.random.Generator
 ) -> tuple[int, float]:
@@ -176,7 +187,7 @@ def sample_window(
     u_err = rng.random()
     z_rate, z_drift, z_lat = rng.standard_normal(3)
     rate = min(params.error_rate[health] * np.exp(-s**2 / 2 + s * z_rate), 1.0)
-    errors = int(stats.binom.ppf(u_err, n, rate))
+    errors = binom_ppf(u_err, n, rate)
     shift = float(params.delta[health] + params.latency_drift * z_drift
                   + params.sigma_log / np.sqrt(n) * z_lat)
     return errors, shift

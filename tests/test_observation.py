@@ -110,3 +110,15 @@ def test_sampling_consumes_the_same_randomness_for_any_parameters():
         obs.sample_window(params, share, h, rng)
         after.append(rng.random())
     assert after[0] == after[1] == after[2]
+
+
+def test_fast_binomial_quantile_matches_scipy():
+    from scipy import stats
+
+    rng = np.random.default_rng(0)
+    u = rng.random(20_000)
+    n = rng.integers(1, 200_000, 20_000)
+    p = np.minimum(10 ** rng.uniform(-6, 0, 20_000), 1.0)
+    p[:50] = 1.0
+    fast = [obs.binom_ppf(*args) for args in zip(u, n, p)]
+    assert fast == stats.binom.ppf(u, n, p).astype(int).tolist()
