@@ -26,7 +26,7 @@ class _WindowGate(Policy):
     """
 
     def reset(self, model) -> None:
-        self.window: Telemetry | None = None  # latest window at the current stage
+        self.window: Telemetry | None = None  # the window being judged (delivered before observe)
         self.passed = 0  # passing windows at this stage
         self.failed = 0  # failing windows during the whole rollout
 
@@ -70,7 +70,7 @@ class FlaggerStatic(_WindowGate):
     def act(self, stage: int) -> int:
         if self.failed >= self.threshold:
             return ROLLBACK
-        return PROGRESS if self.window is not None and self.passed >= 1 else HOLD
+        return PROGRESS if self.passed >= 1 else HOLD
 
 
 @dataclass
@@ -92,7 +92,7 @@ class ArgoStatic(_WindowGate):
     def act(self, stage: int) -> int:
         if self.failed > self.failure_limit:
             return ROLLBACK
-        return PROGRESS if self.window is not None and self.passed >= 1 else HOLD
+        return PROGRESS if self.passed >= 1 else HOLD
 
 
 @dataclass
