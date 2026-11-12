@@ -15,7 +15,7 @@ P(bad) = 0.15 throughout; visible bad releases keep the critical:regression
 ratio of about 1:3.
 
 Writes results/iter2_table.csv, results/iter2_checks.json and figures/iter2_*.png.
-Usage: uv run python scripts/run_iter2.py [--quick]
+Usage: uv run python scripts/run_iter2.py [--quick] [--workers N]
        uv run python scripts/run_iter2.py --retry-unconverged [--timeout 1800]
            re-solves only scenarios whose SARSOP run did not converge, with a longer
            time limit, and replaces their rows in the existing results.
@@ -25,12 +25,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
 
-from canary.experiment import run_scenario
+from canary.experiment import run_scenarios
 from canary.models import canary as cm
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,7 +85,10 @@ def main() -> None:
                         help="main scenario only, fewer episodes; writes to results/quick and figures/quick")
     parser.add_argument("--retry-unconverged", action="store_true")
     parser.add_argument("--timeout", type=float, default=300.0, help="SARSOP time limit in seconds")
+    parser.add_argument("--workers", type=int, default=None,
+                        help="scenarios run in parallel (default: one per CPU, at most one per scenario)")
     args = parser.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)  # progress shows up even when redirected to a log
     n_tune, n_eval = (100, 300) if args.quick else (200, 1500)
     if args.quick:
         RESULTS, FIGURES = RESULTS / "quick", FIGURES / "quick"
@@ -100,14 +104,16 @@ def main() -> None:
         retry = [c for c in all_checks if any("not converged" in f for f in c["failed_checks"])]
         todo = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
         all_checks = [c for c in all_checks if c not in retry]
+    jobs = []
     for sc in todo:
-        knobs = {k: sc[k] for k in MAIN}
         figures = None
         if sc["varied"] == "main":
             figures = {"policy_maps": FIGURES / "iter2_policy_maps.png",
                        "belief_traces": FIGURES / "iter2_belief_traces.png"}
-        rows, checks = run_scenario(realistic_params(**knobs), sc, n_tune, n_eval, figures,
-                                    sarsop_timeout=args.timeout)
+        jobs.append(dict(params=realistic_params(**{k: sc[k] for k in MAIN}), label=sc, n_tune=n_tune,
+                         n_eval=n_eval, figures=figures, sarsop_timeout=args.timeout))
+    for job, rows, checks in run_scenarios(jobs, args.workers):
+        sc, knobs = job["label"], {k: job["label"][k] for k in MAIN}
         all_rows += rows
         all_checks.append(checks)
         all_rows, all_checks = in_scenario_order(all_rows, all_checks)

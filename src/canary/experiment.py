@@ -9,7 +9,10 @@ its own computed value inside the planning model.
 from __future__ import annotations
 
 import itertools
+import os
 import time
+from collections.abc import Iterator
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import matplotlib
@@ -328,3 +331,23 @@ def run_scenario(
     return rows, checks
 
 
+
+
+def run_scenarios(jobs: list[dict], workers: int | None = None) -> Iterator[tuple[dict, list[dict], dict]]:
+    """Run :func:`run_scenario` for each job, in parallel processes, yielding as each finishes.
+
+    Each job is a dict of ``run_scenario`` keyword arguments; it is yielded back with
+    that scenario's (rows, checks). Scenarios share nothing: every episode is seeded by
+    (seed, health, episode, stage, visit) and every SARSOP run has its own temporary
+    directory, so the results do not depend on ``workers`` or completion order.
+    ``workers=1`` runs in this process, in job order.
+    """
+    workers = min(len(jobs), workers or os.cpu_count() or 1)
+    if workers <= 1:
+        for job in jobs:
+            yield job, *run_scenario(**job)
+        return
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(run_scenario, **job): job for job in jobs}
+        for future in as_completed(futures):
+            yield futures[future], *future.result()

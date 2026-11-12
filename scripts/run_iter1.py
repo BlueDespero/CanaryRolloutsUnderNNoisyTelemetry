@@ -10,7 +10,7 @@ Writes
   figures/iter1_policy_maps.png  SARSOP action over the health simplex, per stage
   figures/iter1_belief_traces.png  P(bad) over time for sample regression episodes
 
-Usage: uv run python scripts/run_iter1.py [--quick]
+Usage: uv run python scripts/run_iter1.py [--quick] [--workers N]
 """
 
 from __future__ import annotations
@@ -18,12 +18,13 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import sys
 from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
 
-from canary.experiment import run_scenario
+from canary.experiment import run_scenarios
 from canary.models import canary as cm
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,7 +43,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true",
                         help="main scenario only, fewer episodes; writes to results/quick and figures/quick")
+    parser.add_argument("--workers", type=int, default=None,
+                        help="scenarios run in parallel (default: one per CPU, at most one per scenario)")
     args = parser.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)  # progress shows up even when redirected to a log
     n_tune, n_eval = (100, 300) if args.quick else (300, 2000)
     grid = [(0.15, 3e4)] if args.quick else list(itertools.product((0.02, 0.15, 0.25), (1e4, 3e4, 1e5)))
     if args.quick:
@@ -50,15 +54,23 @@ def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)
 
-    all_rows, all_checks = [], []
+    jobs = []
     for p, r in grid:
         main_scenario = (p, r) == (0.15, 3e4)
         figures = {"policy_maps": FIGURES / "iter1_policy_maps.png",
                    "belief_traces": FIGURES / "iter1_belief_traces.png"} if main_scenario else None
-        rows, checks = run_scenario(scenario_params(p, r), {"p_bad": p, "requests": r},
-                                    n_tune, n_eval, figures)
-        all_rows += rows
-        all_checks.append(checks)
+        jobs.append(dict(params=scenario_params(p, r), label={"p_bad": p, "requests": r},
+                         n_tune=n_tune, n_eval=n_eval, figures=figures))
+    order = {(p, r): i for i, (p, r) in enumerate(grid)}
+
+    def rank(d: dict) -> int:
+        return order[(d["p_bad"], d["requests"])]
+
+    all_rows, all_checks = [], []
+    for job, rows, checks in run_scenarios(jobs, args.workers):
+        p, r = job["label"]["p_bad"], job["label"]["requests"]
+        all_rows = sorted(all_rows + rows, key=rank)
+        all_checks = sorted(all_checks + [checks], key=rank)
         # Write after every scenario so a late failure does not lose earlier results.
         pd.DataFrame(all_rows).to_csv(RESULTS / "iter1_table.csv", index=False, float_format="%.5f")
         (RESULTS / "iter1_checks.json").write_text(json.dumps(all_checks, indent=2, default=str))
