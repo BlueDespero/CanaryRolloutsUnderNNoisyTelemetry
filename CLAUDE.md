@@ -8,7 +8,7 @@ Solo final project for Stanford AA228/CS238 (Decision Making Under Uncertainty),
 
 ## Current state
 
-Iterations 0–1 are being implemented. The approved plan for them is `docs/plans/iterations-0-1.md`; the justified parameter values are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
+Iterations 0–2 are merged (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`). Iteration 3 (stress-testing the result: SPRT baseline, fair tuning, misspecification, real-data false alarms) is in progress on branch `iter-3`; its plan is `docs/plans/iteration-3.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
 - `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
 - `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
 
