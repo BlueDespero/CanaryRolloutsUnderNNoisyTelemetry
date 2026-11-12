@@ -53,7 +53,9 @@ def baseline_grid():
     for slo, (fast, slow) in itertools.product((0.999, 0.995), ((14.4, 6.0), (6.0, 3.0), (3.0, 1.5))):
         yield SloBurnRate(slo=slo, rollback_burn=fast, hold_burn=slow,
                           name=f"SLO burn rate (SLO {slo}, rollback {fast}x, hold {slow}x)")
-    for fail, ok in ((75.0, 95.0), (25.0, 95.0), (75.0, 50.0)):
+    # Scores are 0, 50 or 100 with two metrics, so these three are the distinct behaviours:
+    # roll back on any High; roll back only if both High (else hold); progress unless both High.
+    for fail, ok in ((75.0, 95.0), (25.0, 95.0), (25.0, 50.0)):
         yield KayentaScore(fail_below=fail, pass_at=ok, name=f"Kayenta score (fail<{fail}, pass>={ok})")
 
 
