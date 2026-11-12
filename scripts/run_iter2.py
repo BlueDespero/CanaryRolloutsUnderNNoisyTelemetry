@@ -63,6 +63,20 @@ def scenarios(quick: bool) -> list[dict]:
     return grid
 
 
+def _key(d: dict) -> tuple:
+    return tuple(d[k] for k in (*MAIN, "varied"))
+
+
+def in_scenario_order(rows: list[dict], checks: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Sort rows and checks by the scenario grid's order (retries are appended at the end)."""
+    order = {_key(sc): i for i, sc in enumerate(scenarios(quick=False))}
+
+    def rank(d: dict) -> int:
+        return order.get(_key(d), len(order))
+
+    return sorted(rows, key=rank), sorted(checks, key=rank)
+
+
 def main() -> None:
     global RESULTS, FIGURES
     parser = argparse.ArgumentParser()
@@ -81,11 +95,11 @@ def main() -> None:
     todo = scenarios(args.quick)
     if args.retry_unconverged:
         all_checks = json.loads((RESULTS / "iter2_checks.json").read_text())
-        all_rows = pd.read_csv(RESULTS / "iter2_table.csv").to_dict("records")
+        table_path = RESULTS / "iter2_table.csv"
+        all_rows = pd.read_csv(table_path).to_dict("records") if table_path.stat().st_size > 2 else []
         retry = [c for c in all_checks if any("not converged" in f for f in c["failed_checks"])]
-        keys = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
+        todo = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
         all_checks = [c for c in all_checks if c not in retry]
-        todo = keys
     for sc in todo:
         knobs = {k: sc[k] for k in MAIN}
         figures = None
@@ -96,6 +110,7 @@ def main() -> None:
                                     sarsop_timeout=args.timeout)
         all_rows += rows
         all_checks.append(checks)
+        all_rows, all_checks = in_scenario_order(all_rows, all_checks)
         pd.DataFrame(all_rows).to_csv(RESULTS / "iter2_table.csv", index=False, float_format="%.5f")
         (RESULTS / "iter2_checks.json").write_text(json.dumps(all_checks, indent=2, default=str))
         print(f"\n{sc['varied']}: {knobs}  SARSOP [{checks['sarsop_lower']:.4f}, {checks['sarsop_upper']:.4f}] "
@@ -109,8 +124,10 @@ def main() -> None:
 
     table = pd.DataFrame(all_rows)
     cols = ["policy", "return", "return_se", "false_rollback_rate", "escape_rate_regression",
-            "escape_rate_critical", "healthy_mean_steps", "sarsop_minus_policy", "se_paired"]
-    print("\n" + table[table.varied == "main"][cols].to_string(index=False))
+            "escape_rate_critical", "escape_rate_silent", "healthy_mean_steps",
+            "sarsop_minus_policy", "se_paired"]
+    if len(table) and (table.varied == "main").any():
+        print("\n" + table[table.varied == "main"][cols].to_string(index=False))
     failed = sum(bool(c["failed_checks"]) for c in all_checks)
     print(f"\n{failed} of {len(all_checks)} scenarios have failed checks (see iter2_checks.json)")
 
