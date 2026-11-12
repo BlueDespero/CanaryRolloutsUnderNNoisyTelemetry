@@ -89,6 +89,18 @@ def rolled_back_stage(params: CanaryParams) -> int:
     return len(params.stages) + 1
 
 
+def split_prior(p_bad: float, silent_share: float = 0.0) -> tuple[float, float, float, float]:
+    """Prior over (healthy, regression, critical, silent) for a total P(bad).
+
+    ``silent_share`` of bad releases are silent; the visible ones keep the default
+    prior's critical:regression ratio (about 1:3, from the Teams severity split).
+    """
+    reg, crit = CanaryParams().prior[1:3]
+    crit_share = crit / (reg + crit)
+    visible = p_bad * (1 - silent_share)
+    return (1 - p_bad, visible * (1 - crit_share), visible * crit_share, p_bad * silent_share)
+
+
 def belief(params: CanaryParams, stage: int, health_probs) -> np.ndarray:
     """Full belief vector with health distribution ``health_probs`` at a known stage."""
     b = np.zeros(len(HEALTH) * n_stages(params))

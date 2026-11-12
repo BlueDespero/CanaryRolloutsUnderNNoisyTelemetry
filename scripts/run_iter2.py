@@ -48,9 +48,7 @@ SWEEPS = {
 
 def realistic_params(drift, error_cv, silent_share, inflight, requests, p_bad=0.15) -> cm.CanaryParams:
     base = cm.CanaryParams()
-    crit_share = base.prior[2] / (base.prior[1] + base.prior[2])
-    visible = p_bad * (1 - silent_share)
-    prior = (1 - p_bad, visible * (1 - crit_share), visible * crit_share, p_bad * silent_share)
+    prior = cm.split_prior(p_bad, silent_share)
     telemetry = replace(base.telemetry, requests_per_window=requests, latency_drift=drift,
                         error_rate_cv=error_cv)
     return replace(base, prior=prior, telemetry=telemetry, inflight_cost=inflight)

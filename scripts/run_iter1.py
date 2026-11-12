@@ -33,9 +33,8 @@ RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 
 def scenario_params(p_bad_total: float, requests: float) -> cm.CanaryParams:
     base = cm.CanaryParams()
-    crit_share = base.prior[2] / (base.prior[1] + base.prior[2])  # keep critical:regression ~ 1:3
-    prior = (1 - p_bad_total, p_bad_total * (1 - crit_share), p_bad_total * crit_share, 0.0)
-    return replace(base, prior=prior, telemetry=replace(base.telemetry, requests_per_window=requests))
+    return replace(base, prior=cm.split_prior(p_bad_total),
+                   telemetry=replace(base.telemetry, requests_per_window=requests))
 
 
 def main() -> None:
