@@ -21,11 +21,11 @@ uv run pytest                                  # all tests; SARSOP tests skip if
 uv run pytest tests/test_sarsop.py::test_pomdpx_round_trip   # a single test
 uv run pytest -m "not sarsop"                  # skip tests that call the SARSOP binary
 uv run python scripts/run_toy.py               # Iteration 0: figures/toy_policy.png, results/toy_*.csv
-uv run python scripts/run_iter1.py             # Iteration 1: 9 scenarios -> results/iter1_*, figures/iter1_* (~2 min)
+uv run python scripts/run_iter1.py             # Iteration 1: 9 scenarios in parallel -> results/iter1_*, figures/iter1_* (~4 min)
 uv run python scripts/run_iter1.py --quick     # main scenario only -> results/quick, figures/quick (gitignored)
 uv run python scripts/fetch_data.py            # one-off: public datasets into data/ (gitignored, ~280 MB)
 uv run python scripts/realism_check.py         # realism checks -> results/realism/ (see results/realism_findings.md)
-uv run python scripts/run_iter2.py [--quick]   # Iteration 2, calibrated model, 12 scenarios (~1 h) -> results/iter2_*
+uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]  # Iteration 2: 13 calibrated scenarios in parallel (~30 min, set by the SARSOP timeout) -> results/iter2_*
 ```
 
 ## Code map
