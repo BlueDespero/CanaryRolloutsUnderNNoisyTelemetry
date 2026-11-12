@@ -118,20 +118,33 @@ def action_margin(alphas, b: np.ndarray) -> tuple[int, float]:
     return best, float(values[best] - np.delete(values, best).max())
 
 
-def check_rays(model, params, alphas, steps: int = 101, margin: float = 1e-3) -> dict:
-    """Count action switches along rays from certain-healthy toward bad beliefs (<= 2 expected).
+def reachable_belief(params, stage: int, visible) -> np.ndarray:
+    """Belief with visible-health weights (healthy, regression, critical) on the reachable manifold.
 
-    Beliefs where the chosen action beats the runner-up by less than ``margin`` are
-    near-ties (within solver precision) and are skipped; switches among them are not
-    a structural property of the policy. Both counts are reported.
+    Silent faults emit healthy telemetry, so Bayes updates never change the ratio
+    P(silent) / P(healthy): it stays at its prior value. Grids and rays must keep it,
+    or they describe beliefs the policy can never visit.
+    """
+    healthy, regression, critical = visible
+    ratio = params.prior[3] / params.prior[0] if len(params.prior) > 3 else 0.0
+    w = np.array([healthy, regression, critical, healthy * ratio], dtype=float)
+    return cm.belief(params, stage, w / w.sum())
+
+
+def check_rays(model, params, alphas, steps: int = 101, margin: float = 1e-3) -> dict:
+    """Count action switches along rays from healthy-looking toward bad beliefs (<= 2 expected).
+
+    Rays run on the reachable manifold (see ``reachable_belief``). Beliefs where the
+    chosen action beats the runner-up by less than ``margin`` are near-ties (within
+    solver precision) and are skipped; switches among them are not a structural
+    property of the policy. Both counts are reported.
     """
     worst, worst_raw = 0, 0
-    healthy = np.eye(len(cm.HEALTH))[0]
-    targets = [np.eye(len(cm.HEALTH))[h] for h in range(1, len(cm.HEALTH)) if params.prior[h] > 0]
-    targets.append(np.array([0, 0.73, 0.27, 0]))
+    healthy = np.array([1.0, 0.0, 0.0])
+    targets = [np.array([0.0, 1.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, 0.73, 0.27])]
     for c in range(len(params.stages)):
         for target in targets:
-            decided = [action_margin(alphas, cm.belief(params, c, (1 - t) * healthy + t * target))
+            decided = [action_margin(alphas, reachable_belief(params, c, (1 - t) * healthy + t * target))
                        for t in np.linspace(0, 1, steps)]
             raw = [a for a, _ in decided]
             clear = [a for a, m in decided if m >= margin]
@@ -147,7 +160,7 @@ def disagreement(model, params, alphas, theta: float) -> dict:
     for c in range(len(params.stages)):
         diff = 0
         for v in grid:
-            b = cm.belief(params, c, v)
+            b = reachable_belief(params, c, v)
             b7 = cm.ROLLBACK if p_bad(b) > theta else cm.PROGRESS
             diff += alphas.action(b) != b7
         out[f"{params.stages[c]:.0%}"] = diff / len(grid)
@@ -171,7 +184,7 @@ def policy_maps(model, params, alphas, path: Path) -> None:
     fig = plt.figure(figsize=(12, 3.2))
     for c, share in enumerate(params.stages):
         ax = fig.add_subplot(1, len(params.stages), c + 1, projection="ternary")
-        actions = np.array([alphas.action(cm.belief(params, c, v)) for v in grid])
+        actions = np.array([alphas.action(reachable_belief(params, c, v)) for v in grid])
         for a, name in enumerate(cm.ACTIONS):
             mask = actions == a
             if mask.any():
@@ -184,7 +197,7 @@ def policy_maps(model, params, alphas, path: Path) -> None:
         ax.tick_params(labelsize=6)
     handles = [plt.Line2D([], [], marker="o", ls="", color=c) for c in ACTION_COLORS.values()]
     fig.legend(handles, list(ACTION_COLORS), loc="lower center", ncol=3, frameon=False)
-    fig.suptitle("SARSOP policy over the visible-health belief at each stage (silent mass 0)",
+    fig.suptitle("SARSOP policy over reachable beliefs at each stage (silent:healthy at its prior ratio)",
                  color=INK, fontsize=11, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0.08, 1, 0.95))
     fig.savefig(path, dpi=200)
@@ -281,7 +294,8 @@ def run_scenario(
     checks["sarsop_telemetry_return"] = sarsop_summary["return"]
     checks["sarsop_telemetry_se"] = sarsop_summary["return_se"]
     checks.update(check_vertices(model, params, result.policy))
-    checks.update(check_rays(model, params, result.policy))
+    # Near-tie margin scaled to the solver's certified gap at b0, never below 1e-4.
+    checks.update(check_rays(model, params, result.policy, margin=max(5 * result.gap, 1e-4)))
     if checks["vertex_failures"]:
         failures.append(f"vertex test: {checks['vertex_failures']}")
     if checks["max_action_switches_on_rays"] > 2:
