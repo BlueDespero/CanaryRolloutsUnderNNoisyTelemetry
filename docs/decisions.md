@@ -1,0 +1,207 @@
+# Decisions log
+
+Every decision that shapes the project, so it can be revisited with its original reasons in view. Add an entry whenever a decision is made. Never delete one: when a decision changes, mark the old entry **Superseded by D*n*** and add a new entry.
+
+**Fields:**
+- **Who:** *User* (decided by the student), *Accepted* (proposed by Claude and approved in a plan or reply), *Course* (a course rule), or *Open* (not decided yet).
+- **Revisit if:** the evidence that would reopen the decision.
+
+Questions for course staff live in `docs/staff-questions.md`; an entry here links to them when staff could change it.
+
+## Index
+
+| # | Date | Decision | Who | Status |
+|---|---|---|---|---|
+| D1 | 2026-11-11 | Python, not Julia | User | Active |
+| D2 | 2026-11-11 | Keep the textbook PDF out of git | User | Active |
+| D3 | 2026-11-12 | SARSOP (prebuilt) is the main solver; no own PBVI or exact VI | User + Accepted | Active |
+| D4 | 2026-11-12 | Small self-contained commits with conventional messages | User | Active |
+| D5 | 2026-11-12 | Every parameter value is justified or swept | User | Active |
+| D6 | 2026-11-12 | Realism over flattering results | User | Active |
+| D7 | 2026-11-11 | Status update, paper and peer reviews are the student's own words | Course | Active |
+| D8 | 2026-11-12 | Static hidden health, observed stage | Accepted | Active |
+| D9 | 2026-11-12 | Reward in outage minutes, critical at 100% = −1 | Accepted | Active |
+| D10 | 2026-11-12 | 9 telemetry symbols from exact p-values, floored at 1e-3 | Accepted | Active |
+| D11 | 2026-11-12 | Evaluate every policy on raw simulated telemetry | Accepted | Active |
+| D12 | 2026-11-12 | Tune baselines on one seed set, report on another; common random numbers | Accepted | Active |
+| D13 | 2026-11-12 | Compare with industry static thresholds, defaults and tuned | User | Active |
+| D14 | 2026-11-12 | Check the simulator against downloaded public data | User | Active |
+| D15 | 2026-11-12 | Add a cost for keeping a bad release in flight (0.005 per step) | User | Active |
+| D16 | 2026-11-12 | No delayed-onset faults, not even as a stress test | User | Active |
+| D17 | 2026-11-12 | Add a 4th health state, "silent" (30% of bad releases) | Accepted | Active |
+| D18 | 2026-11-12 | Binomial errors with per-window rate variation, not Poisson | Accepted | Active |
+| D19 | 2026-11-12 | Latency drift τ = 0.10 per window | Accepted | Active |
+| D20 | 2026-11-12 | No AR(1) noise | Accepted | Active |
+| D21 | 2026-11-12 | Leave the near-tie non-monotone ray check flagged | Accepted | Active |
+| D22 | 2026-11-13 | Optimise the simulator before rerunning; scenarios in parallel | User | Active |
+| D23 | 2026-11-13 | One-page status update | User | Active |
+| D24 | 2026-11-13 | Headline uses the main in-flight cost, with the full sweep beside it | User | Active |
+| D25 | 2026-11-13 | Real data: per-window false-alarm check, not stitched replay | User | Active |
+| D26 | 2026-11-13 | Only intentionally public data | Accepted | Active |
+| D27 | 2026-11-13 | Evaluate SARSOP's policy even when it has not converged | Accepted | Active (iteration 3) |
+| D28 | 2026-11-13 | Misspecification test: both sides prepared in the assumed world; test worlds committed before running | Accepted | Active (iteration 3) |
+| D29 | 2026-11-13 | Report documented defaults *and* tuned rules in every headline | User | Active |
+| D30 | 2026-11-13 | Should a silent bug harm users while deployed? | Open | Waiting for the user |
+| D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | Open | Not planned |
+
+## Entries
+
+### D1. Python, not Julia (2026-11-11, User)
+- **Decision:** implement everything in Python 3.12 with `uv`.
+- **Alternatives:** Julia with POMDPs.jl, as the research suggested.
+- **Reason:** the student's choice.
+- **Consequence:** `pomdp_py` has no Windows wheels, so SARSOP runs as a prebuilt binary (D3).
+
+### D2. Keep the textbook PDF out of git (2026-11-11, User)
+- **Decision:** `docs/dm.pdf` is gitignored but stays local, readable by path.
+- **Reason:** copyright; the repo may be shared.
+
+### D3. SARSOP is the main solver (2026-11-12, User + Accepted)
+- **Decision:** use the prebuilt SARSOP binary (SARSOP_jll v0.96.1, `.pomdpx` input) for the headline policy. Hand-write only the Bayes filter, QMDP, FIB and the BAWS bound. Drop own PBVI and exact value iteration.
+- **Alternatives:** write our own point-based solver; `pomdp-toolkit`.
+- **Reason:** the user asked whether a pre-existing solver should be used. SARSOP is mature, reproduced Tiger exactly, and gives a certified gap.
+- **Constraint:** the binary has a mixed licence (Apache-2.0, zlib, GPL-2.0), so it runs as a subprocess from gitignored `tools/`.
+- **Revisit if:** SARSOP cannot converge on models we need (see D27).
+
+### D4. Commit conventions (2026-11-12, User)
+- **Decision:**
+  - one logical change per commit, each passing the tests;
+  - an imperative subject of 50 characters or fewer;
+  - a body explaining what and why;
+  - a `Co-Authored-By` trailer, which doubles as the AI audit trail;
+  - one branch per iteration, reviewed with `/code-review` before merging.
+
+### D5. Justify every parameter (2026-11-12, User)
+- **Decision:** each value cites a source or is marked as an assumption and swept.
+- **Where:** `reports/Canary POMDP parameters and risks.md` (iterations 0–1) and `scripts/run_iter2.py` (iteration 2 values).
+
+### D6. Realism over flattering results (2026-11-12, User)
+- **Decision:** model changes must be backed by data, not chosen because they make the POMDP look better. If the POMDP ties the baselines, report the tie.
+- **User's words:** "I don't want to diviate from real world scenarios just to make results look beter".
+- **Consequences:** D14, D16, D17.
+
+### D7. Student's own words (course rule)
+- **Rule:** AI may write code. The status update, paper and peer reviews must be the student's own text; Claude supplies facts, tables, figures and critique only.
+- **Source:** AA228/CS238 LLM policy.
+
+### D8. Static hidden health, observed stage (2026-11-12, Accepted)
+- **Decision:** the release's health does not change during a rollout; the stage is known exactly (mixed observability, Ong et al. 2010).
+- **Alternatives:** health that changes over time (latent onset; see D16).
+- **Revisit if:** data shows faults that appear only after a delay; staff question 2.
+
+### D9. Reward scale (2026-11-12, Accepted)
+- **Decision:** costs in full-outage minutes, normalised so a critical bug reaching 100% = −1 (2.94 outage minutes).
+  - healthy completion +0.25;
+  - false rollback −0.03 plus the forgone +0.25;
+  - time −0.001 per step;
+  - regression at 100% = −1;
+  - γ = 0.995.
+- **Reason and sources:** the parameters report (DMU15 §3.1.6 normalisation; γ chosen so discounting does not hide a large delay cost).
+- **Revisit if:** the cost sweeps (iteration 4) show the result hinges on one of these.
+
+### D10. Observation symbols (2026-11-12, Accepted)
+- **Decision:** each window's errors and latency are each flagged by an exact one-sided p-value (α = 0.0228, i.e. z = 2), and flagged windows are split by effect size. That gives 9 symbols plus 1 terminal symbol. The planning model floors probabilities at 1e-3.
+- **Alternatives:** z-score bins, which saturated and merged regression with critical.
+- **Reason:** the exact p-values stay calibrated at small n; 3 levels keep 85–89% of the mutual information.
+
+### D11. Evaluate on raw telemetry (2026-11-12, Accepted, from code review)
+- **Decision:** simulated policies see raw Binomial/Normal telemetry classified into symbols, not symbols sampled from SARSOP's own floored table. The model-sampled mode is used only to check SARSOP against its computed value.
+- **Reason:** evaluating inside the planning model favoured SARSOP.
+
+### D12. Seed split and common random numbers (2026-11-12, Accepted)
+- **Decision:** baselines are tuned on seed 1001 and reported on seed 2002. Every policy sees the same telemetry, keyed by (seed, health, episode, stage, visit), and differences are paired.
+- **Reason:** avoids in-sample inflation and gives precise comparisons.
+- **Extension (iteration 3):** oracle tuning on the evaluation seed, as a deliberately unfair-to-SARSOP check.
+
+### D13. Industry static thresholds (2026-11-12, User)
+- **Decision:** compare against Flagger, Argo, CodeDeploy alarm, SLO burn-rate and Kayenta-style rules on raw metrics, each in its documented default and its best tuned setting.
+- **Reason:** the proposal's success criterion.
+- **See also:** D29.
+
+### D14. Check realism against public data (2026-11-12, User)
+- **Decision:** before reformulating after iteration 1's tie, download RCAEval RE3, Zenodo 13305663, NASA-HTTP and Wikimedia train-stats and compare them with the simulator.
+- **Outcome:** `results/realism_findings.md`. The simulator was too easy; this led to D16–D19.
+
+### D15. In-flight cost (2026-11-12, User)
+- **Decision:** −0.005 per step while a bad release (regression, critical, silent) is deployed, on hold and on progress.
+- **User's words:** "we want to reward ending bad releases quickly".
+- **Evidence:** none direct (assumption); swept over 0, 0.005 and 0.02.
+- **Known effect:** SARSOP's gain is +0.0026 without it, +0.0068 at 0.005 and +0.0106 at 0.02 (staff question 19).
+
+### D16. No delayed-onset faults (2026-11-12, re-confirmed 2026-11-13, User)
+- **Decision:** bad releases show their effect from the first window. No "fault appears after a delay", neither in the main model nor as a misspecification stress test.
+- **Evidence:** RCAEval faults became visible within 22–35 s; Wikimedia's slow detection is explained equally well by low observability.
+- **Revisit if:** new data shows real delayed onset.
+
+### D17. Silent health state (2026-11-12, Accepted)
+- **Decision:** add "silent", a bad release with exactly healthy telemetry: 30% of bad releases in the main scenario, swept over 0 and 0.7.
+- **Evidence:** 21 of 30 RCAEval RE3 faults invisible on frontend metrics; incident studies find 14–45% missed by monitoring.
+- **Why a separate state:**
+  - a quiet window becomes weaker evidence of health (P(bad) cannot fall below about 5%);
+  - outcomes differ from healthy;
+  - escapes are reported honestly.
+- **Technical note:** decision-equivalent to a 3-state model with an averaged "looks healthy" reward.
+- **Open:** see D30 and D31.
+
+### D18. Binomial errors with per-window rate variation (2026-11-12, Accepted)
+- **Decision:** the error count is Binomial(n, rate), and the rate varies per window, log-normally, with log-sd 0.5; swept over 0, 1.0 and 1.5.
+- **Alternatives:** Poisson, as in the proposal; a Negative Binomial.
+- **Reason:** Binomial is the exact count of failures among n requests, and Poisson only approximates it for rare errors (it is wrong at 5%). Real counts are over-dispersed: NASA 4.3× and Zenodo about 2× Binomial (Pearson).
+- **Caveat:** the dispersion cannot be calibrated precisely at such low error counts.
+
+### D19. Latency drift (2026-11-12, Accepted)
+- **Decision:** mean log-latency drifts per window by N(0, τ²) with τ = 0.10; swept over 0, 0.05 and 0.18.
+- **Evidence:** Zenodo healthy runs show 0.04–0.18 (median 0.12).
+- **Revisit if:** Wikimedia canary-vs-main data (iteration 3) measures the drift of the *difference*. If the canary and main drift together, the true τ is smaller.
+
+### D20. No AR(1) noise (2026-11-12, Accepted)
+- **Decision:** windows are independent given the health.
+- **Evidence:** lag-1 autocorrelation of minute means is about 0.12 in Zenodo. This corrects an earlier research claim of 0.98.
+
+### D21. Leave the ray-check flag on (2026-11-12, Accepted)
+- **Decision:** the non-monotone "progress → hold → progress → rollback" band at the 5% stage stays flagged. The check is not loosened until it passes.
+- **Evidence:** hold beats progress there by at most 5.3e-4 (0.4% of the return), a near-tie.
+
+### D22. Optimise before rerunning (2026-11-13, User)
+- **Decision:** faster error sampling (scipy's quantile kernel, identical draws) and parallel scenarios before any further long runs.
+- **Result:** iteration 1 went from about 3 hours to about 4 minutes.
+
+### D23. One-page status update (2026-11-13, User)
+- **Decision:** follow the course's 1-page limit, in the proposal's LaTeX style; skeleton in `docs/status-update/status_update.tex`.
+
+### D24. Headline in-flight cost (2026-11-13, User)
+- **Decision:** the paper leads with the main value (0.005 per step) and shows the full sweep, including the no-cost result, beside it.
+- **Alternative:** the conservative no-cost headline.
+
+### D25. Real-data check type (2026-11-13, User)
+- **Decision:** a per-window false-alarm check on real healthy windows (Wikimedia canary vs main, Zenodo, NASA).
+- **Alternative:** a stitched whole-rollout replay. Not chosen because splicing destroys real time structure.
+- **Revisit if:** the Wikimedia series are long and continuous enough for an unstitched replay.
+
+### D26. Only intentionally public data (2026-11-13, Accepted)
+- **Decision:** published datasets and public dashboards only. Never use accidentally exposed servers, and send no personal details in requests.
+- **Log:** `reports/data-search-log.md`.
+
+### D27. Evaluate unconverged SARSOP policies (2026-11-13, Accepted, iteration 3)
+- **Decision:** evaluate a timed-out SARSOP policy anyway, reporting its gap.
+- **Reason:** a suboptimal policy can only make SARSOP look worse, so a win is conservative.
+- **Pending:** a 3-hour run to show whether non-convergence is just runtime.
+
+### D28. Misspecification test design (2026-11-13, Accepted, iteration 3)
+- **Decision:** SARSOP and the tuned baselines are prepared in the assumed (main) world, then evaluated in a different true world. Oracle versions (re-solved or re-tuned for the true world) measure the regret. The world list is committed before the first run.
+
+### D29. Defaults and tuned rules in every headline (2026-11-13, User)
+- **Decision:** every headline reports SARSOP's margin over both the documented tool defaults (what companies run) and the tuned rules.
+- **Also reported as a finding:** tuned gates hit the strictest settings offered.
+
+### D30. Per-window harm of silent bugs (2026-11-13, Open)
+- **Question:** a silent bug currently costs nothing per window while deployed; it pays only −1 at 100% plus the in-flight cost. A regression costs a little every window, in proportion to its share of users.
+- **Options:**
+  - (a) give silent bugs the same per-window harm as a regression;
+  - (b) keep the current model and state it as a limitation.
+- **Recommendation:** (a). It needs a rerun.
+- **Found by:** code review, 2026-11-13.
+
+### D31. Human reports of silent bugs (2026-11-13, Open, not planned)
+- **Idea:** a small per-window chance that people report a silent bug (Wikimedia blockers arrived a median 17.7 h after exposure, about 0.3% per 5-minute window). This would make silent slowly distinguishable and give baking some value.
+- **Status:** not planned, because the effect is small (about 2% over a 30-minute rollout). The user's call.

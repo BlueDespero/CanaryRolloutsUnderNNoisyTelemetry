@@ -66,6 +66,10 @@ As of 2026-11-11 the machine had no Python or LaTeX installed (only `uv`, Git, W
 - An AI-use disclosure is required in the paper, so keep the audit trail: commits carry the Co-Authored-By trailer, and transcripts should be exported (`/export`) per iteration since local transcripts expire after 30 days.
 - Deadlines (5pm Pacific, 72-hour penalty-free grace then zero): status update Fri 13 Nov, Project 3 Fri 20 Nov, final paper (4–6 pages) Fri 4 Dec, peer reviews Fri 11 Dec 2026.
 
+## Decisions log
+
+Record every decision that shapes the project in `docs/decisions.md`: modelling, evaluation, data, process, and the user's choices. Give the date, who decided, the alternatives, the reason and evidence, and what would reopen it. Add the entry when the decision is made, not later. When a decision changes, mark the old entry superseded and add a new one; never delete. Undecided questions go in as **Open**.
+
 ## Questions for course staff
 
 Whenever research or coding hits a decision that course staff or experienced POMDP researchers could settle better than we can, append it to `docs/staff-questions.md`. Typical examples are formulation choices, acceptability of synthetic evaluation, and course-policy ambiguity. Give the decision, the options, our default, why their expertise helps, and the date and source. Don't decide such things silently. The user picks which ones go into the status update or an Ed post.
