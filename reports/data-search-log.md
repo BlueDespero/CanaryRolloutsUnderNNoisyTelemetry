@@ -44,3 +44,6 @@ Every public data source checked for this project, so no search revisits one. Ad
 | danluu/post-mortems | github.com/danluu/post-mortems | 2026-11-13 | 2 | Public repo of links with summaries, no licence stated | Low: text only |
 | Hugging Face dataset search "incident" | huggingface.co/api/datasets?search=incident | 2026-11-13 | 2 | Public API | Nothing relevant |
 | Web searches: deployment/rollback event datasets; canary-vs-control public telemetry | web search | 2026-11-13 | 1, 2 | None found | Dead end |
+| Wikimedia Grafana: Thanos query_range, mw-web envoy metrics (raw, 5m, 1h datasources) | grafana.wikimedia.org/api/datasources/proxy/uid/{000000026,P1B4DE8CFE4C343FA,PA7DE9A562EF40E24}/api/v1/ | 2026-11-13 | 1, 3 | Anonymous; ~40 GETs | **Used**: canary (ingress_https_canary, ~1.2% of requests) vs main per 5-min window; retention about 13 months (default) / 5m and 1h to at least Nov 2025; see `reports/wikimedia-feasibility.md` |
+| Wikimedia Grafana annotations API | grafana.wikimedia.org/api/annotations | 2026-11-13 | 2 | Anonymous JSON | Alert state changes only, no deployment annotations |
+| Wikimedia SAL (HTML day pages) | sal.toolforge.org/production?d=YYYY-MM-DD | 2026-11-13 | 2 | Public HTML, 200; /api/v1 path gives 404 | Useful: timestamped "scap sync-world" and helmfile entries (deploys, backports, reverts) by hand-parsing |
