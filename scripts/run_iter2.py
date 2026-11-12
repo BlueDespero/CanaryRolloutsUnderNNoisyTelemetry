@@ -83,6 +83,8 @@ def main() -> None:
                         help="main scenario only, fewer episodes; writes to results/quick and figures/quick")
     parser.add_argument("--retry-unconverged", action="store_true")
     parser.add_argument("--timeout", type=float, default=300.0, help="SARSOP time limit in seconds")
+    parser.add_argument("--oracle", choices=("none", "main", "all"), default="main",
+                        help="also re-tune baselines on the evaluation episodes (in-sample check)")
     parser.add_argument("--workers", type=int, default=None,
                         help="scenarios run in parallel (default: one per CPU, at most one per scenario)")
     args = parser.parse_args()
@@ -99,7 +101,8 @@ def main() -> None:
         all_checks = json.loads((RESULTS / "iter2_checks.json").read_text())
         table_path = RESULTS / "iter2_table.csv"
         all_rows = pd.read_csv(table_path).to_dict("records") if table_path.stat().st_size > 2 else []
-        retry = [c for c in all_checks if any("not converged" in f for f in c["failed_checks"])]
+        retry = [c for c in all_checks
+                 if any("not converged" in f for f in c["failed_checks"] + c.get("warnings", []))]
         todo = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
         all_checks = [c for c in all_checks if c not in retry]
     jobs = []
@@ -109,7 +112,8 @@ def main() -> None:
             figures = {"policy_maps": FIGURES / "iter2_policy_maps.png",
                        "belief_traces": FIGURES / "iter2_belief_traces.png"}
         jobs.append(dict(params=realistic_params(**{k: sc[k] for k in MAIN}), label=sc, n_tune=n_tune,
-                         n_eval=n_eval, figures=figures, sarsop_timeout=args.timeout))
+                         n_eval=n_eval, figures=figures, sarsop_timeout=args.timeout,
+                         oracle=args.oracle == "all" or (args.oracle == "main" and sc["varied"] == "main")))
     for job, rows, checks in run_scenarios(jobs, args.workers):
         sc, knobs = job["label"], {k: job["label"][k] for k in MAIN}
         all_rows += rows
@@ -121,10 +125,15 @@ def main() -> None:
               f"FIB {checks['fib']:.4f} QMDP {checks['qmdp']:.4f}")
         for failure in checks["failed_checks"]:
             print(f"  CHECK FAILED: {failure}")
+        for warning in checks.get("warnings", []):
+            print(f"  warning: {warning}")
         if rows:
             print(f"  best baseline {checks['best_baseline']}: SARSOP - it = "
                   f"{checks['sarsop_minus_best_baseline']:+.4f} +/- "
                   f"{1.96 * checks['sarsop_minus_best_baseline_se']:.4f}")
+        if "best_oracle_baseline" in checks:
+            print(f"  best ORACLE-tuned baseline {checks['best_oracle_baseline']}: SARSOP - it = "
+                  f"{checks['sarsop_minus_best_oracle']:+.4f} +/- {1.96 * checks['sarsop_minus_best_oracle_se']:.4f}")
 
     table = pd.DataFrame(all_rows)
     cols = ["policy", "return", "return_se", "false_rollback_rate", "escape_rate_regression",

@@ -77,6 +77,8 @@ def main() -> None:
               f"FIB {checks['fib']:.4f} QMDP {checks['qmdp']:.4f}")
         for failure in checks["failed_checks"]:
             print(f"  CHECK FAILED: {failure}")
+        for warning in checks.get("warnings", []):
+            print(f"  warning: {warning}")
         if not rows:
             continue
         print(f"  model-sampled MC {checks['sarsop_mc_return_model']:.4f} "
