@@ -96,7 +96,7 @@ def zenodo_healthy() -> pd.DataFrame:
             p0 = max(base.err.sum() / base.load.sum(), 1e-6)
             pv = stats.binom.sf(test.err - 1, test.load.round().astype(int), p0)
             row.update(error_rate=g.err.sum() / g.load.sum(),
-                       error_dispersion=g.err.var(ddof=1) / max(g.err.mean(), 1e-9),
+                       error_dispersion=pearson_dispersion(g.err, g.load),
                        error_flag_rate_healthy=float((pv <= ALPHA).mean()))
         rows.append(row)
     return pd.DataFrame(rows)
@@ -120,12 +120,26 @@ def nasa() -> pd.DataFrame:
     return t
 
 
+def pearson_dispersion(errors, requests) -> float:
+    """Pearson chi^2 / df of per-window error counts against Binomial(n_i, pooled rate).
+
+    Unlike var(k) / mean Binomial variance, this compares each window with its own
+    request volume, so traffic swings do not count as error-rate over-dispersion.
+    """
+    errors, requests = np.asarray(errors, float), np.asarray(requests, float)
+    keep = requests > 0
+    errors, requests = errors[keep], requests[keep]
+    p = errors.sum() / requests.sum()
+    if p <= 0 or len(errors) < 2:
+        return float("nan")
+    return float((((errors - requests * p) ** 2) / (requests * p * (1 - p))).sum() / (len(errors) - 1))
+
+
 def nasa_summary(t: pd.DataFrame) -> dict:
     p = t.errors_5xx.sum() / t.requests.sum()
-    expected_var = (t.requests * p * (1 - p)).mean()  # Binomial variance at the pooled rate
     return {
         "minutes": len(t), "requests_per_min": t.requests.mean(), "error_rate_5xx": p,
-        "dispersion_vs_binomial": t.errors_5xx.var(ddof=1) / expected_var,
+        "dispersion_vs_binomial": pearson_dispersion(t.errors_5xx, t.requests),
         "minutes_with_any_5xx": (t.errors_5xx > 0).mean(),
         "flag_rate_at_pooled_rate": float((stats.binom.sf(t.errors_5xx - 1, t.requests, p) <= ALPHA).mean()),
     }

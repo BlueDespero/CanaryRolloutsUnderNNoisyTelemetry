@@ -27,11 +27,11 @@ The data is the healthy minutes of the Zenodo Online Boutique runs, 50 runs with
 - **Normal runs** (median latency about 0.25 s, about 3,100 requests/min): the minute-to-minute spread of mean log latency is **0.04–0.18 (median ≈ 0.12)**. The model assumes only per-request sampling noise, σ/√n ≈ 1/√3100 ≈ **0.02**. Real windows drift 2–9× more, which is enough to hide a +5% (0.049) latency regression completely.
 - **About 30 runs sit in a degraded regime:** latency about 10× higher (2.5–3 s) with a minute-to-minute spread of about 0.7. This is environment noise unrelated to any release, the kind of confounder the proposal mentions.
 - **Autocorrelation of minute means is low** (median lag-1 ≈ 0.12), so windows of ≥ 1 minute are close to independent once drift is accounted for.
-- **Healthy error counts are mostly zero** (median error rate 0). The occasional burst gives per-minute dispersion up to 600× Binomial.
+- **Healthy error counts are mostly zero.** In the 13 runs with any errors (rate about 3e-5), the Pearson dispersion of per-minute counts is about 2× Binomial (one run with a burst reaches about 1,500×). At about 0.1 errors per minute this mainly reflects errors arriving in pairs. Read as per-window rate variation, it implies a log-sd of 1.5–1.8, but that reading is unreliable at such low counts.
 
 ## 3. Real 5xx counts are over-dispersed
 
-NASA-HTTP 1995 gives 81,396 minutes at about 43 requests/min and a 5xx rate of 3e-5. The per-minute variance is **8.8× the Binomial variance** at the pooled rate. A Binomial error model with a known rate understates false alarms and overstates how informative a single window is.
+NASA-HTTP 1995 gives 81,396 minutes at about 43 requests/min and a 5xx rate of 3e-5. The Pearson dispersion of per-minute 5xx counts, each minute compared with its own request volume, is **4.3× Binomial**. An earlier version reported 8.8×, from a variance ratio that mixed traffic-volume swings into the figure (corrected after code review). A Binomial error model with a known rate understates false alarms and overstates how informative a single window is.
 
 ## 4. Real bad releases are often found hours after exposure
 
@@ -51,7 +51,7 @@ Wikimedia train-stats gives 329 blockers raised while a train was at group 0, th
 3. **Data-backed changes for Iteration 2:**
    - **Low-observability bad releases:** a share of bad releases, about 70% in RE3, with no visible effect on errors or median latency, and part with tail-only effects.
    - **Window-level drift:** log-latency drift τ ≈ 0.1 (range 0.04–0.18).
-   - **Over-dispersed error counts:** a Negative-Binomial or Beta-Binomial with dispersion of about 9 relative to Binomial.
+   - **Over-dispersed error counts:** about 2–4× Binomial. Modelled as per-window error-rate variation, main value 0.5 and swept up to 1.5, because the data cannot calibrate it reliably.
    - **A cost for keeping a suspected-bad release in flight,** agreed with the user.
 4. **What this means for the results:** silent faults cannot be caught by any telemetry policy, so they lower every policy's return equally. They also make a quiet window weaker evidence of health. Drift and over-dispersion hurt per-window static thresholds through false alarms more than a policy that accumulates evidence across windows, which is the realistic mechanism by which belief tracking could help. If the POMDP still ties after these changes, that is an honest result to report.
 

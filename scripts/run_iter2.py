@@ -6,7 +6,7 @@ around the main scenario:
 | knob | main | sweep | source |
 |---|---|---|---|
 | latency drift tau | 0.10 | 0, 0.05, 0.18 | Zenodo healthy runs: 0.04-0.18, median ~0.12 |
-| error-rate variation (log-sd) | 0.5 | 0, 1.0 | NASA-HTTP 8.8x over-dispersion (not calibratable; assumption) |
+| error-rate variation (log-sd) | 0.5 | 0, 1.0, 1.5 | 2-4x over-dispersion (NASA-HTTP, Zenodo); not reliably calibratable, assumption |
 | silent share of bad releases | 0.3 | 0, 0.7 | incident studies 14-45% missed by monitors; RCAEval RE3 70% |
 | in-flight cost per step | 0.005 | 0, 0.02 | user decision: reward ending bad releases quickly (assumption) |
 | requests per window R | 3e4 | 1e4, 1e5 | iteration 1 difficulty knob |
@@ -38,7 +38,7 @@ RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 MAIN = {"drift": 0.10, "error_cv": 0.5, "silent_share": 0.3, "inflight": 0.005, "requests": 3e4}
 SWEEPS = {
     "drift": (0.0, 0.05, 0.18),
-    "error_cv": (0.0, 1.0),
+    "error_cv": (0.0, 1.0, 1.5),
     "silent_share": (0.0, 0.7),
     "inflight": (0.0, 0.02),
     "requests": (1e4, 1e5),
