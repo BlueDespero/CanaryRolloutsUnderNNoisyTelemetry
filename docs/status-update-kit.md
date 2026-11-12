@@ -2,6 +2,8 @@
 
 Raw material for the 1-page status update. Course policy requires the written update to be **in your own words**, so this file holds only facts, numbers and pointers. Spec: "re-introduce the problem, outline what you have been able to accomplish, and provide a revised timeline to completion"; you can also say what you would like feedback on.
 
+> **Superseded on 13 Nov:** the current facts are in `docs/status-update/status_update.tex` (one page, the version to submit) and `status_update_long.tex`, drawn from `results/iter2_findings.md`. The sections below describe the state after Iteration 1.
+
 ## Problem, as sharpened since the proposal
 
 - **State:** hidden health h ∈ {healthy, regression, critical}, which is **static within a rollout**, × stage c ∈ {1, 5, 10, 25, 50, 100%, RolledBack}, which is **fully observed**. 100% and RolledBack are absorbing.

@@ -1,0 +1,109 @@
+% One-page status update skeleton (due Fri 13 Nov 2026, 5pm PT; the course asks for 1 page).
+%
+% Grey \note{...} text is raw material: replace each with your own words (course policy:
+% written work must be in your own words). The table, timeline and references can stay.
+% Word budgets [~N words] are set so the whole update, references included, fits on one page.
+% Numbers updated 13 Nov from results/iter2_findings.md (all 13 sweep scenarios finished).
+% Fuller facts for each bullet: status_update_long.tex in this folder.
+%
+% Preamble: copy your proposal's Overleaf preamble (jmlr2e.sty) if the headers differ.
+\documentclass[twoside,11pt]{article}
+\usepackage{jmlr2e}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+\newcommand{\note}[1]{{\color{gray}\itshape [#1]}}
+
+\ShortHeadings{Decision Making Under Uncertainty}{Canary Rollouts: Status Update}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Canary Rollouts under Noisy Telemetry: Status Update}
+\author{\name Cezary Troska \email ctroska@stanford.edu \\
+        \addr AA228/CS238, Stanford University}
+\maketitle
+\vspace{-1.5em}
+
+\section{Problem}
+
+\note{$\sim$80 words. Goal from the proposal: progress / hold / roll back per canary stage, beat
+static thresholds in a credible simulator. Changes: health hidden and static, stage observed
+(mixed observability); new ``silent'' health state, a bad release invisible to metrics (21 of 30
+faults in RCAEval RE3); telemetry from $n = \text{share} \times R$ requests per 5-min window, over-dispersed
+Binomial errors and drifting log-normal latency, discretised to 9 symbols; costs in outage
+minutes, critical at 100\% $= -1$.}
+
+\section{Progress}
+
+\note{$\sim$90 words. SARSOP via a prebuilt binary, checked on Tiger; QMDP/FIB baselines; toy:
+QMDP over-holds. First model: every policy caught every bad release by 25\%, SARSOP $\le$1\% ahead
+$\Rightarrow$ simulator too easy. Four public datasets showed 70\% of faults invisible, window drift
+2--9$\times$ sampling noise, 2--4$\times$ over-dispersed errors, no delayed onset. Calibrated model:
+Table~\ref{tab:main}.}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Calibrated model, main scenario: 1{,}500 episodes per health state, prior-weighted
+(P(bad) $= 0.15$, 30\% silent). Baselines tuned on separate seeds; 95\% paired CIs.}
+\label{tab:main}
+\vspace{-0.5em}
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Return & SARSOP gain & Regr.\ shipped & Crit.\ shipped & Healthy rolled back & Steps \\
+\midrule
+SARSOP                       & 0.148 & ---                & 4.3\%     & 0\%     & 0.3\%      & 6.8 \\
+Flagger static, tuned        & 0.142 & $+0.007 \pm 0.002$ & 1.3\%     & 0\%     & 0.9\%      & 8.9 \\
+Belief threshold (myopic)    & 0.134 & $+0.015 \pm 0.003$ & 11.2\%    & 0\%     & 7.9\%      & 4.9 \\
+Kayenta-style score          & 0.115 & $+0.033 \pm 0.005$ & 7.1\%     & 0\%     & 18.7\%     & 5.6 \\
+SLO burn rate / Argo, tuned  & 0.113 & $+0.035 \pm 0.003$ & 44--47\%  & 0\%     & 4\%        & 6.0 \\
+Tool defaults (4 tools)      & 0.06--0.08 & $+0.07$--$0.09$ & 95--100\% & 0--60\% & $\le$0.2\% & 6.0 \\
+QMDP / FIB                   & $-0.228$ & $+0.376 \pm 0.001$ & 0\%     & 0\%     & 0.1\%      & never \\
+\bottomrule
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\note{$\sim$70 words. SARSOP beats every baseline in all 10 evaluated sweep scenarios, by
+$+0.0026$ to $+0.0106$ (2--8\%) over the best tuned rule; it ships more regressions than tuned Flagger
+but ends bad releases and finishes healthy ones faster. The gain needs noisy windows: remove drift
+or error-rate variation and the myopic belief threshold ties ($+0.0006$, $+0.0010$) and SARSOP stops
+holding. It shrinks to $+0.0026 \pm 0.0015$ without the assumed in-flight cost. Silent faults ship
+under every policy. Limitation: tested only in the world it planned for.}
+
+\section{Revised Timeline}
+
+\begin{center}\footnotesize
+\vspace{-0.5em}
+\begin{tabular}{@{}lp{0.8\textwidth}@{}}
+\toprule
+16--22 Nov       & Robustness: misspecified evaluation model, baselines tuned on test episodes, false alarms on real healthy traffic, SPRT baseline (Project 3 due 20 Nov) \\
+23--29 Nov       & Cost sweeps and speed-vs-safety Pareto plot; code freeze 29 Nov \\
+30 Nov -- 4 Dec  & Paper \\
+\bottomrule
+\end{tabular}
+\vspace{-0.5em}
+\end{center}
+
+\section{Feedback Requested}
+
+\note{$\sim$50 words, two questions, each ``I plan X because Y; would you recommend Z?''.
+(1) Is a calibrated simulator plus a misspecified one and real-traffic false-alarm replay enough
+evidence without real canary data? (2) Scalar reward, or a constrained POMDP capping the escape rate,
+given SARSOP trades 4.3\% shipped regressions for speed?}
+
+\section{AI Disclosure}
+
+\note{$\sim$25 words. Claude Code (Fable 5.2, Opus 5.5): source research, code and tests (reviewed
+by me), running experiments; commits carry a Co-Authored-By trailer; text is my own.}
+
+\vspace{0.3em}
+\noindent{\footnotesize\textbf{References.}
+Beyer et al., \emph{Site Reliability Engineering}, O'Reilly, 2016.
+Kurniawati, Hsu \& Lee, SARSOP, \emph{RSS} 2008.
+Ong et al., mixed observability, \emph{IJRR} 29(8), 2010.
+Data: RCAEval RE3; Zenodo 13305663; NASA-HTTP 1995 (ITA); Wikimedia train-stats.}
+
+\end{document}

@@ -1,0 +1,180 @@
+% Status update skeleton (due Fri 13 Nov 2026, 5pm PT).
+%
+% Grey bracketed \note{...} text is raw material: facts, numbers and pointers.
+% Course policy: the written update must be in your own words, so replace every
+% \note with your own text. The tables, numbers and references are fine to keep.
+% The course asks for a 1-page update (no official template); the body is meant
+% to fit on page 1, with the AI disclosure and references on page 2.
+%
+% Preamble: copy the preamble of your proposal's Overleaf project (it uses
+% jmlr2e.sty) if the headers below do not match it.
+\documentclass[twoside,11pt]{article}
+\usepackage{jmlr2e}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+\newcommand{\note}[1]{{\color{gray}\itshape [#1]}}
+
+\ShortHeadings{Decision Making Under Uncertainty}{Canary Rollouts: Status Update}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Canary Rollouts under Noisy Telemetry: Status Update}
+
+\author{\name Cezary Troska \email ctroska@stanford.edu \\
+        \addr AA228/CS238, Stanford University}
+
+\maketitle
+
+\section{Problem}
+
+\note{Re-introduce the goal from proposal \S1: progress / hold / roll back after each canary
+stage; success = a credible simulator and beating static-threshold heuristics.}
+
+\note{Changes since the proposal, as facts:}
+\begin{itemize}
+  \item \note{State: hidden health $h \in$ \{healthy, regression, critical, \textbf{silent}\} $\times$
+        stage $c \in$ \{1, 5, 10, 25, 50, 100\%, RolledBack\} = 28 states. Health is static within a
+        rollout; the stage is fully observed, so the belief is over health only (mixed observability,
+        Ong et al.\ 2010). ``Silent'' = a bad release with no visible effect on errors or latency:
+        21 of 30 code-level faults in RCAEval RE3.}
+  \item \note{Observations: the canary gets $n = \text{share} \times R$ requests per 5-minute window.
+        Errors Binomial (proposal said Poisson) with per-window rate noise, because real 5xx counts are
+        2--4$\times$ over-dispersed (NASA-HTTP, Zenodo). Mean log-latency Normal (the proposal's
+        log-normal) plus window drift $\tau = 0.10$ (Zenodo healthy runs: 0.04--0.18). Discretised into
+        9 symbols by exact one-sided p-values split by effect size.}
+  \item \note{Rewards in full-outage minutes, a critical bug reaching 100\% $= -1$; shipping a healthy
+        release $+0.25$; false rollback $-0.03$; $-0.001$ per step; $-0.005$ per step a bad release
+        stays in flight; $\gamma = 0.995$. Every value is justified or swept.}
+\end{itemize}
+
+\section{Progress}
+
+\begin{itemize}
+  \item \note{Toolchain: Python; SARSOP (Kurniawati et al.\ 2008) through a prebuilt binary,
+        reproducing the published Tiger values (1.933 at $\gamma = 0.75$, 19.371 at $0.95$);
+        hand-written Bayes filter, QMDP and FIB; $\sim$90 automated tests.}
+  \item \note{Toy model (1 stage, good/bad): QMDP over-holds (holds for $P(\text{bad}) \in [0.01, 0.97]$
+        vs SARSOP's $[0.025, 0.90]$) and loses $0.032 \pm 0.005$ in return. It assumes the truth is
+        revealed after one step, so waiting looks free.}
+  \item \note{First full model (3 health states, sampling noise only): every sensible policy caught every
+        bad release by the 25\% stage; SARSOP was at most 0.0021 ($\approx$1\%) ahead of the best tuned
+        baseline and tied at higher traffic. Diagnosis: the simulator was too easy.}
+  \item \note{Realism check on 4 public datasets (RCAEval RE3, Zenodo Online Boutique, NASA-HTTP 1995,
+        Wikimedia train-stats): 70\% of code-level faults invisible to user-facing metrics; window
+        drift 2--9$\times$ the sampling noise; 5xx counts 2--4$\times$ over-dispersed; visible faults
+        appear within 22--35\,s, so no evidence for delayed-onset faults. The calibrated model
+        (Table~\ref{tab:main}) adds silent faults, drift, over-dispersion and the in-flight cost.}
+\end{itemize}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Calibrated model, main scenario: 1{,}500 episodes per true health state, prior-weighted
+(P(bad) $= 0.15$, 30\% of bad releases silent). Baselines tuned on separate seeds;
+$\pm$ is a 95\% paired CI (common random numbers).}
+\label{tab:main}
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Return & SARSOP gain & \multicolumn{2}{c}{Shipped to 100\%} & Healthy & Healthy \\
+       &        &             & regression & critical & rolled back & steps \\
+\midrule
+SARSOP                          & 0.148 & ---               & 4.3\%  & 0\%     & 0.3\%  & 6.8 \\
+Flagger static, tuned           & 0.142 & $+0.007 \pm 0.002$ & 1.3\%  & 0\%     & 0.9\%  & 8.9 \\
+Flagger-style on stat.\ flags   & 0.136 & $+0.013 \pm 0.001$ & 6.6\%  & 0\%     & 0.8\%  & 11.4 \\
+Belief threshold (myopic)       & 0.134 & $+0.015 \pm 0.003$ & 11.2\% & 0\%     & 7.9\%  & 4.9 \\
+Kayenta-style score             & 0.115 & $+0.033 \pm 0.005$ & 7.1\%  & 0\%     & 18.7\% & 5.6 \\
+CodeDeploy alarm, tuned         & 0.116 & $+0.032 \pm 0.004$ & 19.9\% & 0\%     & 8.3\%  & 10.3 \\
+SLO burn rate, tuned            & 0.113 & $+0.035 \pm 0.003$ & 44.2\% & 0\%     & 4.3\%  & 6.2 \\
+Argo, tuned                     & 0.113 & $+0.035 \pm 0.003$ & 46.5\% & 0\%     & 4.1\%  & 5.8 \\
+Tool defaults (4 tools)         & 0.06--0.08 & $+0.07$--$0.09$ & 95--100\% & 0--60\% & $\le$0.2\% & 6.0 \\
+QMDP / FIB                      & $-0.228$ & $+0.376 \pm 0.001$ & 0\% & 0\%    & 0.1\%  & never \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\note{Reading the table, as facts:}
+\begin{itemize}
+  \item \note{SARSOP is ahead of every baseline, but by $\approx$5\% of return over the best tuned gate.
+        It ships more regressions than tuned Flagger (4.3\% vs 1.3\%); the gain comes from ending bad
+        releases faster (critical: 5$\times$ less damage than Flagger's 10-failure count) and finishing
+        healthy ones faster.}
+  \item \note{Sweeps (one knob at a time, 13 scenarios): SARSOP beats every tuned baseline in all 10
+        evaluated, by $+0.0026$ to $+0.0106$. The gain needs noisy windows: with no drift, or no
+        error-rate variation, the myopic belief threshold ties ($+0.0006 \pm 0.0008$, $+0.0010 \pm 0.0004$)
+        and SARSOP never holds; with both, single windows carry 0.20--0.30 bits instead of up to 0.52
+        and SARSOP holds $\approx$1.8 windows per rollout to confirm. Drift 0.05 / 0.10 / 0.18:
+        $+0.008$ / $+0.007$ / $+0.007$. Traffic $10^4$ / $10^5$: $+0.009$ / $+0.008$.}
+  \item \note{The gain depends on the assumed in-flight cost: $+0.0026 \pm 0.0015$ without it,
+        $+0.0068$ at 0.005, $+0.0106$ at 0.02.}
+  \item \note{Not yet evaluated: error-rate variation 1.0 and 1.5 (SARSOP gap 2.6--3.7\% after
+        30 min) and 70\% silent faults (relative gap 0.104\%, limit 0.1\%).}
+  \item \note{Silent faults ship under every policy (81--100\%); no telemetry policy can catch them.
+        QMDP and FIB never finish a rollout on this model: they hold forever.}
+  \item \note{Main limitation: SARSOP is evaluated in the same world it planned for. Robustness to a
+        misspecified model is untested.}
+\end{itemize}
+
+\section{Revised Timeline}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.8\textwidth}@{}}
+\toprule
+Dates & Work \\
+\midrule
+13--15 Nov     & Finish calibrated-model sweeps; record findings \\
+16--22 Nov     & Robustness: evaluate under a misspecified model (prior, effect size, drift,
+                 burstiness, delayed onset as a stress test); baselines tuned on the test episodes;
+                 false alarms on real healthy Zenodo traffic; SPRT baseline. Lighter week: Project 3 due 20 Nov \\
+23--29 Nov     & Cost sweeps (false rollback, regression) and speed-vs-safety Pareto plot; code freeze 29 Nov \\
+30 Nov -- 4 Dec & Paper \\
+5--11 Dec      & Peer reviews \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Feedback Requested}
+
+\note{Pick 2--4 from \texttt{docs/staff-questions.md}; phrase each as ``I plan X because Y; would you
+recommend Z?''. Candidates anchored to the results above:}
+\begin{itemize}
+  \item \note{Evidence: is a calibrated simulator plus a deliberately misspecified one, plus false-alarm
+        replay on real healthy traffic, acceptable without real canary data? (entry 3)}
+  \item \note{Framing: the gain is mainly robustness to window drift. Is that a sufficient result, or
+        should the paper separate belief tracking from lookahead against an SPRT? (entry 1)}
+  \item \note{Objective: scalar reward vs a constrained POMDP that caps the escape rate, given SARSOP
+        trades 4.3\% shipped regressions for speed. (entry 4)}
+  \item \note{Silent faults: keep them in the prior (they lower every policy's return equally) or
+        report them separately? (entry 18)}
+\end{itemize}
+
+\section{AI Disclosure}
+
+\note{Facts: Claude Code (Anthropic; Claude Fable 5.2 and Claude Opus 5.5) was used for literature and
+data-source research, writing and reviewing the Python code and tests (reviewed by me), running the
+experiments, and producing the table numbers. Every AI-assisted commit carries a Co-Authored-By
+trailer. The text of this update is my own.}
+
+\section*{References}
+
+\begin{small}
+\noindent Beyer, B., Jones, C., Petoff, J., and Murphy, N.~R. \emph{Site Reliability Engineering:
+How Google Runs Production Systems}. O'Reilly Media, 2016.
+
+\noindent Kochenderfer, M.~J., Wheeler, T.~A., and Wray, K.~H. \emph{Algorithms for Decision
+Making}. MIT Press, 2022.
+
+\noindent Kurniawati, H., Hsu, D., and Lee, W.~S. SARSOP: Efficient point-based POMDP planning by
+approximating optimally reachable belief spaces. In \emph{Robotics: Science and Systems}, 2008.
+
+\noindent Ong, S.~C.~W., Png, S.~W., Hsu, D., and Lee, W.~S. Planning under uncertainty for robotic
+tasks with mixed observability. \emph{International Journal of Robotics Research}, 29(8), 2010.
+
+\noindent Datasets: RCAEval RE3 (github.com/phamquiluan/RCAEval); Zenodo record 13305663 (Online
+Boutique fault-injection runs); NASA-HTTP 1995 logs (Internet Traffic Archive); Wikimedia
+train-stats. \note{Check the dataset authors and preferred citations before submitting.}
+\end{small}
+
+\end{document}
