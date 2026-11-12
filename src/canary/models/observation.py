@@ -39,7 +39,6 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
-import scipy.special._ufuncs as scu
 from scipy import stats
 
 HEALTH = ("healthy", "regression", "critical", "silent")  # silent: bad, but telemetry looks healthy
@@ -107,6 +106,11 @@ def thresholds(params: TelemetryParams, share: float) -> Thresholds:
     k_max = min(n + 1, int(np.ceil(n * p0 * spread + 12 * np.sqrt(n * p0 * spread) + 20)))
     ks = np.arange(k_max + 1)
     tail = _error_tail(params, n, p0, ks)  # P(K >= k | healthy)
+    if not (tail <= params.alpha).any() and k_max < n + 1:
+        # The heuristic range was too short (e.g. extreme rate variation): search all counts.
+        ks = np.arange(n + 2)
+        tail = _error_tail(params, n, p0, ks)
+    # n + 1 only if even n errors are not rare enough to flag, i.e. the channel cannot alarm.
     k_flag = int(ks[np.argmax(tail <= params.alpha)]) if (tail <= params.alpha).any() else n + 1
     k_severe = max(k_flag, int(np.ceil(n * np.sqrt(p_reg * p_crit))))
     se = params.latency_se(n)
@@ -162,6 +166,12 @@ class Telemetry:
         return float(np.exp(self.latency_shift))
 
 
+try:  # scipy's private kernel; fall back to the public (slow) API if a release moves it
+    from scipy.special._ufuncs import _binom_ppf as _BINOM_PPF
+except ImportError:  # pragma: no cover
+    _BINOM_PPF = stats.binom.ppf
+
+
 def binom_ppf(u: float, n: int, p: float) -> int:
     """Smallest k with Binomial(n, p) CDF(k) >= u, for 0 <= u < 1.
 
@@ -169,7 +179,7 @@ def binom_ppf(u: float, n: int, p: float) -> int:
     the public wrapper's argument checks took ~65 us per call and dominated the
     simulator. ``tests/test_observation.py`` checks that both agree exactly.
     """
-    return int(scu._binom_ppf(u, n, p)) if u > 0 else 0
+    return int(_BINOM_PPF(u, n, p)) if u > 0 else 0
 
 
 def sample_window(
