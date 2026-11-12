@@ -28,7 +28,7 @@ def test_detection_rates_match_research(share, regression, false_alarm):
 def test_rows_are_distributions(share):
     for floor in (0.0, 1e-3):
         P = obs.symbol_probabilities(PARAMS, share, floor=floor)
-        assert P.shape == (3, 9)
+        assert P.shape == (4, 9)
         assert (P >= 0).all()
         np.testing.assert_allclose(P.sum(axis=1), 1.0, atol=1e-12)
 
@@ -50,7 +50,7 @@ def test_analytic_probabilities_match_monte_carlo(share):
     rng = np.random.default_rng(1)
     P = obs.symbol_probabilities(PARAMS, share)
     n = 20_000
-    for h in range(3):
+    for h in range(4):
         counts = np.bincount(
             [obs.classify(PARAMS, share, *obs.sample_window(PARAMS, share, h, rng)) for _ in range(n)],
             minlength=9,
@@ -60,8 +60,65 @@ def test_analytic_probabilities_match_monte_carlo(share):
 
 
 def test_information_grows_with_stage():
-    prior = np.array([0.85, 0.11, 0.04])
+    prior = np.array([0.85, 0.11, 0.04, 0.0])
     info = [obs.mutual_information(prior, obs.symbol_probabilities(PARAMS, s)) for s in STAGES[:4]]
     assert all(a < b for a, b in zip(info, info[1:]))
-    entropy = -(prior * np.log2(prior)).sum()
+    entropy = -(prior[prior > 0] * np.log2(prior[prior > 0])).sum()
     assert info[-1] <= entropy + 1e-9
+
+
+NOISY = obs.TelemetryParams(latency_drift=0.1, error_rate_cv=0.5)
+
+
+def test_silent_faults_look_exactly_healthy():
+    P = obs.symbol_probabilities(PARAMS, 0.1)
+    np.testing.assert_allclose(P[3], P[0])
+
+
+@pytest.mark.parametrize("share", (0.01, 0.10, 0.50))
+def test_flags_stay_calibrated_under_drift_and_overdispersion(share):
+    errors, latency = obs.channel_probabilities(NOISY, share)
+    assert 1 - latency[0, 0] == pytest.approx(NOISY.alpha, abs=1e-6)  # latency flag exact
+    assert 1 - errors[0, 0] <= NOISY.alpha + 1e-9                      # discrete errors: at most alpha
+
+
+def test_drift_makes_small_regressions_harder_to_see():
+    clean = 1 - obs.symbol_probabilities(PARAMS, 0.25)[1, 0]
+    noisy = 1 - obs.symbol_probabilities(NOISY, 0.25)[1, 0]
+    assert noisy < clean - 0.2
+
+
+@pytest.mark.parametrize("share", (0.01, 0.25))
+def test_noisy_analytic_probabilities_match_monte_carlo(share):
+    rng = np.random.default_rng(2)
+    P = obs.symbol_probabilities(NOISY, share)
+    n = 20_000
+    for h in range(3):
+        counts = np.bincount(
+            [obs.classify(NOISY, share, *obs.sample_window(NOISY, share, h, rng)) for _ in range(n)],
+            minlength=9,
+        )
+        se = np.sqrt(P[h] * (1 - P[h]) / n)
+        assert np.all(np.abs(counts / n - P[h]) <= 5 * se + 2e-3)
+
+
+def test_sampling_consumes_the_same_randomness_for_any_parameters():
+    """Common random numbers across sweeps: the stream position after a window is fixed."""
+    after = []
+    for params, share, h in ((PARAMS, 0.01, 0), (NOISY, 0.5, 2), (obs.TelemetryParams(requests_per_window=1e5), 0.25, 1)):
+        rng = np.random.default_rng(9)
+        obs.sample_window(params, share, h, rng)
+        after.append(rng.random())
+    assert after[0] == after[1] == after[2]
+
+
+def test_fast_binomial_quantile_matches_scipy():
+    from scipy import stats
+
+    rng = np.random.default_rng(0)
+    u = rng.random(20_000)
+    n = rng.integers(1, 200_000, 20_000)
+    p = np.minimum(10 ** rng.uniform(-6, 0, 20_000), 1.0)
+    p[:50] = 1.0
+    fast = [obs.binom_ppf(*args) for args in zip(u, n, p)]
+    assert fast == stats.binom.ppf(u, n, p).astype(int).tolist()

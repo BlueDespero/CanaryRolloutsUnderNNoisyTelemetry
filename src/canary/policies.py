@@ -4,7 +4,9 @@ All policies share one interface, driven by the simulator:
 
 * ``reset(model)`` at the start of an episode;
 * ``act(stage)`` returns an action index, given the observed stage;
-* ``observe(action, observation)`` after every step.
+* ``observe(action, observation)`` after every step;
+* ``see_telemetry(telemetry)`` with the raw window (requests, errors, latency
+  shift) just before ``observe``, for rules that threshold raw metrics.
 
 Each baseline only uses information its real counterpart has. Threshold rules
 see the telemetry symbols; only belief-based policies run the Bayes filter.
@@ -17,7 +19,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from canary import belief as bayes
-from canary.models.canary import HOLD, PROGRESS, ROLLBACK, TERMINAL_SYMBOL
+from canary.models.canary import HEALTH, HOLD, PROGRESS, ROLLBACK, TERMINAL_SYMBOL
 from canary.pomdp import TabularPOMDP
 from canary.solvers.alpha import AlphaVectors
 
@@ -25,8 +27,8 @@ ALL_NORMAL = 0  # symbol index of err-normal/lat-normal
 
 
 def p_bad(b: np.ndarray) -> float:
-    """P(regression or critical) under a canary-model belief (health-major state layout)."""
-    return float(b[len(b) // 3:].sum())
+    """P(release is not healthy) under a canary-model belief (health-major state layout)."""
+    return float(1.0 - b[: len(b) // len(HEALTH)].sum())
 
 
 class Policy:
@@ -40,6 +42,9 @@ class Policy:
 
     def observe(self, action: int, observation: int) -> None:  # pragma: no cover - interface
         raise NotImplementedError
+
+    def see_telemetry(self, telemetry) -> None:
+        """Raw window telemetry, delivered before ``observe``; ignored unless a policy needs it."""
 
 
 class _BeliefTracking(Policy):
