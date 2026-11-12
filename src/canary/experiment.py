@@ -96,15 +96,17 @@ def simplex_grid(m: int = 30) -> np.ndarray:
 def check_vertices(model, params, alphas) -> dict:
     """Certain healthy must progress; any certain bad health must roll back, at every stage.
 
-    Only health states the scenario's prior allows are checked.
+    Only health states the scenario's prior allows are checked, at reachable beliefs:
+    with silent faults in the prior, "certain healthy" means certain the release looks
+    healthy (silent keeps its prior share; see ``reachable_belief``), and "certain
+    silent" can never be reached, so it is skipped.
     """
     bad = []
-    healths = [h for h in range(len(cm.HEALTH)) if params.prior[h] > 0]
+    healths = [h for h in range(3) if params.prior[h] > 0]
     for c in range(len(params.stages)):
         for h in healths:
             want = cm.PROGRESS if h == 0 else cm.ROLLBACK
-            vec = np.eye(len(cm.HEALTH))[h]
-            got = alphas.action(cm.belief(params, c, vec))
+            got = alphas.action(reachable_belief(params, c, np.eye(3)[h]))
             if got != want:
                 bad.append(f"stage {c}: {cm.HEALTH[h]} -> {cm.ACTIONS[got]}")
     return {"vertex_failures": bad}
@@ -128,8 +130,14 @@ def reachable_belief(params, stage: int, visible) -> np.ndarray:
     P(silent) / P(healthy): it stays at its prior value. Grids and rays must keep it,
     or they describe beliefs the policy can never visit.
     """
+    tel = params.telemetry
+    if len(params.prior) > 3 and params.prior[3] > 0:
+        if tel.error_rate[3] != tel.error_rate[0] or tel.latency_increase[3] != tel.latency_increase[0]:
+            raise ValueError("reachable_belief assumes silent faults emit exactly healthy telemetry")
+        if params.prior[0] <= 0:
+            raise ValueError("reachable_belief needs a healthy prior above zero")
     healthy, regression, critical = visible
-    ratio = params.prior[3] / params.prior[0] if len(params.prior) > 3 else 0.0
+    ratio = params.prior[3] / params.prior[0] if len(params.prior) > 3 and params.prior[3] > 0 else 0.0
     w = np.array([healthy, regression, critical, healthy * ratio], dtype=float)
     return cm.belief(params, stage, w / w.sum())
 
@@ -339,10 +347,14 @@ def run_scenarios(jobs: list[dict], workers: int | None = None) -> Iterator[tupl
     Each job is a dict of ``run_scenario`` keyword arguments; it is yielded back with
     that scenario's (rows, checks). Scenarios share nothing: every episode is seeded by
     (seed, health, episode, stage, visit) and every SARSOP run has its own temporary
-    directory, so the results do not depend on ``workers`` or completion order.
-    ``workers=1`` runs in this process, in job order.
+    directory, so the evaluation does not depend on ``workers`` or completion order.
+    SARSOP's time limit is wall-clock, though: a solve that hits it under heavy CPU
+    contention can stop at a different policy than it would alone. The default
+    therefore uses one worker per physical core (half the logical CPUs), and every
+    result records whether SARSOP converged. ``workers=1`` runs in this process, in
+    job order.
     """
-    workers = min(len(jobs), workers or os.cpu_count() or 1)
+    workers = min(len(jobs), workers or max(1, (os.cpu_count() or 2) // 2))
     if workers <= 1:
         for job in jobs:
             yield job, *run_scenario(**job)
