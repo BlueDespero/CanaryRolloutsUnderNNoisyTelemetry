@@ -38,11 +38,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D24 | 2026-11-13 | Headline uses the main in-flight cost, with the full sweep beside it | User | Active |
 | D25 | 2026-11-13 | Real data: per-window false-alarm check, not stitched replay | User | Active |
 | D26 | 2026-11-13 | Only intentionally public data | Accepted | Active |
-| D27 | 2026-11-13 | Evaluate SARSOP's policy even when it has not converged | Accepted | Active (iteration 3) |
+| D27 | 2026-11-13 | Evaluate SARSOP's policy even when it has not converged | Accepted | Active (implemented 13 Nov) |
 | D28 | 2026-11-13 | Misspecification test: both sides prepared in the assumed world; test worlds committed before running | Accepted | Active (iteration 3) |
 | D29 | 2026-11-13 | Report documented defaults *and* tuned rules in every headline | User | Active |
 | D30 | 2026-11-13 | Should a silent bug harm users while deployed? | Open | Waiting for the user |
 | D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | Open | Not planned |
+| D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
+| D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
+| D34 | 2026-11-13 | Recalibrate drift τ from Wikimedia canary-vs-main data? | Open | Waiting for the user |
 
 ## Entries
 
@@ -153,6 +156,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Decision:** mean log-latency drifts per window by N(0, τ²) with τ = 0.10; swept over 0, 0.05 and 0.18.
 - **Evidence:** Zenodo healthy runs show 0.04–0.18 (median 0.12).
 - **Revisit if:** Wikimedia canary-vs-main data (iteration 3) measures the drift of the *difference*. If the canary and main drift together, the true τ is smaller.
+- **Update 2026-11-13:** measured. It is smaller in quiet weeks (0.03–0.06); see D34.
 
 ### D20. No AR(1) noise (2026-11-12, Accepted)
 - **Decision:** windows are independent given the health.
@@ -205,3 +209,30 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 ### D31. Human reports of silent bugs (2026-11-13, Open, not planned)
 - **Idea:** a small per-window chance that people report a silent bug (Wikimedia blockers arrived a median 17.7 h after exposure, about 0.3% per 5-minute window). This would make silent slowly distinguishable and give baking some value.
 - **Status:** not planned, because the effect is small (about 2% over a 30-minute rollout). The user's call.
+
+### D32. SPRT tests "healthy" against a mix of the visible bad states (2026-11-13, Accepted)
+- **Decision:** B6 SPRT compares P(window | healthy) with P(window | bad), where "bad" is regression and critical weighted by their prior.
+- **Alternative:** "bad" = regression only (the first implementation).
+- **Reason:** with regression alone, the severe-error windows a critical bug produces have the same (floored) probability under both hypotheses, so the test would ignore obvious critical bugs. Silent faults cannot be included in any telemetry test.
+- **Defaults reported:** α = 0.05, β = 0.2 (the textbook values in the plan's baseline table); tuned over α ∈ {0.001 … 0.2} × β ∈ {0.05 … 0.95}.
+
+### D33. Give the baselines every fair chance (2026-11-13, Accepted, plan step 2)
+- **Decision:**
+  - widen every tuning grid;
+  - warn when a tuned rule chooses a value on the open edge of its range (then widen again);
+  - re-tune every rule on the evaluation episodes themselves ("oracle tuning", in-sample, deliberately favouring the baselines) for the main scenario.
+- **Reason:** the tuned Flagger gate had chosen the strictest success threshold offered. Possible under-tuning must not explain SARSOP's lead.
+- **First result (quick run, 300 episodes per health state):** Flagger's best setting stayed at success ≥ 99.9% (no longer at the edge). SARSOP minus the best oracle-tuned rule was +0.0058 ± 0.0016. Edges then hit by SPRT β, the Argo failure limit and the CodeDeploy latency limit were widened.
+
+### D34. Recalibrate latency drift from real canary-vs-main data? (2026-11-13, Open)
+- **New evidence:** `reports/wikimedia-feasibility.md`. Wikimedia's MediaWiki canary (about 1.2% of traffic) vs the main fleet, about 2,000 five-minute windows per week:
+  - the SD of log mean latency for canary minus main is 0.099 in a noisy week (robust 0.056) and 0.032 in a quiet one (robust 0.028);
+  - for the canary alone it is 0.11–0.18, so comparing with main cancels much of the wobble.
+- **Implication:** our τ = 0.10 (from Zenodo, which has no control group) is the pessimistic end. A canary system that compares with the old version sees about 0.03–0.06.
+- **Options:**
+  - (a) keep 0.10 as the main value and treat 0.03–0.06 as the realistic-best case;
+  - (b) move the main value to 0.05 and keep 0.10 as the noisy case;
+  - (c) report both as co-equal scenarios.
+- **What we already know:** the iteration 2 drift sweep found SARSOP's gain about the same at τ = 0.05 (+0.0080) as at 0.10 (+0.0068), and gone at 0. So the choice changes the headline little, but the paper must say which τ is realistic.
+- **Recommendation:** (b), because it is the measured value for exactly the signal a canary system watches.
+- **Also measured:** canary 5xx counts in calm windows are close to Binomial (Pearson dispersion 1.3–1.4). That is lower than the 2–4× from NASA and Zenodo, which has a bearing on the error-rate wobble (D18).
