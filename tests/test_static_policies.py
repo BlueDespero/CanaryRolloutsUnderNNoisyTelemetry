@@ -86,3 +86,8 @@ def test_argo_example_threshold_lets_a_5_percent_error_critical_through():
     # property of that default, which the comparison reports, not a bug.
     s = sim.summarise(sim.run(M, P, ArgoStatic(), n=200, seed=5), P.prior)
     assert s["escape_rate_critical"] > 0.1
+
+
+def test_static_gates_refuse_to_run_without_raw_telemetry():
+    with pytest.raises(ValueError, match="raw telemetry"):
+        sim.run(M, P, FlaggerStatic(), n=1, seed=0, observations="model")

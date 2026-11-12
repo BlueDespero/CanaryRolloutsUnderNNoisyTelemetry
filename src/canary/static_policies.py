@@ -36,8 +36,10 @@ class _WindowGate(Policy):
     def observe(self, action: int, observation: int) -> None:
         if action == PROGRESS:
             self.passed = 0
-        if observation == TERMINAL_SYMBOL or self.window is None:
+        if observation == TERMINAL_SYMBOL:
             return
+        if self.window is None:
+            raise ValueError(f"{self.name} needs raw telemetry; simulate with observations='telemetry'")
         if self.passes_check(self.window):
             self.passed += 1
         else:
