@@ -72,7 +72,7 @@ GRID: dict[str, Family] = {
         lambda passes, failures: f"B1 flagger (k={passes}, N={failures})"),
     "B6 SPRT": Family(
         SprtPolicy,
-        {"alpha": Knob((0.001, 0.01, 0.05, 0.1, 0.2)), "beta": Knob((0.05, 0.2, 0.5, 0.8, 0.95), open_high=False)},
+        {"alpha": Knob((1e-5, 1e-4, 0.001, 0.01, 0.05, 0.1, 0.2)), "beta": Knob((0.05, 0.2, 0.5, 0.8, 0.95), open_high=False)},
         lambda alpha, beta: f"B6 SPRT (alpha={alpha}, beta={beta})"),
     "B7 belief-threshold": Family(
         BeliefThreshold, {"theta": Knob((0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 0.95))},
@@ -80,8 +80,8 @@ GRID: dict[str, Family] = {
     "Flagger static": Family(
         FlaggerStatic,
         {"min_success": Knob((0.99, 0.995, 0.999, 0.9995, 0.9999)),
-         "max_latency_ratio": Knob((1.1, 1.25, 1.5, 2.0)),
-         "threshold": Knob((1, 2, 5, 10, 20), open_low=False)},
+         "max_latency_ratio": Knob((1.05, 1.1, 1.25, 1.5, 2.0, 3.0)),
+         "threshold": Knob((1, 2, 5, 10, 20, 50), open_low=False)},
         lambda min_success, max_latency_ratio, threshold:
             f"Flagger static (success>={min_success}, latency<={max_latency_ratio}x, threshold {threshold})"),
     "Argo static": Family(
@@ -92,14 +92,14 @@ GRID: dict[str, Family] = {
         CodeDeployAlarm,
         {"bake_windows": Knob((1, 2, 3), open_low=False),
          "max_error_rate": Knob((0.0015, 0.002, 0.003, 0.005, 0.01)),
-         "max_latency_ratio": Knob((1.1, 1.25, 1.5, 2.0, 3.0))},
+         "max_latency_ratio": Knob((1.05, 1.1, 1.25, 1.5, 2.0, 3.0))},
         lambda bake_windows, max_error_rate, max_latency_ratio:
             f"CodeDeploy alarm (bake {bake_windows}, errors>{max_error_rate}, latency>{max_latency_ratio}x)"),
     "SLO burn rate": Family(
         lambda slo, burn, name: SloBurnRate(slo=slo, rollback_burn=burn[0], hold_burn=burn[1], name=name),
-        {"slo": Knob((0.995, 0.999, 0.9995)),
+        {"slo": Knob((0.995, 0.999, 0.9995, 0.9999)),
          # (rollback, hold) burn multiples, least to most sensitive.
-         "burn": Knob(((14.4, 6.0), (6.0, 3.0), (3.0, 1.5), (2.0, 1.0)))},
+         "burn": Knob(((28.8, 12.0), (14.4, 6.0), (6.0, 3.0), (3.0, 1.5), (2.0, 1.0)))},
         lambda slo, burn: f"SLO burn rate (SLO {slo}, rollback {burn[0]}x, hold {burn[1]}x)"),
     # Scores are 0, 50 or 100 with two metrics, so these three are the distinct behaviours:
     # roll back on any High; roll back only if both High (else hold); progress unless both High.
