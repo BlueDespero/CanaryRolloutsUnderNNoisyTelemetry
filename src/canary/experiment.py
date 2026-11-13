@@ -86,7 +86,8 @@ GRID: dict[str, Family] = {
     "Flagger static": Family(
         FlaggerStatic,
         {"min_success": Knob((0.99, 0.995, 0.999, 0.9995, 0.9999)),
-         "max_latency_ratio": Knob((1.05, 1.1, 1.25, 1.5, 2.0, 3.0)),
+         # 1.02 and 1.03 added after the no-drift scenario chose 1.05 (decision D40).
+         "max_latency_ratio": Knob((1.02, 1.03, 1.05, 1.1, 1.25, 1.5, 2.0, 3.0)),
          "threshold": Knob((1, 2, 5, 10, 20, 50), open_low=False)},
         lambda min_success, max_latency_ratio, threshold:
             f"Flagger static (success>={min_success}, latency<={max_latency_ratio}x, threshold {threshold})"),
