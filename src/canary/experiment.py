@@ -1,9 +1,13 @@
 """Shared experiment machinery: solve a canary scenario, check it, compare with baselines.
 
-Used by ``scripts/run_iter1.py`` and ``scripts/run_iter2.py``. Baselines are tuned
-on SEED_TUNE and reported on SEED_EVAL; every policy is evaluated on raw simulated
-telemetry with common random numbers, and SARSOP is additionally checked against
-its own computed value inside the planning model.
+Used by ``scripts/run_iter1.py``, ``run_iter2.py`` and ``run_iter3.py``. Baselines
+are tuned on SEED_TUNE and reported on SEED_EVAL; every policy is evaluated on raw
+simulated telemetry with common random numbers, and SARSOP is additionally checked
+against its own computed value inside the planning model.
+
+A scenario is solved and tuned once (:func:`solve_scenario`, a picklable
+:class:`Solution`). :func:`run_scenario` evaluates it in its own world;
+:func:`run_misspecified` evaluates it in a different true world (decision D28).
 """
 
 from __future__ import annotations
@@ -27,7 +31,9 @@ from canary import simulate as sim
 from canary.models import canary as cm
 from canary.models import observation as obs
 from canary.policies import AlphaVectorPolicy, BeliefThreshold, FixedSchedule, FlaggerThreshold, SprtPolicy, p_bad
+from canary.pomdp import TabularPOMDP
 from canary.solvers import sarsop
+from canary.solvers.alpha import AlphaVectors
 from canary.solvers.baws import baws
 from canary.solvers.fib import fib
 from canary.solvers.qmdp import qmdp
@@ -311,6 +317,58 @@ def belief_traces(model, params, alphas, path: Path, n: int = 12) -> None:
     plt.close(fig)
 
 
+@dataclass(frozen=True)
+class Solution:
+    """A scenario solved (SARSOP and the bounds) and its baselines tuned, in its own world.
+
+    Built once by :func:`solve_scenario` and reused: :func:`run_scenario` evaluates it
+    in its own world, :func:`run_misspecified` in any number of other true worlds.
+    Every field pickles, so a Solution can be sent to worker processes.
+    """
+
+    params: cm.CanaryParams
+    model: TabularPOMDP
+    sarsop: sarsop.SarsopResult
+    qmdp: AlphaVectors
+    fib: AlphaVectors
+    baws: AlphaVectors
+    tuned: dict[str, object]  # family -> best configuration on SEED_TUNE
+    edges: dict[str, list[str]]  # family -> knobs tuned at an open grid edge
+    n_tune: int
+    seconds: float
+
+
+def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0) -> Solution:
+    """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family."""
+    t0 = time.perf_counter()
+    model = cm.canary_pomdp(params)
+    result = sarsop.solve(model, precision=1e-4, timeout=sarsop_timeout)
+    if result.converged and result.relative_gap > REL_GAP:
+        # SARSOP met its absolute target, but the value is small: re-solve to a relative one.
+        result = sarsop.solve(model, precision=0.5 * REL_GAP * abs(result.lower), timeout=sarsop_timeout)
+    q, f, lo = qmdp(model), fib(model), baws(model)
+    tuned, edges = tune(model, params, n_tune)
+    return Solution(params=params, model=model, sarsop=result, qmdp=q, fib=f, baws=lo, tuned=tuned,
+                    edges=edges, n_tune=n_tune, seconds=time.perf_counter() - t0)
+
+
+SOLVERS = ("SARSOP", "QMDP", "FIB")
+
+
+def summary_rows(runs: dict[str, list[sim.Episode]], prior, label: dict, reference: str = "SARSOP") -> list[dict]:
+    """One row per policy: its summary under ``prior`` and its paired difference from ``reference``."""
+    rows = []
+    for name, eps in runs.items():
+        diff, se = sim.paired_difference(runs[reference], eps, prior)
+        rows.append({**label, "policy": name, **sim.summarise(eps, prior),
+                     "sarsop_minus_policy": diff, "se_paired": se})
+    return rows
+
+
+def _truncated(row: dict) -> float:
+    return max(row.get(f"{h}_truncated_rate", 0.0) for h in cm.HEALTH)
+
+
 def run_scenario(
     params: cm.CanaryParams,
     label: dict,
@@ -319,11 +377,14 @@ def run_scenario(
     figures: dict[str, Path] | None = None,
     sarsop_timeout: float = 300.0,
     oracle: bool = False,
+    solution: Solution | None = None,
 ) -> tuple[list[dict], dict]:
     """Solve one scenario, check the solution, tune baselines on SEED_TUNE and report on SEED_EVAL.
 
     ``label`` (e.g. {"p_bad": 0.15, "requests": 3e4}) is copied into every row and the
     checks. ``figures`` maps "policy_maps" / "belief_traces" to output paths.
+    ``solution`` (from :func:`solve_scenario` for the same ``params``) skips solving
+    and tuning; ``n_tune`` and ``sarsop_timeout`` are then ignored.
 
     A SARSOP policy that misses the relative-gap target is still evaluated (with a
     warning): it is a valid policy that may be slightly worse than optimal, so any
@@ -331,13 +392,15 @@ def run_scenario(
     the evaluation episodes themselves (in-sample, deliberately favouring the
     baselines) and reports those rows with the suffix " [oracle-tuned]".
     """
-    model = cm.canary_pomdp(params)
     t0 = time.perf_counter()
-    result = sarsop.solve(model, precision=1e-4, timeout=sarsop_timeout)
-    if result.converged and result.relative_gap > REL_GAP:
-        # SARSOP met its absolute target, but the value is small: re-solve to a relative one.
-        result = sarsop.solve(model, precision=0.5 * REL_GAP * abs(result.lower), timeout=sarsop_timeout)
-    q, f, lo = qmdp(model), fib(model), baws(model)
+    if solution is None:
+        solution = solve_scenario(params, n_tune, sarsop_timeout)
+    elif solution.params != params:
+        raise ValueError("the solution was computed for different parameters")
+    else:
+        t0 -= solution.seconds  # report the time it took to solve and tune as well
+    model, result, tuned, edges = solution.model, solution.sarsop, solution.tuned, solution.edges
+    q, f, lo = solution.qmdp, solution.fib, solution.baws
     b0 = model.b0
     checks = {
         **label, "sarsop_lower": result.lower,
@@ -375,7 +438,6 @@ def run_scenario(
     if not checks["mc_matches_bound"]:
         failures.append("Monte Carlo return does not match SARSOP value")
 
-    tuned, edges = tune(model, params, n_tune)
     checks["tuned_at_grid_edge"] = edges
     for fam, knobs in edges.items():
         warnings.append(f"{fam} tuned at the edge of its grid: {', '.join(knobs)}")
@@ -388,12 +450,7 @@ def run_scenario(
                 AlphaVectorPolicy(q, name="QMDP"), AlphaVectorPolicy(f, name="FIB"),
                 *tuned.values(), *defaults(), *oracle_tuned.values()]
     runs = {pol.name: sim.run(model, params, pol, n_eval, SEED_EVAL) for pol in policies}
-    rows = []
-    for name, eps in runs.items():
-        diff, se = sim.paired_difference(runs["SARSOP"], eps, params.prior)
-        rows.append({**label, "policy": name,
-                     **sim.summarise(eps, params.prior),
-                     "sarsop_minus_policy": diff, "se_paired": se})
+    rows = summary_rows(runs, params.prior, label)
 
     sarsop_summary = rows[0]
     checks["sarsop_telemetry_return"] = sarsop_summary["return"]
@@ -411,16 +468,12 @@ def run_scenario(
                               for h in cm.HEALTH if f"{h}_mean_holds" in sarsop_summary}
     # QMDP and FIB are bounds, not candidate policies: they can wait forever for information
     # they assume will arrive (the toy's over-holding). Report that, but check the others.
-    def truncated(r):
-        return max(r.get(f"{h}_truncated_rate", 0.0) for h in cm.HEALTH)
-
-    checks["bound_policies_truncated"] = {r["policy"]: truncated(r) for r in rows if r["policy"] in ("QMDP", "FIB")}
-    checks["truncated_rate_max"] = max(truncated(r) for r in rows if r["policy"] not in ("QMDP", "FIB"))
+    checks["bound_policies_truncated"] = {r["policy"]: _truncated(r) for r in rows if r["policy"] in ("QMDP", "FIB")}
+    checks["truncated_rate_max"] = max(_truncated(r) for r in rows if r["policy"] not in ("QMDP", "FIB"))
     if checks["truncated_rate_max"] > 0:
         failures.append(f"episodes truncated (rate {checks['truncated_rate_max']:.3f})")
     checks["tuned_baselines"] = {fam: pol.name for fam, pol in tuned.items()}
-    solvers = {"SARSOP", "QMDP", "FIB"}
-    honest = [r for r in rows if r["policy"] not in solvers and not r["policy"].endswith("[oracle-tuned]")]
+    honest = [r for r in rows if r["policy"] not in SOLVERS and not r["policy"].endswith("[oracle-tuned]")]
     best_baseline = max(honest, key=lambda r: r["return"])
     checks["best_baseline"] = best_baseline["policy"]
     checks["sarsop_minus_best_baseline"] = best_baseline["sarsop_minus_policy"]
@@ -440,6 +493,129 @@ def run_scenario(
     return rows, checks
 
 
+def solve_and_run(params: cm.CanaryParams, **kwargs) -> tuple[Solution, list[dict], dict]:
+    """:func:`solve_scenario`, then :func:`run_scenario` on it; returns the solution as well.
+
+    Keyword arguments are those of ``run_scenario``. Use it when the solution will be
+    reused, e.g. as the assumed world of :func:`run_misspecified`.
+    """
+    solution = solve_scenario(params, kwargs["n_tune"], kwargs.get("sarsop_timeout", 300.0))
+    rows, checks = run_scenario(params, solution=solution, **kwargs)
+    return solution, rows, checks
+
+
+def priced_like(world: cm.CanaryParams, assumed: cm.CanaryParams) -> cm.CanaryParams:
+    """``world`` with its harm priced in ``assumed``'s cost unit (decision D36).
+
+    A world whose critical bug differs would otherwise normalise its per-window harm
+    by a different unit, and returns across worlds would not be comparable.
+    """
+    if world.reward_unit is None:
+        return replace(world, reward_unit=assumed.cost_unit)
+    if world.reward_unit != assumed.cost_unit:
+        raise ValueError(f"the world prices harm in {world.reward_unit}, the assumed world in {assumed.cost_unit}")
+    return world
+
+
+MATCHED_SARSOP = "SARSOP [re-solved]"  # SARSOP solved for the true world itself
+MATCHED = " [re-tuned]"  # suffix of baselines re-tuned in the true world
+
+
+def run_misspecified(
+    solution: Solution,
+    world: cm.CanaryParams,
+    label: dict,
+    n_eval: int,
+    reference: Solution | None = None,
+    bounds: bool = False,
+) -> tuple[list[dict], dict]:
+    """Evaluate policies prepared in their assumed world in a different true world (decision D28).
+
+    ``solution`` is the assumed world's: SARSOP's policy and the baselines tuned there.
+    Every policy believes and classifies as in the assumed world, while ``world``
+    produces the telemetry, the rewards and the mix of releases (see
+    :mod:`canary.simulate`); ``world`` is first priced in the assumed world's cost unit
+    (:func:`priced_like`). Rows: SARSOP, QMDP and FIB if ``bounds``, the tuned
+    baselines and the documented defaults, summarised with the true world's prior.
+    ``sarsop_minus_policy`` is the paired difference from the assumed-world SARSOP;
+    ``prepared_in`` says where a policy was solved or tuned.
+
+    ``reference`` is the "if you had known the truth" version: the priced true world
+    solved and tuned in itself (:func:`solve_scenario`). Its SARSOP ("SARSOP
+    [re-solved]") and tuned baselines ("... [re-tuned]") run on the same episodes, and
+    every SARSOP and tuned row gets ``regret``: matched minus misspecified return, with
+    its paired standard error ``regret_se``.
+    """
+    t0 = time.perf_counter()
+    assumed = solution.params
+    world = priced_like(world, assumed)
+    policies = [AlphaVectorPolicy(solution.sarsop.policy, name="SARSOP")]
+    if bounds:
+        policies += [AlphaVectorPolicy(solution.qmdp, name="QMDP"), AlphaVectorPolicy(solution.fib, name="FIB")]
+    policies += [*solution.tuned.values(), *defaults()]
+    runs = {pol.name: sim.run(solution.model, assumed, pol, n_eval, SEED_EVAL, world=world) for pol in policies}
+    matched = {}  # misspecified policy name -> its matched counterpart's name
+    if reference is not None:
+        if reference.params != world:
+            raise ValueError("the reference must be solved for the priced true world (see priced_like)")
+        counterparts = [("SARSOP", AlphaVectorPolicy(reference.sarsop.policy, name=MATCHED_SARSOP))]
+        counterparts += [(solution.tuned[fam].name, replace(pol, name=f"{pol.name}{MATCHED}"))
+                         for fam, pol in reference.tuned.items()]
+        for prepared, pol in counterparts:
+            # Well specified: it believes, classifies and is scored in the true world.
+            runs[pol.name] = sim.run(reference.model, world, pol, n_eval, SEED_EVAL)
+            matched[prepared] = pol.name
+    rows = summary_rows(runs, world.prior, label)
+    tuned_names = {pol.name for pol in solution.tuned.values()}
+    for row in rows:
+        name = row["policy"]
+        row["prepared_in"] = ("true world" if name in matched.values()
+                              else "assumed world" if name in tuned_names or name in SOLVERS
+                              else "documented default")
+        row["regret"], row["regret_se"] = (sim.paired_difference(runs[matched[name]], runs[name], world.prior)
+                                           if name in matched else (np.nan, np.nan))
+
+    by_name = {r["policy"]: r for r in rows}
+    s = solution.sarsop
+    checks = {**label, "assumed_sarsop_lower": s.lower, "assumed_sarsop_relative_gap": s.relative_gap,
+              "assumed_sarsop_converged": s.converged,
+              "sarsop_return": by_name["SARSOP"]["return"], "sarsop_return_se": by_name["SARSOP"]["return_se"]}
+    failures, warnings = [], []
+    if not s.converged or s.relative_gap > REL_GAP:
+        warnings.append(f"assumed-world SARSOP not converged (relative gap {s.relative_gap:.1e})")
+    checks["truncated_rate_max"] = max(_truncated(r) for r in rows if r["policy"] not in ("QMDP", "FIB"))
+    if checks["truncated_rate_max"] > 0:
+        failures.append(f"episodes truncated (rate {checks['truncated_rate_max']:.3f})")
+    honest = [r for r in rows if r["prepared_in"] != "true world" and r["policy"] not in SOLVERS]
+    best = max(honest, key=lambda r: r["return"])
+    checks["best_baseline"] = best["policy"]
+    checks["sarsop_minus_best_baseline"] = best["sarsop_minus_policy"]
+    checks["sarsop_minus_best_baseline_se"] = best["se_paired"]
+    best_tuned = max((r for r in rows if r["policy"] in tuned_names), key=lambda r: r["return"])
+    checks["best_tuned"] = best_tuned["policy"]
+    checks["sarsop_minus_best_tuned"] = best_tuned["sarsop_minus_policy"]
+    checks["sarsop_minus_best_tuned_se"] = best_tuned["se_paired"]
+    if reference is not None:
+        r = reference.sarsop
+        checks.update({"matched_sarsop_lower": r.lower, "matched_sarsop_upper": r.upper,
+                       "matched_sarsop_relative_gap": r.relative_gap, "matched_sarsop_converged": r.converged,
+                       "matched_tuned_at_grid_edge": reference.edges})
+        checks["regret_sarsop"] = by_name["SARSOP"]["regret"]
+        checks["regret_sarsop_se"] = by_name["SARSOP"]["regret_se"]
+        # The best tuned rule under each preparation: re-tuned minus prepared in the assumed world.
+        retuned = max((x for x in rows if x["prepared_in"] == "true world" and x["policy"] != MATCHED_SARSOP),
+                      key=lambda x: x["return"])
+        checks["best_retuned"] = retuned["policy"]
+        checks["regret_best_tuned"], checks["regret_best_tuned_se"] = sim.paired_difference(
+            runs[retuned["policy"]], runs[best_tuned["policy"]], world.prior)
+        checks["matched_sarsop_minus_best_retuned"], checks["matched_sarsop_minus_best_retuned_se"] = (
+            sim.paired_difference(runs[MATCHED_SARSOP], runs[retuned["policy"]], world.prior))
+        if not r.converged or r.relative_gap > REL_GAP:
+            warnings.append(f"re-solved SARSOP not converged (relative gap {r.relative_gap:.1e})")
+    checks["failed_checks"] = failures
+    checks["warnings"] = warnings
+    checks["seconds"] = time.perf_counter() - t0
+    return rows, checks
 
 
 def run_scenarios(jobs: list[dict], workers: int | None = None) -> Iterator[tuple[dict, list[dict], dict]]:

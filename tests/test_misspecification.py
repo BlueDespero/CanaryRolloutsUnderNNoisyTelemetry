@@ -101,3 +101,83 @@ def test_model_observations_need_the_assumed_world():
     with pytest.raises(ValueError, match="telemetry"):
         sim.run(cm.canary_pomdp(P), P, FixedSchedule(), n=1, seed=0, observations="model", world=world)
     sim.run(cm.canary_pomdp(P), P, FixedSchedule(), n=1, seed=0, observations="model", world=P)
+
+
+# Experiment: prepared in the assumed world, evaluated in the true one ---------------------
+
+import pickle  # noqa: E402
+
+from canary import experiment as ex  # noqa: E402
+from canary.solvers import sarsop  # noqa: E402
+from canary.solvers.baws import baws  # noqa: E402
+
+MILDER = replace(REAL, telemetry=replace(REAL.telemetry, error_rate=(0.001, 0.003, 0.02, 0.001)))
+
+
+@pytest.fixture
+def no_sarsop(monkeypatch):
+    """Stand the blind BAWS policy in for SARSOP, so these tests run without the binary.
+
+    (QMDP would be closer, but it holds forever on some releases.)
+    """
+
+    def fake_solve(model, precision=1e-4, timeout=60.0):
+        q = baws(model)
+        v = q.value(model.b0)
+        return sarsop.SarsopResult(policy=q, lower=v, upper=v, converged=True, seconds=0.0, log="")
+
+    monkeypatch.setattr(sarsop, "solve", fake_solve)
+
+
+def test_priced_like_pins_the_assumed_unit_once():
+    world = ex.priced_like(MILDER, REAL)
+    assert world.cost_unit == REAL.cost_unit and world.reward_unit == REAL.cost_unit
+    assert ex.priced_like(world, REAL) is world
+    with pytest.raises(ValueError, match="prices harm"):
+        ex.priced_like(replace(MILDER, reward_unit=1.0), REAL)
+
+
+def test_a_solution_pickles(no_sarsop):
+    sol = ex.solve_scenario(REAL, n_tune=2)
+    back = pickle.loads(pickle.dumps(sol))
+    assert back.params == sol.params and set(back.tuned) == set(ex.GRID)
+    assert np.array_equal(back.sarsop.policy.alphas, sol.sarsop.policy.alphas)
+
+
+def test_misspecified_in_an_identical_world_has_zero_regret(no_sarsop):
+    sol, rows, _ = ex.solve_and_run(REAL, label={"x": 1}, n_tune=2, n_eval=15)
+    reference = ex.solve_scenario(ex.priced_like(REAL, REAL), n_tune=2)
+    mis, checks = ex.run_misspecified(sol, REAL, {"x": 1}, n_eval=15, reference=reference)
+    own = {r["policy"]: r["return"] for r in rows}
+    for r in mis:
+        if r["prepared_in"] != "true world":
+            assert r["return"] == own[r["policy"]]  # same numbers as the well-specified run
+    assert checks["regret_sarsop"] == 0.0 and checks["regret_best_tuned"] == 0.0
+    assert not checks["failed_checks"]
+
+
+def test_misspecified_rows_label_preparation_and_regret(no_sarsop):
+    sol = ex.solve_scenario(REAL, n_tune=2)
+    world = ex.priced_like(MILDER, REAL)
+    reference = ex.solve_scenario(world, n_tune=2)
+    rows, checks = ex.run_misspecified(sol, MILDER, {"world": "milder"}, n_eval=15, reference=reference,
+                                       bounds=True)
+    by = {r["policy"]: r for r in rows}
+    assert by["SARSOP"]["prepared_in"] == "assumed world" and by["QMDP"]["prepared_in"] == "assumed world"
+    assert by[ex.MATCHED_SARSOP]["prepared_in"] == "true world"
+    assert all(r["world"] == "milder" for r in rows)
+    for fam, pol in sol.tuned.items():
+        assert by[pol.name]["prepared_in"] == "assumed world"
+        retuned = by[reference.tuned[fam].name + ex.MATCHED]
+        assert by[pol.name]["regret"] == pytest.approx(retuned["return"] - by[pol.name]["return"])
+    assert by["SARSOP"]["regret"] == pytest.approx(by[ex.MATCHED_SARSOP]["return"] - by["SARSOP"]["return"])
+    defaults = [r for r in rows if r["prepared_in"] == "documented default"]
+    assert len(defaults) == len(ex.defaults()) and all(np.isnan(r["regret"]) for r in defaults)
+    assert checks["regret_sarsop"] == by["SARSOP"]["regret"]
+    assert checks["best_tuned"] in {p.name for p in sol.tuned.values()}
+
+
+def test_the_reference_must_be_solved_for_the_priced_world(no_sarsop):
+    sol = ex.solve_scenario(REAL, n_tune=2)
+    with pytest.raises(ValueError, match="reference"):
+        ex.run_misspecified(sol, MILDER, {}, n_eval=5, reference=sol)
