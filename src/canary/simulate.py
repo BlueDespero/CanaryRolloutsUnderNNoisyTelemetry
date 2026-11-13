@@ -13,11 +13,22 @@
   (seed, health, episode, stage, visit). Two policies that watch the same stage
   for the n-th time see the same telemetry, even though their trajectories
   diverge, so differences between policies have small paired standard errors.
+* **Assumed vs true world** (misspecification, decision D28): policies are
+  prepared in the *assumed* world (``params`` and ``model``), but ``world`` can be
+  a different *true* world. The true world produces the raw telemetry, the
+  transitions and the rewards; the assumed world gives everything a policy sees:
+  ``policy.reset(model)`` and the symbols, whose monitoring thresholds are
+  calibrated to the assumed noise. Raw telemetry handed to ``see_telemetry`` is the
+  true world's sample. ``world=None`` (or ``world == params``) is the usual
+  well-specified evaluation. The noise streams do not depend on the world, so a
+  policy sees the same random draws in every world (common random numbers across
+  worlds as well as policies).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
@@ -54,6 +65,28 @@ class _StageNoise:
         return self.streams[stage]
 
 
+@lru_cache(maxsize=64)  # CanaryParams is frozen (hashable); the model is only read
+def world_model(world: cm.CanaryParams) -> TabularPOMDP:
+    """The true world's POMDP (its transitions and rewards), built once per process."""
+    return cm.canary_pomdp(world)
+
+
+def _true_world(
+    model: TabularPOMDP, params: cm.CanaryParams, world: cm.CanaryParams | None, observations: str
+) -> tuple[cm.CanaryParams, TabularPOMDP]:
+    """The world that generates telemetry and rewards, and its model."""
+    if observations not in ("telemetry", "model"):
+        raise ValueError(f"unknown observation mode {observations!r}")
+    if world is None or world is params or world == params:
+        return params, model
+    if world.stages != params.stages:
+        raise ValueError(f"the true world's stages {world.stages} differ from the assumed {params.stages}")
+    if observations == "model":
+        raise ValueError("observations='model' samples the assumed model's symbols; "
+                         "a different true world needs observations='telemetry'")
+    return world, world_model(world)
+
+
 def run_episode(
     model: TabularPOMDP,
     params: cm.CanaryParams,
@@ -63,9 +96,15 @@ def run_episode(
     episode: int,
     max_steps: int = 2000,
     observations: str = "telemetry",
+    world: cm.CanaryParams | None = None,
 ) -> Episode:
-    if observations not in ("telemetry", "model"):
-        raise ValueError(f"unknown observation mode {observations!r}")
+    """One rollout of a release with true ``health``.
+
+    ``model`` and ``params`` are the assumed world the policy was prepared in;
+    ``world`` (default: ``params``) is the true world that produces the telemetry
+    and the rewards (see the module docstring).
+    """
+    world, true_model = _true_world(model, params, world, observations)
     C = cm.n_stages(params)
     done, back = cm.done_stage(params), cm.rolled_back_stage(params)
     noise = _StageNoise((seed, health, episode))
@@ -75,10 +114,10 @@ def run_episode(
     for t in range(max_steps):
         stage = s % C
         a = policy.act(stage)
-        total += model.gamma**t * model.R[s, a]
+        total += true_model.gamma**t * true_model.R[s, a]
         holds += a == cm.HOLD
-        s_next = int(np.argmax(model.T[a, s]))
-        if model.T[a, s, s_next] != 1.0:
+        s_next = int(np.argmax(true_model.T[a, s]))
+        if true_model.T[a, s, s_next] != 1.0:
             raise ValueError("the canary simulator expects deterministic transitions")
         next_stage = s_next % C
         if next_stage in (done, back):
@@ -90,9 +129,9 @@ def run_episode(
             o = _sample(model.O[a, s_next], float(rng.random()))
         else:
             share = params.stages[next_stage]
-            errors, shift = obs.sample_window(params.telemetry, share, health, rng)
+            errors, shift = obs.sample_window(world.telemetry, share, health, rng)
             o = obs.classify(params.telemetry, share, errors, shift)
-            policy.see_telemetry(obs.Telemetry(params.telemetry.n_requests(share), errors, shift))
+            policy.see_telemetry(obs.Telemetry(world.telemetry.n_requests(share), errors, shift))
         policy.observe(a, o)
         s = s_next
     return Episode(health, episode, total, max_steps, holds, "truncated", s % C)
@@ -106,12 +145,18 @@ def run(
     seed: int,
     max_steps: int = 2000,
     observations: str = "telemetry",
+    world: cm.CanaryParams | None = None,
 ) -> list[Episode]:
-    """``n`` episodes for each true health state with non-zero prior probability."""
+    """``n`` episodes for each true health state with non-zero prior probability.
+
+    The true ``world`` (default: ``params``) decides which releases occur, so
+    summarise the result with ``world.prior``.
+    """
+    world, _ = _true_world(model, params, world, observations)
     return [
-        run_episode(model, params, policy, h, seed, i, max_steps, observations)
+        run_episode(model, params, policy, h, seed, i, max_steps, observations, world)
         for h in range(len(cm.HEALTH))
-        if params.prior[h] > 0
+        if world.prior[h] > 0
         for i in range(n)
     ]
 
