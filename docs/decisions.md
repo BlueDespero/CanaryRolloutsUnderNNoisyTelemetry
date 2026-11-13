@@ -41,11 +41,11 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D27 | 2026-11-13 | Evaluate SARSOP's policy even when it has not converged | Accepted | Active (implemented 13 Nov) |
 | D28 | 2026-11-13 | Misspecification test: both sides prepared in the assumed world; test worlds committed before running | Accepted | Active (iteration 3) |
 | D29 | 2026-11-13 | Report documented defaults *and* tuned rules in every headline | User | Active |
-| D30 | 2026-11-13 | Should a silent bug harm users while deployed? | Open | Waiting for the user |
+| D30 | 2026-11-14 | Silent bugs harm users every window they are deployed, like regressions | User | Active (implemented) |
 | D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | Open | Not planned |
 | D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
-| D34 | 2026-11-13 | Recalibrate drift τ from Wikimedia canary-vs-main data? | Open | Waiting for the user |
+| D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
 | D35 | 2026-11-13 | Choose the observation symbols' cut-offs for information, not single-window alarms? | Open | Waiting for the user |
 
 ## Entries
@@ -199,13 +199,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Decision:** every headline reports SARSOP's margin over both the documented tool defaults (what companies run) and the tuned rules.
 - **Also reported as a finding:** tuned gates hit the strictest settings offered.
 
-### D30. Per-window harm of silent bugs (2026-11-13, Open)
+### D30. Per-window harm of silent bugs (2026-11-13; decided 2026-11-14, User)
 - **Question:** a silent bug currently costs nothing per window while deployed; it pays only −1 at 100% plus the in-flight cost. A regression costs a little every window, in proportion to its share of users.
 - **Options:**
   - (a) give silent bugs the same per-window harm as a regression;
   - (b) keep the current model and state it as a limitation.
 - **Recommendation:** (a). It needs a rerun.
 - **Found by:** code review, 2026-11-13.
+- **Decided 2026-11-14 (User): (a).** A deployed silent fault now costs `silent_harm_ratio` (default 1.0) times a regression's per-window harm, at its stage share, on hold, progress and rollback (`CanaryParams.harm_rate`). Results computed before this date (iterations 2 and early iteration 3) used the old, harmless-until-100% model.
 
 ### D31. Human reports of silent bugs (2026-11-13, Open, not planned)
 - **Idea:** a small per-window chance that people report a silent bug (Wikimedia blockers arrived a median 17.7 h after exposure, about 0.3% per 5-minute window). This would make silent slowly distinguishable and give baking some value.
@@ -225,7 +226,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Reason:** the tuned Flagger gate had chosen the strictest success threshold offered. Possible under-tuning must not explain SARSOP's lead.
 - **First result (quick run, 300 episodes per health state):** Flagger's best setting stayed at success ≥ 99.9% (no longer at the edge). SARSOP minus the best oracle-tuned rule was +0.0058 ± 0.0016. Edges then hit by SPRT β, the Argo failure limit and the CodeDeploy latency limit were widened.
 
-### D34. Recalibrate latency drift from real canary-vs-main data? (2026-11-13, Open)
+### D34. Recalibrate latency drift from real canary-vs-main data? (2026-11-13; decided 2026-11-14, User)
 - **New evidence:** `reports/wikimedia-feasibility.md`. Wikimedia's MediaWiki canary (about 1.2% of traffic) vs the main fleet, about 2,000 five-minute windows per week:
   - the SD of log mean latency for canary minus main is 0.099 in a noisy week (robust 0.056) and 0.032 in a quiet one (robust 0.028);
   - for the canary alone it is 0.11–0.18, so comparing with main cancels much of the wobble.
@@ -236,6 +237,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - (c) report both as co-equal scenarios.
 - **What we already know:** the iteration 2 drift sweep found SARSOP's gain about the same at τ = 0.05 (+0.0080) as at 0.10 (+0.0068), and gone at 0. So the choice changes the headline little, but the paper must say which τ is realistic.
 - **Recommendation:** (b), because it is the measured value for exactly the signal a canary system watches.
+- **Decided 2026-11-14 (User): (c), both co-equal.** Every headline result is reported for τ = 0.05 and τ = 0.10 side by side.
 - **Also measured:** canary 5xx counts in calm windows are close to Binomial (Pearson dispersion 1.3–1.4). That is lower than the 2–4× from NASA and Zenodo, which has a bearing on the error-rate wobble (D18).
 
 ### D35. Observation cut-offs chosen for information? (2026-11-13, Open)
