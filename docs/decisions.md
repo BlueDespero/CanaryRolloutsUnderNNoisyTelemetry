@@ -47,6 +47,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
 | D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
 | D35 | 2026-11-13 | Choose the observation symbols' cut-offs for information, not single-window alarms? | Open | Waiting for the user |
+| D36 | 2026-11-14 | Misspecified worlds price harm in the assumed world's outage unit | Proposed (Claude); user to confirm | Proposed |
 
 ## Entries
 
@@ -251,3 +252,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - (b) choose the cut-offs (e.g. add a "slightly elevated" level per signal) to maximise the information per window, I(H;O), or the tuned return. Choose them on the tuning seed and evaluate on the evaluation seed, exactly like the baselines, and report both alphabets;
   - (c) an online solver on raw telemetry (POMCPOW; the plan's stretch goal).
 - **Recommendation:** (b), reporting (a)'s numbers too. It is the symmetric treatment, and choosing an alphabet by information is standard. The risk to guard against is choosing cut-offs by peeking at the evaluation results, which the seed split prevents.
+
+### D36. One reward unit across misspecified worlds (2026-11-14, Proposed (Claude); user to confirm)
+- **Decision:** in the misspecification test (D28), every true world prices user harm in the assumed (main) world's unit: outage minutes divided by the main scenario's critical bug reaching everyone (4.9% excess errors × 60 min = 2.94 full-outage minutes). The true world gets `CanaryParams.reward_unit` = the assumed world's `cost_unit`. The completion values (critical or regression at 100% = −1, healthy +0.25, false rollback −0.03) stay as they are: they are a business valuation, not a measurement.
+- **Why it matters:** the harm of one window is excess error rate × traffic share × minutes, divided by the unit. Normally the unit comes from the world's own critical bug. In the "milder critical bug" world (2% errors instead of 5%) it would shrink from 2.94 to 1.14 outage minutes, so the same minute of a regression at 25% of traffic would cost 2.6 times more reward there. Returns across worlds, and each method's loss from wrong assumptions, would then mix a real change with a change of currency.
+- **Alternative:** rewards from the true world's own normalisation (`reward_unit` left unset). Rejected for the reason above: it changes the price of every outage minute whenever the critical bug's error rate changes, although nothing about the business changed.
+- **Where:** `CanaryParams.reward_unit` (None keeps the old behaviour), `experiment.priced_like` and `experiment.run_misspecified`. The "re-solved for the true world" reference is solved with the same unit.
+- **Revisit if:** the user prefers to value a critical bug by its own outage size in each world; that would also move the −1 anchor.
