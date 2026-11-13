@@ -54,6 +54,9 @@ class CanaryParams:
     residual_rollback_minutes: float = 5.0  # exposure while traffic shifts back
     gamma: float = 0.995
     obs_floor: float = 1e-3
+    # Pins the cost unit (full-outage minutes per reward unit) instead of deriving it from
+    # this world's critical bug; see ``cost_unit``. None keeps the derived unit (decision D36).
+    reward_unit: float | None = None
 
     @property
     def excess_error(self) -> np.ndarray:
@@ -63,7 +66,20 @@ class CanaryParams:
 
     @property
     def cost_unit(self) -> float:
-        """Full-outage minutes of a critical bug reaching 100% (the -1 anchor)."""
+        """Full-outage minutes per reward unit: by default, a critical bug reaching 100%.
+
+        Per-window harm is divided by this unit. Normally it is this world's own
+        critical bug (excess error rate x mitigation minutes), which anchors that
+        outcome at -1. A misspecification test evaluates policies in a "true" world
+        that may have a milder critical bug (say 2% errors instead of 5%); with its
+        own unit, one outage minute there would cost more reward than in the assumed
+        world, and harm would not be comparable across worlds. Setting
+        ``reward_unit`` (to the assumed world's ``cost_unit``) prices harm in the same
+        currency everywhere (decision D36). The completion values (critical at 100% =
+        -1, healthy +0.25, ...) are a business valuation and do not change with it.
+        """
+        if self.reward_unit is not None:
+            return self.reward_unit
         return self.excess_error[2] * self.critical_mitigation_minutes
 
     @property
