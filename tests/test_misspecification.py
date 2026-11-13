@@ -1,11 +1,18 @@
 """Misspecification: policies prepared in an assumed world, evaluated in a true world."""
 
+import pickle
 from dataclasses import replace
 
 import numpy as np
 import pytest
 
+from canary import experiment as ex
+from canary import simulate as sim
 from canary.models import canary as cm
+from canary.policies import FixedSchedule, FlaggerThreshold, SprtPolicy
+from canary.solvers import sarsop
+from canary.solvers.baws import baws
+from canary.static_policies import FlaggerStatic
 
 P = cm.CanaryParams()
 
@@ -30,10 +37,6 @@ def test_reward_unit_pins_the_cost_unit_and_the_harm_prices():
 
 
 # Simulator: the true world makes the telemetry and the rewards ---------------------------
-
-from canary import simulate as sim  # noqa: E402
-from canary.policies import FixedSchedule, FlaggerThreshold, SprtPolicy  # noqa: E402
-from canary.static_policies import FlaggerStatic  # noqa: E402
 
 # A realistic assumed world: drift, error-rate wobble, silent faults, in-flight cost.
 REAL = replace(P, prior=cm.split_prior(0.15, 0.3), inflight_cost=0.005,
@@ -104,12 +107,6 @@ def test_model_observations_need_the_assumed_world():
 
 
 # Experiment: prepared in the assumed world, evaluated in the true one ---------------------
-
-import pickle  # noqa: E402
-
-from canary import experiment as ex  # noqa: E402
-from canary.solvers import sarsop  # noqa: E402
-from canary.solvers.baws import baws  # noqa: E402
 
 MILDER = replace(REAL, telemetry=replace(REAL.telemetry, error_rate=(0.001, 0.003, 0.02, 0.001)))
 
