@@ -620,6 +620,11 @@ def run_misspecified(
     return rows, checks
 
 
+def default_workers() -> int:
+    """One worker per physical core (half the logical CPUs); see :func:`run_scenarios`."""
+    return max(1, (os.cpu_count() or 2) // 2)
+
+
 def run_scenarios(jobs: list[dict], workers: int | None = None) -> Iterator[tuple[dict, list[dict], dict]]:
     """Run :func:`run_scenario` for each job, in parallel processes, yielding as each finishes.
 
@@ -633,7 +638,7 @@ def run_scenarios(jobs: list[dict], workers: int | None = None) -> Iterator[tupl
     result records whether SARSOP converged. ``workers=1`` runs in this process, in
     job order.
     """
-    workers = min(len(jobs), workers or max(1, (os.cpu_count() or 2) // 2))
+    workers = min(len(jobs), workers or default_workers())
     if workers <= 1:
         for job in jobs:
             yield job, *run_scenario(**job)

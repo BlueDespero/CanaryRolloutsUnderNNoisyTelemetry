@@ -26,6 +26,7 @@ uv run python scripts/run_iter1.py --quick     # main scenario only -> results/q
 uv run python scripts/fetch_data.py            # one-off: public datasets into data/ (gitignored, ~280 MB)
 uv run python scripts/realism_check.py         # realism checks -> results/realism/ (see results/realism_findings.md)
 uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]  # Iteration 2: 13 calibrated scenarios in parallel (~30 min, set by the SARSOP timeout) -> results/iter2_*
+uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered test worlds (25 solves, ~1-1.5 h on 2 workers) -> results/iter3/misspec_*; --smoke is a 1-world check (~30 s) written to a temp dir
 ```
 
 ## Code map
@@ -38,6 +39,7 @@ uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]
 - `src/canary/models/`: `tiger.py` is the solver ground truth (1.933 at γ = 0.75, 19.371 at 0.95); `toy.py` is the two-state Iteration 0 model.
 - `src/canary/static_policies.py`: industry static-threshold gates (Flagger, Argo, CodeDeploy alarm, SLO burn rate, Kayenta-style). They judge raw window telemetry delivered through `Policy.see_telemetry`.
 - `src/canary/experiment.py`: the shared pipeline (solve, check, tune baselines on seed A, report on seed B, figures) used by `run_iter1.py` and `run_iter2.py`.
+- Misspecification (D28, D36): `simulate.run(..., world=...)` lets a true world make the telemetry and rewards while policies believe the assumed one; `experiment.solve_scenario` returns a reusable, picklable `Solution` and `run_misspecified` evaluates it in a true world with paired regret against the re-solved/re-tuned reference. `scripts/run_iter3.py` holds the pre-registered test worlds (commit changes to them before running).
 - Realism options (`TelemetryParams.latency_drift`, `error_rate_cv`, the `silent` health, `CanaryParams.inflight_cost`) default to the Iteration 1 behaviour. Their calibrated values and sources are in `scripts/run_iter2.py` and `results/realism_findings.md`.
 - Finding from Iteration 0: QMDP over-holds rather than never holding. It assumes the state is revealed after one step, so waiting looks almost free. Some research notes predict the opposite.
 
