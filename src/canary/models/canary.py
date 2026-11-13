@@ -45,6 +45,9 @@ class CanaryParams:
     regression_cost_ratio: float = 1.0  # regression at 100% relative to critical (swept 0.1-3)
     healthy_completion: float = 0.25  # value of shipping a healthy release (free, bounded)
     silent_cost_ratio: float = 1.0  # silent fault reaching 100%, relative to critical (assumption)
+    # Per-window harm of a deployed silent fault, relative to a regression's (decision D30):
+    # it hurts users through paths the monitored metrics do not cover.
+    silent_harm_ratio: float = 1.0
     inflight_cost: float = 0.0  # per step a bad release stays deployed (hold or progress)
     false_rollback: float = 0.03  # extra cost of rolling back a healthy release
     time_cost: float = 0.001  # per step on hold and progress
@@ -63,9 +66,21 @@ class CanaryParams:
         """Full-outage minutes of a critical bug reaching 100% (the -1 anchor)."""
         return self.excess_error[2] * self.critical_mitigation_minutes
 
+    @property
+    def harm_rate(self) -> np.ndarray:
+        """Fraction of requests harmed per health state.
+
+        The visible states harm users through their excess errors. A silent fault shows
+        no excess errors on the monitored metrics, but still harms users: at
+        ``silent_harm_ratio`` times a regression's rate (decision D30).
+        """
+        harm = self.excess_error.copy()
+        harm[3] = self.silent_harm_ratio * harm[1]
+        return harm
+
     def exposure(self, health: int, share: float, minutes: float) -> float:
         """Normalised cost of serving ``share`` of traffic for ``minutes`` at this health."""
-        return self.excess_error[health] * share * minutes / self.cost_unit
+        return self.harm_rate[health] * share * minutes / self.cost_unit
 
 
 def n_stages(params: CanaryParams) -> int:
