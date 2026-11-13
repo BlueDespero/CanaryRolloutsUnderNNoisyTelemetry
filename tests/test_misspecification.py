@@ -129,10 +129,13 @@ def no_sarsop(monkeypatch):
     monkeypatch.setattr(sarsop, "solve", fake_solve)
 
 
-def test_priced_like_pins_the_assumed_unit_once():
+def test_priced_like_pins_the_assumed_unit_only_where_it_differs():
     world = ex.priced_like(MILDER, REAL)
     assert world.cost_unit == REAL.cost_unit and world.reward_unit == REAL.cost_unit
     assert ex.priced_like(world, REAL) is world
+    noisier = replace(REAL, telemetry=replace(REAL.telemetry, latency_drift=0.18))
+    assert ex.priced_like(noisier, REAL) is noisier  # same critical bug, same unit
+    assert ex.priced_like(REAL, REAL) is REAL
     with pytest.raises(ValueError, match="prices harm"):
         ex.priced_like(replace(MILDER, reward_unit=1.0), REAL)
 

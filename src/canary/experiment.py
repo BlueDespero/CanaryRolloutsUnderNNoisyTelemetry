@@ -508,13 +508,15 @@ def priced_like(world: cm.CanaryParams, assumed: cm.CanaryParams) -> cm.CanaryPa
     """``world`` with its harm priced in ``assumed``'s cost unit (decision D36).
 
     A world whose critical bug differs would otherwise normalise its per-window harm
-    by a different unit, and returns across worlds would not be comparable.
+    by a different unit, and returns across worlds would not be comparable. A world
+    that already uses the same unit is returned unchanged, so a world equal to the
+    assumed one stays equal to it (and shares its solution).
     """
+    if world.cost_unit == assumed.cost_unit:
+        return world
     if world.reward_unit is None:
         return replace(world, reward_unit=assumed.cost_unit)
-    if world.reward_unit != assumed.cost_unit:
-        raise ValueError(f"the world prices harm in {world.reward_unit}, the assumed world in {assumed.cost_unit}")
-    return world
+    raise ValueError(f"the world prices harm in {world.reward_unit}, the assumed world in {assumed.cost_unit}")
 
 
 MATCHED_SARSOP = "SARSOP [re-solved]"  # SARSOP solved for the true world itself
