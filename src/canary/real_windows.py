@@ -24,9 +24,11 @@ healthy windows, never mixed into the healthy rate.
 **Monitoring calibrated to each window** (:func:`calibrate`). The model's main
 scenario serves 0.01 x 3e4 = 300 requests at its 1% stage; a real window has its own
 n and baseline. Each window is judged with the main scenario's telemetry parameters
-(drift, error-rate variation, regression and critical effects), except that the
-1% stage serves exactly n requests and the healthy (and silent) error rate is the
-window's baseline. To keep the threshold cache small, n is rounded on a log grid of
+(drift, error-rate variation, latency effects), except that the 1% stage serves
+exactly n requests, the healthy (and silent) error rate is the window's baseline,
+and the regression and critical error rates keep their ratio to healthy (3x and 50x
+in the main scenario; decision D39). With absolute bad rates (0.3%, 5%) against real
+baselines of 0.001-0.016%, any quiet window was overwhelming evidence of health. To keep the threshold cache small, n is rounded on a log grid of
 step :data:`N_STEP` and the baseline on a log grid of step :data:`RATE_STEP`
 (:func:`log_bin`); thresholds and simulated draws use the rounded values, while the
 real window's own n and errors are what the rules see.
@@ -213,14 +215,18 @@ class Calibration:
 def calibrate(base: cm.CanaryParams, n: int, rate: float) -> Calibration:
     """The base scenario's monitoring, with its first stage serving n requests at ``rate``.
 
-    Only the healthy and silent error rates change (to ``rate``); drift, error-rate
-    variation and the regression and critical effects stay the base scenario's. The
+    The healthy and silent error rates become ``rate``; the regression and critical
+    error rates are scaled with it, keeping the base scenario's ratios to healthy
+    (decision D39). Drift, error-rate variation and latency effects stay the base
+    scenario's. The
     LLR comes from :meth:`SprtPolicy.log_ratio` on a one-stage model built from these
     parameters, i.e. the floored observation table the planning model would use.
     """
     share = base.stages[0]
     p = base.telemetry.error_rate
-    tel = replace(base.telemetry, requests_per_window=n / share, error_rate=(rate, p[1], p[2], rate))
+    scale = rate / p[0]
+    tel = replace(base.telemetry, requests_per_window=n / share,
+                  error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
     if tel.n_requests(share) != n:  # pragma: no cover - float round-trip guard
         raise ValueError(f"calibration gives {tel.n_requests(share)} requests, not {n}")
     model = cm.canary_pomdp(replace(base, telemetry=tel, stages=(share,)))

@@ -195,9 +195,10 @@ def write_notes(path: Path, sources, n_bins, noise, overlap: str, runtime: float
         "## Monitoring calibrated to each window", "",
         f"- Main scenario telemetry (`scripts/run_iter2.py` MAIN), stage share {base.stages[0]} (the model's 1% "
         "stage; the Wikimedia canary serves about 1.2%), requests_per_window = n / share so the stage serves "
-        f"the window's n. Healthy and silent error rate = the window's baseline; regression {tel.error_rate[1]} "
-        f"and critical {tel.error_rate[2]} error rates and latency effects {tel.latency_increase[1:3]} kept as in "
-        f"the main scenario (absolute, not scaled with the baseline); sigma_log {tel.sigma_log}, alpha "
+        f"the window's n. Healthy and silent error rate = the window's baseline; regression and critical error "
+        f"rates scaled with it at the main scenario's ratios ({tel.error_rate[1] / tel.error_rate[0]:g}x and "
+        f"{tel.error_rate[2] / tel.error_rate[0]:g}x; decision D39); latency effects {tel.latency_increase[1:3]} "
+        f"as in the main scenario; sigma_log {tel.sigma_log}, alpha "
         f"{tel.alpha}, observation floor {base.obs_floor}.",
         f"- n rounded on a log grid of step {rw.N_STEP} (within about +-{rw.N_STEP / 2:.0%}) and the baseline "
         f"rate on a log grid of step {rw.RATE_STEP} (within about +-{rw.RATE_STEP / 2:.1%}). Thresholds and "

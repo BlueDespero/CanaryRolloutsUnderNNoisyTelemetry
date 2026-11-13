@@ -130,3 +130,14 @@ def test_symbol_rules_fire_on_the_expected_symbols():
     assert (by_key["Kayenta score", "fail<25.0", "score<fail (rollback)"].fires(f) == both).all()
     assert by_key["Kayenta score", "fail<75.0", "score<fail (rollback)"].is_default
     assert by_key["Flagger static", "success>=0.99, latency<=1.5x (any threshold)", "window fails"].is_default
+
+
+def test_calibration_scales_bad_error_rates_with_the_baseline():
+    # Decision D39: regression and critical keep their ratio to healthy (3x, 50x).
+    base = cm.CanaryParams()
+    cal = rw.calibrate(base, 50_000, 2e-5)
+    p = cal.telemetry.error_rate
+    assert p[0] == p[3] == pytest.approx(2e-5)
+    assert p[1] / p[0] == pytest.approx(base.telemetry.error_rate[1] / base.telemetry.error_rate[0])
+    assert p[2] / p[0] == pytest.approx(base.telemetry.error_rate[2] / base.telemetry.error_rate[0])
+    assert cal.telemetry.n_requests(cal.share) == 50_000
