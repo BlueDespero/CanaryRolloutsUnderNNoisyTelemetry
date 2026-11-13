@@ -28,6 +28,7 @@ uv run python scripts/realism_check.py         # realism checks -> results/reali
 uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]  # Iteration 2: 13 calibrated scenarios in parallel (~30 min, set by the SARSOP timeout) -> results/iter2_*
 uv run python scripts/run_iter2.py --main-drifts 0.05,0.10 --name iter3/sweep  # Iteration 3 rerun: both D34 main scenarios + sweeps (22 scenarios) -> results/iter3/sweep_*
 uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered test worlds (25 solves, ~1-1.5 h on 2 workers) -> results/iter3/misspec_*; --smoke is a 1-world check (~30 s) written to a temp dir
+uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's per-window false alarms, real (Wikimedia, Zenodo, NASA) vs simulated (~3 min) -> results/iter3/real_false_alarms*; cached data only, CANARY_DATA_DIR if data/ is elsewhere
 ```
 
 ## Code map
