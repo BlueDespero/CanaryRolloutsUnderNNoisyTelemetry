@@ -46,6 +46,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
 | D34 | 2026-11-13 | Recalibrate drift τ from Wikimedia canary-vs-main data? | Open | Waiting for the user |
+| D35 | 2026-11-13 | Choose the observation symbols' cut-offs for information, not single-window alarms? | Open | Waiting for the user |
 
 ## Entries
 
@@ -236,3 +237,15 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **What we already know:** the iteration 2 drift sweep found SARSOP's gain about the same at τ = 0.05 (+0.0080) as at 0.10 (+0.0068), and gone at 0. So the choice changes the headline little, but the paper must say which τ is realistic.
 - **Recommendation:** (b), because it is the measured value for exactly the signal a canary system watches.
 - **Also measured:** canary 5xx counts in calm windows are close to Binomial (Pearson dispersion 1.3–1.4). That is lower than the 2–4× from NASA and Zenodo, which has a bearing on the error-rate wobble (D18).
+
+### D35. Observation cut-offs chosen for information? (2026-11-13, Open)
+- **Finding:** in the two burstiest scenarios (error-rate wobble 1.0 and 1.5), SARSOP loses to the tuned Flagger static gate. After the quadrature fix the losses are −0.0038 ± 0.0031 and −0.0051 ± 0.0041 (`results/iter3/bursty_after_fix_*`).
+  - **Not a convergence problem:** the policy's guaranteed value stops improving after minutes (3-hour run).
+  - **Not a model mismatch** any more: model and simulation agree.
+- **Cause:** the 9 symbols (D10) flag a window only when a single healthy window would do so about 2% of the time. Under drift that means latency above ×1.22, while a regression shifts latency by ×1.05. Under heavy error wobble the error flag sits at 0.66–1.3% errors, while a regression has 0.3%. So the symbols carry almost no regression evidence. Flagger's tuned gate counts windows above ×1.05–1.1: many weak signals that add up over windows, which is what a POMDP should exploit but our alphabet throws away.
+- **Asymmetry:** every baseline's thresholds are tuned; SARSOP's cut-offs were fixed in advance.
+- **Options:**
+  - (a) keep the alphabet and report the loss as a limitation of discretised POMDPs (ties into staff question 5);
+  - (b) choose the cut-offs (e.g. add a "slightly elevated" level per signal) to maximise the information per window, I(H;O), or the tuned return. Choose them on the tuning seed and evaluate on the evaluation seed, exactly like the baselines, and report both alphabets;
+  - (c) an online solver on raw telemetry (POMCPOW; the plan's stretch goal).
+- **Recommendation:** (b), reporting (a)'s numbers too. It is the symmetric treatment, and choosing an alphabet by information is standard. The risk to guard against is choosing cut-offs by peeking at the evaluation results, which the seed split prevents.
