@@ -12,16 +12,23 @@ The state of the project when work moved to another machine, and what to do next
   - the textbook `docs/dm.pdf` (copy by hand; never commit it);
   - `.venv`.
 
-## 2. Setting up the new machine
+## 2. Setting up the new machine (Claude Code on the web: Linux x86-64)
 
-1. `git clone https://github.com/BlueDespero/CanaryRolloutsUnderNNoisyTelemetry.git`, then `git checkout iter-3`.
-2. `uv sync` (Python 3.12).
-3. `uv run python scripts/fetch_sarsop.py`. **This only works on Windows x86-64:** it downloads the `x86_64-w64-mingw32` build, and `src/canary/solvers/sarsop.py` expects `pomdpsol.exe`. On Linux or macOS, first teach `fetch_sarsop.py` the matching SARSOP_jll v0.96.1 tarball and its sha256 (listed in the SARSOP_jll.jl `Artifacts.toml`), and make `default_binary()` drop `.exe` off Windows. `CANARY_SARSOP_DIR` overrides the directory.
-4. `uv run pytest` should show 105 passed. SARSOP tests skip if the binary is missing.
-5. Only if the real-data steps are needed:
-   - `uv run python scripts/fetch_data.py`, about 300 MB;
-   - `uv run python scripts/wikimedia_canary.py`, about 8 polite requests.
-6. Copy `docs/dm.pdf` by hand.
+1. **Network access** (cloud environment settings) must reach:
+   - github.com, which hosts the SARSOP download;
+   - pypi.org, for `uv sync`;
+   - for the real-data steps only: zenodo.org, huggingface.co, ita.ee.lbl.gov, grafana.wikimedia.org and the Wikimedia train-stats host.
+
+   If the default "limited" network blocks these, allow them or use full access.
+2. **Clone and branch.** The cloud session clones the GitHub repo. Run `git checkout iter-3`, since all current work is there.
+3. **Python.** Install `uv` if it is missing (`pip install uv` or the official installer), then `uv sync` (Python 3.12).
+4. **SARSOP.** `uv run python scripts/fetch_sarsop.py` picks the build for the platform: Linux x86-64 (`SARSOP.v0.96.1.x86_64-linux-gnu-cxx11`, sha256-pinned, needs only the system libstdc++) or Windows x86-64. The Linux build was tested in WSL on 14 Nov and reproduces Tiger (19.3713 / 19.3714). `CANARY_SARSOP_DIR` overrides the directory.
+5. **Tests.** `uv run pytest` should show 105 passed. SARSOP tests skip if the binary is missing.
+6. **Real data, only when needed:**
+   - `uv run python scripts/fetch_data.py` (about 300 MB);
+   - `uv run python scripts/wikimedia_canary.py` (about 8 polite requests).
+7. **Textbook.** `docs/dm.pdf` is not in git (copyright). Upload it to the session by hand if a textbook lookup is needed.
+8. **CPU.** Cloud containers may have few CPUs. `run_scenarios` defaults to half the logical CPUs. Scenario sweeps may run slower than on the 16-thread laptop (a full 13-scenario sweep took about 40–60 minutes there).
 
 ## 3. What happened since the iteration 3 plan was approved (13–14 Nov)
 
