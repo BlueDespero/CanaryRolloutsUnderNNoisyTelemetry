@@ -26,6 +26,7 @@ uv run python scripts/run_iter1.py --quick     # main scenario only -> results/q
 uv run python scripts/fetch_data.py            # one-off: public datasets into data/ (gitignored, ~280 MB)
 uv run python scripts/realism_check.py         # realism checks -> results/realism/ (see results/realism_findings.md)
 uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]  # Iteration 2: 13 calibrated scenarios in parallel (~30 min, set by the SARSOP timeout) -> results/iter2_*
+uv run python scripts/run_iter2.py --main-drifts 0.05,0.10 --name iter3/sweep  # Iteration 3 rerun: both D34 main scenarios + sweeps (22 scenarios) -> results/iter3/sweep_*
 uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered test worlds (25 solves, ~1-1.5 h on 2 workers) -> results/iter3/misspec_*; --smoke is a 1-world check (~30 s) written to a temp dir
 ```
 
