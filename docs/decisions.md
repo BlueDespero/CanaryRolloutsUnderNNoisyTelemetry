@@ -46,8 +46,13 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
 | D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
-| D35 | 2026-11-13 | Choose the observation symbols' cut-offs for information, not single-window alarms? | Open | Waiting for the user |
-| D36 | 2026-11-14 | Misspecified worlds price harm in the assumed world's outage unit | Proposed (Claude); user to confirm | Proposed |
+| D35 | 2026-11-13 | Tune SARSOP's observation cut-offs per scenario, like the baselines' thresholds | User | Active (decided 2026-11-14) |
+| D36 | 2026-11-14 | Misspecified worlds price harm in the assumed world's outage unit | User (confirmed) | Active |
+| D37 | 2026-11-14 | Add a post-hoc "steady canary slowdown" test world, labelled as added after seeing data | User | Active |
+| D38 | 2026-11-14 | Wrong-baseline world: harm counted above that world's real healthy error rate | User | Active |
+| D39 | 2026-11-14 | Real-data SPRT test: bad-release error rates scaled to each window's baseline | User | Active |
+| D40 | 2026-11-14 | Widen Flagger static's latency grid with 1.02x and 1.03x | User | Active |
+| D41 | 2026-11-14 | Push `iter-3` after each finished step; glossary stays local | User | Active |
 
 ## Entries
 
@@ -241,7 +246,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Decided 2026-11-14 (User): (c), both co-equal.** Every headline result is reported for τ = 0.05 and τ = 0.10 side by side.
 - **Also measured:** canary 5xx counts in calm windows are close to Binomial (Pearson dispersion 1.3–1.4). That is lower than the 2–4× from NASA and Zenodo, which has a bearing on the error-rate wobble (D18).
 
-### D35. Observation cut-offs chosen for information? (2026-11-13, Open)
+### D35. Observation cut-offs chosen for information? (2026-11-13; decided 2026-11-14, User)
 - **Finding:** in the two burstiest scenarios (error-rate wobble 1.0 and 1.5), SARSOP loses to the tuned Flagger static gate. After the quadrature fix the losses are −0.0038 ± 0.0031 and −0.0051 ± 0.0041 (`results/iter3/bursty_after_fix_*`).
   - **Not a convergence problem:** the policy's guaranteed value stops improving after minutes (3-hour run).
   - **Not a model mismatch** any more: model and simulation agree.
@@ -252,10 +257,42 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - (b) choose the cut-offs (e.g. add a "slightly elevated" level per signal) to maximise the information per window, I(H;O), or the tuned return. Choose them on the tuning seed and evaluate on the evaluation seed, exactly like the baselines, and report both alphabets;
   - (c) an online solver on raw telemetry (POMCPOW; the plan's stretch goal).
 - **Recommendation:** (b), reporting (a)'s numbers too. It is the symmetric treatment, and choosing an alphabet by information is standard. The risk to guard against is choosing cut-offs by peeking at the evaluation results, which the seed split prevents.
+- **Decided 2026-11-14 (User): (b), with these details:**
+  - **Candidates, 5 per scenario:** the old 9-symbol alphabet; 2 alphabets with a 4th "slightly elevated" level per signal (16 symbols; the old alphabet is a coarsening of them, so they can only add information in the model); 2 alphabets with the "elevated" cut-off moved down (still 9 symbols).
+  - **Selection:** the 2 candidates per shape are shortlisted by information per window, I(H;O); then SARSOP is solved for each candidate and the one with the best return on the tuning seed (SEED_TUNE) is kept and reported on the evaluation seed, exactly as the baselines are tuned.
+  - **Scope:** re-tuned in every scenario (both main scenarios and all sweep points), as the baselines are.
+  - **Headline:** SARSOP with the tuned alphabet; the old alphabet stays in every table as a reference row.
+  - **Misspecification:** the alphabet is part of SARSOP's preparation: tuned in the assumed world, re-tuned in the true world for the "if you had known the truth" reference.
+- **Revisit if:** the tuned alphabet changes the result only through a candidate at the edge of the shortlist (then widen it), or the compute cost makes the full sweep impossible.
 
-### D36. One reward unit across misspecified worlds (2026-11-14, Proposed (Claude); user to confirm)
+### D36. One reward unit across misspecified worlds (2026-11-14, proposed by Claude, confirmed by the user the same day)
 - **Decision:** in the misspecification test (D28), every true world prices user harm in the assumed (main) world's unit: outage minutes divided by the main scenario's critical bug reaching everyone (4.9% excess errors × 60 min = 2.94 full-outage minutes). The true world gets `CanaryParams.reward_unit` = the assumed world's `cost_unit`. The completion values (critical or regression at 100% = −1, healthy +0.25, false rollback −0.03) stay as they are: they are a business valuation, not a measurement.
 - **Why it matters:** the harm of one window is excess error rate × traffic share × minutes, divided by the unit. Normally the unit comes from the world's own critical bug. In the "milder critical bug" world (2% errors instead of 5%) it would shrink from 2.94 to 1.14 outage minutes, so the same minute of a regression at 25% of traffic would cost 2.6 times more reward there. Returns across worlds, and each method's loss from wrong assumptions, would then mix a real change with a change of currency.
 - **Alternative:** rewards from the true world's own normalisation (`reward_unit` left unset). Rejected for the reason above: it changes the price of every outage minute whenever the critical bug's error rate changes, although nothing about the business changed.
 - **Where:** `CanaryParams.reward_unit` (None keeps the old behaviour), `experiment.priced_like` and `experiment.run_misspecified`. The "re-solved for the true world" reference is solved with the same unit.
 - **Revisit if:** the user prefers to value a critical bug by its own outage size in each world; that would also move the −1 anchor.
+- **Confirmed 2026-11-14 (User).**
+
+### D37. Post-hoc "steady canary slowdown" test world (2026-11-14, User)
+- **Finding that prompted it:** in Wikimedia week b the healthy canary's mean latency ran 5.3% above main's all week (`results/iter3/real_false_alarms_notes.md`; mean log difference 0.052). That is a constant offset, not window-to-window wobble, and the simulator has nothing like it. A regression is also +5% latency, so the offset looks exactly like one. At drift 0.05 it makes SARSOP's symbols flag 2–3× more often than simulated.
+- **Decision:** add one misspecification world, "canary 5.3% slower for every release" (all health states shifted by +5.3% latency on top of their own effect), assumed world = each main scenario.
+- **Why all releases:** the likely cause is the canary machines or caches, which slow down any code running there.
+- **Honesty:** this world was chosen *after* seeing real data, so it is not part of the pre-registered list. Code and results label it "post-hoc (added after seeing data)", and it is kept out of any summary of the pre-registered worlds.
+- **Alternatives:** report it only as a finding; build a per-release offset into the main model (larger change, would alter every result).
+- **Staff question:** added as question 21.
+
+### D38. Harm in the wrong-baseline world (2026-11-14, User)
+- **Decision:** in the misspecification world whose healthy error rate is 0.15% while monitoring assumes 0.1%, user harm is counted above that world's real healthy rate. A regression (0.3%) therefore does 0.15% excess harm there instead of 0.2%.
+- **Reason:** harm means what users lose compared with the old version actually running; that is how it is defined everywhere else.
+- **Alternative:** harm above the assumed 0.1%, which would isolate the monitoring error from the change in stakes.
+
+### D39. Real-data SPRT test scaled to the baseline (2026-11-14, User)
+- **Decision:** in the per-window false-alarm check on real data (`scripts/real_false_alarms.py`), the bad hypotheses' error rates are scaled to each window's baseline with the model's ratios (regression 3×, critical 50× the healthy rate), not kept at 0.3% and 5%.
+- **Reason:** real baselines are tiny (0.001–0.016% on Wikimedia). With absolute rates any quiet window was overwhelming evidence of health, so the SPRT row no longer meant what it means in the simulator.
+
+### D40. Wider Flagger latency grid (2026-11-14, User)
+- **Decision:** add 1.02× and 1.03× to Flagger static's `max_latency_ratio` grid before the iteration 3 rerun.
+- **Evidence:** with no drift the tuned gate chose 1.05×, the lowest value offered (edge warning, D33).
+
+### D41. Pushing and publishing (2026-11-14, User)
+- **Decision:** push `iter-3` (never `master`) after each finished step without asking. The glossary page stays a local file (`docs/glossary.html`), not published.
