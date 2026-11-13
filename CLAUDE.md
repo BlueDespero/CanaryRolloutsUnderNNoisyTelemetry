@@ -66,6 +66,14 @@ As of 2026-11-11 the machine had no Python or LaTeX installed (only `uv`, Git, W
 - An AI-use disclosure is required in the paper, so keep the audit trail: commits carry the Co-Authored-By trailer, and transcripts should be exported (`/export`) per iteration since local transcripts expire after 30 days.
 - Deadlines (5pm Pacific, 72-hour penalty-free grace then zero): status update Fri 13 Nov, Project 3 Fri 20 Nov, final paper (4–6 pages) Fri 4 Dec, peer reviews Fri 11 Dec 2026.
 
+## How to write for the user
+
+The user asked (13 Nov) for plans, findings and replies that need little domain knowledge:
+- Explain every technical term briefly where it first appears (e.g. "SPRT, a test that adds up evidence window by window until it crosses a limit"), including our own labels (B0–B7, "oracle tuning"). The glossary is for reference only.
+- Give the *why* for every modelling choice, not just the choice.
+- Report comparisons in measurable units: % of bad releases shipped, % of healthy releases wrongly rolled back, minutes to ship, outage-minutes. A bare score difference is not enough.
+- When asking the user to decide something, explain the trade-off in plain words first, with a concrete example from the project.
+
 ## Decisions log
 
 Record every decision that shapes the project in `docs/decisions.md`: modelling, evaluation, data, process, and the user's choices. Give the date, who decided, the alternatives, the reason and evidence, and what would reopen it. Add the entry when the decision is made, not later. When a decision changes, mark the old entry superseded and add a new one; never delete. Undecided questions go in as **Open**.
