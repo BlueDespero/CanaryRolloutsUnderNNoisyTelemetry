@@ -3,7 +3,8 @@
 % Grey \note{...} text is raw material: replace each with your own words (course policy:
 % written work must be in your own words). The table, timeline and references can stay.
 % Word budgets [~N words] are set so the whole update, references included, fits on one page.
-% Numbers updated 13 Nov from results/iter2_findings.md (all 13 sweep scenarios finished).
+% Numbers updated 14 Nov from results/iter3_findings.md and results/iter3/tables.md (iteration 3:
+% 22 sweep scenarios, 28 misspecified worlds, real-data false alarms). Only notes and tables changed (D45).
 % Fuller facts for each bullet: status_update_long.tex in this folder.
 %
 % Preamble: copy your proposal's Overleaf preamble (jmlr2e.sty) if the headers differ.
@@ -33,44 +34,49 @@
 rollback per stage; success = credible simulator + beat static thresholds. Changes: health hidden +
 static; stage observed (mixed observability); new state silent = bad, invisible to metrics (RCAEval
 RE3: 21/30 faults); $n = \text{share} \times R$ requests / 5-min window; Binomial errors + per-window
-rate wobble (real counts 2--4$\times$ over-dispersed); log-normal latency + drift; 9 symbols; costs in
-outage minutes, critical at 100\% $= -1$.}
+rate wobble (real counts 2--4$\times$ over-dispersed); log-normal latency + drift; observation labels
+(normal / slight / elevated / severe per signal) with cut-offs tuned per scenario like the rules'
+thresholds; costs in outage minutes, critical at 100\% $= -1$ (= 2.94 full-outage min); two main
+scenarios: drift 0.05 (measured canary-minus-main, Wikimedia) and 0.10.}
 
 \section{Progress}
 
 \note{$\sim$90 words. Keywords only. SARSOP (prebuilt binary), Tiger check passed; QMDP/FIB
 baselines. Toy: QMDP over-holds. Iteration 1: all policies catch all bad releases by 25\%; SARSOP gain
 $\le$1\% $\to$ simulator too easy. Public data (4 sets): 70\% faults invisible; drift 2--9$\times$
-sampling noise; errors 2--4$\times$ over-dispersed; no delayed onset. Calibrated model:
+sampling noise; errors 2--4$\times$ over-dispersed; no delayed onset. Iteration 3: SPRT baseline;
+wider + oracle tuning (rules tuned on the test episodes); SARSOP labels tuned (16 labels win 21/22);
+misspecification test, 26 pre-registered + 2 post-hoc worlds; real Wikimedia canary-vs-main windows.
 Table~\ref{tab:main}.}
 
 \begin{table}[h]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Calibrated model, main scenario: 1{,}500 episodes per health state, prior-weighted
-(P(bad) $= 0.15$, 30\% silent). Baselines tuned on separate seeds; 95\% paired CIs.}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Main scenarios, drift 0.05 / 0.10: 1{,}500 episodes per health state, prior-weighted
+(P(bad) $= 0.15$, 30\% silent). Rules tuned on a separate seed; SARSOP's saving in outage-minutes
+per 100 releases, 95\% paired CIs.}
 \label{tab:main}
 \vspace{-0.5em}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lcccc}
 \toprule
-Policy & Return & SARSOP gain & Regr.\ shipped & Crit.\ shipped & Healthy rolled back & Steps \\
+Policy & SARSOP saves & Regr.\ shipped & Healthy rolled back & Min / healthy release \\
 \midrule
-SARSOP                       & 0.148 & ---                & 4.3\%     & 0\%     & 0.3\%      & 6.8 \\
-Flagger static, tuned        & 0.142 & $+0.007 \pm 0.002$ & 1.3\%     & 0\%     & 0.9\%      & 8.9 \\
-Belief threshold (myopic)    & 0.134 & $+0.015 \pm 0.003$ & 11.2\%    & 0\%     & 7.9\%      & 4.9 \\
-Kayenta-style score          & 0.115 & $+0.033 \pm 0.005$ & 7.1\%     & 0\%     & 18.7\%     & 5.6 \\
-SLO burn rate / Argo, tuned  & 0.113 & $+0.035 \pm 0.003$ & 44--47\%  & 0\%     & 4\%        & 6.0 \\
-Tool defaults (4 tools)      & 0.06--0.08 & $+0.07$--$0.09$ & 95--100\% & 0--60\% & $\le$0.2\% & 6.0 \\
-QMDP / FIB                   & $-0.228$ & $+0.376 \pm 0.001$ & 0\%     & 0\%     & 0.1\%      & never \\
+SARSOP (tuned labels)              & ---                         & 1.3 / 1.2\%   & 0.1 / 0.0\%  & 27 / 28 \\
+SARSOP, fixed 9 labels             & $1.3 \pm 0.3$ / $1.7 \pm 0.3$ & 2.9 / 4.3\%   & 0.2 / 0.3\%  & 34 / 34 \\
+Best tuned rule (SPRT / Flagger)   & $3.0 \pm 0.4$ / $3.7 \pm 0.4$ & 10.5 / 1.3\%  & 0.3 / 0.9\%  & 33 / 44 \\
+Best rule tuned on test episodes   & $3.0 \pm 0.4$ / $3.5 \pm 0.4$ & ---          & ---          & ---     \\
+SPRT, textbook defaults            & $7.4 \pm 0.5$ / $9.3 \pm 0.8$ & 0.6 / 1.2\%   & 2.1 / 5.9\%  & 77 / 75 \\
+Kayenta-style, default             & $11.0 \pm 1.4$ / $11.3 \pm 1.4$ & 4.9 / 7.1\% & 18.7\%      & 28 \\
+Flagger / Argo defaults            & 22.6 / 27.9                 & 100\%        & 0\%          & 30 \\
 \bottomrule
 \end{tabular}
 \vspace{-1em}
 \end{table}
 
-\note{$\sim$70 words. Keywords only. Gain over best tuned rule: $+0.0026$ to $+0.0106$ (2--8\%), all 10
-evaluated scenarios. vs tuned Flagger: more regressions shipped (4.3 vs 1.3\%), faster rollback, faster
-healthy ship. No drift or no error wobble $\to$ belief threshold ties ($+0.0006$, $+0.0010$), SARSOP
-never holds. No in-flight cost $\to$ $+0.0026 \pm 0.0015$. Silent faults: shipped by all. Limitation:
-same world for planning and testing.}
+\note{$\sim$70 words. Keywords only. Sweep: SARSOP beats best tuned rule in all 22 scenarios; no noise
+$\to$ near tie (+0.3); bursty errors +4.4 to +7.3 (lost before label tuning). Misspecified: wins 26/28;
+losses (drift 0.10): wrong healthy baseline, planning as if clean ($\approx -1.2$). Real data: weak
+`slight' latency flag fires 50--81\% vs 30\% simulated (steady 5.3\% canary slowdown); default gates
+almost never fire. Silent faults: shipped by all.}
 
 \section{Revised Timeline}
 
@@ -78,7 +84,8 @@ same world for planning and testing.}
 \vspace{-0.5em}
 \begin{tabular}{@{}lp{0.8\textwidth}@{}}
 \toprule
-16--22 Nov       & Robustness: misspecified evaluation model, baselines tuned on test episodes, false alarms on real healthy traffic, SPRT baseline (Project 3 due 20 Nov) \\
+13--14 Nov       & Done: robustness iteration (misspecified worlds, tuning on test episodes, SPRT, real-traffic false alarms, tuned labels) \\
+15--22 Nov       & Wider label search rerun; real windows of known-bad releases (Project 3 due 20 Nov) \\
 23--29 Nov       & Cost sweeps and speed-vs-safety Pareto plot; code freeze 29 Nov \\
 30 Nov -- 4 Dec  & Paper \\
 \bottomrule
@@ -89,8 +96,10 @@ same world for planning and testing.}
 \section{Feedback Requested}
 
 \note{$\sim$50 words, two questions in your phrasing (pattern: plan X because Y; recommend Z?).
-Topics: (1) evidence: simulator + misspecified worlds + real-traffic false alarms, no real canary
-data; (2) scalar reward vs constrained POMDP capping escape rate; SARSOP ships 4.3\% regressions.}
+Staff questions 3 and 20 (D45): (1) evidence: calibrated simulator + 28 misspecified worlds + per-window
+false alarms on real Wikimedia canary-vs-main windows; no real bad-release windows; enough?
+(2) tuning SARSOP's observation cut-offs on practice episodes like the rules' thresholds: acceptable,
+given the winning weak flags misfire 1.7--2.7$\times$ on real windows?}
 
 \section{AI Disclosure}
 
