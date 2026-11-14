@@ -16,6 +16,10 @@ Reads the cached datasets only (no network): data/wikimedia/week_{a,b}.csv,
 data/zenodo_ob/extracted, data/nasa/*.gz, data/wikimedia/train.db. Set
 CANARY_DATA_DIR if data/ lives elsewhere.
 
+If the iteration 3 sweep has run (results/iter3/sweep_checks.json), SARSOP's tuned
+alphabet of each main scenario (decision D35) is checked too: how often its loosest
+("slight") flag fires on real vs simulated healthy windows.
+
 Writes results/iter3/real_false_alarms.csv and results/iter3/real_false_alarms_notes.md.
 Usage: uv run python scripts/real_false_alarms.py   (about 3 minutes on 2 CPUs)
 """
@@ -64,8 +68,29 @@ def draws_for(windows: pd.DataFrame) -> int:
     return max(DRAWS, math.ceil(MIN_SIM / len(windows)))
 
 
-def run_drift(drift: float, sources: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, dict[str, int]]:
-    """Every source's rates for one main scenario; also the number of calibration bins per source."""
+def tuned_alphabets() -> dict[float, tuple[float, ...]]:
+    """SARSOP's tuned alphabet per main drift, from the iteration 3 sweep, if it has run (D35)."""
+    path = OUT / "sweep_checks.json"
+    if not path.exists():
+        return {}
+    import json
+
+    out = {}
+    for c in json.loads(path.read_text()):
+        if c.get("varied") == "main" and c.get("sarsop_alphabet"):
+            alphas = tuple(c["sarsop_alphabet"])
+            if alphas != (realistic_params(**MAIN).telemetry.alpha,):  # the default needs no extra rows
+                out[float(c["drift"])] = alphas
+    return out
+
+
+def run_drift(drift: float, sources: dict[str, pd.DataFrame],
+              alphabet: tuple[float, ...] | None = None) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Every source's rates for one main scenario; also the number of calibration bins per source.
+
+    ``alphabet``: SARSOP's tuned alphabet for this main scenario, whose loosest flag is
+    checked as well (``rw.alphabet_rates``).
+    """
     base = realistic_params(**dict(MAIN, drift=drift))
     cache: dict = {}
     tables, n_bins = [], {}
@@ -73,6 +98,10 @@ def run_drift(drift: float, sources: dict[str, pd.DataFrame]) -> tuple[pd.DataFr
         before = len(cache)
         rng = np.random.default_rng([SEED, i])  # same draws for both drifts (common random numbers)
         t = rw.false_alarm_rates(windows, base, draws_for(windows), rng, HAS_LATENCY[name], cache)
+        if alphabet is not None:
+            extra = rw.alphabet_rates(windows, base, alphabet, draws_for(windows),
+                                      np.random.default_rng([SEED, i, 1]), HAS_LATENCY[name], cache)
+            t = pd.concat([t, extra], ignore_index=True)
         n_bins[name] = len(set(zip(*rw.bins(windows))))
         t.insert(0, "main_drift", drift)
         t.insert(0, "source", name)
@@ -126,7 +155,8 @@ def blocker_overlap(sources: dict[str, pd.DataFrame]) -> str:
 def headline(table: pd.DataFrame) -> pd.DataFrame:
     """Healthy windows: each family's documented default and the 'any flag' symbol test."""
     h = table[(table.window_kind == "healthy")
-              & (table.is_default | (table.test == "any flag") | (table.test == "SPRT LLR>0"))].copy()
+              & (table.is_default | (table.test == "any flag") | (table.test == "SPRT LLR>0")
+                 | (table.family == "SARSOP tuned alphabet"))].copy()
     h["rule"] = h.family + ": " + h.test
     h["real vs sim"] = [f"{r:.2%} vs {s:.2%}" for r, s in zip(h.real_rate, h.sim_rate)]
     out = h.pivot_table(index="rule", columns=["source", "main_drift"], values="real vs sim", aggfunc="first")
@@ -254,8 +284,10 @@ def main() -> None:
     sources = load_sources()
     for name, w in sources.items():
         print(f"{name}: {len(w)} windows ({w.incident.sum()} incident)")
+    alphabets = tuned_alphabets()
+    print(f"SARSOP's tuned alphabets from the sweep: {alphabets or 'none (sweep not run, or default chosen)'}")
     with ProcessPoolExecutor(max_workers=len(DRIFTS)) as pool:
-        results = list(pool.map(run_drift, DRIFTS, [sources] * len(DRIFTS)))
+        results = list(pool.map(run_drift, DRIFTS, [sources] * len(DRIFTS), [alphabets.get(d) for d in DRIFTS]))
     table = pd.concat([t for t, _ in results], ignore_index=True)
     n_bins = results[0][1]
     OUT.mkdir(parents=True, exist_ok=True)

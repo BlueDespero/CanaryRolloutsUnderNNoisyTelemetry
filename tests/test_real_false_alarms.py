@@ -141,3 +141,12 @@ def test_calibration_scales_bad_error_rates_with_the_baseline():
     assert p[1] / p[0] == pytest.approx(base.telemetry.error_rate[1] / base.telemetry.error_rate[0])
     assert p[2] / p[0] == pytest.approx(base.telemetry.error_rate[2] / base.telemetry.error_rate[0])
     assert cal.telemetry.n_requests(cal.share) == 50_000
+
+
+def test_tuned_alphabet_loosest_flag_fires_at_its_alpha_in_simulation():
+    # A healthy calibrated window reaches a latency cut-off at alpha = 0.3 about 30% of the time.
+    windows = pd.concat([frame(50_000, errors=2, shift=0.0, rate=4e-5)] * 30, ignore_index=True)
+    out = rw.alphabet_rates(windows, BASE, (0.3, 0.0228), draws=400, rng=np.random.default_rng(1))
+    lat = out[(out.window_kind == "healthy") & (out.test == "latency at loosest flag")].iloc[0]
+    assert lat.sim_rate == pytest.approx(0.3, abs=0.02)
+    assert lat.real_rate == 0.0  # the real windows have no latency shift at all

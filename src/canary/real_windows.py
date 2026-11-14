@@ -423,3 +423,46 @@ def false_alarm_rates(windows: pd.DataFrame, base: cm.CanaryParams, draws: int, 
                          "real_rate": r, "real_se": r_se, "sim_rate": s, "sim_se": s_se,
                          "ratio": r / s if s > 0 else (np.inf if r > 0 else np.nan)})
     return pd.DataFrame(rows)
+
+
+def alphabet_rates(windows: pd.DataFrame, base: cm.CanaryParams, flag_alphas: tuple[float, ...], draws: int,
+                   rng: np.random.Generator, has_latency: bool = True, cache: dict | None = None) -> pd.DataFrame:
+    """Real vs simulated firing of a tuned SARSOP alphabet's loosest flag (decision D35).
+
+    Same windows, calibration and simulated draws as :func:`false_alarm_rates`, but each
+    window is classified with ``flag_alphas`` (e.g. (0.3, 0.0228): a "slight" level that a
+    calibrated healthy window reaches 30% of the time per channel). Tests: any channel at
+    its loosest flag or above, and each channel alone. A real rate far from the simulated
+    one means the tuned alphabet's weak flags are miscalibrated on real data.
+    """
+    cache = {} if cache is None else cache
+    real, sim = window_features(windows, base, draws, rng, has_latency, cache)
+    n_bin, r_bin = bins(windows)
+    levels = {"real": np.zeros((len(windows), 2), int), "sim": np.zeros((len(windows) * draws, 2), int)}
+    for i in range(len(windows)):
+        cal = cache[(int(n_bin[i]), float(r_bin[i]))]
+        tel = replace(cal.telemetry, flag_alphas=tuple(flag_alphas))
+        s = obs.classify(tel, cal.share, int(real.errors[i]), float(real.shift[i]))
+        levels["real"][i] = divmod(s, tel.n_levels)
+        for j in range(i * draws, (i + 1) * draws):
+            s = obs.classify(tel, cal.share, int(sim.errors[j]), float(sim.shift[j]))
+            levels["sim"][j] = divmod(s, tel.n_levels)
+    tests = {"any channel at loosest flag": lambda L: (L > 0).any(axis=1),
+             "error at loosest flag": lambda L: L[:, 0] > 0,
+             "latency at loosest flag": lambda L: L[:, 1] > 0}
+    incident = windows.incident.to_numpy(bool)
+    rows = []
+    for kind, mask in (("healthy", ~incident), ("incident", incident)):
+        if not mask.any():
+            continue
+        sim_mask = np.repeat(mask, draws)
+        for name, fires in tests.items():
+            if name.startswith("latency") and not has_latency:
+                continue
+            r, r_se = _rate(fires(levels["real"])[mask])
+            s, s_se = _rate(fires(levels["sim"])[sim_mask])
+            rows.append({"window_kind": kind, "family": "SARSOP tuned alphabet", "setting": f"flag_alphas={flag_alphas}",
+                         "is_default": False, "test": name, "n_windows": int(mask.sum()),
+                         "real_rate": r, "real_se": r_se, "sim_rate": s, "sim_se": s_se,
+                         "ratio": r / s if s > 0 else (np.inf if r > 0 else np.nan)})
+    return pd.DataFrame(rows)
