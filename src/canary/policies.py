@@ -32,6 +32,18 @@ def p_bad(b: np.ndarray) -> float:
     return float(1.0 - b[: len(b) // len(HEALTH)].sum())
 
 
+def terminal_index(model: TabularPOMDP | None) -> int:
+    """The model's terminal observation (last; its index depends on the alphabet, D35)."""
+    return TERMINAL_SYMBOL if model is None else len(model.observations) - 1
+
+
+def _require_default_alphabet(model: TabularPOMDP, name: str) -> None:
+    """Rules that read the symbol layout itself (B1, Kayenta) are defined on the 9 default symbols."""
+    if model is not None and len(model.observations) != TERMINAL_SYMBOL + 1:
+        raise ValueError(f"{name} reads the default 9-symbol alphabet; this model has "
+                         f"{len(model.observations) - 1} symbols (tuned alphabets are SARSOP's, D35)")
+
+
 class Policy:
     name: str = "policy"
 
@@ -120,6 +132,7 @@ class FlaggerThreshold(Policy):
     name: str = field(default="B1 flagger")
 
     def reset(self, model: TabularPOMDP) -> None:
+        _require_default_alphabet(model, self.name)
         self.passed = 0
         self.failed = 0
         self.observed_here = False
@@ -180,6 +193,7 @@ class SprtPolicy(Policy):
 
     def reset(self, model: TabularPOMDP) -> None:
         self.model = model
+        self.terminal = terminal_index(model)
         self.n_stages = model.n_states // len(HEALTH)
         self.llr = 0.0
         self.stage = 0
@@ -200,7 +214,7 @@ class SprtPolicy(Policy):
         if action == PROGRESS:
             self.llr = 0.0
             self.stage += 1
-        if observation == TERMINAL_SYMBOL:
+        if observation == self.terminal:
             return
         self.llr += self.log_ratio(action, observation)
 

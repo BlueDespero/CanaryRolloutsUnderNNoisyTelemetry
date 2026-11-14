@@ -31,8 +31,13 @@ from canary.pomdp import TabularPOMDP
 HEALTH = obs.HEALTH
 PROGRESS, HOLD, ROLLBACK = range(3)
 ACTIONS = ("progress", "hold", "rollback")
-TERMINAL_SYMBOL = len(obs.SYMBOLS)  # observation emitted on entering 100% or RolledBack
+TERMINAL_SYMBOL = len(obs.SYMBOLS)  # observation emitted on entering 100% or RolledBack (default alphabet)
 OBSERVATIONS = obs.SYMBOLS + ("terminal",)
+
+
+def terminal_symbol(params: "CanaryParams") -> int:
+    """Index of the terminal observation: last, after the telemetry alphabet's symbols (D35)."""
+    return params.telemetry.n_symbols
 
 
 @dataclass(frozen=True)
@@ -144,7 +149,9 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
     params = params or CanaryParams()
     C, live = n_stages(params), len(params.stages)
     done, back = done_stage(params), rolled_back_stage(params)
-    S, A, Z = len(HEALTH) * C, len(ACTIONS), len(OBSERVATIONS)
+    names = obs.symbol_names(params.telemetry) + ("terminal",)
+    terminal = terminal_symbol(params)
+    S, A, Z = len(HEALTH) * C, len(ACTIONS), len(names)
     T, O, R = np.zeros((A, S, S)), np.zeros((A, S, Z)), np.zeros((S, A))
     completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0,
                   -params.silent_cost_ratio)
@@ -155,11 +162,11 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
             s = state_index(params, h, c)
             if c >= live:  # absorbing outcome: self-loop, zero reward
                 T[:, s, s] = 1.0
-                O[:, s, TERMINAL_SYMBOL] = 1.0
+                O[:, s, terminal] = 1.0
                 continue
             share = params.stages[c]
             symbols = obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
-            O[:, s, : len(obs.SYMBOLS)] = symbols[h]
+            O[:, s, :terminal] = symbols[h]
 
             nxt = c + 1
             T[PROGRESS, s, state_index(params, h, nxt)] = 1.0
@@ -182,6 +189,6 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
         terminal[[state_index(params, h, done), state_index(params, h, back)]] = True
     return TabularPOMDP(
         T=T, O=O, R=R, gamma=params.gamma, b0=belief(params, 0, params.prior),
-        states=state_names(params), actions=ACTIONS, observations=OBSERVATIONS,
+        states=state_names(params), actions=ACTIONS, observations=names,
         terminal=terminal,
     )

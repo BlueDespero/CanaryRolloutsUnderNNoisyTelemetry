@@ -121,7 +121,7 @@ def run_episode(
             raise ValueError("the canary simulator expects deterministic transitions")
         next_stage = s_next % C
         if next_stage in (done, back):
-            policy.observe(a, cm.TERMINAL_SYMBOL)
+            policy.observe(a, len(model.observations) - 1)  # the terminal symbol is last
             outcome = "complete" if next_stage == done else "rollback"
             return Episode(health, episode, total, t + 1, holds, outcome, stage)
         rng = noise.generator(next_stage)

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 from canary.models.canary import HOLD, PROGRESS, ROLLBACK, TERMINAL_SYMBOL
 from canary.models.observation import Telemetry
-from canary.policies import Policy
+from canary.policies import Policy, _require_default_alphabet, terminal_index
 
 
 class _WindowGate(Policy):
@@ -26,6 +26,7 @@ class _WindowGate(Policy):
     """
 
     def reset(self, model) -> None:
+        self.terminal = terminal_index(model)
         self.window: Telemetry | None = None  # the window being judged (delivered before observe)
         self.passed = 0  # passing windows at this stage
         self.failed = 0  # failing windows during the whole rollout
@@ -36,7 +37,7 @@ class _WindowGate(Policy):
     def observe(self, action: int, observation: int) -> None:
         if action == PROGRESS:
             self.passed = 0
-        if observation == TERMINAL_SYMBOL:
+        if observation == self.terminal:
             return
         if self.window is None:
             raise ValueError(f"{self.name} needs raw telemetry; simulate with observations='telemetry'")
@@ -164,6 +165,7 @@ class KayentaScore(Policy):
     name: str = "Kayenta score"
 
     def reset(self, model) -> None:
+        _require_default_alphabet(model, self.name)
         self.score: float | None = None
 
     def act(self, stage: int) -> int:
