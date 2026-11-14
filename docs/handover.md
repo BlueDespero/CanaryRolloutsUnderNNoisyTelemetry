@@ -1,16 +1,11 @@
-# Handover, 14 Nov 2026
+# Handover, updated 14 Nov 2026 (cloud session)
 
-The state of the project when work moved to another machine, and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-3.md` (the approved plan, with a glossary at the end) and `docs/decisions.md` (every decision so far, with its reasons).
+The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-3.md` (the approved plan, with a glossary at the end), `docs/decisions.md` (every decision, D1–D41, with its reasons) and `results/iter3/tables.md` (the iteration 3 numbers in measurable units).
 
 ## 1. Where the code is
 
-- **Branch `iter-3`** holds all current work, built on `master` (iterations 0–2 merged). `iter-0` … `iter-2` are historical.
-- **Nothing ran in the background at handover.** Every result is committed.
-- **Not in git** (recreate on the new machine; see section 2):
-  - the SARSOP binary in `tools/`;
-  - the downloaded datasets in `data/` (about 300 MB);
-  - the textbook `docs/dm.pdf` (copy by hand; never commit it);
-  - `.venv`.
+- **Branch `iter-3`** holds all current work and is pushed to GitHub. It is built on `master` (iterations 0–2 merged).
+- **Not in git** (recreate; see section 2): the SARSOP binary in `tools/`, the datasets in `data/` (about 300 MB), the textbook `docs/dm.pdf`, `.venv`, and the solution cache `.cache/solutions`.
 
 ## 2. Setting up the new machine (Claude Code on the web: Linux x86-64)
 
@@ -19,58 +14,56 @@ The state of the project when work moved to another machine, and what to do next
    - pypi.org, for `uv sync`;
    - for the real-data steps only: zenodo.org, huggingface.co, ita.ee.lbl.gov, grafana.wikimedia.org and the Wikimedia train-stats host.
 
-   If the default "limited" network blocks these, allow them or use full access.
+   If the default "limited" network blocks these, allow them or use full access. Since 14 Nov a personal cloud environment named after the repository allows zenodo.org, ita.ee.lbl.gov, grafana.wikimedia.org and gitlab.wikimedia.org, with a setup script that runs `uv sync` and the SARSOP download (untested in a fresh session so far).
 2. **Clone and branch.** The cloud session clones the GitHub repo. Run `git checkout iter-3`, since all current work is there.
 3. **Python.** Install `uv` if it is missing (`pip install uv` or the official installer), then `uv sync` (Python 3.12).
 4. **SARSOP.** `uv run python scripts/fetch_sarsop.py` picks the build for the platform: Linux x86-64 (`SARSOP.v0.96.1.x86_64-linux-gnu-cxx11`, sha256-pinned, needs only the system libstdc++) or Windows x86-64. The Linux build was tested in WSL on 14 Nov and reproduces Tiger (19.3713 / 19.3714). `CANARY_SARSOP_DIR` overrides the directory.
-5. **Tests.** `uv run pytest` should show 105 passed. SARSOP tests skip if the binary is missing.
+5. **Tests.** `uv run pytest` should show 150 passed. SARSOP tests skip if the binary is missing.
 6. **Real data, only when needed:**
    - `uv run python scripts/fetch_data.py` (about 300 MB);
    - `uv run python scripts/wikimedia_canary.py` (about 8 polite requests).
 7. **Textbook.** `docs/dm.pdf` is not in git (copyright). Upload it to the session by hand if a textbook lookup is needed.
-8. **CPU.** Cloud containers may have few CPUs. `run_scenarios` defaults to half the logical CPUs. Scenario sweeps may run slower than on the 16-thread laptop (a full 13-scenario sweep took about 40–60 minutes there).
+8. **CPU and restarts.** The cloud container had 4 CPUs and was restarted several times on 14 Nov, killing long runs. Run long jobs with `CANARY_SOLUTION_CACHE=.cache/solutions`: solved scenarios are cached, so rerunning the same command resumes. Cloud containers may have few CPUs. `run_scenarios` defaults to half the logical CPUs. Scenario sweeps may run slower than on the 16-thread laptop (a full 13-scenario sweep took about 40–60 minutes there).
 
-## 3. What happened since the iteration 3 plan was approved (13–14 Nov)
+## 3. Iteration 3 status
 
 Plan steps refer to `docs/plans/iteration-3.md`.
 
 | Plan step | Status | Result |
 |---|---|---|
-| 0. Close iteration 2, docs | Done, except the glossary page | Code review fixed; `iter-2` merged; decisions log started; staff questions, reports and CLAUDE.md updated. **The glossary still has to be published as an artifact page** (its text is at the end of the plan) |
-| 1. Unconverged SARSOP | Done | Policies are evaluated with a warning instead of dropped. A 3-hour run (`results/iter3/sarsop_3h_bounds_*.csv`) shows SARSOP's guaranteed value stops improving after minutes, so non-convergence is a slow *proof*, not a weak policy |
-| 2. Fair baseline tuning | Done; last grid widening not yet rerun | Grids declared per family with an edge warning; oracle tuning (rules re-tuned on the test episodes). In the main scenario SARSOP beats the best oracle-tuned rule by +0.0063 ± 0.0014 |
-| 3. SPRT baseline (B6) | Done | Tests healthy against a prior-weighted mix of regression and critical (D32). It is the best rule in 5 of 13 scenarios; SARSOP still beats it wherever SARSOP converged (+0.0035 to +0.0078). `results/iter3/sprt_fair_tuning_*` |
-| 4. Misspecification | **Not started** | — |
-| 5. Real data | Feasibility done; the per-policy false-alarm check is not done | Wikimedia's public Grafana has real MediaWiki canary-vs-main telemetry: about 1.2% canary, about 2,000 five-minute windows per week, about a year of history (`reports/wikimedia-feasibility.md`). Canary-minus-main latency wobble is 0.03–0.06 (quiet week) to 0.10 (noisy week); calm-window 5xx dispersion is 1.3–1.4 |
-| 6. Findings | Not written | — |
+| 0. Close iteration 2, docs | Done | The glossary is `docs/glossary.html`; it stays local, not published (D41) |
+| 1. Unconverged SARSOP | Done | Evaluated with a warning (D27); a 3-hour run shows non-convergence is a slow proof, not a weak policy |
+| 2. Fair baseline tuning | Done | Widened grids, edge warnings, oracle tuning (D33); Flagger latency 1.02×/1.03× added (D40) |
+| 3. SPRT baseline (B6) | Done | Often the best rule; SARSOP beats it everywhere |
+| D35. Tuned SARSOP alphabets | Done | 5 candidate alphabets per scenario, picked on the tuning seed. A 16-symbol "slight level" alphabet wins almost everywhere. See below |
+| Full rerun (both main scenarios, D34) | Done | `results/iter3/sweep_*`: SARSOP beats the best tuned rule in all 22 scenarios |
+| 4. Misspecification | Running or done | `scripts/run_iter3.py`: 26 pre-registered worlds plus 2 post-hoc "canary 5.3% slower" worlds (D37). Output `results/iter3/misspec_*` |
+| 5. Real data | Done | `results/iter3/real_false_alarms*`: per-window false alarms, real vs simulated, including the tuned alphabets |
+| 6. Findings | Tables done, text not written | `scripts/iter3_tables.py` writes `results/iter3/tables.md` |
 
-**Bug found and fixed (14 Nov):** the planning model averaged over the per-window error-rate variation with 40-point Gauss–Hermite quadrature, which was up to 5 percentage points wrong at high variation. It now uses a dense grid, and the model matches the simulator within 0.004. Effect at the main variation (0.5) was small.
+**Headline numbers** (SARSOP with tuned alphabet minus the best tuned rule; 1 score unit = 2.94 outage-minutes, so ×294 gives outage-minutes per 100 releases):
+- **Main, drift 0.05:** +0.0102 ± 0.0013 (best rule: SPRT); oracle-tuned rule: the same.
+- **Main, drift 0.10:** +0.0125 ± 0.0013 (Flagger static); oracle-tuned (SPRT): +0.0119 ± 0.0015.
+- **Bursty errors (wobble 1.0, 1.5), lost before D35:** now +0.0148 and +0.0188 (drift 0.05), +0.0188 and +0.0249 (drift 0.10).
+- **Smallest margins:** no noise (drift 0 or error wobble 0), +0.0009 to +0.0013.
+- **Tuned vs fixed alphabet:** +0.0045 and +0.0058 in the main scenarios; up to +0.030.
 
-**Model changes decided by the user (14 Nov) that no full run has used yet:**
-- **D30:** a deployed silent fault now harms users every window, like a regression (`CanaryParams.silent_harm_ratio`, default 1.0).
-- **D34:** two co-equal main scenarios, drift τ = 0.05 (measured canary-vs-main) and τ = 0.10 (noisy).
+**Caveats to carry into the findings:**
+- Four scenarios chose α = 0.4, the looser of the two shortlisted "slight" lines. A looser line might do better still; checking needs 3 candidates per shape (the user chose 2).
+- On real healthy Wikimedia windows the tuned "slight" latency flag fires 50% and 81% of the time at drift 0.05, against 30% simulated. The weak flags that win in simulation are the most exposed to the realism gap. The post-hoc slowdown world measures the cost.
+- 7 sweep scenarios keep the known near-tie "non-monotone policy" flag (D21). The bursty scenarios did not converge (evaluated anyway, D27).
 
-**The one loss so far:** with very bursty errors (rate log-sd 1.0 and 1.5), SARSOP loses to a strict raw-latency Flagger gate (−0.0038 ± 0.0031 and −0.0051 ± 0.0041; `results/iter3/bursty_after_fix_*`). Cause: SARSOP's 9 observation labels mark latency as "elevated" only above ×1.22 and errors only above 0.66–1.3%, so a regression (×1.05, 0.3%) leaves almost no trace. The tuned gate counts many weak signals.
+## 4. Decisions waiting for the user
 
-## 4. Waiting for the user: decision D35
-
-Explained in plain words in `docs/decisions.md` (D35). Should SARSOP's label cut-offs be chosen as fairly as the baselines' thresholds were?
-- **A (recommended):** add or move cut-offs (e.g. a "slightly elevated" label), chosen on the tuning episodes and judged on the separate test episodes; also report the old labels' results.
-- **B:** keep the labels and report the loss as a limitation.
-- **C:** an online solver on the raw numbers (the plan's stretch goal; much more work).
+- **Shortlist width (D35):** add a 3rd candidate per alphabet shape so looser "slight" lines are tried? It costs about 40% more solving time.
+- Staff questions 20 and 21 (alphabet tuning; persistent canary offset) are ready for the user to pick for an Ed post or the status update.
 
 ## 5. Next steps, in order
 
-1. **Get the user's answer on D35** and implement it. For A: candidate cut-offs per signal, chosen by mutual information or by tuned return on `SEED_TUNE`. Add tests, update `decisions.md`, rerun the bursty scenarios.
-2. **Full rerun of the iteration 2 sweep** with all changes (D30 silent harm, quadrature fix, widened grids, SPRT, D35 if adopted), for both main scenarios (τ = 0.05 and 0.10, D34). `scripts/run_iter2.py` has a single `MAIN`; add the second main scenario rather than editing results by hand. Save the outputs under `results/iter3/`, not over `results/iter2_*`.
-3. **Plan step 4, misspecification:**
-   - add `world: CanaryParams | None` to `simulate.run_episode` / `run` and to `experiment.run_scenario`: the true world gives the raw telemetry and rewards, while the assumed world gives the symbols and beliefs;
-   - add a test that `world == params` reproduces the current numbers exactly;
-   - write `scripts/run_iter3.py` with the world list from the plan, and **commit it before running** (pre-registration). It must not include delayed onset (D16).
-4. **Plan step 5:** count how often each policy's window test fires on real healthy Wikimedia canary windows (and Zenodo/NASA), and compare with the simulated rate. Report incident windows separately.
-5. **Publish the glossary page** (Artifact tool; plan step 0).
-6. **Write `results/iter3_findings.md`** in measurable units. Every headline shows SARSOP vs documented defaults *and* tuned rules (D29), for both τ values. Then `/code-review` and merge `iter-3`.
-7. **Iteration 4 (23–29 Nov):** cost sweeps, the Pareto plot, all paper figures from one script; code freeze 29 Nov. The paper is written by the student, 30 Nov – 4 Dec.
+1. If `results/iter3/misspec_*` is missing or partial, rerun `CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/run_iter3.py --workers 3` (cached solutions are reused). Then run `uv run python scripts/iter3_tables.py` and commit the outputs.
+2. **Write `results/iter3_findings.md`** from `results/iter3/tables.md`, in measurable units, with documented defaults *and* tuned rules for both drift values (D29, D34). Findings files are project notes; the paper's prose is the student's.
+3. `/code-review` the `iter-3` branch, fix what it finds, then merge into `master` (with the user's OK).
+4. **Iteration 4 (23–29 Nov):** cost sweeps, the Pareto plot, all paper figures from one script; code freeze 29 Nov. The paper is written by the student, 30 Nov – 4 Dec.
 
 ## 6. Deadlines and course rules
 
@@ -84,4 +77,4 @@ Explained in plain words in `docs/decisions.md` (D35). Should SARSOP's label cut
 - Use background agents for independent pieces: a smaller model for web or data searches, and a worktree or strictly separate files for code. Always review their code; the SPRT agent's first version silently ignored critical bugs.
 - Keep `reports/data-search-log.md` as the deduplication record for any data search.
 - Record every decision in `docs/decisions.md` when it is made; add staff-relevant ones to `docs/staff-questions.md`.
-- Keep commits small, with subjects of 50 characters or fewer, and never push without the user asking.
+- Keep commits small, with subjects of 50 characters or fewer. Push `iter-3` after each finished step (D41); never push `master` without asking.
