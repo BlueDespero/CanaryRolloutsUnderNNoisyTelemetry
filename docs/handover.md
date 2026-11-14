@@ -37,9 +37,10 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 | 3. SPRT baseline (B6) | Done | Often the best rule; SARSOP beats it everywhere |
 | D35. Tuned SARSOP alphabets | Done | 5 candidate alphabets per scenario, picked on the tuning seed. A 16-symbol "slight level" alphabet wins almost everywhere. See below |
 | Full rerun (both main scenarios, D34) | Done | `results/iter3/sweep_*`: SARSOP beats the best tuned rule in all 22 scenarios |
-| 4. Misspecification | Running or done | `scripts/run_iter3.py`: 26 pre-registered worlds plus 2 post-hoc "canary 5.3% slower" worlds (D37). Output `results/iter3/misspec_*` |
+| 4. Misspecification | Done | `results/iter3/misspec_*`: SARSOP beats the best assumed-world-tuned rule in 26 of 28 worlds; it loses at τ 0.10 with a wrong healthy baseline and when it plans as if metrics were clean. 2 post-hoc "canary 5.3% slower" worlds (D37): SARSOP still wins |
 | 5. Real data | Done | `results/iter3/real_false_alarms*`: per-window false alarms, real vs simulated, including the tuned alphabets |
-| 6. Findings | Tables done, text not written | `scripts/iter3_tables.py` writes `results/iter3/tables.md` |
+| 6. Findings | Done | `results/iter3_findings.md`; tables in `results/iter3/tables.md` (`scripts/iter3_tables.py`) |
+| Code review | Done | `/code-review` of `iter-3` on 14 Nov: 9 findings fixed (none changed a result); one 51-character commit subject left as pushed |
 
 **Headline numbers** (SARSOP with tuned alphabet minus the best tuned rule; 1 score unit = 2.94 outage-minutes, so ×294 gives outage-minutes per 100 releases):
 - **Main, drift 0.05:** +0.0102 ± 0.0013 (best rule: SPRT); oracle-tuned rule: the same.
@@ -60,10 +61,9 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 
 ## 5. Next steps, in order
 
-1. If `results/iter3/misspec_*` is missing or partial, rerun `CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/run_iter3.py --workers 3` (cached solutions are reused). Then run `uv run python scripts/iter3_tables.py` and commit the outputs.
-2. **Write `results/iter3_findings.md`** from `results/iter3/tables.md`, in measurable units, with documented defaults *and* tuned rules for both drift values (D29, D34). Findings files are project notes; the paper's prose is the student's.
-3. `/code-review` the `iter-3` branch, fix what it finds, then merge into `master` (with the user's OK).
-4. **Iteration 4 (23–29 Nov):** cost sweeps, the Pareto plot, all paper figures from one script; code freeze 29 Nov. The paper is written by the student, 30 Nov – 4 Dec.
+1. **User's OK to merge `iter-3` into `master`** and push `master` (D41: `master` is never pushed without asking).
+2. **User decision:** a 3rd candidate per alphabet shape (D35 shortlist edge)? If yes: set `ALPHABETS_PER_SHAPE = 3`, bump `CACHE_VERSION`, rerun the sweep and `run_iter3.py` with the cache (about 3–4 hours on 4 CPUs).
+3. **Iteration 4 (23–29 Nov):** cost sweeps, the Pareto plot, all paper figures from one script; code freeze 29 Nov. The paper is written by the student, 30 Nov – 4 Dec.
 
 ## 6. Deadlines and course rules
 
