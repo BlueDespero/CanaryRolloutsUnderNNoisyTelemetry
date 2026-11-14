@@ -126,10 +126,15 @@ def main() -> None:
     if args.retry_unconverged:
         all_checks = json.loads(checks_path.read_text())
         all_rows = pd.read_csv(table_path).to_dict("records") if table_path.stat().st_size > 2 else []
+        # The main drifts come from the results being retried, so the figure names and the
+        # scenario order match the original run whatever --main-drifts says.
+        mains = tuple(sorted({c["drift"] for c in all_checks if c["varied"] == "main"})) or mains
         retry = [c for c in all_checks
                  if any("not converged" in f for f in c["failed_checks"] + c.get("warnings", []))]
         todo = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
+        retried = {_key(sc) for sc in todo}
         all_checks = [c for c in all_checks if c not in retry]
+        all_rows = [r for r in all_rows if _key(r) not in retried]  # their re-run rows replace them
     jobs = []
     for sc in todo:
         figures = None
