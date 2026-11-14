@@ -69,6 +69,8 @@ class TelemetryParams:
     flag_alphas: tuple[float, ...] | None = None
 
     def __post_init__(self):
+        if self.flag_alphas is not None:  # e.g. a JSON list: keep the dataclass hashable
+            object.__setattr__(self, "flag_alphas", tuple(float(x) for x in self.flag_alphas))
         a = self.alphas
         if not a or any(not 0 < x < 1 for x in a) or any(x <= y for x, y in zip(a, a[1:])):
             raise ValueError(f"flag_alphas must be strictly decreasing values in (0, 1), got {a}")

@@ -150,23 +150,25 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
     C, live = n_stages(params), len(params.stages)
     done, back = done_stage(params), rolled_back_stage(params)
     names = obs.symbol_names(params.telemetry) + ("terminal",)
-    terminal = terminal_symbol(params)
+    term_obs = terminal_symbol(params)
     S, A, Z = len(HEALTH) * C, len(ACTIONS), len(names)
     T, O, R = np.zeros((A, S, S)), np.zeros((A, S, Z)), np.zeros((S, A))
     completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0,
                   -params.silent_cost_ratio)
 
+    # P(symbol | health) per live stage, computed once (the same table for every health row).
+    symbols = [obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
+               for share in params.stages]
     for h in range(len(HEALTH)):
         inflight = params.inflight_cost if h != 0 else 0.0
         for c in range(C):
             s = state_index(params, h, c)
             if c >= live:  # absorbing outcome: self-loop, zero reward
                 T[:, s, s] = 1.0
-                O[:, s, terminal] = 1.0
+                O[:, s, term_obs] = 1.0
                 continue
             share = params.stages[c]
-            symbols = obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
-            O[:, s, :terminal] = symbols[h]
+            O[:, s, :term_obs] = symbols[c][h]
 
             nxt = c + 1
             T[PROGRESS, s, state_index(params, h, nxt)] = 1.0

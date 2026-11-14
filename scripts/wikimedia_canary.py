@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from realism_check import pearson_dispersion  # one implementation for every Wikimedia summary
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "wikimedia"
@@ -62,17 +63,6 @@ def load_week(name: str, end_iso: str) -> pd.DataFrame:
     DATA.mkdir(parents=True, exist_ok=True)
     wide.to_csv(path)
     return wide
-
-
-def pearson_dispersion(errors, requests) -> float:
-    """Pearson chi^2 / df of per-window error counts against Binomial(n_i, pooled rate)."""
-    errors, requests = np.asarray(errors, float), np.asarray(requests, float)
-    keep = requests > 0
-    errors, requests = errors[keep], requests[keep]
-    p = errors.sum() / requests.sum()
-    if p <= 0 or len(errors) < 2:
-        return float("nan")
-    return float((((errors - requests * p) ** 2) / (requests * p * (1 - p))).sum() / (len(errors) - 1))
 
 
 def summarize(name: str, w: pd.DataFrame) -> dict:

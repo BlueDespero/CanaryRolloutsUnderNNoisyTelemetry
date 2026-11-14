@@ -183,6 +183,10 @@ class SprtPolicy(Policy):
     beta: float = 0.2
     name: str = "B6 SPRT"
 
+    def __post_init__(self):
+        if not (0 < self.alpha < 1 and 0 < self.beta < 1 and self.alpha + self.beta < 1):
+            raise ValueError(f"SPRT needs 0 < alpha, beta and alpha + beta < 1, got {self.alpha}, {self.beta}")
+
     @property
     def upper(self) -> float:
         return math.log((1 - self.beta) / self.alpha)

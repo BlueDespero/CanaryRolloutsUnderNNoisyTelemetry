@@ -120,10 +120,16 @@ GRID: dict[str, Family] = {
 
 
 def configurations(fam: Family):
-    """Every (knob settings, policy) in a family's grid."""
+    """Every valid (knob settings, policy) in a family's grid.
+
+    SPRT settings with alpha + beta >= 1 are skipped: their rollback limit is at or
+    below 0, so they roll back before seeing any evidence (not a meaningful test).
+    """
     names = list(fam.knobs)
     for combo in itertools.product(*(fam.knobs[k].values for k in names)):
         setting = dict(zip(names, combo))
+        if "alpha" in setting and "beta" in setting and setting["alpha"] + setting["beta"] >= 1:
+            continue
         yield setting, fam.make(**setting, name=fam.label(**setting))
 
 
@@ -643,7 +649,8 @@ def solve_and_run(params: cm.CanaryParams, **kwargs) -> tuple[Solution, list[dic
     Keyword arguments are those of ``run_scenario``. Use it when the solution will be
     reused, e.g. as the assumed world of :func:`run_misspecified`.
     """
-    solution = solve_scenario(params, kwargs["n_tune"], kwargs.get("sarsop_timeout", 300.0))
+    solution = solve_scenario(params, kwargs["n_tune"], kwargs.get("sarsop_timeout", 300.0),
+                              kwargs.get("tune_alphabet", True))
     rows, checks = run_scenario(params, solution=solution, **kwargs)
     return solution, rows, checks
 

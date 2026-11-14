@@ -172,3 +172,19 @@ def test_solutions_are_cached_on_disk_when_asked(no_sarsop, monkeypatch, tmp_pat
     assert again.params == first.params and again.alphabets == first.alphabets
     with pytest.raises(AssertionError, match="re-solved"):
         ex.solve_scenario(params, n_tune=3)  # a different key is solved afresh
+
+
+def test_flag_alphas_from_json_lists_stay_hashable():
+    tel = replace(NOISY, flag_alphas=[0.3, 0.0228])  # as read back from sweep_checks.json
+    assert tel.flag_alphas == (0.3, 0.0228)
+    assert obs.thresholds(tel, 0.05) == obs.thresholds(replace(NOISY, flag_alphas=(0.3, 0.0228)), 0.05)
+
+
+def test_sprt_grid_skips_settings_that_roll_back_without_evidence():
+    from canary.experiment import GRID, configurations
+    from canary.policies import SprtPolicy
+
+    settings = [s for s, _ in configurations(GRID["B6 SPRT"])]
+    assert settings and all(s["alpha"] + s["beta"] < 1 for s in settings)
+    with pytest.raises(ValueError, match="alpha \\+ beta"):
+        SprtPolicy(alpha=0.05, beta=0.95)
