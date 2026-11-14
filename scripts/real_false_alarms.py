@@ -44,7 +44,8 @@ from canary import real_windows as rw
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
-OUT = ROOT / "results" / "iter3"
+# Output folder; CANARY_RESULTS_DIR=results/iter4 for the iteration 4 rerun (it reads that folder's sweep).
+OUT = Path(os.environ.get("CANARY_RESULTS_DIR", ROOT / "results" / "iter3"))
 SEED = 3003
 DRIFTS = (0.05, 0.10)  # both main scenarios (decision D34)
 DRAWS = 20  # simulated healthy windows per real window ...
