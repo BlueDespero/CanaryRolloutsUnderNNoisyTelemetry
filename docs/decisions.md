@@ -291,6 +291,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Honesty:** this world was chosen *after* seeing real data, so it is not part of the pre-registered list. Code and results label it "post-hoc (added after seeing data)", and it is kept out of any summary of the pre-registered worlds.
 - **Alternatives:** report it only as a finding; build a per-release offset into the main model (larger change, would alter every result).
 - **Staff question:** added as question 21.
+- **Update 2026-11-14:** two more healthy Wikimedia weeks (Mar and Sep 2026, D44) show the same thing: the canary is 7.7% and 6.1% slower than main all week (mean log difference 0.077, 0.059). Three of four measured weeks have a steady slowdown of 5–8%; only one has none. A persistent offset looks like the normal case, not an outlier (`results/iter4/real_false_alarms_notes.md`).
 
 ### D38. Harm in the wrong-baseline world (2026-11-14, User)
 - **Decision:** in the misspecification world whose healthy error rate is 0.15% while monitoring assumes 0.1%, user harm is counted above that world's real healthy rate. A regression (0.3%) therefore does 0.15% excess harm there instead of 0.2%.
@@ -316,6 +317,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Decision:** per shape, keep the 2 most informative lines and add the next looser one (`experiment.ADD_NEXT_LOOSER`); the offered alphas gain 0.5 and 0.6, so a looser line exists. 7 candidates per scenario. The rule was committed before the rerun. Rerun both the sweep and the misspecification test; the solution cache version is bumped so nothing from the old shortlist is reused.
 - **Alternatives:** the 3rd most informative line (rejected: probably stricter, so it would not test the edge); keep 2 and report the edge.
 - **Caveat kept in view:** looser lines are the ones that misfire most on real Wikimedia windows (D35 result), so a gain here must be read with the real-data check.
+- **Result 2026-11-14 (`results/iter4/sweep_*`):** 18 of 22 scenarios keep their iteration 3 alphabet, with identical results. Four pick a looser line (0.4 or 0.5) on the tuning seed; on the evaluation seed SARSOP's margin over the best tuned rule is then equal or slightly smaller (drift 0.10 main: +3.67 → +3.40 outage-minutes per 100 releases). The looser lines win by tuning-seed noise; the iteration 3 shortlist was not leaving a gain on the table.
 
 ### D44. More data searches (2026-11-14, User)
 - **Decision:** two background agents: (1) real canary windows from known-bad Wikimedia releases (deploy and revert times in the Server Admin Log matched to Grafana canary-vs-main windows) plus a few more healthy weeks; (2) a broad search for new canary-vs-control or labelled-deployment datasets.
