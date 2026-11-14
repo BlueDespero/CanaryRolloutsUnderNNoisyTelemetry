@@ -8,7 +8,7 @@ Solo final project for Stanford AA228/CS238 (Decision Making Under Uncertainty),
 
 ## Current state
 
-Iterations 0–2 are merged (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`). Iteration 3 (stress-testing the result: SPRT baseline, fair tuning, misspecification, real-data false alarms) is in progress on branch `iter-3`; its plan is `docs/plans/iteration-3.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
+Iterations 0–2 are merged (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`). Iteration 3 (stress-testing the result: SPRT baseline, fair tuning, tuned SARSOP alphabets, misspecification, real-data false alarms) is in progress on branch `iter-3`; its plan is `docs/plans/iteration-3.md`, the latest status is `docs/handover.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
 - `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
 - `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
 
@@ -26,8 +26,9 @@ uv run python scripts/run_iter1.py --quick     # main scenario only -> results/q
 uv run python scripts/fetch_data.py            # one-off: public datasets into data/ (gitignored, ~280 MB)
 uv run python scripts/realism_check.py         # realism checks -> results/realism/ (see results/realism_findings.md)
 uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]  # Iteration 2: 13 calibrated scenarios in parallel (~30 min, set by the SARSOP timeout) -> results/iter2_*
-uv run python scripts/run_iter2.py --main-drifts 0.05,0.10 --name iter3/sweep  # Iteration 3 rerun: both D34 main scenarios + sweeps (22 scenarios) -> results/iter3/sweep_*
-uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered test worlds (25 solves, ~1-1.5 h on 2 workers) -> results/iter3/misspec_*; --smoke is a 1-world check (~30 s) written to a temp dir
+uv run python scripts/run_iter2.py --main-drifts 0.05,0.10 --name iter3/sweep  # Iteration 3 rerun: both D34 main scenarios + sweeps (22 scenarios, SARSOP alphabet tuned per scenario, D35; --fixed-alphabet skips that) -> results/iter3/sweep_*
+uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered + 2 post-hoc test worlds (27 solves) -> results/iter3/misspec_*; --smoke is a 1-world check (~1.5 min) written to a temp dir
+CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/...  # opt-in: reuse solved scenarios across runs (gitignored; also a checkpoint after a restart)
 uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's per-window false alarms, real (Wikimedia, Zenodo, NASA) vs simulated (~3 min) -> results/iter3/real_false_alarms*; cached data only, CANARY_DATA_DIR if data/ is elsewhere
 ```
 
@@ -41,6 +42,7 @@ uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's
 - `src/canary/models/`: `tiger.py` is the solver ground truth (1.933 at γ = 0.75, 19.371 at 0.95); `toy.py` is the two-state Iteration 0 model.
 - `src/canary/static_policies.py`: industry static-threshold gates (Flagger, Argo, CodeDeploy alarm, SLO burn rate, Kayenta-style). They judge raw window telemetry delivered through `Policy.see_telemetry`.
 - `src/canary/experiment.py`: the shared pipeline (solve, check, tune baselines on seed A, report on seed B, figures) used by `run_iter1.py` and `run_iter2.py`.
+- Observation alphabets (D35): `TelemetryParams.flag_alphas` (loosest first; None = the 9 default symbols). `experiment.solve_scenario` solves SARSOP for 5 candidate alphabets (`alphabet_candidates`: default + 2 "slight level" + 2 "moved line", shortlisted by I(H;O)) and keeps the best on SEED_TUNE; rows show "SARSOP" (tuned) and "SARSOP [fixed 9 symbols]". Baselines keep the default alphabet; B1 and Kayenta refuse others. The terminal observation is the model's last index (`policies.terminal_index`).
 - Misspecification (D28, D36): `simulate.run(..., world=...)` lets a true world make the telemetry and rewards while policies believe the assumed one; `experiment.solve_scenario` returns a reusable, picklable `Solution` and `run_misspecified` evaluates it in a true world with paired regret against the re-solved/re-tuned reference. `scripts/run_iter3.py` holds the pre-registered test worlds (commit changes to them before running).
 - Realism options (`TelemetryParams.latency_drift`, `error_rate_cv`, the `silent` health, `CanaryParams.inflight_cost`) default to the Iteration 1 behaviour. Their calibrated values and sources are in `scripts/run_iter2.py` and `results/realism_findings.md`.
 - Finding from Iteration 0: QMDP over-holds rather than never holding. It assumes the state is revealed after one step, so waiting looks almost free. Some research notes predict the opposite.
