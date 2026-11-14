@@ -264,6 +264,12 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **Headline:** SARSOP with the tuned alphabet; the old alphabet stays in every table as a reference row.
   - **Misspecification:** the alphabet is part of SARSOP's preparation: tuned in the assumed world, re-tuned in the true world for the "if you had known the truth" reference.
 - **Revisit if:** the tuned alphabet changes the result only through a candidate at the edge of the shortlist (then widen it), or the compute cost makes the full sweep impossible.
+- **Result 2026-11-14 (`results/iter3/sweep_*`, 22 scenarios):**
+  - A 16-symbol "slight level" alphabet wins the tuning in 21 of 22 scenarios (mostly α = 0.3; 0.4 in four; 0.2 at 1e5 requests); "moved line" (0.1) wins only at drift 0.18.
+  - Tuned minus fixed SARSOP: +0.0045 ± 0.0018 (drift 0.05) and +0.0058 ± 0.0018 (drift 0.10) in the main scenarios; up to +0.030 with heavy error wobble; about 0 without any noise.
+  - The two bursty scenarios SARSOP lost with the fixed alphabet are now wins: +0.0148 ± 0.0021 and +0.0188 ± 0.0028 (drift 0.05).
+  - **The "revisit if" condition is partly met:** four scenarios chose α = 0.4, the looser of the two shortlisted, so an even looser line might score higher. Widening needs a 3rd candidate per shape (the user chose 2); not done, flagged to the user.
+  - **Realism caveat:** on real healthy Wikimedia windows the slight latency flag fires 50% and 81% of the time at drift 0.05 (30% simulated), driven by the steady canary slowdown (D37) and week-a wobble (`results/iter3/real_false_alarms.csv`). The weak flags that win in simulation are the ones most exposed to the realism gap.
 
 ### D36. One reward unit across misspecified worlds (2026-11-14, proposed by Claude, confirmed by the user the same day)
 - **Decision:** in the misspecification test (D28), every true world prices user harm in the assumed (main) world's unit: outage minutes divided by the main scenario's critical bug reaching everyone (4.9% excess errors × 60 min = 2.94 full-outage minutes). The true world gets `CanaryParams.reward_unit` = the assumed world's `cost_unit`. The completion values (critical or regression at 100% = −1, healthy +0.25, false rollback −0.03) stay as they are: they are a business valuation, not a measurement.
