@@ -327,9 +327,13 @@ def belief_traces(model, params, alphas, path: Path, n: int = 12) -> None:
 
 
 # Looser flag levels offered to SARSOP's alphabet (decision D35): with a "slight" level
-# below the default flag (4 levels), or as the moved single flag (3 levels).
-ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4)
+# below the default flag (4 levels), or as the moved single flag (3 levels). 0.5 and 0.6
+# were added in iteration 4 (D43) so that a line looser than the shortlist exists.
+ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
 ALPHABETS_PER_SHAPE = 2  # shortlisted by information per window, then picked by tuning return
+# Plus, per shape, the next looser line than the shortlist's loosest (D43): in iteration 3
+# the tuning often chose the looser shortlisted line, so the edge is tested directly.
+ADD_NEXT_LOOSER = True
 
 
 def with_alphabet(params: cm.CanaryParams, flag_alphas) -> cm.CanaryParams:
@@ -344,7 +348,8 @@ def mean_information(params: cm.CanaryParams) -> float:
 
 
 def alphabet_candidates(params: cm.CanaryParams, per_shape: int = ALPHABETS_PER_SHAPE) -> list[dict]:
-    """The default alphabet plus, for each shape, the ``per_shape`` most informative ones.
+    """The default alphabet plus, for each shape, the ``per_shape`` most informative ones
+    and (``ADD_NEXT_LOOSER``, D43) the next looser line than those.
 
     Shapes: "slight level" adds a looser flag below the default one (the default
     alphabet is a coarsening of it); "moved line" replaces the default flag by a looser
@@ -357,7 +362,14 @@ def alphabet_candidates(params: cm.CanaryParams, per_shape: int = ALPHABETS_PER_
     for shape, options in shapes.items():
         scored = [(mean_information(with_alphabet(params, fa)), fa) for fa in options]
         scored.sort(key=lambda x: -x[0])
-        out += [{"shape": shape, "flag_alphas": fa, "information_bits": info} for info, fa in scored[:per_shape]]
+        picked = [fa for _, fa in scored[:per_shape]]
+        if ADD_NEXT_LOOSER:
+            loosest = max(fa[0] for fa in picked)
+            looser = [fa for fa in options if fa[0] > loosest]
+            if looser:
+                picked.append(min(looser, key=lambda fa: fa[0]))  # the next looser line
+        info = dict((fa, i) for i, fa in scored)
+        out += [{"shape": shape, "flag_alphas": fa, "information_bits": info[fa]} for fa in picked]
     return out
 
 
@@ -425,7 +437,7 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
 
 
 # Bump when solving or tuning changes, so cached solutions from older code are not reused.
-CACHE_VERSION = "iter3-d35-v1"
+CACHE_VERSION = "iter4-d43-v1"  # D43: wider alphabet shortlist
 
 
 def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
@@ -441,7 +453,7 @@ def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
         return None
     grids = {name: {k: knob.values for k, knob in fam.knobs.items()} for name, fam in GRID.items()}
     key = repr((CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
-                ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, grids))
+                ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, ADD_NEXT_LOOSER, grids))
     return Path(root) / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.pkl"
 
 
