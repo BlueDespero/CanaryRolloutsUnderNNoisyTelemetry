@@ -31,3 +31,12 @@ def test_reachable_belief_refuses_a_visible_silent_state():
     params = replace(base, telemetry=tel, prior=cm.split_prior(0.15, 0.3))
     with pytest.raises(ValueError, match="silent"):
         reachable_belief(params, 0, (1.0, 0.0, 0.0))
+
+
+def test_every_grid_configuration_is_named_after_its_family():
+    from canary.experiment import GRID, configurations, family
+
+    for name, fam in GRID.items():
+        configs = list(configurations(fam))
+        assert configs
+        assert all(family(pol.name) == name for _, pol in configs)

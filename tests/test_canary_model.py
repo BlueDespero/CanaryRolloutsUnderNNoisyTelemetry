@@ -68,3 +68,18 @@ def test_inflight_cost_applies_to_bad_releases_only():
     for h in (1, 2, 3):
         assert m.R[s(h, 1), cm.HOLD] == pytest.approx(M.R[s(h, 1), cm.HOLD] - 0.01)
         assert m.R[s(h, 1), cm.ROLLBACK] == pytest.approx(M.R[s(h, 1), cm.ROLLBACK])
+
+
+def test_deployed_silent_fault_harms_users_like_a_regression():
+    # Decision D30: silent faults have healthy telemetry but still cost users per window.
+    from dataclasses import replace
+
+    params = replace(cm.CanaryParams(), prior=cm.split_prior(0.15, 0.3), inflight_cost=0.005)
+    model = cm.canary_pomdp(params)
+    for c in range(len(params.stages)):
+        silent, regression = cm.state_index(params, 3, c), cm.state_index(params, 1, c)
+        assert model.R[silent, cm.HOLD] == pytest.approx(model.R[regression, cm.HOLD])
+        assert model.R[silent, cm.HOLD] < model.R[cm.state_index(params, 0, c), cm.HOLD]
+    off = cm.canary_pomdp(replace(params, silent_harm_ratio=0.0))
+    s0 = cm.state_index(params, 3, 2)
+    assert off.R[s0, cm.HOLD] > model.R[s0, cm.HOLD]

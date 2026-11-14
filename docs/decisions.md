@@ -1,0 +1,304 @@
+# Decisions log
+
+Every decision that shapes the project, so it can be revisited with its original reasons in view. Add an entry whenever a decision is made. Never delete one: when a decision changes, mark the old entry **Superseded by D*n*** and add a new entry.
+
+**Fields:**
+- **Who:** *User* (decided by the student), *Accepted* (proposed by Claude and approved in a plan or reply), *Course* (a course rule), or *Open* (not decided yet).
+- **Revisit if:** the evidence that would reopen the decision.
+
+Questions for course staff live in `docs/staff-questions.md`; an entry here links to them when staff could change it.
+
+## Index
+
+| # | Date | Decision | Who | Status |
+|---|---|---|---|---|
+| D1 | 2026-11-11 | Python, not Julia | User | Active |
+| D2 | 2026-11-11 | Keep the textbook PDF out of git | User | Active |
+| D3 | 2026-11-12 | SARSOP (prebuilt) is the main solver; no own PBVI or exact VI | User + Accepted | Active |
+| D4 | 2026-11-12 | Small self-contained commits with conventional messages | User | Active |
+| D5 | 2026-11-12 | Every parameter value is justified or swept | User | Active |
+| D6 | 2026-11-12 | Realism over flattering results | User | Active |
+| D7 | 2026-11-11 | Status update, paper and peer reviews are the student's own words | Course | Active |
+| D8 | 2026-11-12 | Static hidden health, observed stage | Accepted | Active |
+| D9 | 2026-11-12 | Reward in outage minutes, critical at 100% = −1 | Accepted | Active |
+| D10 | 2026-11-12 | 9 telemetry symbols from exact p-values, floored at 1e-3 | Accepted | Active |
+| D11 | 2026-11-12 | Evaluate every policy on raw simulated telemetry | Accepted | Active |
+| D12 | 2026-11-12 | Tune baselines on one seed set, report on another; common random numbers | Accepted | Active |
+| D13 | 2026-11-12 | Compare with industry static thresholds, defaults and tuned | User | Active |
+| D14 | 2026-11-12 | Check the simulator against downloaded public data | User | Active |
+| D15 | 2026-11-12 | Add a cost for keeping a bad release in flight (0.005 per step) | User | Active |
+| D16 | 2026-11-12 | No delayed-onset faults, not even as a stress test | User | Active |
+| D17 | 2026-11-12 | Add a 4th health state, "silent" (30% of bad releases) | Accepted | Active |
+| D18 | 2026-11-12 | Binomial errors with per-window rate variation, not Poisson | Accepted | Active |
+| D19 | 2026-11-12 | Latency drift τ = 0.10 per window | Accepted | Active |
+| D20 | 2026-11-12 | No AR(1) noise | Accepted | Active |
+| D21 | 2026-11-12 | Leave the near-tie non-monotone ray check flagged | Accepted | Active |
+| D22 | 2026-11-13 | Optimise the simulator before rerunning; scenarios in parallel | User | Active |
+| D23 | 2026-11-13 | One-page status update | User | Active |
+| D24 | 2026-11-13 | Headline uses the main in-flight cost, with the full sweep beside it | User | Active |
+| D25 | 2026-11-13 | Real data: per-window false-alarm check, not stitched replay | User | Active |
+| D26 | 2026-11-13 | Only intentionally public data | Accepted | Active |
+| D27 | 2026-11-13 | Evaluate SARSOP's policy even when it has not converged | Accepted | Active (implemented 13 Nov) |
+| D28 | 2026-11-13 | Misspecification test: both sides prepared in the assumed world; test worlds committed before running | Accepted | Active (iteration 3) |
+| D29 | 2026-11-13 | Report documented defaults *and* tuned rules in every headline | User | Active |
+| D30 | 2026-11-14 | Silent bugs harm users every window they are deployed, like regressions | User | Active (implemented) |
+| D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | Open | Not planned |
+| D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
+| D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
+| D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
+| D35 | 2026-11-13 | Tune SARSOP's observation cut-offs per scenario, like the baselines' thresholds | User | Active (decided 2026-11-14) |
+| D36 | 2026-11-14 | Misspecified worlds price harm in the assumed world's outage unit | User (confirmed) | Active |
+| D37 | 2026-11-14 | Add a post-hoc "steady canary slowdown" test world, labelled as added after seeing data | User | Active |
+| D38 | 2026-11-14 | Wrong-baseline world: harm counted above that world's real healthy error rate | User | Active |
+| D39 | 2026-11-14 | Real-data SPRT test: bad-release error rates scaled to each window's baseline | User | Active |
+| D40 | 2026-11-14 | Widen Flagger static's latency grid with 1.02x and 1.03x | User | Active |
+| D41 | 2026-11-14 | Push `iter-3` after each finished step; glossary stays local | User | Active |
+
+## Entries
+
+### D1. Python, not Julia (2026-11-11, User)
+- **Decision:** implement everything in Python 3.12 with `uv`.
+- **Alternatives:** Julia with POMDPs.jl, as the research suggested.
+- **Reason:** the student's choice.
+- **Consequence:** `pomdp_py` has no Windows wheels, so SARSOP runs as a prebuilt binary (D3).
+
+### D2. Keep the textbook PDF out of git (2026-11-11, User)
+- **Decision:** `docs/dm.pdf` is gitignored but stays local, readable by path.
+- **Reason:** copyright; the repo may be shared.
+
+### D3. SARSOP is the main solver (2026-11-12, User + Accepted)
+- **Decision:** use the prebuilt SARSOP binary (SARSOP_jll v0.96.1, `.pomdpx` input) for the headline policy. Hand-write only the Bayes filter, QMDP, FIB and the BAWS bound. Drop own PBVI and exact value iteration.
+- **Alternatives:** write our own point-based solver; `pomdp-toolkit`.
+- **Reason:** the user asked whether a pre-existing solver should be used. SARSOP is mature, reproduced Tiger exactly, and gives a certified gap.
+- **Constraint:** the binary has a mixed licence (Apache-2.0, zlib, GPL-2.0), so it runs as a subprocess from gitignored `tools/`.
+- **Revisit if:** SARSOP cannot converge on models we need (see D27).
+
+### D4. Commit conventions (2026-11-12, User)
+- **Decision:**
+  - one logical change per commit, each passing the tests;
+  - an imperative subject of 50 characters or fewer;
+  - a body explaining what and why;
+  - a `Co-Authored-By` trailer, which doubles as the AI audit trail;
+  - one branch per iteration, reviewed with `/code-review` before merging.
+
+### D5. Justify every parameter (2026-11-12, User)
+- **Decision:** each value cites a source or is marked as an assumption and swept.
+- **Where:** `reports/Canary POMDP parameters and risks.md` (iterations 0–1) and `scripts/run_iter2.py` (iteration 2 values).
+
+### D6. Realism over flattering results (2026-11-12, User)
+- **Decision:** model changes must be backed by data, not chosen because they make the POMDP look better. If the POMDP ties the baselines, report the tie.
+- **User's words:** "I don't want to diviate from real world scenarios just to make results look beter".
+- **Consequences:** D14, D16, D17.
+
+### D7. Student's own words (course rule)
+- **Rule:** AI may write code. The status update, paper and peer reviews must be the student's own text; Claude supplies facts, tables, figures and critique only.
+- **Source:** AA228/CS238 LLM policy.
+
+### D8. Static hidden health, observed stage (2026-11-12, Accepted)
+- **Decision:** the release's health does not change during a rollout; the stage is known exactly (mixed observability, Ong et al. 2010).
+- **Alternatives:** health that changes over time (latent onset; see D16).
+- **Revisit if:** data shows faults that appear only after a delay; staff question 2.
+
+### D9. Reward scale (2026-11-12, Accepted)
+- **Decision:** costs in full-outage minutes, normalised so a critical bug reaching 100% = −1 (2.94 outage minutes).
+  - healthy completion +0.25;
+  - false rollback −0.03 plus the forgone +0.25;
+  - time −0.001 per step;
+  - regression at 100% = −1;
+  - γ = 0.995.
+- **Reason and sources:** the parameters report (DMU15 §3.1.6 normalisation; γ chosen so discounting does not hide a large delay cost).
+- **Revisit if:** the cost sweeps (iteration 4) show the result hinges on one of these.
+
+### D10. Observation symbols (2026-11-12, Accepted)
+- **Decision:** each window's errors and latency are each flagged by an exact one-sided p-value (α = 0.0228, i.e. z = 2), and flagged windows are split by effect size. That gives 9 symbols plus 1 terminal symbol. The planning model floors probabilities at 1e-3.
+- **Alternatives:** z-score bins, which saturated and merged regression with critical.
+- **Reason:** the exact p-values stay calibrated at small n; 3 levels keep 85–89% of the mutual information.
+
+### D11. Evaluate on raw telemetry (2026-11-12, Accepted, from code review)
+- **Decision:** simulated policies see raw Binomial/Normal telemetry classified into symbols, not symbols sampled from SARSOP's own floored table. The model-sampled mode is used only to check SARSOP against its computed value.
+- **Reason:** evaluating inside the planning model favoured SARSOP.
+
+### D12. Seed split and common random numbers (2026-11-12, Accepted)
+- **Decision:** baselines are tuned on seed 1001 and reported on seed 2002. Every policy sees the same telemetry, keyed by (seed, health, episode, stage, visit), and differences are paired.
+- **Reason:** avoids in-sample inflation and gives precise comparisons.
+- **Extension (iteration 3):** oracle tuning on the evaluation seed, as a deliberately unfair-to-SARSOP check.
+
+### D13. Industry static thresholds (2026-11-12, User)
+- **Decision:** compare against Flagger, Argo, CodeDeploy alarm, SLO burn-rate and Kayenta-style rules on raw metrics, each in its documented default and its best tuned setting.
+- **Reason:** the proposal's success criterion.
+- **See also:** D29.
+
+### D14. Check realism against public data (2026-11-12, User)
+- **Decision:** before reformulating after iteration 1's tie, download RCAEval RE3, Zenodo 13305663, NASA-HTTP and Wikimedia train-stats and compare them with the simulator.
+- **Outcome:** `results/realism_findings.md`. The simulator was too easy; this led to D16–D19.
+
+### D15. In-flight cost (2026-11-12, User)
+- **Decision:** −0.005 per step while a bad release (regression, critical, silent) is deployed, on hold and on progress.
+- **User's words:** "we want to reward ending bad releases quickly".
+- **Evidence:** none direct (assumption); swept over 0, 0.005 and 0.02.
+- **Known effect:** SARSOP's gain is +0.0026 without it, +0.0068 at 0.005 and +0.0106 at 0.02 (staff question 19).
+
+### D16. No delayed-onset faults (2026-11-12, re-confirmed 2026-11-13, User)
+- **Decision:** bad releases show their effect from the first window. No "fault appears after a delay", neither in the main model nor as a misspecification stress test.
+- **Evidence:** RCAEval faults became visible within 22–35 s; Wikimedia's slow detection is explained equally well by low observability.
+- **Revisit if:** new data shows real delayed onset.
+
+### D17. Silent health state (2026-11-12, Accepted)
+- **Decision:** add "silent", a bad release with exactly healthy telemetry: 30% of bad releases in the main scenario, swept over 0 and 0.7.
+- **Evidence:** 21 of 30 RCAEval RE3 faults invisible on frontend metrics; incident studies find 14–45% missed by monitoring.
+- **Why a separate state:**
+  - a quiet window becomes weaker evidence of health (P(bad) cannot fall below about 5%);
+  - outcomes differ from healthy;
+  - escapes are reported honestly.
+- **Technical note:** decision-equivalent to a 3-state model with an averaged "looks healthy" reward.
+- **Open:** see D30 and D31.
+
+### D18. Binomial errors with per-window rate variation (2026-11-12, Accepted)
+- **Decision:** the error count is Binomial(n, rate), and the rate varies per window, log-normally, with log-sd 0.5; swept over 0, 1.0 and 1.5.
+- **Alternatives:** Poisson, as in the proposal; a Negative Binomial.
+- **Reason:** Binomial is the exact count of failures among n requests, and Poisson only approximates it for rare errors (it is wrong at 5%). Real counts are over-dispersed: NASA 4.3× and Zenodo about 2× Binomial (Pearson).
+- **Caveat:** the dispersion cannot be calibrated precisely at such low error counts.
+
+### D19. Latency drift (2026-11-12, Accepted)
+- **Decision:** mean log-latency drifts per window by N(0, τ²) with τ = 0.10; swept over 0, 0.05 and 0.18.
+- **Evidence:** Zenodo healthy runs show 0.04–0.18 (median 0.12).
+- **Revisit if:** Wikimedia canary-vs-main data (iteration 3) measures the drift of the *difference*. If the canary and main drift together, the true τ is smaller.
+- **Update 2026-11-13:** measured. It is smaller in quiet weeks (0.03–0.06); see D34.
+
+### D20. No AR(1) noise (2026-11-12, Accepted)
+- **Decision:** windows are independent given the health.
+- **Evidence:** lag-1 autocorrelation of minute means is about 0.12 in Zenodo. This corrects an earlier research claim of 0.98.
+
+### D21. Leave the ray-check flag on (2026-11-12, Accepted)
+- **Decision:** the non-monotone "progress → hold → progress → rollback" band at the 5% stage stays flagged. The check is not loosened until it passes.
+- **Evidence:** hold beats progress there by at most 5.3e-4 (0.4% of the return), a near-tie.
+
+### D22. Optimise before rerunning (2026-11-13, User)
+- **Decision:** faster error sampling (scipy's quantile kernel, identical draws) and parallel scenarios before any further long runs.
+- **Result:** iteration 1 went from about 3 hours to about 4 minutes.
+
+### D23. One-page status update (2026-11-13, User)
+- **Decision:** follow the course's 1-page limit, in the proposal's LaTeX style; skeleton in `docs/status-update/status_update.tex`.
+
+### D24. Headline in-flight cost (2026-11-13, User)
+- **Decision:** the paper leads with the main value (0.005 per step) and shows the full sweep, including the no-cost result, beside it.
+- **Alternative:** the conservative no-cost headline.
+
+### D25. Real-data check type (2026-11-13, User)
+- **Decision:** a per-window false-alarm check on real healthy windows (Wikimedia canary vs main, Zenodo, NASA).
+- **Alternative:** a stitched whole-rollout replay. Not chosen because splicing destroys real time structure.
+- **Revisit if:** the Wikimedia series are long and continuous enough for an unstitched replay.
+
+### D26. Only intentionally public data (2026-11-13, Accepted)
+- **Decision:** published datasets and public dashboards only. Never use accidentally exposed servers, and send no personal details in requests.
+- **Log:** `reports/data-search-log.md`.
+
+### D27. Evaluate unconverged SARSOP policies (2026-11-13, Accepted, iteration 3)
+- **Decision:** evaluate a timed-out SARSOP policy anyway, reporting its gap.
+- **Reason:** a suboptimal policy can only make SARSOP look worse, so a win is conservative.
+- **Pending:** a 3-hour run to show whether non-convergence is just runtime.
+
+### D28. Misspecification test design (2026-11-13, Accepted, iteration 3)
+- **Decision:** SARSOP and the tuned baselines are prepared in the assumed (main) world, then evaluated in a different true world. Oracle versions (re-solved or re-tuned for the true world) measure the regret. The world list is committed before the first run.
+
+### D29. Defaults and tuned rules in every headline (2026-11-13, User)
+- **Decision:** every headline reports SARSOP's margin over both the documented tool defaults (what companies run) and the tuned rules.
+- **Also reported as a finding:** tuned gates hit the strictest settings offered.
+
+### D30. Per-window harm of silent bugs (2026-11-13; decided 2026-11-14, User)
+- **Question:** a silent bug currently costs nothing per window while deployed; it pays only −1 at 100% plus the in-flight cost. A regression costs a little every window, in proportion to its share of users.
+- **Options:**
+  - (a) give silent bugs the same per-window harm as a regression;
+  - (b) keep the current model and state it as a limitation.
+- **Recommendation:** (a). It needs a rerun.
+- **Found by:** code review, 2026-11-13.
+- **Decided 2026-11-14 (User): (a).** A deployed silent fault now costs `silent_harm_ratio` (default 1.0) times a regression's per-window harm, at its stage share, on hold, progress and rollback (`CanaryParams.harm_rate`). Results computed before this date (iterations 2 and early iteration 3) used the old, harmless-until-100% model.
+
+### D31. Human reports of silent bugs (2026-11-13, Open, not planned)
+- **Idea:** a small per-window chance that people report a silent bug (Wikimedia blockers arrived a median 17.7 h after exposure, about 0.3% per 5-minute window). This would make silent slowly distinguishable and give baking some value.
+- **Status:** not planned, because the effect is small (about 2% over a 30-minute rollout). The user's call.
+
+### D32. SPRT tests "healthy" against a mix of the visible bad states (2026-11-13, Accepted)
+- **Decision:** B6 SPRT compares P(window | healthy) with P(window | bad), where "bad" is regression and critical weighted by their prior.
+- **Alternative:** "bad" = regression only (the first implementation).
+- **Reason:** with regression alone, the severe-error windows a critical bug produces have the same (floored) probability under both hypotheses, so the test would ignore obvious critical bugs. Silent faults cannot be included in any telemetry test.
+- **Defaults reported:** α = 0.05, β = 0.2 (the textbook values in the plan's baseline table); tuned over α ∈ {0.001 … 0.2} × β ∈ {0.05 … 0.95}.
+
+### D33. Give the baselines every fair chance (2026-11-13, Accepted, plan step 2)
+- **Decision:**
+  - widen every tuning grid;
+  - warn when a tuned rule chooses a value on the open edge of its range (then widen again);
+  - re-tune every rule on the evaluation episodes themselves ("oracle tuning", in-sample, deliberately favouring the baselines) for the main scenario.
+- **Reason:** the tuned Flagger gate had chosen the strictest success threshold offered. Possible under-tuning must not explain SARSOP's lead.
+- **First result (quick run, 300 episodes per health state):** Flagger's best setting stayed at success ≥ 99.9% (no longer at the edge). SARSOP minus the best oracle-tuned rule was +0.0058 ± 0.0016. Edges then hit by SPRT β, the Argo failure limit and the CodeDeploy latency limit were widened.
+
+### D34. Recalibrate latency drift from real canary-vs-main data? (2026-11-13; decided 2026-11-14, User)
+- **New evidence:** `reports/wikimedia-feasibility.md`. Wikimedia's MediaWiki canary (about 1.2% of traffic) vs the main fleet, about 2,000 five-minute windows per week:
+  - the SD of log mean latency for canary minus main is 0.099 in a noisy week (robust 0.056) and 0.032 in a quiet one (robust 0.028);
+  - for the canary alone it is 0.11–0.18, so comparing with main cancels much of the wobble.
+- **Implication:** our τ = 0.10 (from Zenodo, which has no control group) is the pessimistic end. A canary system that compares with the old version sees about 0.03–0.06.
+- **Options:**
+  - (a) keep 0.10 as the main value and treat 0.03–0.06 as the realistic-best case;
+  - (b) move the main value to 0.05 and keep 0.10 as the noisy case;
+  - (c) report both as co-equal scenarios.
+- **What we already know:** the iteration 2 drift sweep found SARSOP's gain about the same at τ = 0.05 (+0.0080) as at 0.10 (+0.0068), and gone at 0. So the choice changes the headline little, but the paper must say which τ is realistic.
+- **Recommendation:** (b), because it is the measured value for exactly the signal a canary system watches.
+- **Decided 2026-11-14 (User): (c), both co-equal.** Every headline result is reported for τ = 0.05 and τ = 0.10 side by side.
+- **Also measured:** canary 5xx counts in calm windows are close to Binomial (Pearson dispersion 1.3–1.4). That is lower than the 2–4× from NASA and Zenodo, which has a bearing on the error-rate wobble (D18).
+
+### D35. Observation cut-offs chosen for information? (2026-11-13; decided 2026-11-14, User)
+- **Finding:** in the two burstiest scenarios (error-rate wobble 1.0 and 1.5), SARSOP loses to the tuned Flagger static gate. After the quadrature fix the losses are −0.0038 ± 0.0031 and −0.0051 ± 0.0041 (`results/iter3/bursty_after_fix_*`).
+  - **Not a convergence problem:** the policy's guaranteed value stops improving after minutes (3-hour run).
+  - **Not a model mismatch** any more: model and simulation agree.
+- **Cause:** the 9 symbols (D10) flag a window only when a single healthy window would do so about 2% of the time. Under drift that means latency above ×1.22, while a regression shifts latency by ×1.05. Under heavy error wobble the error flag sits at 0.66–1.3% errors, while a regression has 0.3%. So the symbols carry almost no regression evidence. Flagger's tuned gate counts windows above ×1.05–1.1: many weak signals that add up over windows, which is what a POMDP should exploit but our alphabet throws away.
+- **Asymmetry:** every baseline's thresholds are tuned; SARSOP's cut-offs were fixed in advance.
+- **Options:**
+  - (a) keep the alphabet and report the loss as a limitation of discretised POMDPs (ties into staff question 5);
+  - (b) choose the cut-offs (e.g. add a "slightly elevated" level per signal) to maximise the information per window, I(H;O), or the tuned return. Choose them on the tuning seed and evaluate on the evaluation seed, exactly like the baselines, and report both alphabets;
+  - (c) an online solver on raw telemetry (POMCPOW; the plan's stretch goal).
+- **Recommendation:** (b), reporting (a)'s numbers too. It is the symmetric treatment, and choosing an alphabet by information is standard. The risk to guard against is choosing cut-offs by peeking at the evaluation results, which the seed split prevents.
+- **Decided 2026-11-14 (User): (b), with these details:**
+  - **Candidates, 5 per scenario:** the old 9-symbol alphabet; 2 alphabets with a 4th "slightly elevated" level per signal (16 symbols; the old alphabet is a coarsening of them, so they can only add information in the model); 2 alphabets with the "elevated" cut-off moved down (still 9 symbols).
+  - **Selection:** the 2 candidates per shape are shortlisted by information per window, I(H;O); then SARSOP is solved for each candidate and the one with the best return on the tuning seed (SEED_TUNE) is kept and reported on the evaluation seed, exactly as the baselines are tuned.
+  - **Scope:** re-tuned in every scenario (both main scenarios and all sweep points), as the baselines are.
+  - **Headline:** SARSOP with the tuned alphabet; the old alphabet stays in every table as a reference row.
+  - **Misspecification:** the alphabet is part of SARSOP's preparation: tuned in the assumed world, re-tuned in the true world for the "if you had known the truth" reference.
+- **Revisit if:** the tuned alphabet changes the result only through a candidate at the edge of the shortlist (then widen it), or the compute cost makes the full sweep impossible.
+- **Result 2026-11-14 (`results/iter3/sweep_*`, 22 scenarios):**
+  - A 16-symbol "slight level" alphabet wins the tuning in 21 of 22 scenarios (mostly α = 0.3; 0.4 in four; 0.2 at 1e5 requests); "moved line" (0.1) wins only at drift 0.18.
+  - Tuned minus fixed SARSOP: +0.0045 ± 0.0018 (drift 0.05) and +0.0058 ± 0.0018 (drift 0.10) in the main scenarios; up to +0.030 with heavy error wobble; about 0 without any noise.
+  - The two bursty scenarios SARSOP lost with the fixed alphabet are now wins: +0.0148 ± 0.0021 and +0.0188 ± 0.0028 (drift 0.05).
+  - **The "revisit if" condition is partly met:** four scenarios chose α = 0.4, the looser of the two shortlisted, so an even looser line might score higher. Widening needs a 3rd candidate per shape (the user chose 2); not done, flagged to the user.
+  - **Realism caveat:** on real healthy Wikimedia windows the slight latency flag fires 50% and 81% of the time at drift 0.05 (30% simulated), driven by the steady canary slowdown (D37) and week-a wobble (`results/iter3/real_false_alarms.csv`). The weak flags that win in simulation are the ones most exposed to the realism gap.
+
+### D36. One reward unit across misspecified worlds (2026-11-14, proposed by Claude, confirmed by the user the same day)
+- **Decision:** in the misspecification test (D28), every true world prices user harm in the assumed (main) world's unit: outage minutes divided by the main scenario's critical bug reaching everyone (4.9% excess errors × 60 min = 2.94 full-outage minutes). The true world gets `CanaryParams.reward_unit` = the assumed world's `cost_unit`. The completion values (critical or regression at 100% = −1, healthy +0.25, false rollback −0.03) stay as they are: they are a business valuation, not a measurement.
+- **Why it matters:** the harm of one window is excess error rate × traffic share × minutes, divided by the unit. Normally the unit comes from the world's own critical bug. In the "milder critical bug" world (2% errors instead of 5%) it would shrink from 2.94 to 1.14 outage minutes, so the same minute of a regression at 25% of traffic would cost 2.6 times more reward there. Returns across worlds, and each method's loss from wrong assumptions, would then mix a real change with a change of currency.
+- **Alternative:** rewards from the true world's own normalisation (`reward_unit` left unset). Rejected for the reason above: it changes the price of every outage minute whenever the critical bug's error rate changes, although nothing about the business changed.
+- **Where:** `CanaryParams.reward_unit` (None keeps the old behaviour), `experiment.priced_like` and `experiment.run_misspecified`. The "re-solved for the true world" reference is solved with the same unit.
+- **Revisit if:** the user prefers to value a critical bug by its own outage size in each world; that would also move the −1 anchor.
+- **Confirmed 2026-11-14 (User).**
+
+### D37. Post-hoc "steady canary slowdown" test world (2026-11-14, User)
+- **Finding that prompted it:** in Wikimedia week b the healthy canary's mean latency ran 5.3% above main's all week (`results/iter3/real_false_alarms_notes.md`; mean log difference 0.052). That is a constant offset, not window-to-window wobble, and the simulator has nothing like it. A regression is also +5% latency, so the offset looks exactly like one. At drift 0.05 it makes SARSOP's symbols flag 2–3× more often than simulated.
+- **Decision:** add one misspecification world, "canary 5.3% slower for every release" (all health states shifted by +5.3% latency on top of their own effect), assumed world = each main scenario.
+- **Why all releases:** the likely cause is the canary machines or caches, which slow down any code running there.
+- **Honesty:** this world was chosen *after* seeing real data, so it is not part of the pre-registered list. Code and results label it "post-hoc (added after seeing data)", and it is kept out of any summary of the pre-registered worlds.
+- **Alternatives:** report it only as a finding; build a per-release offset into the main model (larger change, would alter every result).
+- **Staff question:** added as question 21.
+
+### D38. Harm in the wrong-baseline world (2026-11-14, User)
+- **Decision:** in the misspecification world whose healthy error rate is 0.15% while monitoring assumes 0.1%, user harm is counted above that world's real healthy rate. A regression (0.3%) therefore does 0.15% excess harm there instead of 0.2%.
+- **Reason:** harm means what users lose compared with the old version actually running; that is how it is defined everywhere else.
+- **Alternative:** harm above the assumed 0.1%, which would isolate the monitoring error from the change in stakes.
+
+### D39. Real-data SPRT test scaled to the baseline (2026-11-14, User)
+- **Decision:** in the per-window false-alarm check on real data (`scripts/real_false_alarms.py`), the bad hypotheses' error rates are scaled to each window's baseline with the model's ratios (regression 3×, critical 50× the healthy rate), not kept at 0.3% and 5%.
+- **Reason:** real baselines are tiny (0.001–0.016% on Wikimedia). With absolute rates any quiet window was overwhelming evidence of health, so the SPRT row no longer meant what it means in the simulator.
+
+### D40. Wider Flagger latency grid (2026-11-14, User)
+- **Decision:** add 1.02× and 1.03× to Flagger static's `max_latency_ratio` grid before the iteration 3 rerun.
+- **Evidence:** with no drift the tuned gate chose 1.05×, the lowest value offered (edge warning, D33).
+
+### D41. Pushing and publishing (2026-11-14, User)
+- **Decision:** push `iter-3` (never `master`) after each finished step without asking. The glossary page stays a local file (`docs/glossary.html`), not published.

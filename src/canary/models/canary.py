@@ -31,8 +31,13 @@ from canary.pomdp import TabularPOMDP
 HEALTH = obs.HEALTH
 PROGRESS, HOLD, ROLLBACK = range(3)
 ACTIONS = ("progress", "hold", "rollback")
-TERMINAL_SYMBOL = len(obs.SYMBOLS)  # observation emitted on entering 100% or RolledBack
+TERMINAL_SYMBOL = len(obs.SYMBOLS)  # observation emitted on entering 100% or RolledBack (default alphabet)
 OBSERVATIONS = obs.SYMBOLS + ("terminal",)
+
+
+def terminal_symbol(params: "CanaryParams") -> int:
+    """Index of the terminal observation: last, after the telemetry alphabet's symbols (D35)."""
+    return params.telemetry.n_symbols
 
 
 @dataclass(frozen=True)
@@ -45,12 +50,18 @@ class CanaryParams:
     regression_cost_ratio: float = 1.0  # regression at 100% relative to critical (swept 0.1-3)
     healthy_completion: float = 0.25  # value of shipping a healthy release (free, bounded)
     silent_cost_ratio: float = 1.0  # silent fault reaching 100%, relative to critical (assumption)
+    # Per-window harm of a deployed silent fault, relative to a regression's (decision D30):
+    # it hurts users through paths the monitored metrics do not cover.
+    silent_harm_ratio: float = 1.0
     inflight_cost: float = 0.0  # per step a bad release stays deployed (hold or progress)
     false_rollback: float = 0.03  # extra cost of rolling back a healthy release
     time_cost: float = 0.001  # per step on hold and progress
     residual_rollback_minutes: float = 5.0  # exposure while traffic shifts back
     gamma: float = 0.995
     obs_floor: float = 1e-3
+    # Pins the cost unit (full-outage minutes per reward unit) instead of deriving it from
+    # this world's critical bug; see ``cost_unit``. None keeps the derived unit (decision D36).
+    reward_unit: float | None = None
 
     @property
     def excess_error(self) -> np.ndarray:
@@ -60,12 +71,37 @@ class CanaryParams:
 
     @property
     def cost_unit(self) -> float:
-        """Full-outage minutes of a critical bug reaching 100% (the -1 anchor)."""
+        """Full-outage minutes per reward unit: by default, a critical bug reaching 100%.
+
+        Per-window harm is divided by this unit. Normally it is this world's own
+        critical bug (excess error rate x mitigation minutes), which anchors that
+        outcome at -1. A misspecification test evaluates policies in a "true" world
+        that may have a milder critical bug (say 2% errors instead of 5%); with its
+        own unit, one outage minute there would cost more reward than in the assumed
+        world, and harm would not be comparable across worlds. Setting
+        ``reward_unit`` (to the assumed world's ``cost_unit``) prices harm in the same
+        currency everywhere (decision D36). The completion values (critical at 100% =
+        -1, healthy +0.25, ...) are a business valuation and do not change with it.
+        """
+        if self.reward_unit is not None:
+            return self.reward_unit
         return self.excess_error[2] * self.critical_mitigation_minutes
+
+    @property
+    def harm_rate(self) -> np.ndarray:
+        """Fraction of requests harmed per health state.
+
+        The visible states harm users through their excess errors. A silent fault shows
+        no excess errors on the monitored metrics, but still harms users: at
+        ``silent_harm_ratio`` times a regression's rate (decision D30).
+        """
+        harm = self.excess_error.copy()
+        harm[3] = self.silent_harm_ratio * harm[1]
+        return harm
 
     def exposure(self, health: int, share: float, minutes: float) -> float:
         """Normalised cost of serving ``share`` of traffic for ``minutes`` at this health."""
-        return self.excess_error[health] * share * minutes / self.cost_unit
+        return self.harm_rate[health] * share * minutes / self.cost_unit
 
 
 def n_stages(params: CanaryParams) -> int:
@@ -113,22 +149,26 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
     params = params or CanaryParams()
     C, live = n_stages(params), len(params.stages)
     done, back = done_stage(params), rolled_back_stage(params)
-    S, A, Z = len(HEALTH) * C, len(ACTIONS), len(OBSERVATIONS)
+    names = obs.symbol_names(params.telemetry) + ("terminal",)
+    term_obs = terminal_symbol(params)
+    S, A, Z = len(HEALTH) * C, len(ACTIONS), len(names)
     T, O, R = np.zeros((A, S, S)), np.zeros((A, S, Z)), np.zeros((S, A))
     completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0,
                   -params.silent_cost_ratio)
 
+    # P(symbol | health) per live stage, computed once (the same table for every health row).
+    symbols = [obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
+               for share in params.stages]
     for h in range(len(HEALTH)):
         inflight = params.inflight_cost if h != 0 else 0.0
         for c in range(C):
             s = state_index(params, h, c)
             if c >= live:  # absorbing outcome: self-loop, zero reward
                 T[:, s, s] = 1.0
-                O[:, s, TERMINAL_SYMBOL] = 1.0
+                O[:, s, term_obs] = 1.0
                 continue
             share = params.stages[c]
-            symbols = obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
-            O[:, s, : len(obs.SYMBOLS)] = symbols[h]
+            O[:, s, :term_obs] = symbols[c][h]
 
             nxt = c + 1
             T[PROGRESS, s, state_index(params, h, nxt)] = 1.0
@@ -151,6 +191,6 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
         terminal[[state_index(params, h, done), state_index(params, h, back)]] = True
     return TabularPOMDP(
         T=T, O=O, R=R, gamma=params.gamma, b0=belief(params, 0, params.prior),
-        states=state_names(params), actions=ACTIONS, observations=OBSERVATIONS,
+        states=state_names(params), actions=ACTIONS, observations=names,
         terminal=terminal,
     )

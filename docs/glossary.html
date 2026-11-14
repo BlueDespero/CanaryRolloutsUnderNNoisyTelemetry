@@ -1,0 +1,241 @@
+<title>Canary POMDP Glossary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: single readable column, sticky search bar, sections with anchored headings, entries as definition blocks with a tinted "In this project" line. */
+:root{
+  --bg:#f7f8fa; --fg:#1b2230; --muted:#5a6475; --rule:#d9dee7;
+  --accent:#1f5fbf; --proj-bg:#e8f0fc; --proj-bar:#1f5fbf; --card:#ffffff;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --fg:#e4e8ef; --muted:#9aa4b5; --rule:#2a3140;
+  --accent:#7fb0f5; --proj-bg:#1a2536; --proj-bar:#7fb0f5; --card:#181d26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --fg:#e4e8ef; --muted:#9aa4b5; --rule:#2a3140;
+  --accent:#7fb0f5; --proj-bg:#1a2536; --proj-bar:#7fb0f5; --card:#181d26; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+main{max-width:46rem;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;line-height:1.2}
+h1{font-size:1.9rem;margin:0 0 .4rem}
+.lede{color:var(--muted);margin:0 0 1.25rem}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+input[type=search]{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--fg)}
+nav ul{list-style:none;padding:0;margin:.7rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.9rem}
+#count{color:var(--muted);font-size:.85rem;margin:.4rem 0 0}
+section{margin-top:2.2rem;scroll-margin-top:7rem}
+h2{font-size:1.3rem;margin:0 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
+h2 a{color:inherit;text-decoration:none}
+.entry{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.9rem 1rem;margin:.7rem 0;scroll-margin-top:7rem;min-width:0;overflow-wrap:anywhere}
+.entry h3{font-size:1.05rem;margin:0 0 .3rem}
+.entry p{margin:.3rem 0}
+.entry ul{margin:.3rem 0;padding-left:1.2rem}
+.proj{background:var(--proj-bg);border-left:3px solid var(--proj-bar);padding:.45rem .7rem;margin-top:.6rem !important;border-radius:0 4px 4px 0}
+.proj b{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-right:.35rem}
+code{font-family:var(--font-mono);font-size:.9em}
+.none{color:var(--muted);display:none}
+</style>
+
+<main>
+<h1>Canary POMDP Glossary</h1>
+<p class="lede">Plain-language definitions of the terms used in the canary rollout project (Stanford AA228/CS238). Each entry ends with its role in this project.</p>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="Filter terms, e.g. drift, SPRT, bound" aria-label="Filter glossary entries" autocomplete="off">
+  <p id="count" aria-live="polite"></p>
+</div>
+<nav aria-label="Sections"><ul>
+  <li><a href="#problem">The problem</a></li><li><a href="#model">The model</a></li><li><a href="#solvers">Solvers and bounds</a></li>
+  <li><a href="#baselines">Baselines</a></li><li><a href="#evaluation">Evaluation</a></li><li><a href="#data">Data</a></li>
+</ul></nav>
+
+<section id="problem"><h2><a href="#problem">The problem</a></h2>
+
+<div class="entry" id="pomdp"><h3>POMDP (partially observable Markov decision process)</h3>
+<p>A model for deciding under uncertainty when you cannot see the true situation directly. You choose actions, and you only get indirect clues about what is really going on.</p>
+<p class="proj"><b>In this project:</b>the hidden fact is "is this release healthy?" and the clues are monitoring metrics.</p></div>
+
+<div class="entry" id="stage"><h3>Stage</h3>
+<p>One step of a gradual rollout, defined by the share of users who are on the new version.</p>
+<p class="proj"><b>In this project:</b>the stages are 1, 5, 10, 25, 50 and 100% of users.</p></div>
+
+<div class="entry" id="window"><h3>Window</h3>
+<p>A fixed slice of time over which monitoring data is summarised into one reading.</p>
+<p class="proj"><b>In this project:</b>one window is a 5-minute look at the metrics.</p></div>
+
+<div class="entry" id="actions"><h3>Actions</h3>
+<p>The choices available to the decision-maker at each window.</p>
+<ul><li><b>Progress:</b> move to the next stage.</li><li><b>Hold:</b> wait one more window at the same stage.</li><li><b>Rollback:</b> go back to the old version.</li></ul>
+<p class="proj"><b>In this project:</b>the whole question is which of these three to pick after each window.</p></div>
+
+<div class="entry" id="policy"><h3>Policy</h3>
+<p>A rule that maps what you have seen so far to an action.</p>
+<p class="proj"><b>In this project:</b>SARSOP produces a policy, and each baseline (B0&ndash;B7) is also a policy. They are all compared on the same simulated rollouts.</p></div>
+
+<div class="entry" id="return"><h3>Return (score)</h3>
+<p>The model's overall score for a whole rollout: a reward for shipping healthy releases, minus costs for harm to users, time spent and false rollbacks.</p>
+<p class="proj"><b>In this project:</b>its unit is "one critical bug reaching all users" = &minus;1.</p></div>
+
+<div class="entry" id="outage-minutes"><h3>Outage-equivalent minutes</h3>
+<p>A way to give every cost one physical unit. A full-outage minute is one minute in which every request fails. A 99.9% / 30-day availability target allows 43.2 of them per month.</p>
+<p class="proj"><b>In this project:</b>1 score unit = a critical bug reaching everyone &asymp; 2.94 full-outage minutes. Every cost is measured in these minutes and divided by 2.94.</p></div>
+</section>
+
+<section id="model"><h2><a href="#model">The model</a></h2>
+
+<div class="entry" id="health"><h3>Health states</h3>
+<p>The hidden truth about the release, which the decision-maker never sees directly.</p>
+<ul><li><b>Healthy.</b></li>
+<li><b>Regression:</b> a mild bug; errors 0.3% vs 0.1%, latency +5%.</li>
+<li><b>Critical:</b> a severe bug; 5% errors, double latency.</li>
+<li><b>Silent:</b> a bad release whose telemetry looks exactly healthy.</li></ul>
+<p class="proj"><b>In this project:</b>silent bugs are 30% of bad releases in the main scenario (swept over 0 and 0.7). A deployed silent bug now harms users every window, like a regression, at its stage share (D30); results computed before 14 Nov used the old model where it cost nothing until 100%. A quiet window is weaker evidence of health because of silent bugs, so P(bad) cannot fall below about 5%.</p></div>
+
+<div class="entry" id="belief"><h3>Belief</h3>
+<p>The probabilities the decision-maker currently assigns to each hidden possibility (for example 90% healthy, 7% regression, ...), updated after each window by Bayes' rule.</p>
+<p class="proj"><b>In this project:</b>a Bayes filter tracks the belief for every simulated policy.</p></div>
+
+<div class="entry" id="symbols"><h3>Observation symbols / alphabet</h3>
+<p>The small, fixed set of labels a window's raw metrics are boiled down to, so a solver can work with a short list instead of continuous numbers.</p>
+<p class="proj"><b>In this project:</b>9 labels: errors and latency are each normal, elevated or severe (3 &times; 3), plus 1 terminal symbol (D10). Probabilities in the planning model are floored at 1e-3. Three levels keep 85&ndash;89% of the mutual information.</p></div>
+
+<div class="entry" id="cutoff"><h3>Cut-off</h3>
+<p>The value at which a window's label changes, for example the error rate above which "normal" becomes "elevated".</p>
+<p class="proj"><b>In this project:</b>a window is flagged only when a single healthy window would trigger it about 2% of the time. Under drift that puts the latency cut-off at &times;1.22, while a regression shifts latency by only &times;1.05. Under heavy error wobble the error flag sits at 0.66&ndash;1.3% errors, while a regression has 0.3%. These cut-offs were fixed in advance, whereas the baselines are tuned. Whether to choose them for information is an open decision (D35).</p></div>
+
+<div class="entry" id="pvalue"><h3>p-value / alpha = 0.0228 (z = 2)</h3>
+<p>A p-value is the chance of seeing a reading at least this extreme if nothing is wrong. Alpha is the chance you accept of flagging a healthy window by accident. z = 2 means two standard deviations above normal.</p>
+<p class="proj"><b>In this project:</b>each window's errors and latency are flagged by an exact one-sided p-value with alpha = 0.0228, i.e. z = 2. Flagged windows are then split by effect size into elevated and severe. Exact p-values stay calibrated at small request counts, where z-score bins saturated and merged regression with critical (D10).</p></div>
+
+<div class="entry" id="drift"><h3>Drift (&tau;)</h3>
+<p>Window-to-window wobble in average latency that has nothing to do with the release (load, other changes).</p>
+<p class="proj"><b>In this project:</b>mean log-latency drifts per window by N(0, &tau;&sup2;) (D19). There are now two co-equal main scenarios, &tau; = 0.05 (measured canary-minus-main on Wikimedia) and &tau; = 0.10 (noisy), and every headline result is reported for both side by side (D34). Zenodo healthy runs show 0.04&ndash;0.18 for a single fleet; Wikimedia canary-minus-main measured 0.03&ndash;0.06 in a quiet week and 0.10 in a noisy one.</p></div>
+
+<div class="entry" id="overdispersion"><h3>Over-dispersion / error-rate wobble</h3>
+<p>Real error counts vary more than pure chance (Binomial) predicts. The model lets the error rate itself wobble from window to window.</p>
+<p class="proj"><b>In this project:</b>the rate varies per window, log-normally, with log-sd 0.5, swept over 0, 1.0 and 1.5 (D18). NASA data show 4.3&times; and Zenodo about 2&times; Binomial. Calm Wikimedia canary windows show only 1.3&ndash;1.4.</p></div>
+
+<div class="entry" id="binomial"><h3>Binomial vs Poisson</h3>
+<p><b>Binomial:</b> the exact distribution of failures among n requests. <b>Poisson:</b> its approximation for rare events.</p>
+<p class="proj"><b>In this project:</b>errors are Binomial(n, rate). The proposal used Poisson, which is wrong at a 5% error rate (D18).</p></div>
+
+<div class="entry" id="inflight"><h3>In-flight cost</h3>
+<p>A per-window penalty while a bad release is still deployed (engineer attention, a blocked pipeline).</p>
+<p class="proj"><b>In this project:</b>assumed, not measured.</p></div>
+
+<div class="entry" id="mi"><h3>Mutual information I(H;O)</h3>
+<p>How much one window's metrics tell you, on average, about the hidden health, in bits. 1 bit settles a 50/50 question.</p>
+<p class="proj"><b>In this project:</b>it grows with stage, since more users means more evidence. It is also the proposed yardstick for choosing observation cut-offs (D35, option b).</p></div>
+
+<div class="entry" id="ar1"><h3>AR(1) noise</h3>
+<p>Noise where each window partly repeats the previous one.</p>
+<p class="proj"><b>In this project:</b>dropped, because real windows are nearly independent.</p></div>
+</section>
+
+<section id="solvers"><h2><a href="#solvers">Solvers and bounds</a></h2>
+
+<div class="entry" id="sarsop"><h3>SARSOP</h3>
+<p>An existing, well-tested POMDP solver. It computes a policy plus a guaranteed lower and upper bound on the best achievable score.</p>
+<p class="proj"><b>In this project:</b>the main solver, run as an external program. A policy that timed out is still evaluated, with its gap reported, because a suboptimal policy can only make SARSOP look worse (D27). A 3-hour run showed the guaranteed value stops improving after minutes, so non-convergence is a slow proof, not a weak policy.</p></div>
+
+<div class="entry" id="bounds"><h3>Upper / lower bound</h3>
+<p>A lower bound is a score you are guaranteed to achieve or beat. An upper bound is a score nobody can exceed. The true best score lies between them.</p>
+<p class="proj"><b>In this project:</b>SARSOP reports both. QMDP and FIB serve as sanity-check upper bounds and BAWS as a sanity-check lower bound.</p></div>
+
+<div class="entry" id="gap"><h3>Gap / converged</h3>
+<p>The distance between the upper and lower bound. "Converged" means the gap is small.</p>
+<p class="proj"><b>In this project:</b>we require a gap of at most 0.1% of the score.</p></div>
+
+<div class="entry" id="qmdp"><h3>QMDP and FIB (fast informed bound)</h3>
+<p>Quick approximations of the best possible score. Both assume the truth will be revealed very soon, which makes them optimistic.</p>
+<p class="proj"><b>In this project:</b>used as upper bounds and as comparison policies. They over-hold, because they keep expecting information that silent faults never provide.</p></div>
+
+<div class="entry" id="baws"><h3>BAWS (best action, worst state)</h3>
+<p>A pessimistic lower bound: the score you get from the best single action if the worst state were true.</p>
+<p class="proj"><b>In this project:</b>used as a sanity check.</p></div>
+</section>
+
+<section id="baselines"><h2><a href="#baselines">Baselines</a></h2>
+
+<div class="entry" id="b0-b7"><h3>Baselines B0&ndash;B7</h3>
+<p>Our labels for the comparison rules, modelled on tools and methods used in industry.</p>
+<ul><li><b>B0:</b> fixed schedule.</li><li><b>B1:</b> Flagger-style failed-check counter.</li><li><b>B2:</b> Argo.</li><li><b>B3:</b> CodeDeploy alarm.</li><li><b>B4:</b> Kayenta score.</li><li><b>B5:</b> SLO burn rate.</li><li><b>B6:</b> SPRT.</li><li><b>B7:</b> belief threshold, meaning "roll back when P(bad) exceeds &theta;".</li></ul>
+<p class="proj"><b>In this project:</b>SARSOP has to beat tuned versions of these. B7 tracks beliefs like SARSOP but never plans ahead.</p></div>
+
+<div class="entry" id="gate"><h3>Static threshold / gate</h3>
+<p>A fixed rule on a raw metric, for example "fail the window if success &lt; 99%".</p>
+<p class="proj"><b>In this project:</b>the Flagger static, Argo, CodeDeploy alarm and SLO burn-rate gates are of this kind and judge raw window telemetry. B1 (Flagger-style counter) and the Kayenta score judge the 9 symbols instead.</p></div>
+
+<div class="entry" id="tuned"><h3>Documented default vs tuned</h3>
+<p><b>Default:</b> the setting the tool's documentation shows. <b>Tuned:</b> the best setting found by trying many on separate tuning episodes.</p>
+<p class="proj"><b>In this project:</b>both are reported. Grids are widened, and a warning fires when a tuned value lands on the edge of its range (D33).</p></div>
+
+<div class="entry" id="oracle"><h3>Oracle tuning</h3>
+<p>Tuning on the test episodes themselves. It is unfair in favour of the baselines, which is why it works as a check.</p>
+<p class="proj"><b>In this project:</b>in the main scenario SARSOP still beats the best oracle-tuned rule by +0.0063 &plusmn; 0.0014 (D33).</p></div>
+
+<div class="entry" id="sprt"><h3>SPRT (sequential probability ratio test), B6</h3>
+<p>It sums the evidence for "bad" vs "healthy" window by window and decides when the sum crosses a limit. It is optimal for choosing between two simple hypotheses.</p>
+<p class="proj"><b>In this project:</b>B6 tests healthy against a mix of regression and critical, weighted by their prior (D32). Regression alone would ignore obvious critical bugs. Silent faults cannot be included in any telemetry test. Defaults are alpha = 0.05 and beta = 0.2, tuned over a wide grid.</p></div>
+</section>
+
+<section id="evaluation"><h2><a href="#evaluation">Evaluation</a></h2>
+
+<div class="entry" id="montecarlo"><h3>Monte Carlo evaluation</h3>
+<p>Estimating how well a rule performs by simulating many random rollouts and averaging the results.</p>
+<p class="proj"><b>In this project:</b>seeded simulated episodes, results reported as mean &plusmn; standard error, split by true health state.</p></div>
+
+<div class="entry" id="crn"><h3>Common random numbers / paired CI</h3>
+<p>Every rule sees the same simulated telemetry, so differences between rules are measured precisely.</p>
+<p class="proj"><b>In this project:</b>the "&plusmn;" is a 95% confidence interval on that difference between two rules.</p></div>
+
+<div class="entry" id="seeds"><h3>Seed sets</h3>
+<p>Two separate batches of random episodes: one for tuning, one for reporting.</p>
+<p class="proj"><b>In this project:</b>this stops a rule from looking good just because it was tuned on the same luck it is scored on.</p></div>
+
+<div class="entry" id="misspec"><h3>Misspecification / assumed vs true world</h3>
+<p>The world the policy was designed for (assumed) differs from the world it is run in (true).</p>
+<p class="proj"><b>In this project:</b>plan step 4: SARSOP and the tuned rules are prepared in the assumed (main) world and scored in 13 test worlds per main scenario, each changing one thing (D28). Harm is priced in the assumed world's outage unit in every world (D36).</p></div>
+
+<div class="entry" id="prereg"><h3>Pre-registration</h3>
+<p>Committing to what will be tested before running it, so the test list cannot be shaped by the results.</p>
+<p class="proj"><b>In this project:</b>the list of test worlds is written into <code>scripts/run_iter3.py</code> and committed before the run.</p></div>
+
+<div class="entry" id="pareto"><h3>Pareto sweep / frontier</h3>
+<p>Speed and safety trade off. Vary a policy's setting and plot each result as a point (time to ship vs harm caused). The frontier is the set of points where you cannot get faster without causing more harm.</p>
+<p class="proj"><b>In this project:</b>sweeping shows the whole trade-off curve instead of one number.</p></div>
+</section>
+
+<section id="data"><h2><a href="#data">Data</a></h2>
+
+<div class="entry" id="wikimedia"><h3>Wikimedia canary vs main</h3>
+<p>Wikimedia publishes monitoring dashboards for its MediaWiki servers, including a small canary group that runs new code ahead of the main fleet.</p>
+<p class="proj"><b>In this project:</b>public Grafana data with about 1.2% of traffic on the canary, about 2,000 five-minute windows per week and about a year of history. Comparing canary with main cancels much of the wobble: the canary alone shows 0.11&ndash;0.18, canary minus main 0.03&ndash;0.06 in a quiet week. This is the source of &tau; = 0.05 (D34).</p></div>
+
+<div class="entry" id="grafana"><h3>Grafana / Prometheus / Thanos</h3>
+<ul><li><b>Prometheus:</b> a common monitoring database.</li><li><b>Thanos:</b> a long-term store for Prometheus data.</li><li><b>Grafana:</b> dashboards on top of them.</li></ul>
+<p class="proj"><b>In this project:</b>the stack behind the Wikimedia data.</p></div>
+</section>
+<p id="none" class="none">No entries match.</p>
+</main>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),cnt=document.getElementById('count'),none=document.getElementById('none');
+  var entries=[].slice.call(document.querySelectorAll('.entry')),secs=[].slice.call(document.querySelectorAll('section'));
+  function run(){
+    var t=q.value.trim().toLowerCase(),n=0;
+    entries.forEach(function(e){var ok=!t||e.textContent.toLowerCase().indexOf(t)>-1;e.hidden=!ok;if(ok)n++;});
+    secs.forEach(function(s){s.hidden=!s.querySelector('.entry:not([hidden])');});
+    none.style.display=n?'none':'block';
+    cnt.textContent=t?n+' of '+entries.length+' entries':entries.length+' entries';
+  }
+  q.addEventListener('input',run);run();
+})();
+</script>

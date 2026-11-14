@@ -31,6 +31,14 @@ Each signal is reduced to one of three levels, giving 9 symbols:
 Splitting by effect size rather than by a second z cut keeps regressions and
 critical bugs distinguishable at high stages, where z grows with sqrt(n). This
 mirrors Kayenta's separate tolerance and critical thresholds.
+
+**Tuned alphabets (decision D35).** ``TelemetryParams.flag_alphas`` replaces the
+single flag level by one or more, loosest first, e.g. (0.2, 0.0228) adds a
+"slight" level below "elevated" (4 levels, 16 symbols; the default alphabet is a
+coarsening of it), and (0.1,) moves the elevated line down (still 9 symbols). A
+channel's level is the number of its cut-offs a window reaches: the flag cut-off of
+each alpha, then the severe cut-off max(strictest flag, effect midpoint). The
+default ``flag_alphas=None`` is the alphabet above, (alpha,).
 """
 
 from __future__ import annotations
@@ -42,7 +50,7 @@ import numpy as np
 from scipy import stats
 
 HEALTH = ("healthy", "regression", "critical", "silent")  # silent: bad, but telemetry looks healthy
-LEVELS = ("normal", "elevated", "severe")
+LEVELS = ("normal", "elevated", "severe")  # the default alphabet's levels
 SYMBOLS = tuple(f"err-{e}/lat-{l}" for e in LEVELS for l in LEVELS)  # index = 3*err + lat
 
 
@@ -57,6 +65,28 @@ class TelemetryParams:
     alpha: float = 0.0228  # one-sided flag level, z = 2
     latency_drift: float = 0.0  # tau: per-window log-latency drift (Zenodo healthy runs: 0.04-0.18)
     error_rate_cv: float = 0.0  # s: log-sd of the per-window error rate (over-dispersion; assumption)
+    # Flag levels, loosest (largest alpha) first; None = (alpha,), the 9-symbol alphabet (D35).
+    flag_alphas: tuple[float, ...] | None = None
+
+    def __post_init__(self):
+        if self.flag_alphas is not None:  # e.g. a JSON list: keep the dataclass hashable
+            object.__setattr__(self, "flag_alphas", tuple(float(x) for x in self.flag_alphas))
+        a = self.alphas
+        if not a or any(not 0 < x < 1 for x in a) or any(x <= y for x, y in zip(a, a[1:])):
+            raise ValueError(f"flag_alphas must be strictly decreasing values in (0, 1), got {a}")
+
+    @property
+    def alphas(self) -> tuple[float, ...]:
+        return tuple(self.flag_alphas) if self.flag_alphas is not None else (self.alpha,)
+
+    @property
+    def n_levels(self) -> int:
+        """Levels per channel: normal, one per flag alpha, severe."""
+        return len(self.alphas) + 2
+
+    @property
+    def n_symbols(self) -> int:
+        return self.n_levels**2
 
     def latency_se(self, n: int) -> float:
         """Standard deviation of a window's mean log-latency shift around delta_h."""
@@ -72,16 +102,38 @@ class TelemetryParams:
 
 @dataclass(frozen=True)
 class Thresholds:
-    """Per-stage decision boundaries in raw units (error count, mean log-latency shift)."""
+    """Per-stage cut-offs in raw units, ascending: one flag per alpha (loosest first), then severe.
 
-    errors_flag: int  # smallest k with P(K >= k | healthy) <= alpha
-    errors_severe: int  # smallest flagged k with k/n >= sqrt(p_reg * p_crit)
-    latency_flag: float
-    latency_severe: float
+    A channel's level is the number of its cut-offs a window reaches (0 = normal).
+    """
+
+    errors: tuple[int, ...]  # error counts: smallest k with P(K >= k | healthy) <= alpha, ..., severe
+    latency: tuple[float, ...]  # mean log-latency shifts, same layout
+
+    @property
+    def errors_flag(self) -> int:  # the strictest flag (the default alphabet's only one)
+        return self.errors[-2]
+
+    @property
+    def errors_severe(self) -> int:
+        return self.errors[-1]
+
+    @property
+    def latency_flag(self) -> float:
+        return self.latency[-2]
+
+    @property
+    def latency_severe(self) -> float:
+        return self.latency[-1]
 
 
-_GH_X, _GH_W = np.polynomial.hermite_e.hermegauss(40)  # nodes for a standard normal
-_GH_W = _GH_W / _GH_W.sum()
+# Integration grid for the per-window rate variation, z ~ N(0, 1). As a function of z,
+# P(K >= k | rate(z)) is nearly a step at large n, which Gauss-Hermite quadrature
+# integrates badly: with 40 nodes it was 5 percentage points off at log-sd 1.5. A dense
+# midpoint grid keeps the error below about 1e-3 for any step position.
+_Z = np.linspace(-8.0, 8.0, 3201)
+_Z_W = stats.norm.pdf(_Z)
+_Z_W = _Z_W / _Z_W.sum()
 
 
 def _error_tail(params: TelemetryParams, n: int, p: np.ndarray, k: np.ndarray) -> np.ndarray:
@@ -90,8 +142,8 @@ def _error_tail(params: TelemetryParams, n: int, p: np.ndarray, k: np.ndarray) -
     s = params.error_rate_cv
     if s == 0:
         return stats.binom.sf(k - 1, n, p)
-    rates = np.clip(p[..., None] * np.exp(-s**2 / 2 + s * _GH_X), 0, 1)  # (..., nodes)
-    return (stats.binom.sf(np.expand_dims(k, -1) - 1, n, rates) * _GH_W).sum(axis=-1)
+    rates = np.clip(p[..., None] * np.exp(-s**2 / 2 + s * _Z), 0, 1)  # (..., grid)
+    return (stats.binom.sf(np.expand_dims(k, -1) - 1, n, rates) * _Z_W).sum(axis=-1)
 
 
 @lru_cache(maxsize=1024)  # params is a frozen (hashable) dataclass; thresholds are pure
@@ -100,50 +152,65 @@ def thresholds(params: TelemetryParams, share: float) -> Thresholds:
     if n < 1:
         raise ValueError(f"stage share {share} gives no canary requests")
     p0, p_reg, p_crit = params.error_rate[:3]
-    # Only counts up to well past the healthy mean can be the flag threshold; searching
+    alphas = params.alphas
+    # Only counts up to well past the healthy mean can be a flag threshold; searching
     # all of 0..n would cost millions of Binomial evaluations at large n.
     spread = np.exp(4 * params.error_rate_cv)  # covers the rate variation's upper tail
     k_max = min(n + 1, int(np.ceil(n * p0 * spread + 12 * np.sqrt(n * p0 * spread) + 20)))
     ks = np.arange(k_max + 1)
     tail = _error_tail(params, n, p0, ks)  # P(K >= k | healthy)
-    if not (tail <= params.alpha).any() and k_max < n + 1:
+    if not (tail <= min(alphas)).any() and k_max < n + 1:
         # The heuristic range was too short (e.g. extreme rate variation): search all counts.
         ks = np.arange(n + 2)
         tail = _error_tail(params, n, p0, ks)
     # n + 1 only if even n errors are not rare enough to flag, i.e. the channel cannot alarm.
-    k_flag = int(ks[np.argmax(tail <= params.alpha)]) if (tail <= params.alpha).any() else n + 1
-    k_severe = max(k_flag, int(np.ceil(n * np.sqrt(p_reg * p_crit))))
+    k_flags = tuple(int(ks[np.argmax(tail <= a)]) if (tail <= a).any() else n + 1 for a in alphas)
+    k_severe = max(k_flags[-1], int(np.ceil(n * np.sqrt(p_reg * p_crit))))
     se = params.latency_se(n)
-    lat_flag = stats.norm.ppf(1 - params.alpha) * se
+    lat_flags = tuple(float(stats.norm.ppf(1 - a) * se) for a in alphas)
     d = params.delta
-    lat_severe = max(lat_flag, (d[1] + d[2]) / 2)
-    return Thresholds(k_flag, k_severe, float(lat_flag), float(lat_severe))
+    lat_severe = max(lat_flags[-1], (d[1] + d[2]) / 2)
+    return Thresholds((*k_flags, k_severe), (*lat_flags, float(lat_severe)))
 
 
 def channel_probabilities(params: TelemetryParams, share: float) -> tuple[np.ndarray, np.ndarray]:
-    """P(level | health) for errors and for latency, each of shape (health, 3 levels)."""
+    """P(level | health) for errors and for latency, each of shape (health, levels)."""
     n = params.n_requests(share)
     th = thresholds(params, share)
     p = np.asarray(params.error_rate)
-    err_normal = 1 - _error_tail(params, n, p, th.errors_flag)
-    err_severe = _error_tail(params, n, p, th.errors_severe)
-    errors = np.stack([err_normal, 1 - err_normal - err_severe, err_severe], axis=1)
-
+    # P(reaching each cut-off), with "reach nothing" = 1 in front and 0 behind.
+    reach_err = np.stack([_error_tail(params, n, p, k) for k in th.errors], axis=1)
     se = params.latency_se(n)
-    lat_normal = stats.norm.cdf((th.latency_flag - params.delta) / se)
-    lat_severe = stats.norm.sf((th.latency_severe - params.delta) / se)
-    latency = np.stack([lat_normal, 1 - lat_normal - lat_severe, lat_severe], axis=1)
-    return np.clip(errors, 0, 1), np.clip(latency, 0, 1)
+    reach_lat = np.stack([stats.norm.sf((t - params.delta) / se) for t in th.latency], axis=1)
+
+    def levels(reach):
+        ones, zeros = np.ones((len(reach), 1)), np.zeros((len(reach), 1))
+        return np.clip(-np.diff(np.hstack([ones, reach, zeros]), axis=1), 0, 1)
+
+    return levels(reach_err), levels(reach_lat)
+
+
+def level_names(params: TelemetryParams) -> tuple[str, ...]:
+    """Level names: normal, the flag levels (the strictest is "elevated"), severe."""
+    extra = len(params.alphas) - 1
+    slight = ("slight",) if extra == 1 else tuple(f"slight{i + 1}" for i in range(extra))
+    return ("normal", *slight, "elevated", "severe")
+
+
+def symbol_names(params: TelemetryParams) -> tuple[str, ...]:
+    """Symbol names, index = n_levels * error level + latency level (:data:`SYMBOLS` by default)."""
+    names = level_names(params)
+    return tuple(f"err-{e}/lat-{l}" for e in names for l in names)
 
 
 def symbol_probabilities(params: TelemetryParams, share: float, floor: float = 0.0) -> np.ndarray:
-    """P(symbol | health), shape (health, 9). Errors and latency are independent given health.
+    """P(symbol | health), shape (health, levels**2). Errors and latency are independent given health.
 
     ``floor`` lifts every probability to at least that value and renormalises, so
     no single window can carry an unbounded likelihood ratio.
     """
     errors, latency = channel_probabilities(params, share)
-    P = (errors[:, :, None] * latency[:, None, :]).reshape(len(errors), 9)
+    P = (errors[:, :, None] * latency[:, None, :]).reshape(len(errors), -1)
     if floor > 0:
         P = np.maximum(P, floor)
     return P / P.sum(axis=1, keepdims=True)
@@ -204,11 +271,11 @@ def sample_window(
 
 
 def classify(params: TelemetryParams, share: float, errors: int, shift: float) -> int:
-    """Map raw telemetry to a symbol index in :data:`SYMBOLS`."""
+    """Map raw telemetry to a symbol index (:data:`SYMBOLS` for the default alphabet)."""
     th = thresholds(params, share)
-    err = 0 if errors < th.errors_flag else (2 if errors >= th.errors_severe else 1)
-    lat = 0 if shift < th.latency_flag else (2 if shift >= th.latency_severe else 1)
-    return 3 * err + lat
+    err = sum(errors >= k for k in th.errors)
+    lat = sum(shift >= t for t in th.latency)
+    return params.n_levels * err + lat
 
 
 def mutual_information(prior: np.ndarray, P: np.ndarray) -> float:

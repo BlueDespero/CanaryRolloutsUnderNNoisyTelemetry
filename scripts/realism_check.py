@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import glob
 import gzip
+import os
 import re
 import sqlite3
 from pathlib import Path
@@ -23,7 +24,9 @@ import pandas as pd
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA, OUT = ROOT / "data", ROOT / "results" / "realism"
+# CANARY_DATA_DIR points at the downloaded datasets when they live elsewhere (e.g. a git worktree).
+DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
+OUT = ROOT / "results" / "realism"
 ALPHA = 0.0228  # the model's flag level (one-sided z = 2)
 
 
@@ -63,8 +66,14 @@ def _column(d: pd.DataFrame, *names: str) -> pd.Series | None:
     return None
 
 
-def zenodo_healthy() -> pd.DataFrame:
-    rows = []
+def zenodo_minutes():
+    """Yield (run, has_errors, per-minute frame) for each Zenodo run's healthy minutes.
+
+    The frame covers the minutes before the fault injection (the last, partial minute
+    dropped) and has columns load (requests), err (5xx; 0 if the run has no error
+    column) and lat (mean log of the per-second frontend latency). Runs with fewer
+    than 20 healthy minutes are skipped.
+    """
     for f in sorted(glob.glob(str(DATA / "zenodo_ob" / "extracted" / "online-boutique" / "*" / "*" / "data.csv"))):
         d = pd.read_csv(f)
         t0 = int(Path(f).with_name("inject_time.txt").read_text())
@@ -80,19 +89,26 @@ def zenodo_healthy() -> pd.DataFrame:
                                     lat=("lat", lambda x: np.log(x[x > 0]).mean())).iloc[:-1]
         if len(g) < 20:
             continue
+        run = str(Path(f).parent.relative_to(DATA / "zenodo_ob" / "extracted" / "online-boutique"))
+        yield run, err is not None, g
+
+
+def zenodo_healthy() -> pd.DataFrame:
+    rows = []
+    for run, has_errors, g in zenodo_minutes():
         base, test = g.iloc[:10], g.iloc[10:]
         # Latency flag with a baseline estimated from 10 healthy minutes, using the
         # observed minute-to-minute sd as the noise scale (the best case for the model).
         z = (test.lat - base.lat.mean()) / base.lat.std(ddof=1)
         row = {
-            "run": str(Path(f).parent.relative_to(DATA / "zenodo_ob" / "extracted" / "online-boutique")),
+            "run": run,
             "requests_per_min": g.load.mean(),
             "lat_minute_sd": g.lat.std(ddof=1),
             "lat_lag1_autocorr": g.lat.autocorr(1),
             "lat_flag_rate_healthy": float((z > stats.norm.ppf(1 - ALPHA)).mean()),
             "baseline_log_latency": g.lat.mean(),
         }
-        if err is not None and g.load.sum() > 0:
+        if has_errors and g.load.sum() > 0:
             p0 = max(base.err.sum() / base.load.sum(), 1e-6)
             pv = stats.binom.sf(test.err - 1, test.load.round().astype(int), p0)
             row.update(error_rate=g.err.sum() / g.load.sum(),

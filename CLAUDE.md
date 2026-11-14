@@ -8,7 +8,7 @@ Solo final project for Stanford AA228/CS238 (Decision Making Under Uncertainty),
 
 ## Current state
 
-Iterations 0–1 are being implemented. The approved plan for them is `docs/plans/iterations-0-1.md`; the justified parameter values are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
+Iterations 0–2 are merged (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`). Iteration 3 (stress-testing the result: SPRT baseline, fair tuning, tuned SARSOP alphabets, misspecification, real-data false alarms) is complete on branch `iter-3`, reviewed and waiting for the user's OK to merge (findings: `results/iter3_findings.md`); its plan is `docs/plans/iteration-3.md`, the latest status is `docs/handover.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
 - `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
 - `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
 
@@ -26,6 +26,10 @@ uv run python scripts/run_iter1.py --quick     # main scenario only -> results/q
 uv run python scripts/fetch_data.py            # one-off: public datasets into data/ (gitignored, ~280 MB)
 uv run python scripts/realism_check.py         # realism checks -> results/realism/ (see results/realism_findings.md)
 uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]  # Iteration 2: 13 calibrated scenarios in parallel (~30 min, set by the SARSOP timeout) -> results/iter2_*
+uv run python scripts/run_iter2.py --main-drifts 0.05,0.10 --name iter3/sweep  # Iteration 3 rerun: both D34 main scenarios + sweeps (22 scenarios, SARSOP alphabet tuned per scenario, D35; --fixed-alphabet skips that) -> results/iter3/sweep_*
+uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered + 2 post-hoc test worlds (27 solves) -> results/iter3/misspec_*; --smoke is a 1-world check (~1.5 min) written to a temp dir
+CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/...  # opt-in: reuse solved scenarios across runs (gitignored; also a checkpoint after a restart)
+uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's per-window false alarms, real (Wikimedia, Zenodo, NASA) vs simulated (~3 min) -> results/iter3/real_false_alarms*; cached data only, CANARY_DATA_DIR if data/ is elsewhere
 ```
 
 ## Code map
@@ -38,6 +42,8 @@ uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]
 - `src/canary/models/`: `tiger.py` is the solver ground truth (1.933 at γ = 0.75, 19.371 at 0.95); `toy.py` is the two-state Iteration 0 model.
 - `src/canary/static_policies.py`: industry static-threshold gates (Flagger, Argo, CodeDeploy alarm, SLO burn rate, Kayenta-style). They judge raw window telemetry delivered through `Policy.see_telemetry`.
 - `src/canary/experiment.py`: the shared pipeline (solve, check, tune baselines on seed A, report on seed B, figures) used by `run_iter1.py` and `run_iter2.py`.
+- Observation alphabets (D35): `TelemetryParams.flag_alphas` (loosest first; None = the 9 default symbols). `experiment.solve_scenario` solves SARSOP for 5 candidate alphabets (`alphabet_candidates`: default + 2 "slight level" + 2 "moved line", shortlisted by I(H;O)) and keeps the best on SEED_TUNE; rows show "SARSOP" (tuned) and "SARSOP [fixed 9 symbols]". Baselines keep the default alphabet; B1 and Kayenta refuse others. The terminal observation is the model's last index (`policies.terminal_index`).
+- Misspecification (D28, D36): `simulate.run(..., world=...)` lets a true world make the telemetry and rewards while policies believe the assumed one; `experiment.solve_scenario` returns a reusable, picklable `Solution` and `run_misspecified` evaluates it in a true world with paired regret against the re-solved/re-tuned reference. `scripts/run_iter3.py` holds the pre-registered test worlds (commit changes to them before running).
 - Realism options (`TelemetryParams.latency_drift`, `error_rate_cv`, the `silent` health, `CanaryParams.inflight_cost`) default to the Iteration 1 behaviour. Their calibrated values and sources are in `scripts/run_iter2.py` and `results/realism_findings.md`.
 - Finding from Iteration 0: QMDP over-holds rather than never holding. It assumes the state is revealed after one step, so waiting looks almost free. Some research notes predict the opposite.
 
@@ -45,7 +51,7 @@ uv run python scripts/run_iter2.py [--quick] [--timeout S] [--retry-unconverged]
 
 The user wants the project in **Python, not Julia**. The plan report has been updated accordingly; `research_notes/Canary rollout POMDP project plan/solver_software.md` still describes the superseded Julia stack. The Python/Windows findings are in `research_notes/Python POMDP solvers on Windows/`.
 - The model is tiny (21 states, 3 actions, ~10 observation symbols): an explicit NumPy model (T[a,s,s'], O[a,s',o], R[s,a]). **SARSOP is the main solver.** Only the Bayes filter, QMDP, FIB and the BAWS lower bound are hand-written; they are baselines and bounds. Own PBVI and exact VI were deliberately dropped. `pomdp-toolkit` (dev-only) is a fallback cross-check. Validate everything on Tiger first.
-- SARSOP: the prebuilt Windows `pomdpsol.exe` from the JuliaBinaryWrappers SARSOP_jll release (`SARSOP.v0.96.1.x86_64-w64-mingw32-cxx11.tar.gz`) plus `libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll` from CompilerSupportLibraries_jll. **Only `.pomdpx` input works** (its `.pomdp` parser crashes); policy output is XML. Licence is mixed (Apache-2.0 from ZMDP, zlib for the pomdpx parser, GPL-2.0 for the rest): run it as a subprocess and keep the binary out of the repo.
+- SARSOP: the prebuilt binary from the JuliaBinaryWrappers SARSOP_jll v0.96.1 release, picked per platform by `scripts/fetch_sarsop.py`: Windows `pomdpsol.exe` (`x86_64-w64-mingw32-cxx11`, plus `libstdc++-6.dll`, `libgcc_s_seh-1.dll`, `libwinpthread-1.dll` from CompilerSupportLibraries_jll) or Linux `pomdpsol` (`x86_64-linux-gnu-cxx11`, system libstdc++ only; used on Claude Code on the web). **Only `.pomdpx` input works** (its `.pomdp` parser crashes); policy output is XML. Licence is mixed (Apache-2.0 from ZMDP, zlib for the pomdpx parser, GPL-2.0 for the rest): run it as a subprocess and keep the binary out of the repo.
 - `pomdp_py` has only Linux wheels; on native Windows it needs MSVC Build Tools to compile (venv/conda don't help). If needed (optional POMCP stretch), use it inside WSL2 with Python 3.12.
 - Use `uv` with Python 3.12 (no system Python; only the Microsoft Store alias). pytest for tests, matplotlib + mpltern for figures. Windows long paths are disabled, so keep `UV_CACHE_DIR` short if a build hits the 260-character limit.
 
@@ -65,6 +71,18 @@ As of 2026-11-11 the machine had no Python or LaTeX installed (only `uv`, Git, W
 - The separate course assignment Project 3 requires hand-typed code; never produce code intended to be pasted into it.
 - An AI-use disclosure is required in the paper, so keep the audit trail: commits carry the Co-Authored-By trailer, and transcripts should be exported (`/export`) per iteration since local transcripts expire after 30 days.
 - Deadlines (5pm Pacific, 72-hour penalty-free grace then zero): status update Fri 13 Nov, Project 3 Fri 20 Nov, final paper (4–6 pages) Fri 4 Dec, peer reviews Fri 11 Dec 2026.
+
+## How to write for the user
+
+The user asked (13 Nov) for plans, findings and replies that need little domain knowledge:
+- Explain every technical term briefly where it first appears (e.g. "SPRT, a test that adds up evidence window by window until it crosses a limit"), including our own labels (B0–B7, "oracle tuning"). The glossary is for reference only.
+- Give the *why* for every modelling choice, not just the choice.
+- Report comparisons in measurable units: % of bad releases shipped, % of healthy releases wrongly rolled back, minutes to ship, outage-minutes. A bare score difference is not enough.
+- When asking the user to decide something, explain the trade-off in plain words first, with a concrete example from the project.
+
+## Decisions log
+
+Record every decision that shapes the project in `docs/decisions.md`: modelling, evaluation, data, process, and the user's choices. Give the date, who decided, the alternatives, the reason and evidence, and what would reopen it. Add the entry when the decision is made, not later. When a decision changes, mark the old entry superseded and add a new one; never delete. Undecided questions go in as **Open**.
 
 ## Questions for course staff
 

@@ -1,5 +1,7 @@
 # Rescale rewards, slow telemetry, then test holds
 
+> **Superseded in part, 13 Nov 2026.** Iteration 2 added data-backed values that this table does not contain: a silent health state (30% of bad releases), latency drift τ = 0.10, per-window error-rate variation (log-sd 0.5) and an in-flight cost of 0.005 per step. Their sources are in `scripts/run_iter2.py` and `results/realism_findings.md`; the reasons are in `docs/decisions.md` (D15–D19, D34).
+
 The draft Iteration-1 parameters would produce a degenerate POMDP for two separate reasons, and both have to be fixed together. **On the reward side**, the +1 for shipping a healthy release makes a false rollback cost about 1.01, the same as letting a critical bug reach 100%, so the nominal −0.01 false-rollback cost means nothing. Combined with γ = 0.95, the discount (about 0.05 per step) replaces the stated −0.002 hold cost as the real delay penalty. **On the telemetry side**, R = 1e5 requests per window, σ_log = 0.5 and a ×5/+10% regression detect a regression with probability 1.000 in a single 1% window. One quiet window leaves the posterior at (1, 0, 0), and the z > 4 "severe" bin cannot separate regression from critical. Under those values hold has no value and every sensible policy ties. The reconciled set below fixes both problems:
 - **Units:** every cost is measured in full-outage minutes (FOM) and divided by the cost of a critical release reaching 100% (2.94 FOM).
 - **Rewards:** healthy completion is +0.25, a regression at 100% is −1 (ρ = 1, swept), and the false-rollback surcharge is −0.03.

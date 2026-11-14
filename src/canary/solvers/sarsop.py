@@ -33,7 +33,7 @@ _STATE, _ACTION, _OBS = "s", "a", "o"
 
 
 def default_binary() -> Path:
-    return SARSOP_DIR / "pomdpsol.exe"
+    return SARSOP_DIR / ("pomdpsol.exe" if os.name == "nt" else "pomdpsol")
 
 
 def is_available(binary: Path | None = None) -> bool:
