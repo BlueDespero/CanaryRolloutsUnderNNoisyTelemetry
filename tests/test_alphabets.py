@@ -154,3 +154,21 @@ def test_without_alphabet_tuning_both_sarsop_rows_agree(no_sarsop):
     params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
     _, checks = run_scenario(params, {"case": "test"}, n_tune=2, n_eval=5, tune_alphabet=False)
     assert checks["tuned_minus_fixed_sarsop"] == 0.0 and checks["alphabet_candidates"] == []
+
+
+def test_solutions_are_cached_on_disk_when_asked(no_sarsop, monkeypatch, tmp_path):
+    from canary import experiment as ex
+
+    params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
+    monkeypatch.setenv("CANARY_SOLUTION_CACHE", str(tmp_path))
+    first = ex.solve_scenario(params, n_tune=2)
+    assert len(list(tmp_path.glob("*.pkl"))) == 1
+
+    def boom(*args, **kwargs):
+        raise AssertionError("a cached solution must not be re-solved")
+
+    monkeypatch.setattr(ex, "_solve_scenario", boom)
+    again = ex.solve_scenario(params, n_tune=2)
+    assert again.params == first.params and again.alphabets == first.alphabets
+    with pytest.raises(AssertionError, match="re-solved"):
+        ex.solve_scenario(params, n_tune=3)  # a different key is solved afresh

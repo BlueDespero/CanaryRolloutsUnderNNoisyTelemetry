@@ -12,8 +12,10 @@ A scenario is solved and tuned once (:func:`solve_scenario`, a picklable
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import os
+import pickle
 import time
 from collections.abc import Callable, Iterator
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -399,11 +401,46 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
     With ``tune_alphabet`` (decision D35), SARSOP is also solved for each alphabet of
     :func:`alphabet_candidates`; the one whose policy has the best return on SEED_TUNE
     (``n_tune`` episodes per health state, raw telemetry) is kept, as the baselines'
-    settings are. Without it, SARSOP uses the default alphabet.
+    settings are. Without it, SARSOP uses the default alphabet. Solutions are cached on
+    disk when ``CANARY_SOLUTION_CACHE`` is set (see :func:`_cache_path`).
     """
-    t0 = time.perf_counter()
     if params.telemetry.flag_alphas is not None:
         raise ValueError("solve_scenario expects the default alphabet; it tunes SARSOP's itself")
+    path = _cache_path(params, n_tune, sarsop_timeout, tune_alphabet)
+    if path is not None and path.exists():
+        return pickle.loads(path.read_bytes())
+    solution = _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet)
+    if path is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_bytes(pickle.dumps(solution))
+        tmp.replace(path)  # atomic: parallel workers never read a half-written file
+    return solution
+
+
+# Bump when solving or tuning changes, so cached solutions from older code are not reused.
+CACHE_VERSION = "iter3-d35-v1"
+
+
+def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
+    """Where a solution is cached, if ``CANARY_SOLUTION_CACHE`` names a directory (opt-in).
+
+    The key covers everything a solution depends on: the parameters, tuning size, SARSOP
+    time limit, alphabet tuning, the offered alphabets and baseline grids, and
+    :data:`CACHE_VERSION`. Reusing a solution keeps the sweep and the misspecification
+    run on the very same SARSOP policies (SARSOP's wall-clock limit makes re-solves vary).
+    """
+    root = os.environ.get("CANARY_SOLUTION_CACHE")
+    if not root:
+        return None
+    grids = {name: {k: knob.values for k, knob in fam.knobs.items()} for name, fam in GRID.items()}
+    key = repr((CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
+                ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, grids))
+    return Path(root) / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.pkl"
+
+
+def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet) -> Solution:
+    t0 = time.perf_counter()
     model = cm.canary_pomdp(params)
     fixed = solve_sarsop(model, sarsop_timeout)
     chosen = (params, model, fixed)
