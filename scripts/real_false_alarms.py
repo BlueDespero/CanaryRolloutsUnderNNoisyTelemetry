@@ -50,19 +50,26 @@ SEED = 3003
 DRIFTS = (0.05, 0.10)  # both main scenarios (decision D34)
 DRAWS = 20  # simulated healthy windows per real window ...
 MIN_SIM = 40_000  # ... raised so every source has at least this many simulated windows
-SOURCES = ("wikimedia_week_a", "wikimedia_week_b", "zenodo", "nasa")
-HAS_LATENCY = {"wikimedia_week_a": True, "wikimedia_week_b": True, "zenodo": True, "nasa": False}
+WEEKS = ("week_a", "week_b", "week_c", "week_d")  # every cached Wikimedia week that exists is used
+WIKI = tuple(f"wikimedia_{w}" for w in WEEKS)
+SOURCES = (*WIKI, "zenodo", "nasa")
+HAS_LATENCY = {**{w: True for w in WIKI}, "zenodo": True, "nasa": False}
 
 
 def load_sources() -> dict[str, pd.DataFrame]:
     rc.DATA = DATA
     weeks = {}
-    for week in ("week_a", "week_b"):
+    for week in WEEKS:
         path = DATA / "wikimedia" / f"{week}.csv"
         if not path.exists():
-            sys.exit(f"{path} missing: run scripts/wikimedia_canary.py once (or set CANARY_DATA_DIR)")
+            if week in ("week_a", "week_b"):
+                sys.exit(f"{path} missing: run scripts/wikimedia_canary.py once (or set CANARY_DATA_DIR)")
+            continue  # extra weeks (14 Nov search, D44) are optional
         weeks[f"wikimedia_{week}"] = rw.wikimedia_windows(pd.read_csv(path, index_col=0))
-    return {**weeks, "zenodo": rw.zenodo_windows(rc.zenodo_minutes()), "nasa": rw.nasa_windows(rc.nasa())}
+    # The original four sources keep their positions, so their random streams (seeded by
+    # position) and numbers are unchanged; extra weeks come after them.
+    first = {k: weeks.pop(k) for k in ("wikimedia_week_a", "wikimedia_week_b")}
+    return {**first, "zenodo": rw.zenodo_windows(rc.zenodo_minutes()), "nasa": rw.nasa_windows(rc.nasa()), **weeks}
 
 
 def draws_for(windows: pd.DataFrame) -> int:
@@ -115,7 +122,7 @@ def run_drift(drift: float, sources: dict[str, pd.DataFrame],
 def noise_parameters(sources: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Canary-minus-main latency SD and canary 5xx dispersion per Wikimedia week and window kind."""
     rows = []
-    for name in ("wikimedia_week_a", "wikimedia_week_b"):
+    for name in (w for w in WIKI if w in sources):
         w = sources[name]
         for kind, mask in (("all", np.ones(len(w), bool)), ("healthy", ~w.incident.to_numpy()),
                            ("incident", w.incident.to_numpy())):
@@ -144,8 +151,8 @@ def blocker_overlap(sources: dict[str, pd.DataFrame]) -> str:
         return "train.db not found; not checked"
     with sqlite3.connect(path) as c:
         lo, hi = c.execute("select min(blocked), max(blocked) from blocker").fetchone()
-    t0 = min(sources[s].time.min() for s in ("wikimedia_week_a", "wikimedia_week_b"))
-    t1 = max(sources[s].time.max() for s in ("wikimedia_week_a", "wikimedia_week_b"))
+    t0 = min(sources[s].time.min() for s in WIKI if s in sources)
+    t1 = max(sources[s].time.max() for s in WIKI if s in sources)
     with sqlite3.connect(path) as c:
         inside = c.execute("select count(*) from blocker where blocked between ? and ?", (int(t0), int(t1))).fetchone()[0]
     day = lambda s: pd.Timestamp(int(s), unit="s").strftime("%Y-%m-%d")  # noqa: E731
@@ -161,7 +168,7 @@ def headline(table: pd.DataFrame) -> pd.DataFrame:
     h["rule"] = h.family + ": " + h.test
     h["real vs sim"] = [f"{r:.2%} vs {s:.2%}" for r, s in zip(h.real_rate, h.sim_rate)]
     out = h.pivot_table(index="rule", columns=["source", "main_drift"], values="real vs sim", aggfunc="first")
-    return out[[c for s in SOURCES for c in out.columns if c[0] == s]]
+    return out[[c for s in SOURCES for c in out.columns if c[0] == s]]  # missing sources drop out
 
 
 def fmt(x: float, digits: int = 4) -> str:
@@ -177,7 +184,7 @@ def write_notes(path: Path, sources, n_bins, noise, overlap: str, runtime: float
          "## Run", "",
          f"- Seed {SEED} (one stream per source, `default_rng([{SEED}, source index])`; the same draws for both drifts).",
          f"- Simulated healthy windows per real window: max({DRAWS}, ceil({MIN_SIM:,} / windows)): "
-         + ", ".join(f"{s} {draws_for(sources[s])}" for s in SOURCES) + ".",
+         + ", ".join(f"{s} {draws_for(sources[s])}" for s in SOURCES if s in sources) + ".",
          f"- Main scenarios (decision D34): latency drift tau in {list(DRIFTS)}, error-rate variation (log-sd) "
          f"{MAIN['error_cv']}; P(bad) 0.15 with silent share {MAIN['silent_share']} "
          f"(prior {tuple(round(p, 4) for p in base.prior)}).",
@@ -185,7 +192,7 @@ def write_notes(path: Path, sources, n_bins, noise, overlap: str, runtime: float
          "- Standard errors are binomial and treat windows as independent; adjacent real windows are "
          "autocorrelated, so the real SEs are lower bounds.", "",
          "## Data sources", ""]
-    for s in SOURCES:
+    for s in (s for s in SOURCES if s in sources):
         w = sources[s]
         L.append(f"- **{s}**: {len(w):,} windows ({(~w.incident).sum():,} healthy, {w.incident.sum():,} incident); "
                  f"requests per window median {fmt(w.requests.median())} (min {fmt(w.requests.min())}, "
@@ -193,7 +200,8 @@ def write_notes(path: Path, sources, n_bins, noise, overlap: str, runtime: float
                  f"{(w.baseline_rate <= rw.RATE_FLOOR).mean():.1%} of windows at the floor {rw.RATE_FLOOR:g}; "
                  f"calibration bins {n_bins[s]}.")
     L += [
-        "- Wikimedia: `data/wikimedia/week_a.csv` (29 Oct to 5 Nov 2026) and `week_b.csv` (5 to 12 Nov 2026), "
+        "- Wikimedia: `data/wikimedia/week_a.csv` (29 Oct to 5 Nov 2026), `week_b.csv` (5 to 12 Nov 2026) and, "
+        "if present, `week_c.csv` (9 to 16 Sep 2026) and `week_d.csv` (11 to 18 Mar 2026, both fetched 14 Nov, D44), "
         "MediaWiki mw-web ingress, release canary (about 1.2% of traffic) vs main, Envoy counters "
         "(`reports/wikimedia-feasibility.md`). Cached files only; no new queries.",
         "- Zenodo 13305663 Online Boutique: per-second frontend load, 5xx and latency of each run before the "
