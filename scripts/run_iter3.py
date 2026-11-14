@@ -26,6 +26,15 @@ The two co-equal main scenarios are D34's: run_iter2's MAIN with latency drift
 
 No delayed-onset faults (decision D16). A world identical to its main is skipped.
 
+**Post-hoc world (decision D37), not pre-registered.** Added on 14 Nov after the
+real-data check showed a healthy Wikimedia canary running a steady 5.3% slower than
+main for a week (results/iter3/real_false_alarms_notes.md): every release's latency
+is 5.3% higher on the canary. It is chosen after seeing data, so it is flagged
+``post_hoc`` in every output and kept out of summaries of the pre-registered worlds.
+
+SARSOP's alphabet is tuned in the assumed world and re-tuned in the true world for
+the reference (decision D35); "SARSOP [fixed 9 symbols]" is reported beside it.
+
 Writes results/iter3/misspec_table.csv and results/iter3/misspec_checks.json.
 Usage: uv run python scripts/run_iter3.py [--quick] [--workers N] [--timeout S]
        uv run python scripts/run_iter3.py --smoke   (tiny end-to-end check; writes to a temp dir)
@@ -77,6 +86,16 @@ class TestWorld:
     assumed: cm.CanaryParams
     world: cm.CanaryParams
     assumed_name: str = "main"
+    post_hoc: bool = False  # chosen after seeing data (D37), not pre-registered
+
+
+CANARY_SLOWDOWN = 0.053  # Wikimedia week b: healthy canary vs main, mean log-latency difference 0.052
+
+
+def slower_canary(p: cm.CanaryParams, slowdown: float = CANARY_SLOWDOWN) -> cm.CanaryParams:
+    """Every release's canary latency ``slowdown`` higher, on top of its own effect (D37)."""
+    lat = {h: (1 + x) * (1 + slowdown) - 1 for h, x in enumerate(p.telemetry.latency_increase)}
+    return with_telemetry(p, latency=lat)
 
 
 def test_worlds(drift: float) -> list[TestWorld]:
@@ -103,12 +122,15 @@ def test_worlds(drift: float) -> list[TestWorld]:
                   with_telemetry(main, error={HEALTHY: 0.0015, SILENT: 0.0015})),
         TestWorld("reverse: assumed world ignores wobble", "assumed drift 0 and wobble 0", clean, main,
                   assumed_name="clean (drift 0, wobble 0)"),
+        # Post-hoc (D37): added after seeing the Wikimedia data; not part of the pre-registered list.
+        TestWorld("post-hoc: canary 5.3% slower for every release", "steady canary slowdown", main,
+                  slower_canary(main), post_hoc=True),
     ]
     return [w for w in worlds if w.world != w.assumed]
 
 
 # Key columns first; every other summary column follows.
-COLUMNS = ["main_drift", "assumed", "world", "changed", "policy", "prepared_in", "return", "return_se",
+COLUMNS = ["main_drift", "assumed", "world", "changed", "post_hoc", "policy", "prepared_in", "return", "return_se",
            "false_rollback_rate", "escape_rate_regression", "escape_rate_critical", "escape_rate_silent",
            "healthy_mean_steps", "mean_steps", "sarsop_minus_policy", "se_paired", "regret", "regret_se"]
 OWN_WORLD = "(none: evaluated in its own world)"
@@ -142,12 +164,13 @@ def run(worlds: list[TestWorld], n_tune: int, n_eval: int, timeout: float, worke
     solve = dict.fromkeys([*assumed, *(priced_like(w.world, w.assumed) for w in worlds)])
     for p, name in assumed.items():
         solve[p] = {"main_drift": p.telemetry.latency_drift if name == "main" else np.nan,
-                    "assumed": name, "world": OWN_WORLD, "changed": ""}
+                    "assumed": name, "world": OWN_WORLD, "changed": "", "post_hoc": False}
     for p in solve:
         if solve[p] is None:
-            names = sorted({w.name for w in worlds if priced_like(w.world, w.assumed) == p})
+            mine = [w for w in worlds if priced_like(w.world, w.assumed) == p]
             solve[p] = {"main_drift": np.nan, "assumed": "true world solved in itself",
-                        "world": " / ".join(names), "changed": ""}
+                        "world": " / ".join(sorted({w.name for w in mine})), "changed": "",
+                        "post_hoc": all(w.post_hoc for w in mine)}
     order = {(main_drift(w), w.name): i for i, w in enumerate(worlds)}  # the pre-registered order
 
     solutions, rows, checks_solved, checks_mis = {}, [], [], []
@@ -177,7 +200,7 @@ def run(worlds: list[TestWorld], n_tune: int, n_eval: int, timeout: float, worke
                     for w in ready:
                         waiting.remove(w)
                         label = {"main_drift": main_drift(w), "assumed": w.assumed_name, "world": w.name,
-                                 "changed": w.changed}
+                                 "changed": w.changed, "post_hoc": w.post_hoc}
                         future = pool.submit(run_misspecified, solutions[w.assumed], w.world, label, n_eval,
                                              reference=solutions[priced_like(w.world, w.assumed)])
                         pending[future] = ("misspecified", w)
@@ -205,10 +228,13 @@ def save(rows, checks_solved, checks_mis, worlds, order, out: Path) -> None:
     table = pd.DataFrame(sorted(rows, key=rank))
     table = table[[c for c in COLUMNS if c in table] + [c for c in table if c not in COLUMNS]]
     table.to_csv(out / "misspec_table.csv", index=False, float_format="%.5f")
-    registered = [{"main_drift": main_drift(w), "assumed": w.assumed_name, "world": w.name, "changed": w.changed}
-                  for w in worlds]
+    def entry(w):
+        return {"main_drift": main_drift(w), "assumed": w.assumed_name, "world": w.name, "changed": w.changed}
+
+    registered = [entry(w) for w in worlds if not w.post_hoc]
+    post_hoc = [entry(w) for w in worlds if w.post_hoc]
     (out / "misspec_checks.json").write_text(json.dumps(
-        {"pre_registered_worlds": registered, "solved": checks_solved,
+        {"pre_registered_worlds": registered, "post_hoc_worlds": post_hoc, "solved": checks_solved,
          "misspecified": sorted(checks_mis, key=rank)}, indent=2, default=str))
 
 
@@ -226,6 +252,9 @@ def report_misspecified(c: dict, elapsed: float) -> None:
           f"{c['sarsop_minus_best_baseline']:+.4f} +/- {1.96 * c['sarsop_minus_best_baseline_se']:.4f}")
     print(f"  regret from wrong assumptions: SARSOP {c['regret_sarsop']:+.4f} +/- {1.96 * c['regret_sarsop_se']:.4f}, "
           f"best tuned {c['regret_best_tuned']:+.4f} +/- {1.96 * c['regret_best_tuned_se']:.4f}")
+    if "regret_fixed_sarsop" in c:
+        print(f"  SARSOP alphabet assumed {c['assumed_sarsop_alphabet']}, re-tuned {c['matched_sarsop_alphabet']}; "
+              f"fixed-9-symbol SARSOP regret {c['regret_fixed_sarsop']:+.4f} +/- {1.96 * c['regret_fixed_sarsop_se']:.4f}")
     for line in c["failed_checks"]:
         print(f"  CHECK FAILED: {line}")
     for line in c["warnings"]:
