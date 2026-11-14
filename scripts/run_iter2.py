@@ -106,6 +106,8 @@ def main() -> None:
                         help="scenarios run in parallel (default: one per CPU, at most one per scenario)")
     parser.add_argument("--main-drifts", default=str(MAIN["drift"]),
                         help="comma-separated latency drifts of the main scenarios (D34: 0.05,0.10)")
+    parser.add_argument("--fixed-alphabet", action="store_true",
+                        help="SARSOP on the default 9 symbols only (iteration 2 behaviour; no D35 tuning)")
     parser.add_argument("--name", default="iter2",
                         help="output prefix under results/ and figures/, e.g. iter3/sweep")
     args = parser.parse_args()
@@ -137,6 +139,7 @@ def main() -> None:
                        "belief_traces": FIGURES / f"{name}_belief_traces{tag}.png"}
         jobs.append(dict(params=realistic_params(**{k: sc[k] for k in MAIN}), label=sc, n_tune=n_tune,
                          n_eval=n_eval, figures=figures, sarsop_timeout=args.timeout,
+                         tune_alphabet=not args.fixed_alphabet,
                          oracle=args.oracle == "all" or (args.oracle == "main" and sc["varied"] == "main")))
     for job, rows, checks in run_scenarios(jobs, args.workers):
         sc, knobs = job["label"], {k: job["label"][k] for k in MAIN}
@@ -147,6 +150,10 @@ def main() -> None:
         checks_path.write_text(json.dumps(all_checks, indent=2, default=str))
         print(f"\n{sc['varied']}: {knobs}  SARSOP [{checks['sarsop_lower']:.4f}, {checks['sarsop_upper']:.4f}] "
               f"FIB {checks['fib']:.4f} QMDP {checks['qmdp']:.4f}")
+        if checks.get("alphabet_candidates"):
+            print(f"  SARSOP alphabet {checks['sarsop_alphabet']} ({checks['sarsop_n_symbols']} symbols); "
+                  f"tuned minus fixed 9 symbols = {checks['tuned_minus_fixed_sarsop']:+.4f} "
+                  f"+/- {1.96 * checks['tuned_minus_fixed_sarsop_se']:.4f}")
         for failure in checks["failed_checks"]:
             print(f"  CHECK FAILED: {failure}")
         for warning in checks.get("warnings", []):

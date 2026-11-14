@@ -9,6 +9,7 @@ from canary import simulate as sim
 from canary.models import canary as cm
 from canary.models import observation as obs
 from canary.policies import FixedSchedule, FlaggerThreshold
+from canary.solvers import sarsop
 from canary.static_policies import FlaggerStatic, KayentaScore
 
 NOISY = replace(obs.TelemetryParams(), latency_drift=0.10, error_rate_cv=0.5)
@@ -99,3 +100,57 @@ def test_symbol_layout_rules_refuse_other_alphabets(policy):
     params = replace(cm.CanaryParams(), telemetry=FOUR)
     with pytest.raises(ValueError, match="9-symbol"):
         policy.reset(cm.canary_pomdp(params))
+
+
+def test_alphabet_candidates_shortlist_by_information():
+    from canary.experiment import ALPHABETS_PER_SHAPE, alphabet_candidates, mean_information, with_alphabet
+
+    params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
+    cands = alphabet_candidates(params)
+    assert cands[0]["flag_alphas"] is None and cands[0]["shape"] == "default"
+    assert len(cands) == 1 + 2 * ALPHABETS_PER_SHAPE
+    slight = [c for c in cands if c["shape"] == "slight level"]
+    assert all(len(c["flag_alphas"]) == 2 and c["flag_alphas"][1] == NOISY.alpha for c in slight)
+    # A slight level can only add information to the default alphabet.
+    assert all(c["information_bits"] >= cands[0]["information_bits"] - 1e-12 for c in slight)
+    for c in cands:
+        assert c["information_bits"] == pytest.approx(mean_information(with_alphabet(params, c["flag_alphas"])))
+
+
+@pytest.fixture
+def no_sarsop(monkeypatch):
+    """BAWS stands in for SARSOP (as in test_misspecification), so this runs without the binary."""
+    from canary.solvers.baws import baws
+
+    def fake_solve(model, precision=1e-4, timeout=60.0):
+        q = baws(model)
+        v = q.value(model.b0)
+        return sarsop.SarsopResult(policy=q, lower=v, upper=v, converged=True, seconds=0.0, log="")
+
+    monkeypatch.setattr(sarsop, "solve", fake_solve)
+
+
+def test_scenario_tunes_sarsops_alphabet_and_reports_the_fixed_one(no_sarsop):
+    from canary.experiment import FIXED_SARSOP, run_scenario, solve_scenario
+
+    params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
+    sol = solve_scenario(params, n_tune=2)
+    assert len(sol.alphabets) == 5 and sum(a["chosen"] for a in sol.alphabets) == 1
+    chosen = next(a for a in sol.alphabets if a["chosen"])
+    assert chosen["tuning_return"] == max(a["tuning_return"] for a in sol.alphabets)
+    assert sol.sarsop_params.telemetry.flag_alphas == chosen["flag_alphas"]
+    assert sol.sarsop_model.O.shape[2] == sol.sarsop_params.telemetry.n_symbols + 1
+    rows, checks = run_scenario(params, {"case": "test"}, n_tune=2, n_eval=5, solution=sol)
+    names = [r["policy"] for r in rows]
+    assert names[0] == "SARSOP" and FIXED_SARSOP in names
+    assert checks["sarsop_n_symbols"] == sol.sarsop_params.telemetry.n_symbols
+    with pytest.raises(ValueError, match="default alphabet"):
+        solve_scenario(replace(params, telemetry=FOUR), n_tune=2)
+
+
+def test_without_alphabet_tuning_both_sarsop_rows_agree(no_sarsop):
+    from canary.experiment import run_scenario
+
+    params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
+    _, checks = run_scenario(params, {"case": "test"}, n_tune=2, n_eval=5, tune_alphabet=False)
+    assert checks["tuned_minus_fixed_sarsop"] == 0.0 and checks["alphabet_candidates"] == []

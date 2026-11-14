@@ -318,6 +318,49 @@ def belief_traces(model, params, alphas, path: Path, n: int = 12) -> None:
     plt.close(fig)
 
 
+# Looser flag levels offered to SARSOP's alphabet (decision D35): with a "slight" level
+# below the default flag (4 levels), or as the moved single flag (3 levels).
+ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4)
+ALPHABETS_PER_SHAPE = 2  # shortlisted by information per window, then picked by tuning return
+
+
+def with_alphabet(params: cm.CanaryParams, flag_alphas) -> cm.CanaryParams:
+    return replace(params, telemetry=replace(params.telemetry, flag_alphas=flag_alphas))
+
+
+def mean_information(params: cm.CanaryParams) -> float:
+    """I(H; O) of one window in bits, under the prior, averaged over the live stages."""
+    prior = np.asarray(params.prior)
+    return float(np.mean([obs.mutual_information(prior, obs.symbol_probabilities(params.telemetry, s))
+                          for s in params.stages]))
+
+
+def alphabet_candidates(params: cm.CanaryParams, per_shape: int = ALPHABETS_PER_SHAPE) -> list[dict]:
+    """The default alphabet plus, for each shape, the ``per_shape`` most informative ones.
+
+    Shapes: "slight level" adds a looser flag below the default one (the default
+    alphabet is a coarsening of it); "moved line" replaces the default flag by a looser
+    one. Candidates are ranked by :func:`mean_information`, which needs no solving.
+    """
+    base = params.telemetry.alpha
+    shapes = {"slight level": [(a, base) for a in ALPHABET_ALPHAS if a > base],
+              "moved line": [(a,) for a in ALPHABET_ALPHAS if a != base]}
+    out = [{"shape": "default", "flag_alphas": None, "information_bits": mean_information(params)}]
+    for shape, options in shapes.items():
+        scored = [(mean_information(with_alphabet(params, fa)), fa) for fa in options]
+        scored.sort(key=lambda x: -x[0])
+        out += [{"shape": shape, "flag_alphas": fa, "information_bits": info} for info, fa in scored[:per_shape]]
+    return out
+
+
+def solve_sarsop(model: TabularPOMDP, timeout: float) -> sarsop.SarsopResult:
+    result = sarsop.solve(model, precision=1e-4, timeout=timeout)
+    if result.converged and result.relative_gap > REL_GAP:
+        # SARSOP met its absolute target, but the value is small: re-solve to a relative one.
+        result = sarsop.solve(model, precision=0.5 * REL_GAP * abs(result.lower), timeout=timeout)
+    return result
+
+
 @dataclass(frozen=True)
 class Solution:
     """A scenario solved (SARSOP and the bounds) and its baselines tuned, in its own world.
@@ -325,6 +368,12 @@ class Solution:
     Built once by :func:`solve_scenario` and reused: :func:`run_scenario` evaluates it
     in its own world, :func:`run_misspecified` in any number of other true worlds.
     Every field pickles, so a Solution can be sent to worker processes.
+
+    ``model`` is the scenario's model with the default 9-symbol alphabet: the baselines
+    and ``fixed`` (SARSOP on that alphabet) use it. ``sarsop`` is SARSOP with the
+    alphabet tuned on SEED_TUNE (decision D35), solved on ``sarsop_params`` /
+    ``sarsop_model``; ``alphabets`` records every candidate. QMDP, FIB and BAWS are
+    computed on ``sarsop_model``, so they bound the tuned SARSOP.
     """
 
     params: cm.CanaryParams
@@ -337,23 +386,54 @@ class Solution:
     edges: dict[str, list[str]]  # family -> knobs tuned at an open grid edge
     n_tune: int
     seconds: float
+    sarsop_params: cm.CanaryParams
+    sarsop_model: TabularPOMDP
+    fixed: sarsop.SarsopResult  # SARSOP on the default alphabet
+    alphabets: tuple[dict, ...] = ()
 
 
-def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0) -> Solution:
-    """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family."""
+def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
+                   tune_alphabet: bool = True) -> Solution:
+    """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family.
+
+    With ``tune_alphabet`` (decision D35), SARSOP is also solved for each alphabet of
+    :func:`alphabet_candidates`; the one whose policy has the best return on SEED_TUNE
+    (``n_tune`` episodes per health state, raw telemetry) is kept, as the baselines'
+    settings are. Without it, SARSOP uses the default alphabet.
+    """
     t0 = time.perf_counter()
+    if params.telemetry.flag_alphas is not None:
+        raise ValueError("solve_scenario expects the default alphabet; it tunes SARSOP's itself")
     model = cm.canary_pomdp(params)
-    result = sarsop.solve(model, precision=1e-4, timeout=sarsop_timeout)
-    if result.converged and result.relative_gap > REL_GAP:
-        # SARSOP met its absolute target, but the value is small: re-solve to a relative one.
-        result = sarsop.solve(model, precision=0.5 * REL_GAP * abs(result.lower), timeout=sarsop_timeout)
-    q, f, lo = qmdp(model), fib(model), baws(model)
+    fixed = solve_sarsop(model, sarsop_timeout)
+    chosen = (params, model, fixed)
+    trials = []
+    if tune_alphabet:
+        best = -np.inf
+        for cand in alphabet_candidates(params):
+            p = with_alphabet(params, cand["flag_alphas"])
+            m, r = (model, fixed) if cand["flag_alphas"] is None else (cm.canary_pomdp(p), None)
+            r = r or solve_sarsop(m, sarsop_timeout)
+            tuning = sim.summarise(sim.run(m, p, AlphaVectorPolicy(r.policy, name="SARSOP"), n_tune, SEED_TUNE),
+                                   params.prior)
+            trials.append({**cand, "n_symbols": p.telemetry.n_symbols, "sarsop_lower": r.lower,
+                           "sarsop_upper": r.upper, "sarsop_relative_gap": r.relative_gap,
+                           "sarsop_converged": r.converged, "sarsop_seconds": r.seconds,
+                           "tuning_return": tuning["return"], "tuning_return_se": tuning["return_se"]})
+            if tuning["return"] > best:
+                best, chosen = tuning["return"], (p, m, r)
+        for t in trials:
+            t["chosen"] = t["flag_alphas"] == chosen[0].telemetry.flag_alphas
+    sparams, smodel, result = chosen
+    q, f, lo = qmdp(smodel), fib(smodel), baws(smodel)
     tuned, edges = tune(model, params, n_tune)
     return Solution(params=params, model=model, sarsop=result, qmdp=q, fib=f, baws=lo, tuned=tuned,
-                    edges=edges, n_tune=n_tune, seconds=time.perf_counter() - t0)
+                    edges=edges, n_tune=n_tune, seconds=time.perf_counter() - t0,
+                    sarsop_params=sparams, sarsop_model=smodel, fixed=fixed, alphabets=tuple(trials))
 
 
-SOLVERS = ("SARSOP", "QMDP", "FIB")
+FIXED_SARSOP = "SARSOP [fixed 9 symbols]"  # SARSOP on the default alphabet, reported beside the tuned one
+SOLVERS = ("SARSOP", FIXED_SARSOP, "QMDP", "FIB")
 
 
 def summary_rows(runs: dict[str, list[sim.Episode]], prior, label: dict, reference: str = "SARSOP") -> list[dict]:
@@ -379,13 +459,16 @@ def run_scenario(
     sarsop_timeout: float = 300.0,
     oracle: bool = False,
     solution: Solution | None = None,
+    tune_alphabet: bool = True,
 ) -> tuple[list[dict], dict]:
     """Solve one scenario, check the solution, tune baselines on SEED_TUNE and report on SEED_EVAL.
 
     ``label`` (e.g. {"p_bad": 0.15, "requests": 3e4}) is copied into every row and the
     checks. ``figures`` maps "policy_maps" / "belief_traces" to output paths.
     ``solution`` (from :func:`solve_scenario` for the same ``params``) skips solving
-    and tuning; ``n_tune`` and ``sarsop_timeout`` are then ignored.
+    and tuning; ``n_tune``, ``sarsop_timeout`` and ``tune_alphabet`` are then ignored.
+    "SARSOP" is SARSOP with its alphabet tuned on SEED_TUNE (decision D35) unless
+    ``tune_alphabet`` is False; "SARSOP [fixed 9 symbols]" is always reported beside it.
 
     A SARSOP policy that misses the relative-gap target is still evaluated (with a
     warning): it is a valid policy that may be slightly worse than optimal, so any
@@ -395,20 +478,30 @@ def run_scenario(
     """
     t0 = time.perf_counter()
     if solution is None:
-        solution = solve_scenario(params, n_tune, sarsop_timeout)
+        solution = solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet)
     elif solution.params != params:
         raise ValueError("the solution was computed for different parameters")
     else:
         t0 -= solution.seconds  # report the time it took to solve and tune as well
     model, result, tuned, edges = solution.model, solution.sarsop, solution.tuned, solution.edges
+    smodel, sparams, fixed = solution.sarsop_model, solution.sarsop_params, solution.fixed
     q, f, lo = solution.qmdp, solution.fib, solution.baws
-    b0 = model.b0
+    b0 = smodel.b0
     checks = {
-        **label, "sarsop_lower": result.lower,
+        **label, "sarsop_alphabet": sparams.telemetry.alphas, "sarsop_n_symbols": sparams.telemetry.n_symbols,
+        "alphabet_candidates": list(solution.alphabets),
+        "fixed_sarsop_lower": fixed.lower, "fixed_sarsop_upper": fixed.upper,
+        "fixed_sarsop_relative_gap": fixed.relative_gap, "fixed_sarsop_converged": fixed.converged,
+        "sarsop_lower": result.lower,
         "sarsop_upper": result.upper, "sarsop_relative_gap": result.relative_gap,
         "sarsop_converged": result.converged, "sarsop_seconds": result.seconds,
         "fib": f.value(b0), "qmdp": q.value(b0), "baws": lo.value(b0),
         "observation_information_bits": {
+            f"{s:.0%}": obs.mutual_information(np.asarray(params.prior),
+                                                obs.symbol_probabilities(sparams.telemetry, s))
+            for s in params.stages
+        },
+        "fixed_observation_information_bits": {
             f"{s:.0%}": obs.mutual_information(np.asarray(params.prior),
                                                 obs.symbol_probabilities(params.telemetry, s))
             for s in params.stages
@@ -427,9 +520,15 @@ def run_scenario(
     if not result.converged or result.relative_gap > REL_GAP:
         warnings.append(f"SARSOP not converged (relative gap {result.relative_gap:.1e}); "
                         "its policy is evaluated anyway, so any shortfall counts against SARSOP")
+    if fixed is not result and (not fixed.converged or fixed.relative_gap > REL_GAP):
+        warnings.append(f"fixed-alphabet SARSOP not converged (relative gap {fixed.relative_gap:.1e})")
+    chosen = [a for a in solution.alphabets if a.get("chosen")]
+    if chosen and chosen[0]["flag_alphas"] is not None and chosen[0]["flag_alphas"][0] in (
+            max(ALPHABET_ALPHAS), min(ALPHABET_ALPHAS)):
+        warnings.append(f"SARSOP's alphabet tuned at the edge of the offered alphas: {chosen[0]['flag_alphas']}")
 
     # Solver check: inside its own model, the policy's Monte Carlo return must match its value.
-    own = sim.run(model, params, AlphaVectorPolicy(result.policy, name="SARSOP"), n_eval, SEED_EVAL,
+    own = sim.run(smodel, sparams, AlphaVectorPolicy(result.policy, name="SARSOP"), n_eval, SEED_EVAL,
                   observations="model")
     own_summary = sim.summarise(own, params.prior)
     checks["sarsop_mc_return_model"] = own_summary["return"]
@@ -447,24 +546,31 @@ def run_scenario(
         found, oracle_edges = tune(model, params, n_eval, seed=SEED_EVAL)
         checks["oracle_tuned_at_grid_edge"] = oracle_edges
         oracle_tuned = {fam: replace(pol, name=f"{pol.name} [oracle-tuned]") for fam, pol in found.items()}
-    policies = [AlphaVectorPolicy(result.policy, name="SARSOP"),
-                AlphaVectorPolicy(q, name="QMDP"), AlphaVectorPolicy(f, name="FIB"),
+    # SARSOP and the bounds believe in the tuned alphabet; the rest use the default one.
+    # The raw telemetry does not depend on the alphabet, so all runs stay paired.
+    own_alphabet = [AlphaVectorPolicy(result.policy, name="SARSOP"),
+                    AlphaVectorPolicy(q, name="QMDP"), AlphaVectorPolicy(f, name="FIB")]
+    policies = [AlphaVectorPolicy(fixed.policy, name=FIXED_SARSOP),
                 *tuned.values(), *defaults(), *oracle_tuned.values()]
-    runs = {pol.name: sim.run(model, params, pol, n_eval, SEED_EVAL) for pol in policies}
+    runs = {pol.name: sim.run(smodel, sparams, pol, n_eval, SEED_EVAL) for pol in own_alphabet}
+    runs.update({pol.name: sim.run(model, params, pol, n_eval, SEED_EVAL) for pol in policies})
     rows = summary_rows(runs, params.prior, label)
 
     sarsop_summary = rows[0]
+    fixed_row = next(r for r in rows if r["policy"] == FIXED_SARSOP)
+    checks["tuned_minus_fixed_sarsop"] = fixed_row["sarsop_minus_policy"]  # SARSOP (tuned) minus fixed
+    checks["tuned_minus_fixed_sarsop_se"] = fixed_row["se_paired"]
     checks["sarsop_telemetry_return"] = sarsop_summary["return"]
     checks["sarsop_telemetry_se"] = sarsop_summary["return_se"]
-    checks.update(check_vertices(model, params, result.policy))
+    checks.update(check_vertices(smodel, sparams, result.policy))
     # Near-tie margin scaled to the solver's certified gap at b0, never below 1e-4.
-    checks.update(check_rays(model, params, result.policy, margin=max(5 * result.gap, 1e-4)))
+    checks.update(check_rays(smodel, sparams, result.policy, margin=max(5 * result.gap, 1e-4)))
     if checks["vertex_failures"]:
         failures.append(f"vertex test: {checks['vertex_failures']}")
     if checks["max_action_switches_on_rays"] > 2:
         failures.append(f"non-monotone policy: {checks['max_action_switches_on_rays']} switches on a ray")
     b7 = tuned["B7 belief-threshold"]
-    checks.update(disagreement(model, params, result.policy, b7.theta))
+    checks.update(disagreement(smodel, sparams, result.policy, b7.theta))
     checks["sarsop_holds"] = {f"{h}_mean_holds": sarsop_summary.get(f"{h}_mean_holds")
                               for h in cm.HEALTH if f"{h}_mean_holds" in sarsop_summary}
     # QMDP and FIB are bounds, not candidate policies: they can wait forever for information
@@ -489,8 +595,8 @@ def run_scenario(
     checks["seconds"] = time.perf_counter() - t0
 
     if figures:
-        policy_maps(model, params, result.policy, figures["policy_maps"])
-        belief_traces(model, params, result.policy, figures["belief_traces"])
+        policy_maps(smodel, sparams, result.policy, figures["policy_maps"])
+        belief_traces(smodel, sparams, result.policy, figures["belief_traces"])
     return rows, checks
 
 
@@ -521,6 +627,7 @@ def priced_like(world: cm.CanaryParams, assumed: cm.CanaryParams) -> cm.CanaryPa
 
 
 MATCHED_SARSOP = "SARSOP [re-solved]"  # SARSOP solved for the true world itself
+MATCHED_FIXED = "SARSOP [fixed 9 symbols] [re-solved]"
 MATCHED = " [re-tuned]"  # suffix of baselines re-tuned in the true world
 
 
@@ -552,21 +659,29 @@ def run_misspecified(
     t0 = time.perf_counter()
     assumed = solution.params
     world = priced_like(world, assumed)
-    policies = [AlphaVectorPolicy(solution.sarsop.policy, name="SARSOP")]
+    # SARSOP (and the bounds) believe and classify with its alphabet tuned in the assumed
+    # world (D35); the fixed-alphabet SARSOP and the baselines with the default one.
+    own_alphabet = [AlphaVectorPolicy(solution.sarsop.policy, name="SARSOP")]
     if bounds:
-        policies += [AlphaVectorPolicy(solution.qmdp, name="QMDP"), AlphaVectorPolicy(solution.fib, name="FIB")]
-    policies += [*solution.tuned.values(), *defaults()]
-    runs = {pol.name: sim.run(solution.model, assumed, pol, n_eval, SEED_EVAL, world=world) for pol in policies}
+        own_alphabet += [AlphaVectorPolicy(solution.qmdp, name="QMDP"), AlphaVectorPolicy(solution.fib, name="FIB")]
+    policies = [AlphaVectorPolicy(solution.fixed.policy, name=FIXED_SARSOP), *solution.tuned.values(), *defaults()]
+    runs = {pol.name: sim.run(solution.sarsop_model, solution.sarsop_params, pol, n_eval, SEED_EVAL, world=world)
+            for pol in own_alphabet}
+    runs.update({pol.name: sim.run(solution.model, assumed, pol, n_eval, SEED_EVAL, world=world) for pol in policies})
     matched = {}  # misspecified policy name -> its matched counterpart's name
     if reference is not None:
         if reference.params != world:
             raise ValueError("the reference must be solved for the priced true world (see priced_like)")
-        counterparts = [("SARSOP", AlphaVectorPolicy(reference.sarsop.policy, name=MATCHED_SARSOP))]
-        counterparts += [(solution.tuned[fam].name, replace(pol, name=f"{pol.name}{MATCHED}"))
+        # Well specified: each believes, classifies and is scored in the true world, SARSOP
+        # with the alphabet re-tuned there. The raw telemetry is the same in every run.
+        counterparts = [("SARSOP", AlphaVectorPolicy(reference.sarsop.policy, name=MATCHED_SARSOP),
+                         reference.sarsop_model, reference.sarsop_params),
+                        (FIXED_SARSOP, AlphaVectorPolicy(reference.fixed.policy, name=MATCHED_FIXED),
+                         reference.model, world)]
+        counterparts += [(solution.tuned[fam].name, replace(pol, name=f"{pol.name}{MATCHED}"), reference.model, world)
                          for fam, pol in reference.tuned.items()]
-        for prepared, pol in counterparts:
-            # Well specified: it believes, classifies and is scored in the true world.
-            runs[pol.name] = sim.run(reference.model, world, pol, n_eval, SEED_EVAL)
+        for prepared, pol, m, p in counterparts:
+            runs[pol.name] = sim.run(m, p, pol, n_eval, SEED_EVAL)
             matched[prepared] = pol.name
     rows = summary_rows(runs, world.prior, label)
     tuned_names = {pol.name for pol in solution.tuned.values()}
@@ -580,7 +695,8 @@ def run_misspecified(
 
     by_name = {r["policy"]: r for r in rows}
     s = solution.sarsop
-    checks = {**label, "assumed_sarsop_lower": s.lower, "assumed_sarsop_relative_gap": s.relative_gap,
+    checks = {**label, "assumed_sarsop_alphabet": solution.sarsop_params.telemetry.alphas,
+              "assumed_sarsop_lower": s.lower, "assumed_sarsop_relative_gap": s.relative_gap,
               "assumed_sarsop_converged": s.converged,
               "sarsop_return": by_name["SARSOP"]["return"], "sarsop_return_se": by_name["SARSOP"]["return_se"]}
     failures, warnings = [], []
@@ -605,8 +721,12 @@ def run_misspecified(
                        "matched_tuned_at_grid_edge": reference.edges})
         checks["regret_sarsop"] = by_name["SARSOP"]["regret"]
         checks["regret_sarsop_se"] = by_name["SARSOP"]["regret_se"]
+        checks["regret_fixed_sarsop"] = by_name[FIXED_SARSOP]["regret"]
+        checks["regret_fixed_sarsop_se"] = by_name[FIXED_SARSOP]["regret_se"]
+        checks["matched_sarsop_alphabet"] = reference.sarsop_params.telemetry.alphas
         # The best tuned rule under each preparation: re-tuned minus prepared in the assumed world.
-        retuned = max((x for x in rows if x["prepared_in"] == "true world" and x["policy"] != MATCHED_SARSOP),
+        retuned = max((x for x in rows if x["prepared_in"] == "true world"
+                       and x["policy"] not in (MATCHED_SARSOP, MATCHED_FIXED)),
                       key=lambda x: x["return"])
         checks["best_retuned"] = retuned["policy"]
         checks["regret_best_tuned"], checks["regret_best_tuned_se"] = sim.paired_difference(
