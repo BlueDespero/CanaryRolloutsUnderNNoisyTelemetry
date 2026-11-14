@@ -53,6 +53,11 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D39 | 2026-11-14 | Real-data SPRT test: bad-release error rates scaled to each window's baseline | User | Active |
 | D40 | 2026-11-14 | Widen Flagger static's latency grid with 1.02x and 1.03x | User | Active |
 | D41 | 2026-11-14 | Push `iter-3` after each finished step; glossary stays local | User | Active |
+| D42 | 2026-11-14 | Merge iteration 3 into `master`; iteration 4 work on `iter-4` | User | Active |
+| D43 | 2026-11-14 | Alphabet shortlist: top 2 per shape by information plus the next looser line; rerun sweep and misspecification | User | Active |
+| D44 | 2026-11-14 | Two more data searches (bad Wikimedia releases; broad), search and small queries only | User | Active |
+| D45 | 2026-11-14 | Status update: refresh keyword notes and table only; staff questions 3 and 20 | User | Active |
+| D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
 
 ## Entries
 
@@ -302,3 +307,22 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 
 ### D41. Pushing and publishing (2026-11-14, User)
 - **Decision:** push `iter-3` (never `master`) after each finished step without asking. The glossary page stays a local file (`docs/glossary.html`), not published.
+
+### D42. Merge iteration 3; iteration 4 on its own branch (2026-11-14, User)
+- **Decision:** `iter-3` merged into `master` and pushed (merge commit "Merge iteration 3: stress tests of the result"). Follow-up work, starting with D43, goes on `iter-4` (one branch per iteration, CLAUDE.md).
+
+### D43. Wider alphabet shortlist (2026-11-14, User; extends D35)
+- **Finding:** in 4 of 22 iteration 3 scenarios the tuning picked α = 0.4, the looser of the two shortlisted "slight" lines (D35's revisit condition).
+- **Decision:** per shape, keep the 2 most informative lines and add the next looser one (`experiment.ADD_NEXT_LOOSER`); the offered alphas gain 0.5 and 0.6, so a looser line exists. 7 candidates per scenario. The rule was committed before the rerun. Rerun both the sweep and the misspecification test; the solution cache version is bumped so nothing from the old shortlist is reused.
+- **Alternatives:** the 3rd most informative line (rejected: probably stricter, so it would not test the edge); keep 2 and report the edge.
+- **Caveat kept in view:** looser lines are the ones that misfire most on real Wikimedia windows (D35 result), so a gain here must be read with the real-data check.
+
+### D44. More data searches (2026-11-14, User)
+- **Decision:** two background agents: (1) real canary windows from known-bad Wikimedia releases (deploy and revert times in the Server Admin Log matched to Grafana canary-vs-main windows) plus a few more healthy weeks; (2) a broad search for new canary-vs-control or labelled-deployment datasets.
+- **Scope:** web search, reading pages and small polite cached queries to already-allowed hosts; new hosts and downloads over about 100 MB need the user's approval. Each agent writes its own report under `reports/`; Claude reviews them and merges the sources into `reports/data-search-log.md`.
+
+### D45. Status update content (2026-11-14, User)
+- **Decision:** Claude refreshes only the keyword notes and the numbers table of `docs/status-update/status_update.tex` with iteration 3 results; the prose is the student's (D7). Staff questions 3 (is the evaluation evidence enough) and 20 (tuning SARSOP's labels) go in.
+
+### D46. Iteration 4 needs an approved plan (2026-11-14, User)
+- **Decision:** Claude drafts `docs/plans/iteration-4.md` (cost sweeps, Pareto plot, figures) for approval; no iteration 4 code beyond D43 before then. Project 3 (due 20 Nov) needs the student's time.
