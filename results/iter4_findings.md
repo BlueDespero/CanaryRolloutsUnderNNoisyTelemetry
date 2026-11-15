@@ -56,7 +56,7 @@ Each point is two numbers, measured on the same 1,500 evaluation releases per he
 Data: `results/iter4/pareto_points.csv`. Figure: `figures/paper/pareto`. Lower-left is better.
 
 **1. No rule setting is both faster and less harmful than any SARSOP point.** SARSOP's curve runs from 26 to 31 minutes, at 14.2 down to 11.9 outage-minutes.
-- **Industry rules:** the 7 tool families at their best settings need over 31 minutes. The fastest ones cause at least 16.8 outage-minutes (B1 fail-count rule, 31.5 minutes), against SARSOP's 13.4–14.0 at the same or better speed.
+- **Industry rules:** within SARSOP's speed range (31 minutes or less), the best industry setting causes 36 outage-minutes, because it ships almost every mild bug. The first one under 17 needs 31.5 minutes (B1 fail-count rule, 16.8), against SARSOP's 13.4–14.0 at the same or better speed.
 - **The best tuned rules at the main prices are slower and no less harmful:**
   - drift 0.05: SPRT, 33 minutes and 15.7 outage-minutes, against SARSOP's 27 and 13.7;
   - drift 0.10: Flagger static, 44 minutes and 13.5, against SARSOP's 28 and 13.7.
