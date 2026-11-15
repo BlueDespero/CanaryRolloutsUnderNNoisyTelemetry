@@ -1,0 +1,299 @@
+"""Every paper figure from committed results (iteration 4 plan, step 4; D48).
+
+Run on the ``paper-freeze`` tag so the figures, tables and method text describe the
+same code. Reads only committed results files (no simulation), except the policy maps
+and belief traces, which re-solve the two main scenarios through the solution cache
+(set CANARY_SOLUTION_CACHE so they reuse the exact policies of the sweep).
+
+Sources (decision D47: the headline uses iteration 3's alphabet protocol):
+- results/iter3/sweep_checks.json: SARSOP vs best tuned rule per scenario;
+- results/iter3/misspec_checks.json: regret in misspecified worlds;
+- results/iter4/costs_checks.json, results/iter4/pareto_points.csv: prices and Pareto;
+- results/iter4/real_false_alarms.csv: per-window false alarms on real windows.
+
+Writes figures/paper/<name>.pdf and .png. Colours: the reference categorical palette's
+first three slots (blue, orange, aqua; valid for overlapping marks in both colour-vision
+checks), greys for context, and marker shapes as a second cue so print in black and
+white stays readable. One y-scale per panel; every margin in outage-minutes per 100
+releases (1 score unit = 2.94 full-outage minutes, D9), ± a 95% interval.
+
+Usage: uv run python scripts/make_figures.py [--only NAME ...]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+R3, R4 = ROOT / "results" / "iter3", ROOT / "results" / "iter4"
+OUT = ROOT / "figures" / "paper"
+MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
+BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
+INK, MUTED, GRID, CONTEXT = "#0b0b0b", "#52514e", "#e4e3df", "#b8b7b1"
+DRIFT_STYLE = {0.05: (BLUE, "o", "drift 0.05 (measured)"), 0.10: (ORANGE, "s", "drift 0.10 (noisy)")}
+
+plt.rcParams.update({
+    "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "legend.fontsize": 7,
+    "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
+    "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
+    "legend.frameon": False, "savefig.bbox": "tight", "pdf.fonttype": 42,
+})
+
+
+def save(fig, name: str) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"{name}.{ext}", dpi=300)
+    plt.close(fig)
+    print(f"  wrote figures/paper/{name}.pdf/.png")
+
+
+def zero_line(ax, vertical: bool = True) -> None:
+    (ax.axvline if vertical else ax.axhline)(0, color=MUTED, lw=0.8, zorder=1)
+
+
+# ----------------------------------------------------------------------------- sweep
+
+SCENARIO_LABEL = {"drift": "latency drift", "error_cv": "error-rate wobble", "silent_share": "silent share",
+                  "inflight": "in-flight cost", "requests": "requests / window"}
+
+
+def sweep_margins() -> None:
+    """SARSOP minus the best tuned rule, per scenario, both main drifts (dot + 95% CI)."""
+    checks = json.loads((R3 / "sweep_checks.json").read_text())
+    rows = []
+    for c in checks:
+        v = c["varied"]
+        name = "main scenario" if v == "main" else f"{SCENARIO_LABEL[v]} = {c[v]:g}"
+        drift = c["drift"] if v != "drift" else None  # drift points are shared by both mains
+        rows.append((name, drift, c["sarsop_minus_best_baseline"] * MIN100,
+                     1.96 * c["sarsop_minus_best_baseline_se"] * MIN100))
+    names = list(dict.fromkeys(r[0] for r in rows))
+    fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(names) + 0.8))
+    offsets = {0.05: -0.15, 0.10: 0.15, None: 0.0}
+    for name, drift, m, ci in rows:
+        y = names.index(name) + offsets[drift]
+        color, marker, _ = DRIFT_STYLE.get(drift, (MUTED, "D", "shared"))
+        ax.errorbar(m, y, xerr=ci, fmt=marker, color=color, ms=4, lw=1, capsize=0)
+    zero_line(ax)
+    ax.set_yticks(range(len(names)), names)
+    ax.invert_yaxis()
+    ax.set_xlabel("SARSOP minus best tuned rule (outage-min / 100 releases)")
+    handles = [plt.Line2D([], [], marker=m, color=c, ls="", ms=4) for c, m, _ in DRIFT_STYLE.values()]
+    handles.append(plt.Line2D([], [], marker="D", color=MUTED, ls="", ms=4))
+    ax.legend(handles, [l for *_, l in DRIFT_STYLE.values()] + ["drift varied (both mains)"],
+              loc="upper center", bbox_to_anchor=(0.35, -0.12), ncol=2)
+    save(fig, "sweep_margins")
+
+
+# ----------------------------------------------------------------------- misspecified
+
+
+def misspec_regret() -> None:
+    """Each side's regret per test world (loss from wrong assumptions), one panel per drift."""
+    mis = json.loads((R3 / "misspec_checks.json").read_text())["misspecified"]
+    drifts = sorted({c["main_drift"] for c in mis})
+    worlds = list(dict.fromkeys(c["world"] for c in mis))
+    fig, axes = plt.subplots(1, len(drifts), figsize=(7.0, 0.2 * len(worlds) + 0.9), sharey=True, sharex=True)
+    for ax, d in zip(np.atleast_1d(axes), drifts):
+        for c in (c for c in mis if c["main_drift"] == d):
+            y = worlds.index(c["world"])
+            for key, color, marker, dy in (("regret_sarsop", BLUE, "o", -0.15),
+                                           ("regret_best_tuned", ORANGE, "s", 0.15)):
+                ax.errorbar(c[key] * MIN100, y + dy, xerr=1.96 * c[f"{key}_se"] * MIN100,
+                            fmt=marker, color=color, ms=3.5, lw=0.9)
+        zero_line(ax)
+        ax.set_title(f"main scenario, drift {d:g}", loc="left")
+        ax.set_xlabel("regret (outage-min / 100 releases)")
+    ax0 = np.atleast_1d(axes)[0]
+    ax0.set_yticks(range(len(worlds)), [w.replace("post-hoc: ", "post-hoc*: ") for w in worlds])
+    ax0.invert_yaxis()
+    handles = [plt.Line2D([], [], marker="o", color=BLUE, ls="", ms=4),
+               plt.Line2D([], [], marker="s", color=ORANGE, ls="", ms=4)]
+    fig.legend(handles, ["SARSOP", "best tuned rule"], loc="upper right", ncol=2, bbox_to_anchor=(1.0, 1.06))
+    fig.text(0.0, -0.04, "* added after seeing real data (not pre-registered)", color=MUTED, fontsize=6.5)
+    save(fig, "misspec_regret")
+
+
+# --------------------------------------------------------------------------- prices
+
+PRICE_LABEL = {"false_rollback": "false rollback cost", "healthy_completion": "value of shipping",
+               "regression_cost_ratio": "mild bug at 100% (× critical)", "time_cost": "time cost / window"}
+
+
+def cost_margins() -> None:
+    path = R4 / "costs_checks.json"
+    if not path.exists():
+        print("  skip cost_margins: results/iter4/costs_checks.json missing")
+        return
+    checks = json.loads(path.read_text())
+    labels = []
+    for c in checks:
+        labels.append("main prices" if c["price"] == "main" else f"{PRICE_LABEL[c['price']]} = {c['value']:g}")
+    names = list(dict.fromkeys(labels))
+    fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(names) + 0.8))
+    for lab, c in zip(labels, checks):
+        color, marker, _ = DRIFT_STYLE[c["main_drift"]]
+        y = names.index(lab) + (-0.15 if c["main_drift"] == 0.05 else 0.15)
+        ax.errorbar(c["sarsop_minus_best_baseline"] * MIN100, y,
+                    xerr=1.96 * c["sarsop_minus_best_baseline_se"] * MIN100, fmt=marker, color=color, ms=4, lw=1)
+    zero_line(ax)
+    ax.set_yticks(range(len(names)), names)
+    ax.invert_yaxis()
+    ax.set_xlabel("SARSOP minus best tuned rule (outage-min / 100 releases)")
+    handles = [plt.Line2D([], [], marker=m, color=c, ls="", ms=4) for c, m, _ in DRIFT_STYLE.values()]
+    ax.legend(handles, [l for *_, l in DRIFT_STYLE.values()], loc="upper center", bbox_to_anchor=(0.35, -0.12),
+              ncol=2)
+    save(fig, "cost_margins")
+
+
+# --------------------------------------------------------------------------- pareto
+
+
+def frontier(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Indices of the lower-left frontier (no point both faster and less harmful), by x."""
+    order = np.argsort(x)
+    best, keep = math.inf, []
+    for i in order:
+        if y[i] < best:
+            best, keep = y[i], keep + [i]
+    return np.array(keep, int)
+
+
+def pareto() -> None:
+    """Speed (minutes until a healthy release ships, D49) vs harm (D48), one panel per drift."""
+    path = R4 / "pareto_points.csv"
+    if not path.exists():
+        print("  skip pareto: results/iter4/pareto_points.csv missing")
+        return
+    p = pd.read_csv(path)
+    p = p[np.isfinite(p.minutes_to_ship_healthy)]
+    drifts = sorted(p.main_drift.unique())
+    fig, axes = plt.subplots(1, len(drifts), figsize=(7.0, 2.8), sharey=True)
+    for ax, d in zip(np.atleast_1d(axes), drifts):
+        q = p[p.main_drift == d]
+        rules, sarsop, dflt = q[q.kind == "rule"], q[q.kind == "sarsop"], q[q.kind == "default"]
+        ax.scatter(rules.minutes_to_ship_healthy, rules.harm_minutes_per_100, s=6, color=CONTEXT,
+                   edgecolors="none", label="rule settings (all families)", zorder=2)
+        f = frontier(rules.minutes_to_ship_healthy.to_numpy(), rules.harm_minutes_per_100.to_numpy())
+        ax.step(rules.minutes_to_ship_healthy.to_numpy()[f], rules.harm_minutes_per_100.to_numpy()[f],
+                where="post", color=MUTED, lw=1.2, label="best rules (frontier)", zorder=3)
+        s = sarsop.sort_values("harm_weight")
+        ax.plot(s.minutes_to_ship_healthy, s.harm_minutes_per_100, "-o", color=BLUE, ms=4, lw=2,
+                label="SARSOP (harm weight varied)", zorder=4)
+        ax.scatter(dflt.minutes_to_ship_healthy, dflt.harm_minutes_per_100, marker="^", s=28, color=ORANGE,
+                   edgecolors="white", linewidths=0.8, label="documented defaults", zorder=5)
+        for _, r in dflt.iterrows():
+            ax.annotate(r.family, (r.minutes_to_ship_healthy, r.harm_minutes_per_100), fontsize=5.5,
+                        color=MUTED, xytext=(3, 2), textcoords="offset points")
+        ax.set_title(f"main scenario, drift {d:g}", loc="left")
+        ax.set_xlabel("minutes until a healthy release ships")
+        ax.set_xscale("log")
+    np.atleast_1d(axes)[0].set_ylabel("harm (outage-min / 100 releases)")
+    np.atleast_1d(axes)[-1].legend(loc="upper right")
+    save(fig, "pareto")
+
+
+# ------------------------------------------------------------------------ real data
+
+REAL_SOURCES = {"wikimedia_week_d": "Wikimedia Mar", "wikimedia_week_c": "Wikimedia Sep",
+                "wikimedia_week_a": "Wikimedia late Oct", "wikimedia_week_b": "Wikimedia Nov",
+                "zenodo": "Zenodo", "nasa": "NASA (errors only)"}
+
+
+def real_false_alarms() -> None:
+    """How often the 9-symbol flag fires on real vs simulated healthy windows, per source."""
+    path = R4 / "real_false_alarms.csv"
+    t = pd.read_csv(path)
+    t = t[(t.window_kind == "healthy") & (t.test == "any flag") & t.family.str.startswith("symbols")]
+    drifts = sorted(t.main_drift.unique())
+    srcs = [s for s in REAL_SOURCES if s in set(t.source)]
+    fig, axes = plt.subplots(1, len(drifts), figsize=(7.0, 0.3 * len(srcs) + 0.9), sharey=True, sharex=True)
+    for ax, d in zip(np.atleast_1d(axes), drifts):
+        q = t[t.main_drift == d].set_index("source")
+        for i, s in enumerate(srcs):
+            r = q.loc[s]
+            ax.plot([100 * r.sim_rate, 100 * r.real_rate], [i, i], color=CONTEXT, lw=1.5, zorder=1)
+            ax.plot(100 * r.sim_rate, i, "o", color=BLUE, ms=4.5, zorder=2)
+            ax.plot(100 * r.real_rate, i, "s", color=ORANGE, ms=4.5, zorder=3)
+        ax.set_title(f"monitoring calibrated for drift {d:g}", loc="left")
+        ax.set_xlabel("healthy windows flagged (%)")
+    ax0 = np.atleast_1d(axes)[0]
+    ax0.set_yticks(range(len(srcs)), [REAL_SOURCES[s] for s in srcs])
+    ax0.invert_yaxis()
+    handles = [plt.Line2D([], [], marker="o", color=BLUE, ls="", ms=4.5),
+               plt.Line2D([], [], marker="s", color=ORANGE, ls="", ms=4.5)]
+    fig.legend(handles, ["simulated", "real"], loc="upper right", ncol=2, bbox_to_anchor=(1.0, 1.08))
+    save(fig, "real_false_alarms")
+
+
+# ------------------------------------------------------------------ information/stage
+
+
+def information_by_stage() -> None:
+    """Bits one window carries about the release's health, by stage: fixed vs tuned labels."""
+    checks = {c["drift"]: c for c in json.loads((R3 / "sweep_checks.json").read_text()) if c["varied"] == "main"}
+    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    for d, c in sorted(checks.items()):
+        color, marker, label = DRIFT_STYLE[d]
+        stages = list(c["observation_information_bits"])
+        x = range(len(stages))
+        ax.plot(x, list(c["observation_information_bits"].values()), "-" + marker, color=color, ms=4, lw=2,
+                label=f"{label}, tuned labels")
+        ax.plot(x, list(c["fixed_observation_information_bits"].values()), "--" + marker, color=color, ms=4,
+                lw=1.2, mfc="white", label=f"{label}, fixed 9 labels")
+    ax.set_xticks(range(len(stages)), stages)
+    ax.set_xlabel("canary stage (share of traffic)")
+    ax.set_ylabel("information per window (bits)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=1)
+    save(fig, "information_by_stage")
+
+
+# ------------------------------------------------------------------- policy pictures
+
+
+def policy_pictures() -> None:
+    """SARSOP's policy maps and belief traces for both main scenarios (via the solution cache)."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_iter2 import MAIN, realistic_params
+
+    from canary import experiment as ex
+
+    for d in (0.05, 0.10):
+        params = realistic_params(**dict(MAIN, drift=d))
+        sol = ex.solve_scenario(params, n_tune=200)
+        OUT.mkdir(parents=True, exist_ok=True)
+        ex.policy_maps(sol.sarsop_model, sol.sarsop_params, sol.sarsop.policy, OUT / f"policy_maps_drift_{d:g}.png")
+        ex.belief_traces(sol.sarsop_model, sol.sarsop_params, sol.sarsop.policy, OUT / f"belief_traces_drift_{d:g}.png")
+        print(f"  wrote figures/paper/policy_maps_drift_{d:g}.png and belief_traces_drift_{d:g}.png")
+
+
+FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
+           "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
+           "policy_pictures": policy_pictures}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", nargs="*", choices=list(FIGURES), help="make only these figures")
+    names = parser.parse_args().only or list(FIGURES)
+    for name in names:
+        print(name)
+        FIGURES[name]()
+
+
+if __name__ == "__main__":
+    main()
