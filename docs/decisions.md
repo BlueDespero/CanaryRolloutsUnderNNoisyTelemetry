@@ -58,7 +58,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D44 | 2026-11-14 | Two more data searches (bad Wikimedia releases; broad), search and small queries only | User | Active |
 | D45 | 2026-11-14 | Status update: refresh keyword notes and table only; staff questions 3 and 20 | User | Active |
 | D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
-| D47 | 2026-11-15 | Which alphabet protocol do the paper's headline results use (2 per shape, D35, or 2 + next looser, D43)? | Open | Waiting for the user |
+| D47 | 2026-11-15 | Headline uses iteration 3's alphabet protocol (2 per shape); the wider search (D43) is reported as a check | User | Active |
 
 ## Entries
 
@@ -331,7 +331,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 ### D46. Iteration 4 needs an approved plan (2026-11-14, User)
 - **Decision:** Claude drafts `docs/plans/iteration-4.md` (cost sweeps, Pareto plot, figures) for approval; no iteration 4 code beyond D43 before then. Project 3 (due 20 Nov) needs the student's time.
 
-### D47. Alphabet protocol for the headline (2026-11-15, Open)
+### D47. Alphabet protocol for the headline (2026-11-15; decided 2026-11-15, User)
 - **Question:** the paper's headline numbers can use the iteration 3 shortlist (2 per shape, D35; `results/iter3/`) or the wider one (2 + next looser, D43; `results/iter4/`).
 - **Evidence:** the wider search adds nothing measurable in the sweep (margins equal or 0.1–0.3 outage-minutes per 100 releases smaller where it changes the choice), and it is less robust in the misspecified worlds (the reverse case, −1.21 → −5.18 at drift 0.10). Its looser lines also misfire most on real Wikimedia windows.
 - **Options:**
@@ -339,3 +339,4 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - (b) D43's protocol as the headline (the most thorough tuning, as the edge rule asks);
   - (c) both side by side.
 - **Recommendation:** (a). The protocol was fixed before any result was seen, and widening was tested honestly. Reporting the wider search as a check shows that the choice of protocol is not cherry-picked: both are in the repository.
+- **Decided 2026-11-15 (User): (a).** Headline numbers come from `results/iter3/` (2 candidates per shape). The D43 rerun (`results/iter4/`) is reported as a sensitivity check: a wider label search adds no gain and is less robust. Iteration 4 code should therefore use `ADD_NEXT_LOOSER = False`.
