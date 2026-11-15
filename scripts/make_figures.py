@@ -179,37 +179,91 @@ def frontier(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     return np.array(keep, int)
 
 
+LABEL_BOX = dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85)
+PARETO_MAX_MINUTES = 100  # x-axis limit; slower settings roll back most healthy releases
+
+
 def pareto() -> None:
-    """Speed (minutes until a healthy release ships, D49) vs harm (D48), one panel per drift."""
+    """Speed (minutes until a healthy release ships, D49) vs harm (D48), one panel per drift.
+
+    Lower-left is better. The x-axis stops at ``PARETO_MAX_MINUTES``: slower rule settings
+    are counted in the panel, not drawn. The dashed line is the harm from silent bugs alone
+    (bad releases with healthy telemetry): no policy can see them, so harm below it is only
+    reached by rolling back healthy releases too (which also stops some silent bugs by luck).
+    """
     path = R4 / "pareto_points.csv"
     if not path.exists():
         print("  skip pareto: results/iter4/pareto_points.csv missing")
         return
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_iter2 import MAIN, realistic_params
+
     p = pd.read_csv(path)
-    p = p[np.isfinite(p.minutes_to_ship_healthy)]
+    best = {c["main_drift"]: c["best_baseline"] for c in json.loads((R4 / "costs_checks.json").read_text())
+            if c["price"] == "main"}
     drifts = sorted(p.main_drift.unique())
-    fig, axes = plt.subplots(1, len(drifts), figsize=(7.0, 2.8), sharey=True)
+    fig, axes = plt.subplots(1, len(drifts), figsize=(7.0, 3.0), sharey=True)
     for ax, d in zip(np.atleast_1d(axes), drifts):
         q = p[p.main_drift == d]
         rules, sarsop, dflt = q[q.kind == "rule"], q[q.kind == "sarsop"], q[q.kind == "default"]
-        ax.scatter(rules.minutes_to_ship_healthy, rules.harm_minutes_per_100, s=6, color=CONTEXT,
-                   edgecolors="none", label="rule settings (all families)", zorder=2)
-        f = frontier(rules.minutes_to_ship_healthy.to_numpy(), rules.harm_minutes_per_100.to_numpy())
-        ax.step(rules.minutes_to_ship_healthy.to_numpy()[f], rules.harm_minutes_per_100.to_numpy()[f],
-                where="post", color=MUTED, lw=1.2, label="best rules (frontier)", zorder=3)
-        s = sarsop.sort_values("harm_weight")
-        ax.plot(s.minutes_to_ship_healthy, s.harm_minutes_per_100, "-o", color=BLUE, ms=4, lw=2,
-                label="SARSOP (harm weight varied)", zorder=4)
+        fin = rules[np.isfinite(rules.minutes_to_ship_healthy)]
+        shown = fin[fin.minutes_to_ship_healthy <= PARETO_MAX_MINUTES]
+        ax.scatter(shown.minutes_to_ship_healthy, shown.harm_minutes_per_100, s=6, color=CONTEXT,
+                   edgecolors="none", zorder=2)
+        f = frontier(fin.minutes_to_ship_healthy.to_numpy(), fin.harm_minutes_per_100.to_numpy())
+        ax.step(fin.minutes_to_ship_healthy.to_numpy()[f], fin.harm_minutes_per_100.to_numpy()[f],
+                where="post", color=MUTED, lw=1.2, zorder=3)
+        params = realistic_params(**dict(MAIN, drift=d))
+        floor = 100 * params.prior[3] * params.silent_cost_ratio * params.critical_outage_minutes
+        ax.axhline(floor, color=MUTED, lw=0.7, ls="--", zorder=1)
+        s = sarsop[np.isfinite(sarsop.minutes_to_ship_healthy)].sort_values("harm_weight")
+        ax.plot(s.minutes_to_ship_healthy, s.harm_minutes_per_100, "-o", color=BLUE, ms=3.5, lw=1.8, zorder=5)
+        main = s[s.harm_weight == 1.0].iloc[0]
+        ax.annotate("SARSOP,\nmain prices", (main.minutes_to_ship_healthy, main.harm_minutes_per_100),
+                    xytext=(-6, -40), textcoords="offset points", ha="center", fontsize=6.5, color=BLUE,
+                    bbox=LABEL_BOX, arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
+        b = rules[rules.setting == best[d]].iloc[0]
+        ax.scatter(b.minutes_to_ship_healthy, b.harm_minutes_per_100, marker="D", s=26, color=INK,
+                   edgecolors="white", linewidths=0.6, zorder=6)
+        ax.annotate(f"best tuned rule,\nmain prices ({b.family})", (b.minutes_to_ship_healthy, b.harm_minutes_per_100),
+                    xytext=(10, 16), textcoords="offset points", fontsize=6.5, color=INK,
+                    bbox=LABEL_BOX, arrowprops=dict(arrowstyle="-", color=INK, lw=0.6))
         ax.scatter(dflt.minutes_to_ship_healthy, dflt.harm_minutes_per_100, marker="^", s=28, color=ORANGE,
-                   edgecolors="white", linewidths=0.8, label="documented defaults", zorder=5)
-        for _, r in dflt.iterrows():
-            ax.annotate(r.family, (r.minutes_to_ship_healthy, r.harm_minutes_per_100), fontsize=5.5,
-                        color=MUTED, xytext=(3, 2), textcoords="offset points")
-        ax.set_title(f"main scenario, drift {d:g}", loc="left")
-        ax.set_xlabel("minutes until a healthy release ships")
-        ax.set_xscale("log")
-    np.atleast_1d(axes)[0].set_ylabel("harm (outage-min / 100 releases)")
-    np.atleast_1d(axes)[-1].legend(loc="upper right")
+                   edgecolors="white", linewidths=0.6, zorder=6)
+        cluster = dflt[dflt.harm_minutes_per_100 > 30]
+        if len(cluster):
+            ax.annotate("Flagger, Argo, CodeDeploy,\nSLO burn rate, B1 defaults:\nship almost every mild bug",
+                        (cluster.minutes_to_ship_healthy.max(), cluster.harm_minutes_per_100.median()),
+                        xytext=(12, 0), textcoords="offset points", va="center", fontsize=6.5, color=MUTED,
+                        bbox=LABEL_BOX)
+        for _, r in dflt[dflt.harm_minutes_per_100 <= 30].iterrows():
+            below = r.minutes_to_ship_healthy < 50  # the Kayenta default sits next to SARSOP's curve
+            ax.annotate(f"{r.family.replace('B6 ', '')} default", (r.minutes_to_ship_healthy, r.harm_minutes_per_100),
+                        xytext=(8, -12) if below else (0, 9), textcoords="offset points",
+                        ha="left" if below else "center", fontsize=6.5, color=MUTED, bbox=LABEL_BOX,
+                        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6) if below else None)
+        hidden = len(rules) - len(shown)
+        ax.text(0.98, 0.98, f"{len(rules)} rule settings; {hidden} slower ones\n"
+                f"(they roll back most healthy releases) are off the plot",
+                transform=ax.transAxes, ha="right", va="top", fontsize=6, color=MUTED, bbox=LABEL_BOX)
+        ax.set_xlim(20, PARETO_MAX_MINUTES)
+        ax.set_ylim(0, 48)
+        ax.set_title(f"latency drift {d:g} ({'as measured' if d == 0.05 else 'noisier'})", loc="left")
+        ax.set_xlabel("minutes until a healthy release ships\n(a wrong rollback counts as a retry)")
+    np.atleast_1d(axes)[0].set_ylabel("harm to users\n(outage-minutes per 100 releases)")
+    handles = [plt.Line2D([], [], marker="o", color=CONTEXT, ls="", ms=3),
+               plt.Line2D([], [], color=MUTED, lw=1.2),
+               plt.Line2D([], [], marker="o", color=BLUE, lw=1.8, ms=3.5),
+               plt.Line2D([], [], marker="D", color=INK, ls="", ms=4.5),
+               plt.Line2D([], [], marker="^", color=ORANGE, ls="", ms=5),
+               plt.Line2D([], [], color=MUTED, lw=0.7, ls="--")]
+    fig.legend(handles, ["one rule setting (8 families, whole tuning grid)", "best rules: nothing faster with less harm",
+                         "SARSOP, re-solved with more or less weight on harm", "best tuned rule at the main prices",
+                         "documented tool defaults", "harm from silent bugs alone (no policy sees them)"],
+               loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, fontsize=6.5)
+    fig.subplots_adjust(bottom=0.33, wspace=0.08)
     save(fig, "pareto")
 
 
