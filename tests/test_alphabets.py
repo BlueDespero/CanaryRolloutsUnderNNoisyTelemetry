@@ -109,6 +109,7 @@ def test_alphabet_candidates_shortlist_by_information():
     cands = alphabet_candidates(params)
     assert cands[0]["flag_alphas"] is None and cands[0]["shape"] == "default"
     assert len(cands) == 1 + 2 * ALPHABETS_PER_SHAPE  # D47: iteration 3's protocol
+    assert all(c["flag_alphas"] is None or c["flag_alphas"][0] <= 0.4 for c in cands)  # its five levels only
     import canary.experiment as ex
     try:  # D43's wider shortlist adds the next looser line per shape
         ex.ADD_NEXT_LOOSER = True

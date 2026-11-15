@@ -327,13 +327,19 @@ def belief_traces(model, params, alphas, path: Path, n: int = 12) -> None:
 
 
 # Looser flag levels offered to SARSOP's alphabet (decision D35): with a "slight" level
-# below the default flag (4 levels), or as the moved single flag (3 levels). 0.5 and 0.6
-# were added in iteration 4 (D43) so that a line looser than the shortlist exists.
-ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
+# below the default flag (4 levels), or as the moved single flag (3 levels).
+ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4)
+# Offered only with ADD_NEXT_LOOSER (D43), so that a line looser than the shortlist exists.
+D43_EXTRA_ALPHAS = (0.5, 0.6)
 ALPHABETS_PER_SHAPE = 2  # shortlisted by information per window, then picked by tuning return
 # Plus, per shape, the next looser line than the shortlist's loosest (D43): in iteration 3
 # the tuning often chose the looser shortlisted line, so the edge is tested directly.
 ADD_NEXT_LOOSER = False  # D47: the headline uses iteration 3's protocol; True reproduces results/iter4 (D43)
+
+
+def offered_alphas() -> tuple[float, ...]:
+    """Flag levels the alphabet search may use: iteration 3's five, plus D43's two with ADD_NEXT_LOOSER."""
+    return ALPHABET_ALPHAS + (D43_EXTRA_ALPHAS if ADD_NEXT_LOOSER else ())
 
 
 def with_alphabet(params: cm.CanaryParams, flag_alphas) -> cm.CanaryParams:
@@ -356,8 +362,8 @@ def alphabet_candidates(params: cm.CanaryParams, per_shape: int = ALPHABETS_PER_
     one. Candidates are ranked by :func:`mean_information`, which needs no solving.
     """
     base = params.telemetry.alpha
-    shapes = {"slight level": [(a, base) for a in ALPHABET_ALPHAS if a > base],
-              "moved line": [(a,) for a in ALPHABET_ALPHAS if a != base]}
+    shapes = {"slight level": [(a, base) for a in offered_alphas() if a > base],
+              "moved line": [(a,) for a in offered_alphas() if a != base]}
     out = [{"shape": "default", "flag_alphas": None, "information_bits": mean_information(params)}]
     for shape, options in shapes.items():
         scored = [(mean_information(with_alphabet(params, fa)), fa) for fa in options]
@@ -454,7 +460,7 @@ def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines=Tr
         return None
     grids = {name: {k: knob.values for k, knob in fam.knobs.items()} for name, fam in GRID.items()}
     key = (CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
-           ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, ADD_NEXT_LOOSER, grids)
+           offered_alphas(), ALPHABETS_PER_SHAPE, ADD_NEXT_LOOSER, grids)
     key = repr(key if tune_baselines else (*key, "no baselines"))
     return Path(root) / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.pkl"
 
@@ -581,7 +587,7 @@ def run_scenario(
         warnings.append(f"fixed-alphabet SARSOP not converged (relative gap {fixed.relative_gap:.1e})")
     chosen = [a for a in solution.alphabets if a.get("chosen")]
     if chosen and chosen[0]["flag_alphas"] is not None and chosen[0]["flag_alphas"][0] in (
-            max(ALPHABET_ALPHAS), min(ALPHABET_ALPHAS)):
+            max(offered_alphas()), min(offered_alphas())):
         warnings.append(f"SARSOP's alphabet tuned at the edge of the offered alphas: {chosen[0]['flag_alphas']}")
 
     # Solver check: inside its own model, the policy's Monte Carlo return must match its value.
