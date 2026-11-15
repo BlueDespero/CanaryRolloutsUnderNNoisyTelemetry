@@ -1,6 +1,6 @@
 # Handover, updated 15 Nov 2026 afternoon (cloud session)
 
-The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D49, with its reasons), `results/iter3/tables.md` (the headline numbers, D47) and `results/iter4_findings.md` (iteration 4 so far).
+The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D50, with its reasons), `results/iter3/tables.md` (the headline numbers, D47) and `results/iter4_findings.md` (iteration 4 so far).
 
 ## 1. Where the code is
 
@@ -18,7 +18,7 @@ The state of the project and what to do next. Read this together with `CLAUDE.md
 2. **Clone and branch.** The cloud session clones the GitHub repo. Run `git checkout iter-4`, since all current work is there.
 3. **Python.** Install `uv` if it is missing (`pip install uv` or the official installer), then `uv sync` (Python 3.12).
 4. **SARSOP.** `uv run python scripts/fetch_sarsop.py` picks the build for the platform: Linux x86-64 (`SARSOP.v0.96.1.x86_64-linux-gnu-cxx11`, sha256-pinned, needs only the system libstdc++) or Windows x86-64. The Linux build was tested in WSL on 14 Nov and reproduces Tiger (19.3713 / 19.3714). `CANARY_SARSOP_DIR` overrides the directory.
-5. **Tests.** `uv run pytest` should show 158 passed. SARSOP tests skip if the binary is missing.
+5. **Tests.** `uv run pytest` should show 159 passed. SARSOP tests skip if the binary is missing.
 6. **Real data, only when needed:**
    - `uv run python scripts/fetch_data.py` (about 300 MB);
    - `uv run python scripts/wikimedia_canary.py` (about 8 polite requests).
@@ -65,13 +65,14 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 |---|---|---|
 | 1. Harm in outage-minutes | Done | `harm_table`, `Episode.harm`, `harm_minutes_per_100` in every summary (D48) |
 | 2. Price sweep | Done | `results/iter4/costs_*`: SARSOP beats the best tuned rule at all 18 prices, +0.52 to +5.22 outage-min / 100 releases (`results/iter4_findings.md` section 1) |
-| 3. Pareto points | Running | `run_iter4.py pareto`; speed axis per D49 |
-| 4. Figures script | Drafts done | `scripts/make_figures.py`; all figures except the Pareto plot are drawn and checked in `figures/paper/` |
+| 3. Pareto points | Done | `results/iter4/pareto_points.csv`: no rule setting is both faster and less harmful than SARSOP; B7 touches its curve at drift 0.05 with 12% wrong rollbacks; harm below the silent-bug line comes only from blind rollbacks (D50) |
+| 4. Figures script | Done | `scripts/make_figures.py`: 9 figures in `figures/paper/`, each checked by eye; the belief traces were redrawn after user feedback (healthy vs mild-bug releases, labelled) |
+| Code review (early) | Done | `/code-review` of `iter-4` on 15 Nov: 6 fixes (physical harm at 100%, stable real-data seeds, headline alphabets in the real-data check, five label levels, figure safeguards), none changing a headline number; 3 findings needed no change; 4 commit subjects over 50 characters left as pushed |
 | 5. Freeze (29 Nov) | Not started | `/code-review`, tag `paper-freeze`, final figures run, merge with the user's OK, `/export` |
 
 ## 5. Next steps
 
-1. When the Pareto run ends: commit `results/iter4/pareto_points.csv`, draw `figures/paper/pareto`, write section 2 of `results/iter4_findings.md`.
+1. **User to review:** D49 (Pareto speed axis) and D50 (harm below the silent-bug line).
 2. Code review of `iter-4` before the 29 Nov freeze; tag `paper-freeze` and rerun `make_figures.py` on it.
 3. Long runs: use `CANARY_SOLUTION_CACHE=.cache/solutions` and detached processes (`setsid nohup`). Containers restart and background watchers stop after 2 hours.
 
