@@ -152,3 +152,26 @@ SARSOP alphabet (0.5, 0.0228) (16 symbols); bounds [0.1532, 0.1533], converged T
 | SLO burn rate: burn>=hold | 0.07% vs 0.06% | 0.07% vs 0.06% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% |
 | SLO burn rate: burn>=rollback | 0.03% vs 0.01% | 0.03% vs 0.01% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% | 0.00% vs 0.00% |
 | symbols (B1, Kayenta, B6 SPRT, B7, SARSOP): any flag | 0.22% vs 0.21% | 0.22% vs 0.21% | 6.53% vs 3.42% | 1.65% vs 3.40% | 9.29% vs 3.45% | 1.91% vs 3.43% | 28.89% vs 3.68% | 11.45% vs 3.69% | 18.76% vs 3.57% | 4.16% vs 3.55% | 11.96% vs 3.60% | 7.07% vs 3.60% |
+
+## 5. Price sweep (iteration 4): each price varied around both mains, SARSOP re-solved and rules re-tuned at that price; columns with "vs" are SARSOP vs the best tuned rule
+
+| main drift | price | SARSOP alphabet | converged | best tuned rule | SARSOP minus best (outage-min / 100) | harm, SARSOP vs best (outage-min / 100) | healthy rolled back | regressions shipped | min per healthy release | failed checks |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.05 | false rollback cost = 0.01 | (0.3, 0.0228) | True | B6 SPRT (alpha=0.001, beta=0.95) | +3.01 ± 0.38 | 13.7 vs 15.7 | 0.1% vs 0.3% | 1.3% vs 10.5% | 27 vs 33 | none |
+| 0.05 | main prices | (0.3, 0.0228) | True | B6 SPRT (alpha=0.001, beta=0.95) | +3.00 ± 0.39 | 13.7 vs 15.7 | 0.1% vs 0.3% | 1.3% vs 10.5% | 27 vs 33 | none |
+| 0.05 | false rollback cost = 0.1 | (0.3, 0.0228) | True | B6 SPRT (alpha=0.001, beta=0.95) | +3.07 ± 0.41 | 13.7 vs 15.7 | 0.1% vs 0.3% | 1.3% vs 10.5% | 27 vs 33 | none |
+| 0.05 | mild bug at 100% (x critical) = 0.1 | (0.4, 0.0228) | True | B7 belief-threshold (theta=0.9) | +0.85 ± 0.14 | 13.5 vs 14.4 | 0.1% vs 0.2% | 4.1% vs 45.6% | 26 vs 25 | none |
+| 0.05 | value of shipping a healthy release = 1 | (0.3, 0.0228) | True | B6 SPRT (alpha=0.001, beta=0.8) | +4.79 ± 0.65 | 13.9 vs 15.9 | 0.0% vs 0.2% | 2.0% vs 11.0% | 26 vs 33 | none |
+| 0.05 | mild bug at 100% (x critical) = 3 | (0.3, 0.0228) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +3.82 ± 0.57 | 14.0 vs 14.1 | 0.1% vs 0.9% | 0.8% vs 1.3% | 29 vs 44 | non-monotone policy: 3 switches on a ray |
+| 0.05 | value of shipping a healthy release = 0.05 | (0.3, 0.0228) | False | SLO burn rate (SLO 0.9995, rollback 6.0x, hold 3.0x) | +1.80 ± 0.56 | 13.3 vs 9.0 | 1.9% vs 33.7% | 1.0% vs 0.7% | 27 vs 27 | none |
+| 0.05 | time cost per window = 0 | (0.3, 0.0228) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +2.62 ± 0.39 | 13.6 vs 13.5 | 0.1% vs 0.9% | 0.9% vs 1.3% | 28 vs 44 | non-monotone policy: 3 switches on a ray |
+| 0.05 | time cost per window = 0.005 | (0.3, 0.0228) | True | B6 SPRT (alpha=0.001, beta=0.95) | +4.45 ± 0.44 | 13.9 vs 15.7 | 0.5% vs 0.3% | 2.0% vs 10.5% | 26 vs 33 | non-monotone policy: 3 switches on a ray |
+| 0.1 | main prices | (0.3, 0.0228) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +3.67 ± 0.38 | 13.7 vs 13.5 | 0.0% vs 0.9% | 1.2% vs 1.3% | 28 vs 44 | none |
+| 0.1 | false rollback cost = 0.01 | (0.3, 0.0228) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +3.64 ± 0.36 | 13.7 vs 13.5 | 0.0% vs 0.9% | 1.2% vs 1.3% | 28 vs 44 | none |
+| 0.1 | false rollback cost = 0.1 | (0.3, 0.0228) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +3.72 ± 0.46 | 13.7 vs 13.5 | 0.1% vs 0.9% | 1.2% vs 1.3% | 28 vs 44 | non-monotone policy: 4 switches on a ray |
+| 0.1 | value of shipping a healthy release = 1 | (0.4, 0.0228) | True | B6 SPRT (alpha=0.001, beta=0.8) | +5.22 ± 0.67 | 14.1 vs 16.8 | 0.0% vs 0.2% | 2.4% vs 15.0% | 27 vs 33 | none |
+| 0.1 | mild bug at 100% (x critical) = 0.1 | (0.05,) | True | B7 belief-threshold (theta=0.7) | +0.52 ± 0.27 | 13.8 vs 14.3 | 0.1% vs 0.5% | 14.1% vs 43.1% | 26 vs 25 | none |
+| 0.1 | value of shipping a healthy release = 0.05 | (0.3, 0.0228) | False | SLO burn rate (SLO 0.9995, rollback 6.0x, hold 3.0x) | +1.65 ± 0.55 | 13.3 vs 9.0 | 2.2% vs 33.7% | 1.1% vs 0.7% | 28 vs 27 | none |
+| 0.1 | mild bug at 100% (x critical) = 3 | (0.1,) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +3.07 ± 0.60 | 14.2 vs 14.1 | 0.1% vs 0.9% | 1.0% vs 1.3% | 33 vs 44 | none |
+| 0.1 | time cost per window = 0.005 | (0.4, 0.0228) | True | B7 belief-threshold (theta=0.2) | +5.04 ± 0.94 | 13.9 vs 14.9 | 0.3% vs 7.9% | 2.3% vs 11.2% | 27 vs 24 | none |
+| 0.1 | time cost per window = 0 | (0.3, 0.0228) | True | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | +2.54 ± 0.37 | 13.7 vs 13.5 | 0.0% vs 0.9% | 1.1% vs 1.3% | 29 vs 44 | none |

@@ -139,6 +139,34 @@ def real_table(real: pd.DataFrame) -> str:
     return md(p.reset_index())
 
 
+PRICE_LABEL = {"false_rollback": "false rollback cost", "healthy_completion": "value of shipping a healthy release",
+               "regression_cost_ratio": "mild bug at 100% (x critical)", "time_cost": "time cost per window"}
+
+
+def costs_table(table: pd.DataFrame, checks: list[dict]) -> str:
+    """Iteration 4 price sweep: SARSOP vs the best tuned rule at each price, with harm and rates."""
+    rows = []
+    for c in checks:
+        key = (table.main_drift == c["main_drift"]) & (table.price == c["price"])
+        key &= table.value.isna() if c["value"] is None else np.isclose(table.value, c["value"])
+        t = table[key].set_index("policy")
+        s = t.loc["SARSOP"] if "SARSOP" in t.index else t.loc[[i for i in t.index if i.startswith("SARSOP")][0]]
+        b = t.loc[c["best_baseline"]]
+        rows.append({
+            "main drift": c["main_drift"],
+            "price": "main prices" if c["price"] == "main" else f"{PRICE_LABEL[c['price']]} = {c['value']:g}",
+            "SARSOP alphabet": str(tuple(c["sarsop_alphabet"])), "converged": c["sarsop_converged"],
+            "best tuned rule": c["best_baseline"],
+            "SARSOP minus best (outage-min / 100)": margin(c["sarsop_minus_best_baseline"], c["sarsop_minus_best_baseline_se"]),
+            "harm, SARSOP vs best (outage-min / 100)": f"{s.harm_minutes_per_100:.1f} vs {b.harm_minutes_per_100:.1f}",
+            "healthy rolled back": f"{pct(s.false_rollback_rate)} vs {pct(b.false_rollback_rate)}",
+            "regressions shipped": f"{pct(s.escape_rate_regression)} vs {pct(b.escape_rate_regression)}",
+            "min per healthy release": f"{s.healthy_mean_steps * STEP_MINUTES:.0f} vs {b.healthy_mean_steps * STEP_MINUTES:.0f}",
+            "failed checks": "; ".join(c["failed_checks"]) or "none",
+        })
+    return md(pd.DataFrame(rows))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dir", default=str(ROOT / "results" / "iter3"))
@@ -156,6 +184,10 @@ def main() -> None:
     if (d / "real_false_alarms.csv").exists():
         parts += ["## 4. Real data: per-window firing rate on healthy windows, real vs simulated",
                   real_table(pd.read_csv(d / "real_false_alarms.csv"))]
+    if (d / "costs_checks.json").exists():
+        parts += ["## 5. Price sweep (iteration 4): each price varied around both mains, SARSOP re-solved and rules "
+                  "re-tuned at that price; columns with \"vs\" are SARSOP vs the best tuned rule",
+                  costs_table(pd.read_csv(d / "costs_table.csv"), json.loads((d / "costs_checks.json").read_text()))]
     (d / "tables.md").write_text("\n\n".join(parts) + "\n")
     print(f"wrote {d / 'tables.md'}")
 
