@@ -108,9 +108,16 @@ def test_alphabet_candidates_shortlist_by_information():
     params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
     cands = alphabet_candidates(params)
     assert cands[0]["flag_alphas"] is None and cands[0]["shape"] == "default"
-    assert len(cands) == 1 + 2 * (ALPHABETS_PER_SHAPE + 1)  # + the next looser line per shape (D43)
+    assert len(cands) == 1 + 2 * ALPHABETS_PER_SHAPE  # D47: iteration 3's protocol
+    import canary.experiment as ex
+    try:  # D43's wider shortlist adds the next looser line per shape
+        ex.ADD_NEXT_LOOSER = True
+        wide = alphabet_candidates(params)
+    finally:
+        ex.ADD_NEXT_LOOSER = False
+    assert len(wide) == 1 + 2 * (ALPHABETS_PER_SHAPE + 1)
     for shape in ("slight level", "moved line"):
-        lines = [c["flag_alphas"][0] for c in cands if c["shape"] == shape]
+        lines = [c["flag_alphas"][0] for c in wide if c["shape"] == shape]
         assert lines[-1] > max(lines[:-1])  # the added line is looser than the shortlist
     slight = [c for c in cands if c["shape"] == "slight level"]
     assert all(len(c["flag_alphas"]) == 2 and c["flag_alphas"][1] == NOISY.alpha for c in slight)
@@ -138,7 +145,7 @@ def test_scenario_tunes_sarsops_alphabet_and_reports_the_fixed_one(no_sarsop):
 
     params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
     sol = solve_scenario(params, n_tune=2)
-    assert len(sol.alphabets) == 7 and sum(a["chosen"] for a in sol.alphabets) == 1
+    assert len(sol.alphabets) == 5 and sum(a["chosen"] for a in sol.alphabets) == 1
     chosen = next(a for a in sol.alphabets if a["chosen"])
     assert chosen["tuning_return"] == max(a["tuning_return"] for a in sol.alphabets)
     assert sol.sarsop_params.telemetry.flag_alphas == chosen["flag_alphas"]

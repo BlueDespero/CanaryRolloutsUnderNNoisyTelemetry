@@ -1,6 +1,14 @@
 # Plan: Iteration 4, trade-offs and paper figures (draft for approval, 14 Nov 2026)
 
-**Status: draft, waiting for the user's approval (D46). No iteration 4 code is written before approval, except the wider alphabet rerun (D43), which is already running.**
+**Status: approved by the user on 15 Nov 2026 (D48), with these details:**
+- **Harm:** counted from the rollout start, in outage-minutes (step 1).
+- **Prices:** the cost sweep ranges as proposed (step 2).
+- **Pareto plot:** y = outage-minutes of harm per 100 releases; SARSOP's curve re-solved with a weight on *all* harm (step 3).
+- **Figures script:** written now; its final run is on the `paper-freeze` tag (step 4).
+- **Wikimedia hosts:** the three hosts are allowed for the bad-release search.
+- **Labels:** iteration 3's alphabet protocol (D47).
+
+The D43 rerun (step 0) is done: `results/iter4/d43_findings.md`.
 
 Branch `iter-4`. Code freeze Sun 29 Nov; the paper (30 Nov – 4 Dec) is written by the student. Technical terms are explained where they first appear; the glossary is `docs/glossary.html`.
 

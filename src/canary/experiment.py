@@ -333,7 +333,7 @@ ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
 ALPHABETS_PER_SHAPE = 2  # shortlisted by information per window, then picked by tuning return
 # Plus, per shape, the next looser line than the shortlist's loosest (D43): in iteration 3
 # the tuning often chose the looser shortlisted line, so the edge is tested directly.
-ADD_NEXT_LOOSER = True
+ADD_NEXT_LOOSER = False  # D47: the headline uses iteration 3's protocol; True reproduces results/iter4 (D43)
 
 
 def with_alphabet(params: cm.CanaryParams, flag_alphas) -> cm.CanaryParams:
@@ -437,7 +437,7 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
 
 
 # Bump when solving or tuning changes, so cached solutions from older code are not reused.
-CACHE_VERSION = "iter4-d43-v1"  # D43: wider alphabet shortlist
+CACHE_VERSION = "iter4-v2"  # bumped for D43 and again for iteration 4 (D47, D48)
 
 
 def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:

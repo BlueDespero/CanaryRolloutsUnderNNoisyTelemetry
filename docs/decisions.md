@@ -59,6 +59,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D45 | 2026-11-14 | Status update: refresh keyword notes and table only; staff questions 3 and 20 | User | Active |
 | D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
 | D47 | 2026-11-15 | Headline uses iteration 3's alphabet protocol (2 per shape); the wider search (D43) is reported as a check | User | Active |
+| D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
 
 ## Entries
 
@@ -340,3 +341,12 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - (c) both side by side.
 - **Recommendation:** (a). The protocol was fixed before any result was seen, and widening was tested honestly. Reporting the wider search as a check shows that the choice of protocol is not cherry-picked: both are in the repository.
 - **Decided 2026-11-15 (User): (a).** Headline numbers come from `results/iter3/` (2 candidates per shape). The D43 rerun (`results/iter4/`) is reported as a sensitivity check: a wider label search adds no gain and is less robust. Iteration 4 code should therefore use `ADD_NEXT_LOOSER = False`.
+
+### D48. Iteration 4 plan approved (2026-11-15, User)
+- **Decision:** build `docs/plans/iteration-4.md` steps 1–4, after a round of questions:
+  - **Harm:** each episode's harm in outage-minutes, counted from the rollout start. Every window a bad release serves costs (excess error rate × share × 5 min). Reaching 100% adds the model's completion cost in outage-minutes (2.94 for a critical bug; mild and silent by their cost ratios). A rollback adds 5 minutes of residual exposure. Healthy releases cause no harm; engineer time and the in-flight penalty are not harm.
+  - **Cost sweeps:** false rollback 0.01/0.1, value of shipping 0.05/1.0, mild-bug cost 0.1×/3×, time 0/0.005, around both main scenarios; SARSOP re-solved and rules re-tuned at each price.
+  - **Pareto plot:** x = minutes to ship a healthy release, y = outage-minutes of harm per 100 releases; every rule setting as a point; SARSOP as a curve from re-solving with a weight on all harm; documented defaults marked.
+  - **Figures:** one script from committed results; final run on the `paper-freeze` tag (29 Nov) so figures, tables and the method text describe the same code.
+- **Also:** sal.toolforge.org, phabricator.wikimedia.org and wikitech.wikimedia.org were added to the environment's allowlist for the bad-release search (D44).
+- **Not in this iteration:** an online solver; modelling the persistent canary offset (waits for staff question 21).
