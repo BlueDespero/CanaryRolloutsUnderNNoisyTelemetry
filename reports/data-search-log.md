@@ -68,3 +68,13 @@ Every public data source checked for this project, so no search revisits one. Ad
 | Wikimedia Grafana, two more healthy weeks | grafana.wikimedia.org | 2026-11-14 | 1, 3 | 16 anonymous requests | Used: `data/wikimedia/week_c.csv` (9–16 Sep 2026), `week_d.csv` (11–18 Mar 2026) |
 
 **2026-11-14 dead-end searches** (from `reports/data-search-2026-11-14-broad.md`, do not repeat): canary release telemetry on Zenodo; change-induced incident datasets with public data; Azure deployment/incident traces; Alibaba traces with faults; public canary Grafana dashboards in open-source projects; curated Kubernetes release-blocker data; public A/B test datasets with error/latency guardrails.
+| SAL, wikiversions entries Oct 2025 to Nov 2026 | sal.toolforge.org/production?q="synchronized wikiversions files"&d=2026-11-14 | 2026-11-15 | 2 | public HTML, 200 | Used: 14 rollbacks with times |
+| SAL day pages 2026-02-04/05, 2026-10-06/07/08, 2026-01-27 | sal.toolforge.org/production?d=YYYY-MM-DD | 2026-11-15 | 2 | public HTML, 200 | Used: deploy and revert entries |
+| SAL search "Revert", "rollback", "Rolling back", "blocker" | sal.toolforge.org/production?q=... | 2026-11-15 | 2 | public HTML | Used: backport reverts (many), scap rollbacks |
+| Phabricator T438219 | phabricator.wikimedia.org/T438219 | 2026-11-15 | 2 | public HTML | Used: full scap log with canary stages |
+| Phabricator T413805 | phabricator.wikimedia.org/T413805 | 2026-11-15 | 2 | public HTML | Used: rollback note 10:29:25, OAuth cause |
+| Phabricator T405681, T408272, T408280, T413803, T413806, T420482, T423918, T430832, T430834, T430836, T430839, T438218 | phabricator.wikimedia.org/T... | 2026-11-15 | 2 | public HTML | Used: causes and rollback notes (T413806, T430834, T430839, T438218 gave no cause) |
+| Wikitech Incidents/2026 | wikitech.wikimedia.org/wiki/Incidents/2026 | 2026-11-15 | 2 | HTTP 404, page has no text | Nothing |
+| Wikitech MediaWiki API, pages with prefix Incidents/2026 | wikitech.wikimedia.org/w/api.php?list=allpages | 2026-11-15 | 2 | public JSON | Three pages: 2026-02-23 ml-serve, 2026-05-13 wdqs, 2026-10-21 PHP security update; none read in full, none named as an mw-web deployment by title |
+| Wikitech Incidents/2026-10-21 PHP security update | wikitech.wikimedia.org (action=raw) | 2026-11-15 | 2 | public | Empty template, draft status; not usable |
+| Grafana Thanos query_range, mw-web envoy canary vs main | grafana.wikimedia.org/api/datasources/proxy/uid/000000026/api/v1/query_range | 2026-11-15 | 1, 3 | anonymous, 20 requests (4 metrics x 5 events) | Used: 5 CSV files |
