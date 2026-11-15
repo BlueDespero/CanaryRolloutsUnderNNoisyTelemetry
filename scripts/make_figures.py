@@ -141,8 +141,12 @@ def cost_margins() -> None:
     labels = []
     for c in checks:
         labels.append("main prices" if c["price"] == "main" else f"{PRICE_LABEL[c['price']]} = {c['value']:g}")
-    names = list(dict.fromkeys(labels))
-    fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(names) + 0.8))
+    # Rows in a fixed order: main prices first, then each price low -> high.
+    order = sorted(range(len(checks)), key=lambda i: (checks[i]["price"] != "main",
+                   list(PRICE_LABEL).index(checks[i]["price"]) if checks[i]["price"] in PRICE_LABEL else -1,
+                   checks[i]["value"] or 0))
+    names = list(dict.fromkeys(labels[i] for i in order))
+    fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(names) + 1.0))
     for lab, c in zip(labels, checks):
         color, marker, _ = DRIFT_STYLE[c["main_drift"]]
         y = names.index(lab) + (-0.15 if c["main_drift"] == 0.05 else 0.15)
@@ -153,8 +157,9 @@ def cost_margins() -> None:
     ax.invert_yaxis()
     ax.set_xlabel("SARSOP minus best tuned rule (outage-min / 100 releases)")
     handles = [plt.Line2D([], [], marker=m, color=c, ls="", ms=4) for c, m, _ in DRIFT_STYLE.values()]
-    ax.legend(handles, [l for *_, l in DRIFT_STYLE.values()], loc="upper center", bbox_to_anchor=(0.35, -0.12),
-              ncol=2)
+    ax.set_xlim(left=-0.5)
+    ax.legend(handles, [l for *_, l in DRIFT_STYLE.values()], loc="lower center", bbox_to_anchor=(0.5, 1.0),
+              ncol=2, frameon=False)
     save(fig, "cost_margins")
 
 
