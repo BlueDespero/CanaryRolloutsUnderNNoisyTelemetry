@@ -345,42 +345,67 @@ def policy_maps(sols: dict) -> None:
 
 
 def belief_traces(sols: dict, n: int = 20) -> None:
-    """P(bad) after each window on mild-bug (regression) releases, SARSOP's own belief."""
+    """How SARSOP's estimate P(bad release) moves window by window, healthy vs mild-bug releases.
+
+    One figure per main scenario (belief_traces_drift_<d>). Each line is one simulated
+    release; each point is SARSOP's estimate after one 5-minute window. Left: healthy
+    releases; right: releases with a mild bug (regression). The estimate starts at the
+    prior share of bad releases (15%). It cannot fall below P(silent | looks healthy),
+    about 5%, because silent bugs produce healthy telemetry. One release per panel is
+    drawn darker to make a single path easy to follow.
+    """
     from canary import experiment as ex
     from canary import simulate as sim
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.4), sharey=True)
-    for ax, (d, sol) in zip(axes, sols.items()):
+    for d, sol in sols.items():
         params, model = sol.sarsop_params, sol.sarsop_model
         prior_bad = 1 - params.prior[0]
-        ends = {"rollback": [], "complete": []}
-        for i in range(n):
-            pol = ex.RecordingAlphaPolicy(sol.sarsop.policy, name="SARSOP")
-            ep = sim.run_episode(model, params, pol, health=1, seed=ex.SEED_EVAL, episode=i)
-            y = [prior_bad] + pol.trace
-            minutes = np.arange(len(y)) * params.step_minutes
-            ax.plot(minutes, y, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
-            ends["rollback" if ep.outcome == "rollback" else "complete"].append((minutes[-1], y[-1]))
-        for kind, (color, marker, label) in {"rollback": (ORANGE, "s", "rolled back"),
-                                             "complete": (INK, "^", "shipped to 100%")}.items():
-            if ends[kind]:
-                x, y = zip(*ends[kind])
-                ax.scatter(x, y, s=14, marker=marker, color=color, zorder=3, label=f"{label} ({len(x)})",
-                           edgecolors="white", linewidths=0.5)
-        ax.axhline(prior_bad, color=MUTED, lw=0.7, ls=":", zorder=1)
-        ax.set_title(DRIFT_STYLE[d][2], loc="left")
-        ax.set_xlabel("minutes since rollout start")
-    labels = {}
-    for ax in axes:  # one legend for both panels, below them, counting episodes per panel
-        for h, lab in zip(*ax.get_legend_handles_labels()):
-            labels.setdefault(lab.split(" (")[0], (h, []))[1].append(lab.split(" (")[1].rstrip(")"))
-    fig.legend([h for h, _ in labels.values()],
-               [f"{k}: {' and '.join(c)} of {n} (left, right)" for k, (_, c) in labels.items()],
-               loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=2)
-    fig.subplots_adjust(bottom=0.27, wspace=0.12)
-    axes[0].set_ylabel("SARSOP's P(bad release)")
-    axes[0].set_ylim(0, 1.03)
-    save(fig, "belief_traces")
+        floor = params.prior[3] / (params.prior[0] + params.prior[3])
+        fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), sharey=True)
+        for ax, (health, title) in zip(axes, ((0, f"{n} healthy releases"), (1, f"{n} releases with a mild bug"))):
+            ends = {"rollback": [], "complete": []}
+            for i in range(n):
+                pol = ex.RecordingAlphaPolicy(sol.sarsop.policy, name="SARSOP")
+                ep = sim.run_episode(model, params, pol, health=health, seed=ex.SEED_EVAL, episode=i)
+                y = [prior_bad] + pol.trace
+                minutes = np.arange(len(y)) * params.step_minutes
+                example = i == 0
+                ax.plot(minutes, y, color=BLUE, lw=1.8 if example else 0.8, alpha=1.0 if example else 0.35,
+                        zorder=3 if example else 2, marker="o" if example else None, ms=2.5)
+                ends["rollback" if ep.outcome == "rollback" else "complete"].append((minutes[-1], y[-1]))
+            for kind, (color, marker, label) in {"complete": (AQUA, "^", "shipped to 100% of users"),
+                                                 "rollback": (ORANGE, "s", "rolled back")}.items():
+                if ends[kind]:
+                    x, y = zip(*ends[kind])
+                    ax.scatter(x, y, s=18, marker=marker, color=color, zorder=4, edgecolors="white",
+                               linewidths=0.5, label=label)
+            ax.axhline(prior_bad, color=MUTED, lw=0.7, ls=":", zorder=1)
+            ax.axhline(floor, color=MUTED, lw=0.7, ls="--", zorder=1)
+            ax.set_title(f"{title}: {len(ends['complete'])} shipped, {len(ends['rollback'])} rolled back",
+                         loc="left")
+            ax.set_xlabel("minutes since the rollout started")
+        ax0 = axes[0]
+        x_right = ax0.get_xlim()[1]
+        ax0.text(x_right, prior_bad + 0.015, "start: 15% of releases are bad", ha="right", va="bottom",
+                 fontsize=6.5, color=MUTED)
+        ax1 = axes[1]  # its bottom strip is empty: the floor's label goes there
+        ax1.text(ax1.get_xlim()[1], floor - 0.008, "lowest possible: silent bugs look healthy", ha="right",
+                 va="top", fontsize=6.5, color=MUTED)
+        ax0.set_ylabel("SARSOP's estimate:\nP(release is bad)")
+        ax0.set_ylim(-0.08, 1.03)  # room under the floor line for its label
+        ax0.set_yticks(np.linspace(0, 1, 6))
+        handles = [plt.Line2D([], [], color=BLUE, lw=0.8, alpha=0.5),
+                   plt.Line2D([], [], color=BLUE, lw=1.8, marker="o", ms=2.5),
+                   plt.Line2D([], [], marker="^", color=AQUA, ls="", ms=5),
+                   plt.Line2D([], [], marker="s", color=ORANGE, ls="", ms=5)]
+        fig.legend(handles, ["one simulated release", "one release highlighted (dot = one 5-min window)",
+                             "shipped to 100% of users", "rolled back"],
+                   loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=6.5)
+        fig.suptitle(f"How SARSOP's estimate changes after each 5-minute window "
+                     f"(latency drift {d:g}, {'as measured on Wikimedia' if d == 0.05 else 'noisier than measured'})",
+                     x=0.01, ha="left", fontsize=8.5)
+        fig.subplots_adjust(bottom=0.27, top=0.83, wspace=0.08)
+        save(fig, f"belief_traces_drift_{d:g}")
 
 
 def policy_pictures() -> None:
