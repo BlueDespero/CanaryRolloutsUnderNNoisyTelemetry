@@ -183,6 +183,31 @@ LABEL_BOX = dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85)
 PARETO_MAX_MINUTES = 100  # x-axis limit; slower settings roll back most healthy releases
 
 
+def coin_flip_mix(sarsop: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """Frontier of SARSOP combined with a blind rollback: with probability q, roll back at once.
+
+    Exact from the simulated numbers (D50): the coin is independent of the telemetry, so
+    per attempt a healthy release takes q x 5 + (1 - q) x m minutes (m = SARSOP's minutes
+    per attempt; 5 = one window, as the roll-back-everything policy shows) and ships with
+    probability (1 - q) x c; harm is (1 - q) x H + q x (harm of rolling back at once).
+    """
+    finite = sarsop[np.isfinite(sarsop.minutes_to_ship_healthy)]
+    at_once = sarsop[~np.isfinite(sarsop.minutes_to_ship_healthy)]
+    if at_once.empty or finite.empty:
+        return np.array([]), np.array([])
+    z = at_once.iloc[0]
+    xs, ys = [], []
+    for _, r in finite.iterrows():
+        done = r.minutes_per_healthy_release / r.minutes_to_ship_healthy
+        for q in np.linspace(0, 0.95, 191):
+            per_try = q * z.minutes_per_healthy_release + (1 - q) * r.minutes_per_healthy_release
+            xs.append(per_try / ((1 - q) * done))
+            ys.append((1 - q) * r.harm_minutes_per_100 + q * z.harm_minutes_per_100)
+    xs, ys = np.array(xs), np.array(ys)
+    f = frontier(xs, ys)
+    return xs[f], ys[f]
+
+
 def pareto() -> None:
     """Speed (minutes until a healthy release ships, D49) vs harm (D48), one panel per drift.
 
@@ -218,11 +243,21 @@ def pareto() -> None:
         params = realistic_params(**dict(MAIN, drift=d))
         floor = 100 * params.prior[3] * params.silent_cost_ratio * params.critical_outage_minutes
         ax.axhline(floor, color=MUTED, lw=0.7, ls="--", zorder=1)
+        mx, my = coin_flip_mix(sarsop)
+        ax.plot(mx, my, color=BLUE, lw=1.2, ls=":", zorder=4)
         s = sarsop[np.isfinite(sarsop.minutes_to_ship_healthy)].sort_values("harm_weight")
-        ax.plot(s.minutes_to_ship_healthy, s.harm_minutes_per_100, "-o", color=BLUE, ms=3.5, lw=1.8, zorder=5)
+        # SARSOP's own frontier as a line; a weight whose solve is beaten by another weight's
+        # (a timed-out solve that tuned to a different alphabet) as a hollow dot.
+        sf = frontier(s.minutes_to_ship_healthy.to_numpy(), s.harm_minutes_per_100.to_numpy())
+        on = np.zeros(len(s), bool)
+        on[sf] = True
+        ax.plot(s.minutes_to_ship_healthy.to_numpy()[sf], s.harm_minutes_per_100.to_numpy()[sf], "-o", color=BLUE,
+                ms=3.5, lw=1.8, zorder=5)
+        ax.scatter(s.minutes_to_ship_healthy[~on], s.harm_minutes_per_100[~on], s=14, facecolors="white",
+                   edgecolors=BLUE, linewidths=1.0, zorder=5)
         main = s[s.harm_weight == 1.0].iloc[0]
         ax.annotate("SARSOP,\nmain prices", (main.minutes_to_ship_healthy, main.harm_minutes_per_100),
-                    xytext=(-6, -40), textcoords="offset points", ha="center", fontsize=6.5, color=BLUE,
+                    xytext=(21, 2), textcoords="data", ha="left", va="bottom", fontsize=6.5, color=BLUE,
                     bbox=LABEL_BOX, arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
         b = rules[rules.setting == best[d]].iloc[0]
         ax.scatter(b.minutes_to_ship_healthy, b.harm_minutes_per_100, marker="D", s=26, color=INK,
@@ -258,12 +293,15 @@ def pareto() -> None:
                plt.Line2D([], [], marker="o", color=BLUE, lw=1.8, ms=3.5),
                plt.Line2D([], [], marker="D", color=INK, ls="", ms=4.5),
                plt.Line2D([], [], marker="^", color=ORANGE, ls="", ms=5),
-               plt.Line2D([], [], color=MUTED, lw=0.7, ls="--")]
+               plt.Line2D([], [], color=MUTED, lw=0.7, ls="--"),
+               plt.Line2D([], [], color=BLUE, lw=1.2, ls=":")]
     fig.legend(handles, ["one rule setting (8 families, whole tuning grid)", "best rules: nothing faster with less harm",
                          "SARSOP, re-solved with more or less weight on harm", "best tuned rule at the main prices",
-                         "documented tool defaults", "harm from silent bugs alone (no policy sees them)"],
+                         "documented tool defaults",
+                         "harm from silent bugs alone; below it, harm falls only\nthrough blind rollbacks",
+                         "SARSOP plus a blind coin-flip rollback at the start"],
                loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, fontsize=6.5)
-    fig.subplots_adjust(bottom=0.33, wspace=0.08)
+    fig.subplots_adjust(bottom=0.36, wspace=0.08)
     save(fig, "pareto")
 
 
