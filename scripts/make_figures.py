@@ -268,8 +268,11 @@ def information_by_stage() -> None:
 # ------------------------------------------------------------------- policy pictures
 
 
-def policy_pictures() -> None:
-    """SARSOP's policy maps and belief traces for both main scenarios (via the solution cache)."""
+ACTION_STYLE = {"progress": (BLUE, "^"), "hold": (CONTEXT, "o"), "rollback": (ORANGE, "s")}
+
+
+def main_solutions() -> dict:
+    """The two main scenarios' solutions (D34), via the solution cache when it is set."""
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -277,13 +280,95 @@ def policy_pictures() -> None:
 
     from canary import experiment as ex
 
-    for d in (0.05, 0.10):
-        params = realistic_params(**dict(MAIN, drift=d))
-        sol = ex.solve_scenario(params, n_tune=200)
-        OUT.mkdir(parents=True, exist_ok=True)
-        ex.policy_maps(sol.sarsop_model, sol.sarsop_params, sol.sarsop.policy, OUT / f"policy_maps_drift_{d:g}.png")
-        ex.belief_traces(sol.sarsop_model, sol.sarsop_params, sol.sarsop.policy, OUT / f"belief_traces_drift_{d:g}.png")
-        print(f"  wrote figures/paper/policy_maps_drift_{d:g}.png and belief_traces_drift_{d:g}.png")
+    return {d: ex.solve_scenario(realistic_params(**dict(MAIN, drift=d)), n_tune=200) for d in (0.05, 0.10)}
+
+
+def policy_maps(sols: dict) -> None:
+    """SARSOP's action at each belief, one ternary plot per stage, one row per drift.
+
+    Corners: healthy, mild bug (regression), critical bug. Silent faults look healthy, so
+    P(silent)/P(healthy) stays at its prior ratio; the maps show the beliefs reachable
+    with it (``reachable_belief``).
+    """
+    import mpltern  # noqa: F401  (registers the "ternary" projection)
+
+    from canary import experiment as ex
+    from canary.models import canary as cm
+
+    grid = ex.simplex_grid(40)
+    stages = sols[0.05].sarsop_params.stages
+    fig = plt.figure(figsize=(7.0, 3.3))
+    for row, (d, sol) in enumerate(sols.items()):
+        params, alphas = sol.sarsop_params, sol.sarsop.policy
+        for c, share in enumerate(stages):
+            ax = fig.add_subplot(2, len(stages), row * len(stages) + c + 1, projection="ternary")
+            actions = np.array([alphas.action(ex.reachable_belief(params, c, v)) for v in grid])
+            for a, name in enumerate(cm.ACTIONS):
+                m = actions == a
+                color, marker = ACTION_STYLE[name]
+                ax.scatter(grid[m, 0], grid[m, 1], grid[m, 2], s=2.2, marker=marker, color=color,
+                           edgecolors="none", rasterized=True)
+            ax.grid(False)
+            for axis in (ax.taxis, ax.laxis, ax.raxis):
+                axis.set_ticks([])
+            ax.set_tlabel("healthy", fontsize=6, labelpad=1)
+            ax.set_llabel("mild", fontsize=6, labelpad=1)
+            ax.set_rlabel("critical", fontsize=6, labelpad=1)
+            if row == 0:
+                ax.set_title(f"stage {share:.0%}", pad=12)
+            if c == 0:
+                ax.text(-0.45, 0.5, DRIFT_STYLE[d][2], transform=ax.transAxes, rotation=90,
+                        va="center", ha="center", fontsize=7.5, color=INK)
+    handles = [plt.Line2D([], [], marker=mk, ls="", color=col, ms=5) for col, mk in ACTION_STYLE.values()]
+    fig.legend(handles, list(ACTION_STYLE), loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02))
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.88, bottom=0.1, wspace=0.45, hspace=0.55)
+    save(fig, "policy_maps")
+
+
+def belief_traces(sols: dict, n: int = 20) -> None:
+    """P(bad) after each window on mild-bug (regression) releases, SARSOP's own belief."""
+    from canary import experiment as ex
+    from canary import simulate as sim
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.4), sharey=True)
+    for ax, (d, sol) in zip(axes, sols.items()):
+        params, model = sol.sarsop_params, sol.sarsop_model
+        prior_bad = 1 - params.prior[0]
+        ends = {"rollback": [], "complete": []}
+        for i in range(n):
+            pol = ex.RecordingAlphaPolicy(sol.sarsop.policy, name="SARSOP")
+            ep = sim.run_episode(model, params, pol, health=1, seed=ex.SEED_EVAL, episode=i)
+            y = [prior_bad] + pol.trace
+            minutes = np.arange(len(y)) * params.step_minutes
+            ax.plot(minutes, y, color=BLUE, lw=0.9, alpha=0.55, zorder=2)
+            ends["rollback" if ep.outcome == "rollback" else "complete"].append((minutes[-1], y[-1]))
+        for kind, (color, marker, label) in {"rollback": (ORANGE, "s", "rolled back"),
+                                             "complete": (INK, "^", "shipped to 100%")}.items():
+            if ends[kind]:
+                x, y = zip(*ends[kind])
+                ax.scatter(x, y, s=14, marker=marker, color=color, zorder=3, label=f"{label} ({len(x)})",
+                           edgecolors="white", linewidths=0.5)
+        ax.axhline(prior_bad, color=MUTED, lw=0.7, ls=":", zorder=1)
+        ax.set_title(DRIFT_STYLE[d][2], loc="left")
+        ax.set_xlabel("minutes since rollout start")
+    labels = {}
+    for ax in axes:  # one legend for both panels, below them, counting episodes per panel
+        for h, lab in zip(*ax.get_legend_handles_labels()):
+            labels.setdefault(lab.split(" (")[0], (h, []))[1].append(lab.split(" (")[1].rstrip(")"))
+    fig.legend([h for h, _ in labels.values()],
+               [f"{k}: {' and '.join(c)} of {n} (left, right)" for k, (_, c) in labels.items()],
+               loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=2)
+    fig.subplots_adjust(bottom=0.27, wspace=0.12)
+    axes[0].set_ylabel("SARSOP's P(bad release)")
+    axes[0].set_ylim(0, 1.03)
+    save(fig, "belief_traces")
+
+
+def policy_pictures() -> None:
+    """SARSOP's policy maps and belief traces for both main scenarios (via the solution cache)."""
+    sols = main_solutions()
+    policy_maps(sols)
+    belief_traces(sols)
 
 
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
