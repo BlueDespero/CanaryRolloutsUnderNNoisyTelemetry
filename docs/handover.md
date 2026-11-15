@@ -1,4 +1,4 @@
-# Handover, updated 14 Nov 2026 (cloud session)
+# Handover, updated 15 Nov 2026 (cloud session)
 
 The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-3.md` (the approved plan, with a glossary at the end), `docs/decisions.md` (every decision, D1–D41, with its reasons) and `results/iter3/tables.md` (the iteration 3 numbers in measurable units).
 
@@ -54,16 +54,21 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - On real healthy Wikimedia windows the tuned "slight" latency flag fires 50% and 81% of the time at drift 0.05, against 30% simulated. The weak flags that win in simulation are the most exposed to the realism gap. The post-hoc slowdown world measures the cost.
 - 7 sweep scenarios keep the known near-tie "non-monotone policy" flag (D21). The bursty scenarios did not converge (evaluated anyway, D27).
 
-## 4. Decisions waiting for the user
+## 4. Since 14 Nov evening (branch `iter-4`)
 
-- **Shortlist width (D35):** add a 3rd candidate per alphabet shape so looser "slight" lines are tried? It costs about 40% more solving time.
-- Staff questions 20 and 21 (alphabet tuning; persistent canary offset) are ready for the user to pick for an Ed post or the status update.
+- `iter-3` merged into `master` and pushed (D42). Work continues on `iter-4`.
+- **D43, wider alphabet shortlist:** no gain in the sweep; less robust under misspecification (`results/iter4/d43_findings.md`, tables in `results/iter4/tables.md`). Iteration 3's numbers in `results/iter3/` remain valid.
+- **Real data:** four Wikimedia weeks now (Mar, Sep, late Oct, early Nov 2026). A steady 5–8% canary slowdown appears in 3 of 4 weeks (D37, staff question 21). Results: `results/iter4/real_false_alarms*`.
+- **Data searches (D44):** `reports/data-search-2026-11-14-*.md`, merged into the search log. The bad-release search is blocked: sal.toolforge.org, phabricator.wikimedia.org and wikitech.wikimedia.org are not on the environment's allowlist.
+- **Status update:** keyword notes, table and timeline refreshed (D45); the student writes the prose. Not compiled here (no LaTeX).
+- **Iteration 4 plan:** `docs/plans/iteration-4.md`, drafted, waiting for approval (D46).
 
-## 5. Next steps, in order
+## 5. Waiting for the user, then next steps
 
-1. **User's OK to merge `iter-3` into `master`** and push `master` (D41: `master` is never pushed without asking).
-2. **User decision:** a 3rd candidate per alphabet shape (D35 shortlist edge)? If yes: set `ALPHABETS_PER_SHAPE = 3`, bump `CACHE_VERSION`, rerun the sweep and `run_iter3.py` with the cache (about 3–4 hours on 4 CPUs).
-3. **Iteration 4 (23–29 Nov):** cost sweeps, the Pareto plot, all paper figures from one script; code freeze 29 Nov. The paper is written by the student, 30 Nov – 4 Dec.
+1. **D47:** which alphabet protocol the headline uses. Recommended (a): iteration 3's, with D43 reported as a check.
+2. **Approve the iteration 4 plan** and answer its 3 questions (cost ranges, Pareto axes, allowing the three Wikimedia hosts).
+3. Then: harm in outage-minutes per release, cost sweeps, the Pareto plot, `scripts/make_figures.py`, freeze on 29 Nov.
+4. Long runs: use `CANARY_SOLUTION_CACHE=.cache/solutions` and detached processes. Containers restart and background watchers stop after 2 hours.
 
 ## 6. Deadlines and course rules
 
