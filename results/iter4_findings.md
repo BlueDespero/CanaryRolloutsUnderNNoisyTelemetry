@@ -1,4 +1,4 @@
-# Iteration 4 findings (15 Nov 2026, in progress)
+# Iteration 4 findings (15 Nov 2026)
 
 **Question:** does SARSOP's lead depend on the prices we chose, and is SARSOP better than the rules or only tuned to a different taste? (Plan: `docs/plans/iteration-4.md`.)
 
@@ -42,6 +42,57 @@ Each price was varied one at a time around both main scenarios: drift 0.05 (meas
 - The two unconverged solves are at shipping value 0.05 (see above).
 - Four carry the near-tie "non-monotone" flag accepted in D21. The flag means that along one line of beliefs SARSOP switches action 3–4 times where theory expects at most 2, at points where two actions are worth almost the same.
 
-## 2. Pareto plot (plan step 3)
+## 2. Speed vs harm (plan step 3): is SARSOP better, or just tuned to a different taste?
 
-Running; this section follows when `results/iter4/pareto_points.csv` is complete.
+**What was run:**
+- For both main scenarios, every rule setting over its whole tuning grid: 450 per drift, from 8 families.
+- The 7 documented tool defaults.
+- SARSOP re-solved at 15 weights on harm, from 0.25 to 8; weight 1 is the main model.
+
+Each point is two numbers, measured on the same 1,500 evaluation releases per health state:
+- **speed:** minutes until a healthy release ships, a wrong rollback counting as a retry (D49);
+- **harm:** outage-minutes per 100 releases (D48).
+
+Data: `results/iter4/pareto_points.csv`. Figure: `figures/paper/pareto`. Lower-left is better.
+
+**1. No rule setting is both faster and less harmful than any SARSOP point.** SARSOP's curve runs from 26 to 31 minutes, at 14.2 down to 11.9 outage-minutes.
+- **Industry rules:** the 7 tool families at their best settings need over 31 minutes. The fastest ones cause at least 16.8 outage-minutes (B1 fail-count rule, 31.5 minutes), against SARSOP's 13.4–14.0 at the same or better speed.
+- **The best tuned rules at the main prices are slower and no less harmful:**
+  - drift 0.05: SPRT, 33 minutes and 15.7 outage-minutes, against SARSOP's 27 and 13.7;
+  - drift 0.10: Flagger static, 44 minutes and 13.5, against SARSOP's 28 and 13.7.
+
+**2. One rule touches SARSOP's curve at one point.** It is the belief-threshold rule (B7, θ = 0.2), which rolls back when our own Bayes estimate of "bad" passes 20%. It is our baseline, not an industry tool, and it uses the POMDP's belief.
+- **Drift 0.05:** 27.3 minutes and 13.7, the same as SARSOP at weight 1. B7 wrongly rolls back 12.3% of healthy releases; SARSOP 0.1%.
+- **Drift 0.10:** B7 is 1.0 outage-minute worse at about the same speed: 26.6 minutes and 14.9, against SARSOP's 27.1 and 13.9.
+
+So most of the lead over industry rules comes from **using the belief at all**. SARSOP's planning (when to hold, when to step up) adds the rest: fewer wrong rollbacks, and a lower curve at drift 0.10. This matches the iteration 3 table, where B7 was often the second-best policy.
+
+**3. The tool defaults are far from the frontier.**
+- Flagger, Argo, CodeDeploy, SLO burn rate and B1 at their documented settings ship 95–100% of mild bugs: 35–42 outage-minutes per 100 releases, at 30 minutes.
+- Kayenta's default (35 minutes, 12.0) gets low harm by rolling back 19% of healthy releases.
+- SPRT's default takes 79 minutes for 13.4.
+
+**4. Below the silent-bug line, harm falls only through blind rollbacks (D50).**
+- **The floor:** silent bugs are 4.5% of releases and look healthy. Each that ships costs about 2.94 minutes, which puts a floor of about 13.2 outage-minutes on any policy that ships every healthy-looking release.
+- **How the rules go lower:** by rolling back 19–99% of healthy releases. Their false alarms also stop some silent bugs by luck.
+- **What SARSOP does instead:** its model knows the silent bugs are invisible, so raising the harm weight switches it straight from "catch visible bugs" (weight 5: 11.9 outage-minutes, 10.6% healthy rolled back) to "roll back every release" (weight 5.25 at drift 0.05, weight 5 at drift 0.10).
+- **Why the region is an artifact:** it comes from the accounting. A rolled-back healthy release is retried on the speed axis, but a rolled-back silent bug is never retried on the harm axis. In practice it would be retried and ship.
+- **The coin-flip comparison:** SARSOP plus a blind coin flip that rolls back a release at the start with probability q (dotted line) beats every rule setting there. At drift 0.05 and about 35 minutes it causes 5.2 outage-minutes, against 10.6 for the best rule.
+
+**5. Solver notes:**
+- Weights 3–4.75 hit the 300 s limit (gaps under 0.1%). They are evaluated anyway, as in D27.
+- At drift 0.10, weight 4.5 timed out and tuned to a different alphabet (0.1 alone). Its point (37.6 minutes, 13.1) is beaten by SARSOP's own neighbouring weights and is drawn hollow.
+
+## 3. Figures
+
+`scripts/make_figures.py` builds all paper figures from committed results (`figures/paper/`):
+- sweep margins;
+- misspecification regret;
+- price margins;
+- the Pareto plot;
+- real vs simulated false alarms;
+- information per window;
+- SARSOP's policy maps;
+- belief traces (healthy vs mild-bug releases, per drift).
+
+The policy maps and belief traces re-solve the main scenarios through the cache. The script warns if that solve differs from the headline's; today it matches. PDFs carry no timestamp, so a rerun changes only figures whose content changed.
