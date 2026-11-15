@@ -84,6 +84,9 @@ def main_tables(sweep: pd.DataFrame, checks: list[dict]) -> str:
             "silent shipped": t.escape_rate_silent.map(pct),
             "min per healthy release": (t.healthy_mean_steps * STEP_MINUTES).map(lambda x: f"{x:.0f}"),
         })
+        if "harm_minutes_per_100" in t:  # iteration 4 onwards (D48)
+            rows["harm (outage-min / 100 releases)"] = [f"{h:.1f} ± {1.96 * e:.1f}" for h, e in
+                                                       zip(t.harm_minutes_per_100, t.harm_minutes_per_100_se)]
         out.append(f"### Main scenario, latency drift {c['drift']}\n\n"
                    f"SARSOP alphabet {tuple(c.get('sarsop_alphabet', ()))} ({c.get('sarsop_n_symbols', 9)} symbols); "
                    f"bounds [{c['sarsop_lower']:.4f}, {c['sarsop_upper']:.4f}], converged {c['sarsop_converged']}; "
