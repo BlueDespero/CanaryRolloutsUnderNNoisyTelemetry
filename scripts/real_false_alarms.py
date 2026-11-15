@@ -44,8 +44,11 @@ from canary import real_windows as rw
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
-# Output folder; CANARY_RESULTS_DIR=results/iter4 for the iteration 4 rerun (it reads that folder's sweep).
+# Output folder; CANARY_RESULTS_DIR=results/iter4 for the iteration 4 rerun.
 OUT = Path(os.environ.get("CANARY_RESULTS_DIR", ROOT / "results" / "iter3"))
+# Sweep whose tuned SARSOP alphabets are checked: the headline's (D47) unless
+# CANARY_ALPHABETS_DIR names another, e.g. results/iter4 for the D43 alphabets.
+ALPHABETS_FROM = Path(os.environ.get("CANARY_ALPHABETS_DIR", ROOT / "results" / "iter3"))
 SEED = 3003
 DRIFTS = (0.05, 0.10)  # both main scenarios (decision D34)
 DRAWS = 20  # simulated healthy windows per real window ...
@@ -54,6 +57,10 @@ WEEKS = ("week_a", "week_b", "week_c", "week_d")  # every cached Wikimedia week 
 WIKI = tuple(f"wikimedia_{w}" for w in WEEKS)
 SOURCES = (*WIKI, "zenodo", "nasa")
 HAS_LATENCY = {**{w: True for w in WIKI}, "zenodo": True, "nasa": False}
+# Each source's random stream, fixed by name so a missing optional week shifts no other
+# source's draws (the first four keep the streams of the original run).
+STREAM = {"wikimedia_week_a": 0, "wikimedia_week_b": 1, "zenodo": 2, "nasa": 3,
+          "wikimedia_week_c": 4, "wikimedia_week_d": 5}
 
 
 def load_sources() -> dict[str, pd.DataFrame]:
@@ -66,8 +73,7 @@ def load_sources() -> dict[str, pd.DataFrame]:
                 sys.exit(f"{path} missing: run scripts/wikimedia_canary.py once (or set CANARY_DATA_DIR)")
             continue  # extra weeks (14 Nov search, D44) are optional
         weeks[f"wikimedia_{week}"] = rw.wikimedia_windows(pd.read_csv(path, index_col=0))
-    # The original four sources keep their positions, so their random streams (seeded by
-    # position) and numbers are unchanged; extra weeks come after them.
+    # Table order: the original four sources first, extra weeks after them.
     first = {k: weeks.pop(k) for k in ("wikimedia_week_a", "wikimedia_week_b")}
     return {**first, "zenodo": rw.zenodo_windows(rc.zenodo_minutes()), "nasa": rw.nasa_windows(rc.nasa()), **weeks}
 
@@ -77,8 +83,8 @@ def draws_for(windows: pd.DataFrame) -> int:
 
 
 def tuned_alphabets() -> dict[float, tuple[float, ...]]:
-    """SARSOP's tuned alphabet per main drift, from the iteration 3 sweep, if it has run (D35)."""
-    path = OUT / "sweep_checks.json"
+    """SARSOP's tuned alphabet per main drift, from the headline sweep (D35, D47), if it has run."""
+    path = ALPHABETS_FROM / "sweep_checks.json"
     if not path.exists():
         return {}
     import json
@@ -102,8 +108,9 @@ def run_drift(drift: float, sources: dict[str, pd.DataFrame],
     base = realistic_params(**dict(MAIN, drift=drift))
     cache: dict = {}
     tables, n_bins = [], {}
-    for i, (name, windows) in enumerate(sources.items()):
+    for name, windows in sources.items():
         before = len(cache)
+        i = STREAM[name]
         rng = np.random.default_rng([SEED, i])  # same draws for both drifts (common random numbers)
         t = rw.false_alarm_rates(windows, base, draws_for(windows), rng, HAS_LATENCY[name], cache)
         if alphabet is not None:
