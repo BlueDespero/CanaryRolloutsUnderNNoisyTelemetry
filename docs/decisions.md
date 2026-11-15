@@ -58,6 +58,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D44 | 2026-11-14 | Two more data searches (bad Wikimedia releases; broad), search and small queries only | User | Active |
 | D45 | 2026-11-14 | Status update: refresh keyword notes and table only; staff questions 3 and 20 | User | Active |
 | D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
+| D47 | 2026-11-15 | Which alphabet protocol do the paper's headline results use (2 per shape, D35, or 2 + next looser, D43)? | Open | Waiting for the user |
 
 ## Entries
 
@@ -318,6 +319,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Alternatives:** the 3rd most informative line (rejected: probably stricter, so it would not test the edge); keep 2 and report the edge.
 - **Caveat kept in view:** looser lines are the ones that misfire most on real Wikimedia windows (D35 result), so a gain here must be read with the real-data check.
 - **Result 2026-11-14 (`results/iter4/sweep_*`):** 18 of 22 scenarios keep their iteration 3 alphabet, with identical results. Four pick a looser line (0.4 or 0.5) on the tuning seed; on the evaluation seed SARSOP's margin over the best tuned rule is then equal or slightly smaller (drift 0.10 main: +3.67 → +3.40 outage-minutes per 100 releases). The looser lines win by tuning-seed noise; the iteration 3 shortlist was not leaving a gain on the table.
+- **Misspecification result 2026-11-15 (`results/iter4/misspec_*`):** the wider search is less robust: 25 of 28 wins (26 before), 3 significant losses (2 before); the reverse case (SARSOP planned as if metrics were clean) worsens from −1.21 to −5.18 outage-minutes per 100 releases at drift 0.10. Summary: `results/iter4/d43_findings.md`. Leads to D47.
 
 ### D44. More data searches (2026-11-14, User)
 - **Decision:** two background agents: (1) real canary windows from known-bad Wikimedia releases (deploy and revert times in the Server Admin Log matched to Grafana canary-vs-main windows) plus a few more healthy weeks; (2) a broad search for new canary-vs-control or labelled-deployment datasets.
@@ -328,3 +330,12 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 
 ### D46. Iteration 4 needs an approved plan (2026-11-14, User)
 - **Decision:** Claude drafts `docs/plans/iteration-4.md` (cost sweeps, Pareto plot, figures) for approval; no iteration 4 code beyond D43 before then. Project 3 (due 20 Nov) needs the student's time.
+
+### D47. Alphabet protocol for the headline (2026-11-15, Open)
+- **Question:** the paper's headline numbers can use the iteration 3 shortlist (2 per shape, D35; `results/iter3/`) or the wider one (2 + next looser, D43; `results/iter4/`).
+- **Evidence:** the wider search adds nothing measurable in the sweep (margins equal or 0.1–0.3 outage-minutes per 100 releases smaller where it changes the choice), and it is less robust in the misspecified worlds (the reverse case, −1.21 → −5.18 at drift 0.10). Its looser lines also misfire most on real Wikimedia windows.
+- **Options:**
+  - (a) iteration 3's protocol as the headline, and report D43 as a sensitivity check showing that wider tuning overfits;
+  - (b) D43's protocol as the headline (the most thorough tuning, as the edge rule asks);
+  - (c) both side by side.
+- **Recommendation:** (a). The protocol was fixed before any result was seen, and widening was tested honestly. Reporting the wider search as a check shows that the choice of protocol is not cherry-picked: both are in the repository.
