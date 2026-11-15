@@ -3,7 +3,8 @@
 Run on the ``paper-freeze`` tag so the figures, tables and method text describe the
 same code. Reads only committed results files (no simulation), except the policy maps
 and belief traces, which re-solve the two main scenarios through the solution cache
-(set CANARY_SOLUTION_CACHE so they reuse the exact policies of the sweep).
+(set CANARY_SOLUTION_CACHE to reuse the solves) and warn if the re-solved policy's
+alphabet or value bounds differ from the headline sweep's.
 
 Sources (decision D47: the headline uses iteration 3's alphabet protocol):
 - results/iter3/sweep_checks.json: SARSOP vs best tuned rule per scenario;
@@ -282,7 +283,23 @@ def main_solutions() -> dict:
 
     from canary import experiment as ex
 
-    return {d: ex.solve_scenario(realistic_params(**dict(MAIN, drift=d)), n_tune=200) for d in (0.05, 0.10)}
+    # The headline policies (results/iter3, D47) are not stored, so the two mains are re-solved
+    # (cached under the current code). Check the re-solve against the headline: same alphabet
+    # and the same SARSOP value bounds within the solver's gap.
+    headline = {c["drift"]: c for c in json.loads((R3 / "sweep_checks.json").read_text()) if c["varied"] == "main"}
+    sols = {}
+    for d in (0.05, 0.10):
+        sol = ex.solve_scenario(realistic_params(**dict(MAIN, drift=d)), n_tune=200)
+        h = headline[d]
+        same_alphabet = tuple(sol.sarsop_params.telemetry.alphas) == tuple(h["sarsop_alphabet"])
+        gap = max(abs(h["sarsop_upper"]), 1e-9) * max(h["sarsop_relative_gap"], sol.sarsop.relative_gap)
+        same_value = abs(sol.sarsop.lower - h["sarsop_lower"]) <= gap + 1e-6
+        if not (same_alphabet and same_value):
+            print(f"  WARNING drift {d}: re-solved SARSOP differs from the headline (alphabet "
+                  f"{sol.sarsop_params.telemetry.alphas} vs {tuple(h['sarsop_alphabet'])}, lower bound "
+                  f"{sol.sarsop.lower:.5f} vs {h['sarsop_lower']:.5f})")
+        sols[d] = sol
+    return sols
 
 
 def policy_maps(sols: dict) -> None:
