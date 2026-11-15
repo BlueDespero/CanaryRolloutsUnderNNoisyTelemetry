@@ -53,8 +53,9 @@ plt.rcParams.update({
 
 def save(fig, name: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=300)
+    # No creation date in the PDF, so an unchanged figure gives an unchanged file.
+    fig.savefig(OUT / f"{name}.pdf", dpi=300, metadata={"CreationDate": None})
+    fig.savefig(OUT / f"{name}.png", dpi=300)
     plt.close(fig)
     print(f"  wrote figures/paper/{name}.pdf/.png")
 
@@ -157,7 +158,8 @@ def cost_margins() -> None:
     ax.invert_yaxis()
     ax.set_xlabel("SARSOP minus best tuned rule (outage-min / 100 releases)")
     handles = [plt.Line2D([], [], marker=m, color=c, ls="", ms=4) for c, m, _ in DRIFT_STYLE.values()]
-    ax.set_xlim(left=-0.5)
+    lows = [(c["sarsop_minus_best_baseline"] - 1.96 * c["sarsop_minus_best_baseline_se"]) * MIN100 for c in checks]
+    ax.set_xlim(left=min(-0.5, min(lows) - 0.3))  # never hide a loss
     ax.legend(handles, [l for *_, l in DRIFT_STYLE.values()], loc="lower center", bbox_to_anchor=(0.5, 1.0),
               ncol=2, frameon=False)
     save(fig, "cost_margins")
