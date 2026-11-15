@@ -37,7 +37,8 @@
   - α = 0.5 fires 68–99% on real windows against about 50% simulated;
   - the fixed 9 labels fire 1.7–11% against 3.4%.
 - **Steady slowdown:** 3 of 4 weeks show the canary 5–8% slower than main (D37).
+- **Note (15 Nov, after D47):** `results/iter4/real_false_alarms.csv` now checks the headline alphabets (iteration 3's, D47): at drift 0.10, α = 0.3 fires 22–80% on real windows against 32–45% simulated. The α = 0.5 rates above come from the earlier run; `CANARY_ALPHABETS_DIR=results/iter4` reproduces them.
 
 ## Reading
 
-A wider label search adds no measurable gain in the assumed world and costs robustness when the world differs. Looser lines fit the assumed noise more tightly. Which protocol the paper reports is the user's decision (D47, open).
+A wider label search adds no measurable gain in the assumed world and costs robustness when the world differs. Looser lines fit the assumed noise more tightly. The paper reports iteration 3's protocol (D47, decided 15 Nov).
