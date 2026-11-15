@@ -61,6 +61,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D47 | 2026-11-15 | Headline uses iteration 3's alphabet protocol (2 per shape); the wider search (D43) is reported as a check | User | Active |
 | D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
 | D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Accepted (refines D48) | Active |
+| D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude (user to review) | Active |
 
 ## Entries
 
@@ -362,3 +363,16 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - The bad-release search (D44, `reports/data-search-2026-11-15-bad-releases.md`) timed 14 group1 train rollbacks (Oct 2025 – Oct 2026) and fetched canary-vs-main windows for 5.
 - None shows a canary signal outside normal variation in 5xx or latency. Canary 5xx is about 0.001%, so there are 0–31 errors over 3–39 bad windows.
 - The bugs that forced these rollbacks (WikiLambda, OAuth on metawiki, Wikidata entity ids) were invisible to the canary's aggregate metrics: real "silent" faults. This supports the silent state (D17) and suggests a silent share above 30% for this kind of fault. Not used to change any parameter; a staff-relevant point for the paper's discussion.
+
+### D50. Harm below the silent-bug line on the Pareto plot (2026-11-15, Claude; user to review)
+- **Found:** on the Pareto plot the rules' frontier continues below the harm of silent bugs alone (13.2 outage-min per 100 releases). It gets there by rolling back 19–99% of healthy releases: their false alarms also stop some silent bugs by luck. SARSOP never goes there. Raising its harm weight switches it straight from "catch visible bugs" (weight 5: 11.9 outage-min, 10.6% healthy rolled back) to "roll back every release" (weight 5.25). Its model knows a silent bug cannot be told from a healthy release.
+- **Why the region is not a real advantage:**
+  - The speed axis counts a wrong rollback of a healthy release as a retry (D49). The harm axis does not: a silent bug rolled back by chance is never retried.
+  - In practice, engineers would find no cause for that rollback either, retry it, and the silent bug would ship. So harm below the line is bought by an accounting asymmetry, not by detection.
+- **Shown:** a dotted line for SARSOP plus a blind coin flip that rolls back a release at the start with probability q. It is computed exactly from the simulated points, because the coin is independent of the telemetry. It reaches far lower harm than every rule setting at the same speed below the line. For example, at drift 0.05 and about 35 minutes: 5.2 against 12.0 (Kayenta default) and 10.6 (best rule). So pure chance beats the rules there. The figure's legend says that below the dashed line, harm falls only through blind rollbacks.
+- **Alternatives:**
+  - (a) Count retries in harm as well, with every rolled-back release retried until shipped. That is consistent, but needs a retry model for caught visible bugs, which would loop.
+  - (b) Cut the plot at the line.
+  - (c) Keep the region and label it (chosen). It shows the data as simulated and makes the asymmetry visible.
+- **Revisit if:** the user or staff prefer (a) or (b); a staff question could ask how to treat undetectable faults in a speed/harm trade-off.
+
