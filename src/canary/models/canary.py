@@ -88,6 +88,15 @@ class CanaryParams:
         """
         if self.reward_unit is not None:
             return self.reward_unit
+        return self.critical_outage_minutes
+
+    @property
+    def critical_outage_minutes(self) -> float:
+        """Full-outage minutes of this world's critical bug reaching 100%: excess errors x mitigation time.
+
+        Physical harm, unlike ``cost_unit``, which a misspecification test may pin to the
+        assumed world's value (D36); ``harm_table`` uses this one.
+        """
         return self.excess_error[2] * self.critical_mitigation_minutes
 
     @property
@@ -156,8 +165,9 @@ def harm_table(params: CanaryParams) -> np.ndarray:
     * each window a bad release serves: excess error rate x traffic share x 5 minutes
       (``harm_rate``: a silent bug harms like a regression, D30);
     * reaching 100%: the outage until the bug is mitigated, priced like the reward's
-      completion cost (a critical bug = ``cost_unit`` minutes; regression and silent by
-      their cost ratios);
+      completion cost (a critical bug = this world's ``critical_outage_minutes``, which
+      equals ``cost_unit`` unless a misspecification test pins the unit (D36); regression
+      and silent by their cost ratios);
     * rolling back: the residual minutes while traffic shifts back.
     Healthy releases cause none; time, in-flight and false-rollback costs are not harm.
     """
@@ -169,7 +179,7 @@ def harm_table(params: CanaryParams) -> np.ndarray:
         for c in range(live):
             s, share = state_index(params, h, c), params.stages[c]
             nxt = c + 1
-            H[s, PROGRESS] = (at_100[h] * params.cost_unit if nxt == done
+            H[s, PROGRESS] = (at_100[h] * params.critical_outage_minutes if nxt == done
                               else rate[h] * params.stages[nxt] * params.step_minutes)
             H[s, HOLD] = rate[h] * share * params.step_minutes
             H[s, ROLLBACK] = rate[h] * share * params.residual_rollback_minutes

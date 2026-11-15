@@ -62,6 +62,19 @@ def test_harm_weight_scales_only_the_harm_terms_of_the_reward():
     np.testing.assert_array_equal(cm.harm_table(replace(P, harm_weight=2.0)), cm.harm_table(P))
 
 
+def test_harm_stays_physical_when_the_reward_unit_is_pinned():
+    # A milder critical bug (2% excess errors) priced in the assumed world's unit (D36):
+    # the reward changes currency, but a shipped critical bug harms users for 2% x 60 min.
+    rates = list(P.telemetry.error_rate)
+    rates[2] = rates[0] + 0.02
+    tel = replace(P.telemetry, error_rate=tuple(rates))
+    world = replace(P, telemetry=tel, reward_unit=P.cost_unit)
+    H = cm.harm_table(world)
+    s = cm.state_index(world, 2, len(world.stages) - 1)  # critical at 50%
+    assert H[s, cm.PROGRESS] == pytest.approx(0.02 * 60)
+    assert world.cost_unit == pytest.approx(P.cost_unit)
+
+
 def test_summary_reports_harm_per_100_releases():
     eps = sim.run(M, P, FixedSchedule(windows=1), 3, seed=1)
     out = sim.summarise(eps, P.prior)
