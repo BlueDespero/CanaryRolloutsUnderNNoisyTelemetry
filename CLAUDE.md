@@ -8,7 +8,7 @@ Solo final project for Stanford AA228/CS238 (Decision Making Under Uncertainty),
 
 ## Current state
 
-Iterations 0–2 are merged (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`). Iteration 3 (stress-testing the result: SPRT baseline, fair tuning, tuned SARSOP alphabets, misspecification, real-data false alarms) is complete on branch `iter-3`, reviewed and waiting for the user's OK to merge (findings: `results/iter3_findings.md`); its plan is `docs/plans/iteration-3.md`, the latest status is `docs/handover.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
+Iterations 0–3 are merged into `master` (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`, `results/iter3_findings.md`). Iteration 4 (harm in outage-minutes, price sweeps, the speed-vs-harm Pareto plot, one figures script; plan `docs/plans/iteration-4.md`, approved as D48) is in progress on branch `iter-4` (findings so far: `results/iter4_findings.md`); code freeze Sun 29 Nov. The latest status is `docs/handover.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
 - `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
 - `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
 
@@ -30,6 +30,9 @@ uv run python scripts/run_iter2.py --main-drifts 0.05,0.10 --name iter3/sweep  #
 uv run python scripts/run_iter3.py [--quick | --smoke] [--workers N] [--timeout S]  # Iteration 3 misspecification: 26 pre-registered + 2 post-hoc test worlds (27 solves) -> results/iter3/misspec_*; --smoke is a 1-world check (~1.5 min) written to a temp dir
 CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/...  # opt-in: reuse solved scenarios across runs (gitignored; also a checkpoint after a restart)
 uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's per-window false alarms, real (Wikimedia, Zenodo, NASA) vs simulated (~3 min) -> results/iter3/real_false_alarms*; cached data only, CANARY_DATA_DIR if data/ is elsewhere
+uv run python scripts/iter3_tables.py [--dir results/iter4]   # tables in measurable units -> <dir>/tables.md
+CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/run_iter4.py costs|pareto [--workers N] [--quick]  # Iteration 4: price sweep (18 scenarios, ~1 h on 3 workers) / Pareto points (~1-2 h) -> results/iter4/
+CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/make_figures.py [--only NAME ...]  # every paper figure from committed results -> figures/paper/
 ```
 
 ## Code map
@@ -45,6 +48,7 @@ uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's
 - Observation alphabets (D35): `TelemetryParams.flag_alphas` (loosest first; None = the 9 default symbols). `experiment.solve_scenario` solves SARSOP for 5 candidate alphabets (`alphabet_candidates`: default + 2 "slight level" + 2 "moved line", shortlisted by I(H;O)) and keeps the best on SEED_TUNE; rows show "SARSOP" (tuned) and "SARSOP [fixed 9 symbols]". Baselines keep the default alphabet; B1 and Kayenta refuse others. The terminal observation is the model's last index (`policies.terminal_index`).
 - Misspecification (D28, D36): `simulate.run(..., world=...)` lets a true world make the telemetry and rewards while policies believe the assumed one; `experiment.solve_scenario` returns a reusable, picklable `Solution` and `run_misspecified` evaluates it in a true world with paired regret against the re-solved/re-tuned reference. `scripts/run_iter3.py` holds the pre-registered test worlds (commit changes to them before running).
 - Realism options (`TelemetryParams.latency_drift`, `error_rate_cv`, the `silent` health, `CanaryParams.inflight_cost`) default to the Iteration 1 behaviour. Their calibrated values and sources are in `scripts/run_iter2.py` and `results/realism_findings.md`.
+- Harm (D48): `canary.harm_table(params)` gives each (state, action)'s harm to users in full-outage minutes, counted from the rollout start; `simulate` records it per episode and `summarise` reports `harm_minutes_per_100`. `CanaryParams.harm_weight` multiplies only the reward's harm terms (Pareto sweeps). The Pareto speed axis is minutes until a healthy release ships, a false rollback counting as a retry (D49).
 - Finding from Iteration 0: QMDP over-holds rather than never holding. It assumes the state is revealed after one step, so waiting looks almost free. Some research notes predict the opposite.
 
 ## Language and stack: Python (user decision)
