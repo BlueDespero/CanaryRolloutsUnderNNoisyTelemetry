@@ -60,6 +60,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
 | D47 | 2026-11-15 | Headline uses iteration 3's alphabet protocol (2 per shape); the wider search (D43) is reported as a check | User | Active |
 | D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
+| D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Accepted (refines D48) | Active |
 
 ## Entries
 
@@ -350,3 +351,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **Figures:** one script from committed results; final run on the `paper-freeze` tag (29 Nov) so figures, tables and the method text describe the same code.
 - **Also:** sal.toolforge.org, phabricator.wikimedia.org and wikitech.wikimedia.org were added to the environment's allowlist for the bad-release search (D44).
 - **Not in this iteration:** an online solver; modelling the persistent canary offset (waits for staff question 21).
+
+### D49. Pareto speed axis counts false rollbacks (2026-11-15, Claude; refines D48, user to review)
+- **Problem found in a trial run:** SARSOP solved with a large harm weight (8) rolls back every release immediately. On "minutes per healthy release" it then looks fastest (5 minutes) and almost harmless, although it never ships anything.
+- **Decision:** the x-axis is the expected minutes until a healthy release reaches 100%, counting a false rollback as a retry: minutes per attempt ÷ share of healthy attempts that complete. A policy that never ships gets infinity and is left off the plot (listed in the table). Minutes per attempt is kept as a column.
+- **Alternative:** a third axis or a marker for the false-rollback rate (harder to read).
+- **Revisit if:** the user prefers another speed measure.
+
+### Note 2026-11-15: real bad Wikimedia releases are invisible on the canary (evidence for D17)
+- The bad-release search (D44, `reports/data-search-2026-11-15-bad-releases.md`) timed 14 group1 train rollbacks (Oct 2025 – Oct 2026) and fetched canary-vs-main windows for 5.
+- None shows a canary signal outside normal variation in 5xx or latency. Canary 5xx is about 0.001%, so there are 0–31 errors over 3–39 bad windows.
+- The bugs that forced these rollbacks (WikiLambda, OAuth on metawiki, Wikidata entity ids) were invisible to the canary's aggregate metrics: real "silent" faults. This supports the silent state (D17) and suggests a silent share above 30% for this kind of fault. Not used to change any parameter; a staff-relevant point for the paper's discussion.

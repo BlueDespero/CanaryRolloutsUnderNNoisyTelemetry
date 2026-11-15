@@ -413,21 +413,22 @@ class Solution:
 
 
 def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
-                   tune_alphabet: bool = True) -> Solution:
+                   tune_alphabet: bool = True, tune_baselines: bool = True) -> Solution:
     """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family.
 
     With ``tune_alphabet`` (decision D35), SARSOP is also solved for each alphabet of
     :func:`alphabet_candidates`; the one whose policy has the best return on SEED_TUNE
     (``n_tune`` episodes per health state, raw telemetry) is kept, as the baselines'
-    settings are. Without it, SARSOP uses the default alphabet. Solutions are cached on
+    settings are. Without it, SARSOP uses the default alphabet. ``tune_baselines=False``
+    skips the baselines (e.g. SARSOP-only Pareto points; ``tuned`` is then empty). Solutions are cached on
     disk when ``CANARY_SOLUTION_CACHE`` is set (see :func:`_cache_path`).
     """
     if params.telemetry.flag_alphas is not None:
         raise ValueError("solve_scenario expects the default alphabet; it tunes SARSOP's itself")
-    path = _cache_path(params, n_tune, sarsop_timeout, tune_alphabet)
+    path = _cache_path(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines)
     if path is not None and path.exists():
         return pickle.loads(path.read_bytes())
-    solution = _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet)
+    solution = _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines)
     if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
@@ -440,7 +441,7 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
 CACHE_VERSION = "iter4-v2"  # bumped for D43 and again for iteration 4 (D47, D48)
 
 
-def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
+def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines=True) -> Path | None:
     """Where a solution is cached, if ``CANARY_SOLUTION_CACHE`` names a directory (opt-in).
 
     The key covers everything a solution depends on: the parameters, tuning size, SARSOP
@@ -452,12 +453,13 @@ def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
     if not root:
         return None
     grids = {name: {k: knob.values for k, knob in fam.knobs.items()} for name, fam in GRID.items()}
-    key = repr((CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
-                ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, ADD_NEXT_LOOSER, grids))
+    key = (CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
+           ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, ADD_NEXT_LOOSER, grids)
+    key = repr(key if tune_baselines else (*key, "no baselines"))
     return Path(root) / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.pkl"
 
 
-def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet) -> Solution:
+def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines=True) -> Solution:
     t0 = time.perf_counter()
     model = cm.canary_pomdp(params)
     fixed = solve_sarsop(model, sarsop_timeout)
@@ -481,7 +483,7 @@ def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet) -> Solution:
             t["chosen"] = t["flag_alphas"] == chosen[0].telemetry.flag_alphas
     sparams, smodel, result = chosen
     q, f, lo = qmdp(smodel), fib(smodel), baws(smodel)
-    tuned, edges = tune(model, params, n_tune)
+    tuned, edges = tune(model, params, n_tune) if tune_baselines else ({}, {})
     return Solution(params=params, model=model, sarsop=result, qmdp=q, fib=f, baws=lo, tuned=tuned,
                     edges=edges, n_tune=n_tune, seconds=time.perf_counter() - t0,
                     sarsop_params=sparams, sarsop_model=smodel, fixed=fixed, alphabets=tuple(trials))
