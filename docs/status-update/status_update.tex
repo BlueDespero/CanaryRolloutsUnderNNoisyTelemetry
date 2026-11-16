@@ -5,6 +5,8 @@
 % Word budgets [~N words] are set so the whole update, references included, fits on one page.
 % Numbers updated 14 Nov from results/iter3_findings.md and results/iter3/tables.md (iteration 3:
 % 22 sweep scenarios, 28 misspecified worlds, real-data false alarms). Only notes and tables changed (D45).
+% 16 Nov: iteration 4 added (results/iter4_findings.md): harm column, price sweep and Pareto keywords,
+% timeline. Still notes, table and timeline only (D7, D45).
 % Fuller facts for each bullet: status_update_long.tex in this folder.
 %
 % Preamble: copy your proposal's Overleaf preamble (jmlr2e.sty) if the headers differ.
@@ -53,20 +55,21 @@ Table~\ref{tab:main}.}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \caption{Main scenarios, drift 0.05 / 0.10: 1{,}500 episodes per health state, prior-weighted
 (P(bad) $= 0.15$, 30\% silent). Rules tuned on a separate seed; SARSOP's saving in outage-minutes
-per 100 releases, 95\% paired CIs.}
+per 100 releases, 95\% paired CIs. Harm: outage-minutes users suffer per 100 releases (silent bugs alone
+$\approx$ 13.2, seen by no policy).}
 \label{tab:main}
 \vspace{-0.5em}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-Policy & SARSOP saves & Regr.\ shipped & Healthy rolled back & Min / healthy release \\
+Policy & SARSOP saves & Harm & Regr.\ shipped & Healthy rolled back & Min / healthy rel. \\
 \midrule
-SARSOP (tuned labels)              & ---                         & 1.3 / 1.2\%   & 0.1 / 0.0\%  & 27 / 28 \\
-SARSOP, fixed 9 labels             & $1.3 \pm 0.3$ / $1.7 \pm 0.3$ & 2.9 / 4.3\%   & 0.2 / 0.3\%  & 34 / 34 \\
-Best tuned rule (SPRT / Flagger)   & $3.0 \pm 0.4$ / $3.7 \pm 0.4$ & 10.5 / 1.3\%  & 0.3 / 0.9\%  & 33 / 44 \\
-Best rule tuned on test episodes   & $3.0 \pm 0.4$ / $3.5 \pm 0.4$ & ---          & ---          & ---     \\
-SPRT, textbook defaults            & $7.4 \pm 0.5$ / $9.3 \pm 0.8$ & 0.6 / 1.2\%   & 2.1 / 5.9\%  & 77 / 75 \\
-Kayenta-style, default             & $11.0 \pm 1.4$ / $11.3 \pm 1.4$ & 4.9 / 7.1\% & 18.7\%      & 28 \\
-Flagger / Argo defaults            & 22.6 / 27.9                 & 100\%        & 0\%          & 30 \\
+SARSOP (tuned labels)              & ---                         & 13.7 / 13.7 & 1.3 / 1.2\%   & 0.1 / 0.0\%  & 27 / 28 \\
+SARSOP, fixed 9 labels             & $1.3 \pm 0.3$ / $1.7 \pm 0.3$ & 14.2 / 14.5 & 2.9 / 4.3\%   & 0.2 / 0.3\%  & 34 / 34 \\
+Best tuned rule (SPRT / Flagger)   & $3.0 \pm 0.4$ / $3.7 \pm 0.4$ & 15.7 / 13.5 & 10.5 / 1.3\%  & 0.3 / 0.9\%  & 33 / 44 \\
+Best rule tuned on test episodes   & $3.0 \pm 0.4$ / $3.5 \pm 0.4$ & ---         & ---          & ---          & ---     \\
+SPRT, textbook defaults            & $7.4 \pm 0.5$ / $9.3 \pm 0.8$ & 13.4 / 13.0 & 0.6 / 1.2\%   & 2.1 / 5.9\%  & 77 / 75 \\
+Kayenta-style, default             & $11.0 \pm 1.4$ / $11.3 \pm 1.4$ & 12.0 / 12.4 & 4.9 / 7.1\% & 18.7\%      & 28 \\
+Flagger / Argo defaults            & 22.6 / 27.9                 & 36.1 / 41.7 & 100\%        & 0\%          & 30 \\
 \bottomrule
 \end{tabular}
 \vspace{-1em}
@@ -76,7 +79,11 @@ Flagger / Argo defaults            & 22.6 / 27.9                 & 100\%        
 $\to$ near tie (+0.3); bursty errors +4.4 to +7.3 (lost before label tuning). Misspecified: wins 26/28;
 losses (drift 0.10): wrong healthy baseline, planning as if clean ($\approx -1.2$). Real data: weak
 `slight' latency flag fires 50--81\% vs 30\% simulated (steady 5.3\% canary slowdown); default gates
-almost never fire. Silent faults: shipped by all.}
+almost never fire. Silent faults: shipped by all.
+Iteration 4 (15 Nov): harm in outage-min (table); 4 prices varied (false rollback, value of shipping,
+mild-bug cost, waiting): SARSOP wins all 18, +0.5 (mild bugs nearly free) to +5.2 (shipping valued
+more); speed-vs-harm Pareto: no rule setting both faster and less harmful; belief-threshold rule ties
+at one point with 12\% healthy rolled back; harm below 13.2 only via blind rollbacks.}
 
 \section{Revised Timeline}
 
@@ -85,8 +92,8 @@ almost never fire. Silent faults: shipped by all.}
 \begin{tabular}{@{}lp{0.8\textwidth}@{}}
 \toprule
 13--14 Nov       & Done: robustness iteration (misspecified worlds, tuning on test episodes, SPRT, real-traffic false alarms, tuned labels) \\
-15--22 Nov       & Wider label search rerun; real windows of known-bad releases (Project 3 due 20 Nov) \\
-23--29 Nov       & Cost sweeps and speed-vs-safety Pareto plot; code freeze 29 Nov \\
+15 Nov           & Done: wider label search (no gain), harm in outage-minutes, cost sweeps, speed-vs-harm Pareto plot, paper figures \\
+16--29 Nov       & Real canary windows of known-bad releases; final review; code freeze 29 Nov (Project 3 due 20 Nov) \\
 30 Nov -- 4 Dec  & Paper \\
 \bottomrule
 \end{tabular}
