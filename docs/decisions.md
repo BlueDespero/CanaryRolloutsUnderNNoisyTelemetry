@@ -62,6 +62,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
 | D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Accepted (refines D48) | Active |
 | D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude (user to review) | Active |
+| D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
 
@@ -375,4 +376,12 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - (b) Cut the plot at the line.
   - (c) Keep the region and label it (chosen). It shows the data as simulated and makes the asymmetry visible.
 - **Revisit if:** the user or staff prefer (a) or (b); a staff question could ask how to treat undetectable faults in a speed/harm trade-off.
+
+### D51. Repeated bad-release search (2026-11-16, User)
+- **Decision:** keep running a small search agent in rounds, each refined from the last round's report, until it finds what the paper lacks: real per-window telemetry of a known-bad release while only the canary ran it.
+- **Why that target:**
+  - The 15 Nov check compared canary with main over the whole deploy-to-revert period. After scap's production stage, both serve the new code, so that comparison cannot show a difference.
+  - The signal, if any, is in the few canary-only minutes, or in an error metric split by version.
+- **Scope, as in D44:** search, read pages, and make small polite queries to allowed hosts. Each round has a request cap (80 Grafana requests in round 1). New hosts and downloads over about 100 MB need the user's approval.
+- **When a round stops being useful:** if the leads run out, the agent reports the sourced reason why the canary-only phase cannot be observed in public data, and Claude reports back to the user rather than looping.
 
