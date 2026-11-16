@@ -47,6 +47,7 @@ class Episode:
     holds: int
     outcome: str  # "complete", "rollback" or "truncated"
     stage: int  # live stage index the release was at when the episode ended
+    harm: float = 0.0  # harm to users in full-outage minutes, undiscounted (D48; cm.harm_table)
 
 
 def _sample(p: np.ndarray, u: float) -> int:
@@ -69,6 +70,12 @@ class _StageNoise:
 def world_model(world: cm.CanaryParams) -> TabularPOMDP:
     """The true world's POMDP (its transitions and rewards), built once per process."""
     return cm.canary_pomdp(world)
+
+
+@lru_cache(maxsize=64)
+def world_harm(world: cm.CanaryParams) -> np.ndarray:
+    """The true world's harm table (full-outage minutes per state and action), built once."""
+    return cm.harm_table(world)
 
 
 def _true_world(
@@ -110,11 +117,13 @@ def run_episode(
     noise = _StageNoise((seed, health, episode))
     policy.reset(model)
     s = cm.state_index(params, health, 0)
-    total, holds = 0.0, 0
+    total, holds, harm = 0.0, 0, 0.0
+    harm_of = world_harm(world)
     for t in range(max_steps):
         stage = s % C
         a = policy.act(stage)
         total += true_model.gamma**t * true_model.R[s, a]
+        harm += harm_of[s, a]
         holds += a == cm.HOLD
         s_next = int(np.argmax(true_model.T[a, s]))
         if true_model.T[a, s, s_next] != 1.0:
@@ -123,7 +132,7 @@ def run_episode(
         if next_stage in (done, back):
             policy.observe(a, terminal_index(model))
             outcome = "complete" if next_stage == done else "rollback"
-            return Episode(health, episode, total, t + 1, holds, outcome, stage)
+            return Episode(health, episode, total, t + 1, holds, outcome, stage, harm)
         rng = noise.generator(next_stage)
         if observations == "model":
             o = _sample(model.O[a, s_next], float(rng.random()))
@@ -134,7 +143,7 @@ def run_episode(
             policy.see_telemetry(obs.Telemetry(world.telemetry.n_requests(share), errors, shift))
         policy.observe(a, o)
         s = s_next
-    return Episode(health, episode, total, max_steps, holds, "truncated", s % C)
+    return Episode(health, episode, total, max_steps, holds, "truncated", s % C, harm)
 
 
 def run(
@@ -165,6 +174,7 @@ def summarise(episodes: list[Episode], prior) -> dict[str, float]:
     """Per-health metrics and prior-weighted overall return, with standard errors."""
     out: dict[str, float] = {}
     overall, overall_var = 0.0, 0.0
+    harm_mean, harm_var = 0.0, 0.0
     for h, name in enumerate(cm.HEALTH):
         eps = [e for e in episodes if e.health == h]
         if not eps:
@@ -182,8 +192,15 @@ def summarise(episodes: list[Episode], prior) -> dict[str, float]:
         out[f"{name}_mean_steps"] = np.mean([e.steps for e in eps])
         out[f"{name}_mean_holds"] = np.mean([e.holds for e in eps])
         out[f"{name}_rollback_stage"] = np.mean([e.stage for e in rolled]) if rolled else np.nan
+        harm = np.array([e.harm for e in eps])
+        out[f"{name}_harm_minutes"] = harm.mean()  # full-outage minutes per release (D48)
+        harm_mean += prior[h] * harm.mean()
+        harm_var += prior[h] ** 2 * harm.var(ddof=1) / len(harm)
     out["return"] = overall
     out["return_se"] = float(np.sqrt(overall_var))
+    # Prior-weighted harm per 100 releases, in full-outage minutes (D48).
+    out["harm_minutes_per_100"] = 100 * harm_mean
+    out["harm_minutes_per_100_se"] = 100 * float(np.sqrt(harm_var))
     # Headline rates; NaN for health states the scenario's prior excludes.
     out["false_rollback_rate"] = out.get("healthy_rollback_rate", np.nan)
     for name in cm.HEALTH[1:]:

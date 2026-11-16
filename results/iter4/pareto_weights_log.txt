@@ -1,0 +1,3 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+  added 12 SARSOP points for weights [4.25, 4.5, 4.75, 5.25, 5.5, 5.75]
+done in 3536 s

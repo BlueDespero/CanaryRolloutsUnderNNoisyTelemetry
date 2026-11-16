@@ -269,13 +269,15 @@ def main() -> None:
     mode.add_argument("--smoke", action="store_true",
                       help="one world, a handful of episodes, short SARSOP limit; writes to a temp dir")
     parser.add_argument("--timeout", type=float, default=None, help="SARSOP time limit in seconds (default 300)")
+    parser.add_argument("--out", default=None,
+                        help="output folder (default results/iter3), e.g. results/iter4 for reruns (D43)")
     parser.add_argument("--workers", type=int, default=None,
                         help="jobs run in parallel (default: one per physical core)")
     args = parser.parse_args()
     sys.stdout.reconfigure(line_buffering=True)  # progress shows up even when redirected to a log
     worlds = [w for d in MAIN_DRIFTS for w in test_worlds(d)]
     timeout = args.timeout or 300.0
-    n_tune, n_eval, out = 200, 1500, RESULTS
+    n_tune, n_eval, out = 200, 1500, Path(args.out) if args.out else RESULTS
     if args.quick:
         n_tune, n_eval, out = 100, 300, ROOT / "results" / "quick" / "iter3"
     if args.smoke:

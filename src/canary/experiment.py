@@ -329,7 +329,17 @@ def belief_traces(model, params, alphas, path: Path, n: int = 12) -> None:
 # Looser flag levels offered to SARSOP's alphabet (decision D35): with a "slight" level
 # below the default flag (4 levels), or as the moved single flag (3 levels).
 ALPHABET_ALPHAS = (0.05, 0.1, 0.2, 0.3, 0.4)
+# Offered only with ADD_NEXT_LOOSER (D43), so that a line looser than the shortlist exists.
+D43_EXTRA_ALPHAS = (0.5, 0.6)
 ALPHABETS_PER_SHAPE = 2  # shortlisted by information per window, then picked by tuning return
+# Plus, per shape, the next looser line than the shortlist's loosest (D43): in iteration 3
+# the tuning often chose the looser shortlisted line, so the edge is tested directly.
+ADD_NEXT_LOOSER = False  # D47: the headline uses iteration 3's protocol; True reproduces results/iter4 (D43)
+
+
+def offered_alphas() -> tuple[float, ...]:
+    """Flag levels the alphabet search may use: iteration 3's five, plus D43's two with ADD_NEXT_LOOSER."""
+    return ALPHABET_ALPHAS + (D43_EXTRA_ALPHAS if ADD_NEXT_LOOSER else ())
 
 
 def with_alphabet(params: cm.CanaryParams, flag_alphas) -> cm.CanaryParams:
@@ -344,20 +354,28 @@ def mean_information(params: cm.CanaryParams) -> float:
 
 
 def alphabet_candidates(params: cm.CanaryParams, per_shape: int = ALPHABETS_PER_SHAPE) -> list[dict]:
-    """The default alphabet plus, for each shape, the ``per_shape`` most informative ones.
+    """The default alphabet plus, for each shape, the ``per_shape`` most informative ones
+    and (``ADD_NEXT_LOOSER``, D43) the next looser line than those.
 
     Shapes: "slight level" adds a looser flag below the default one (the default
     alphabet is a coarsening of it); "moved line" replaces the default flag by a looser
     one. Candidates are ranked by :func:`mean_information`, which needs no solving.
     """
     base = params.telemetry.alpha
-    shapes = {"slight level": [(a, base) for a in ALPHABET_ALPHAS if a > base],
-              "moved line": [(a,) for a in ALPHABET_ALPHAS if a != base]}
+    shapes = {"slight level": [(a, base) for a in offered_alphas() if a > base],
+              "moved line": [(a,) for a in offered_alphas() if a != base]}
     out = [{"shape": "default", "flag_alphas": None, "information_bits": mean_information(params)}]
     for shape, options in shapes.items():
         scored = [(mean_information(with_alphabet(params, fa)), fa) for fa in options]
         scored.sort(key=lambda x: -x[0])
-        out += [{"shape": shape, "flag_alphas": fa, "information_bits": info} for info, fa in scored[:per_shape]]
+        picked = [fa for _, fa in scored[:per_shape]]
+        if ADD_NEXT_LOOSER:
+            loosest = max(fa[0] for fa in picked)
+            looser = [fa for fa in options if fa[0] > loosest]
+            if looser:
+                picked.append(min(looser, key=lambda fa: fa[0]))  # the next looser line
+        info = dict((fa, i) for i, fa in scored)
+        out += [{"shape": shape, "flag_alphas": fa, "information_bits": info[fa]} for fa in picked]
     return out
 
 
@@ -401,21 +419,22 @@ class Solution:
 
 
 def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
-                   tune_alphabet: bool = True) -> Solution:
+                   tune_alphabet: bool = True, tune_baselines: bool = True) -> Solution:
     """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family.
 
     With ``tune_alphabet`` (decision D35), SARSOP is also solved for each alphabet of
     :func:`alphabet_candidates`; the one whose policy has the best return on SEED_TUNE
     (``n_tune`` episodes per health state, raw telemetry) is kept, as the baselines'
-    settings are. Without it, SARSOP uses the default alphabet. Solutions are cached on
+    settings are. Without it, SARSOP uses the default alphabet. ``tune_baselines=False``
+    skips the baselines (e.g. SARSOP-only Pareto points; ``tuned`` is then empty). Solutions are cached on
     disk when ``CANARY_SOLUTION_CACHE`` is set (see :func:`_cache_path`).
     """
     if params.telemetry.flag_alphas is not None:
         raise ValueError("solve_scenario expects the default alphabet; it tunes SARSOP's itself")
-    path = _cache_path(params, n_tune, sarsop_timeout, tune_alphabet)
+    path = _cache_path(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines)
     if path is not None and path.exists():
         return pickle.loads(path.read_bytes())
-    solution = _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet)
+    solution = _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines)
     if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
@@ -425,10 +444,10 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
 
 
 # Bump when solving or tuning changes, so cached solutions from older code are not reused.
-CACHE_VERSION = "iter3-d35-v1"
+CACHE_VERSION = "iter4-v2"  # bumped for D43 and again for iteration 4 (D47, D48)
 
 
-def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
+def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines=True) -> Path | None:
     """Where a solution is cached, if ``CANARY_SOLUTION_CACHE`` names a directory (opt-in).
 
     The key covers everything a solution depends on: the parameters, tuning size, SARSOP
@@ -440,12 +459,13 @@ def _cache_path(params, n_tune, sarsop_timeout, tune_alphabet) -> Path | None:
     if not root:
         return None
     grids = {name: {k: knob.values for k, knob in fam.knobs.items()} for name, fam in GRID.items()}
-    key = repr((CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
-                ALPHABET_ALPHAS, ALPHABETS_PER_SHAPE, grids))
+    key = (CACHE_VERSION, params, n_tune, sarsop_timeout, tune_alphabet,
+           offered_alphas(), ALPHABETS_PER_SHAPE, ADD_NEXT_LOOSER, grids)
+    key = repr(key if tune_baselines else (*key, "no baselines"))
     return Path(root) / f"{hashlib.sha256(key.encode()).hexdigest()[:24]}.pkl"
 
 
-def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet) -> Solution:
+def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet, tune_baselines=True) -> Solution:
     t0 = time.perf_counter()
     model = cm.canary_pomdp(params)
     fixed = solve_sarsop(model, sarsop_timeout)
@@ -469,7 +489,7 @@ def _solve_scenario(params, n_tune, sarsop_timeout, tune_alphabet) -> Solution:
             t["chosen"] = t["flag_alphas"] == chosen[0].telemetry.flag_alphas
     sparams, smodel, result = chosen
     q, f, lo = qmdp(smodel), fib(smodel), baws(smodel)
-    tuned, edges = tune(model, params, n_tune)
+    tuned, edges = tune(model, params, n_tune) if tune_baselines else ({}, {})
     return Solution(params=params, model=model, sarsop=result, qmdp=q, fib=f, baws=lo, tuned=tuned,
                     edges=edges, n_tune=n_tune, seconds=time.perf_counter() - t0,
                     sarsop_params=sparams, sarsop_model=smodel, fixed=fixed, alphabets=tuple(trials))
@@ -567,7 +587,7 @@ def run_scenario(
         warnings.append(f"fixed-alphabet SARSOP not converged (relative gap {fixed.relative_gap:.1e})")
     chosen = [a for a in solution.alphabets if a.get("chosen")]
     if chosen and chosen[0]["flag_alphas"] is not None and chosen[0]["flag_alphas"][0] in (
-            max(ALPHABET_ALPHAS), min(ALPHABET_ALPHAS)):
+            max(offered_alphas()), min(offered_alphas())):
         warnings.append(f"SARSOP's alphabet tuned at the edge of the offered alphas: {chosen[0]['flag_alphas']}")
 
     # Solver check: inside its own model, the policy's Monte Carlo return must match its value.

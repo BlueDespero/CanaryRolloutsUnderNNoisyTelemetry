@@ -150,3 +150,11 @@ def test_tuned_alphabet_loosest_flag_fires_at_its_alpha_in_simulation():
     lat = out[(out.window_kind == "healthy") & (out.test == "latency at loosest flag")].iloc[0]
     assert lat.sim_rate == pytest.approx(0.3, abs=0.02)
     assert lat.real_rate == 0.0  # the real windows have no latency shift at all
+
+
+def test_alphabet_rates_ignore_latency_without_latency_data():
+    # alpha 0.5 puts the latency cut-off at exactly 0, the constant shift of error-only sources.
+    windows = pd.concat([frame(50_000, errors=0, shift=0.0, rate=4e-5)] * 20, ignore_index=True)
+    out = rw.alphabet_rates(windows, BASE, (0.5, 0.0228), draws=50, rng=np.random.default_rng(2), has_latency=False)
+    any_row = out[(out.window_kind == "healthy") & (out.test == "any channel at loosest flag")].iloc[0]
+    assert any_row.real_rate == 0.0 and any_row.sim_rate < 0.6

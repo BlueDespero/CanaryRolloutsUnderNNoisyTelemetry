@@ -1,0 +1,20 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+[0.05] false_rollback = 0.01: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.95): SARSOP - it = +3.01 +/- 0.38 outage-min/100 
+[0.05] main = None: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.95): SARSOP - it = +3.00 +/- 0.39 outage-min/100 
+[0.05] false_rollback = 0.1: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.95): SARSOP - it = +3.07 +/- 0.41 outage-min/100 
+[0.05] regression_cost_ratio = 0.1: SARSOP alphabet (0.4, 0.0228), best tuned B7 belief-threshold (theta=0.9): SARSOP - it = +0.85 +/- 0.14 outage-min/100 
+[0.05] healthy_completion = 1.0: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +4.79 +/- 0.65 outage-min/100 
+[0.05] regression_cost_ratio = 3.0: SARSOP alphabet (0.3, 0.0228), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +3.82 +/- 0.57 outage-min/100 
+[0.05] healthy_completion = 0.05: SARSOP alphabet (0.3, 0.0228), best tuned SLO burn rate (SLO 0.9995, rollback 6.0x, hold 3.0x): SARSOP - it = +1.80 +/- 0.56 outage-min/100 (not converged)
+[0.05] time_cost = 0.0: SARSOP alphabet (0.3, 0.0228), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +2.62 +/- 0.39 outage-min/100 
+[0.05] time_cost = 0.005: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.95): SARSOP - it = +4.45 +/- 0.44 outage-min/100 
+[0.1] main = None: SARSOP alphabet (0.3, 0.0228), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +3.67 +/- 0.38 outage-min/100 
+[0.1] false_rollback = 0.01: SARSOP alphabet (0.3, 0.0228), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +3.64 +/- 0.36 outage-min/100 
+[0.1] false_rollback = 0.1: SARSOP alphabet (0.3, 0.0228), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +3.72 +/- 0.46 outage-min/100 
+[0.1] healthy_completion = 1.0: SARSOP alphabet (0.4, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +5.22 +/- 0.67 outage-min/100 
+[0.1] regression_cost_ratio = 0.1: SARSOP alphabet (0.05,), best tuned B7 belief-threshold (theta=0.7): SARSOP - it = +0.52 +/- 0.27 outage-min/100 
+[0.1] healthy_completion = 0.05: SARSOP alphabet (0.3, 0.0228), best tuned SLO burn rate (SLO 0.9995, rollback 6.0x, hold 3.0x): SARSOP - it = +1.65 +/- 0.55 outage-min/100 (not converged)
+[0.1] regression_cost_ratio = 3.0: SARSOP alphabet (0.1,), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +3.07 +/- 0.60 outage-min/100 
+[0.1] time_cost = 0.005: SARSOP alphabet (0.4, 0.0228), best tuned B7 belief-threshold (theta=0.2): SARSOP - it = +5.04 +/- 0.94 outage-min/100 
+[0.1] time_cost = 0.0: SARSOP alphabet (0.3, 0.0228), best tuned Flagger static (success>=0.999, latency<=1.5x, threshold 10): SARSOP - it = +2.54 +/- 0.37 outage-min/100 
+done in 3790 s

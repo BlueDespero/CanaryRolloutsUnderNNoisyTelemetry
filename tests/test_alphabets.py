@@ -108,7 +108,18 @@ def test_alphabet_candidates_shortlist_by_information():
     params = replace(cm.CanaryParams(), telemetry=NOISY, prior=cm.split_prior(0.15, 0.3))
     cands = alphabet_candidates(params)
     assert cands[0]["flag_alphas"] is None and cands[0]["shape"] == "default"
-    assert len(cands) == 1 + 2 * ALPHABETS_PER_SHAPE
+    assert len(cands) == 1 + 2 * ALPHABETS_PER_SHAPE  # D47: iteration 3's protocol
+    assert all(c["flag_alphas"] is None or c["flag_alphas"][0] <= 0.4 for c in cands)  # its five levels only
+    import canary.experiment as ex
+    try:  # D43's wider shortlist adds the next looser line per shape
+        ex.ADD_NEXT_LOOSER = True
+        wide = alphabet_candidates(params)
+    finally:
+        ex.ADD_NEXT_LOOSER = False
+    assert len(wide) == 1 + 2 * (ALPHABETS_PER_SHAPE + 1)
+    for shape in ("slight level", "moved line"):
+        lines = [c["flag_alphas"][0] for c in wide if c["shape"] == shape]
+        assert lines[-1] > max(lines[:-1])  # the added line is looser than the shortlist
     slight = [c for c in cands if c["shape"] == "slight level"]
     assert all(len(c["flag_alphas"]) == 2 and c["flag_alphas"][1] == NOISY.alpha for c in slight)
     # A slight level can only add information to the default alphabet.

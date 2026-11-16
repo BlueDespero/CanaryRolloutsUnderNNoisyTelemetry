@@ -59,6 +59,9 @@ class CanaryParams:
     residual_rollback_minutes: float = 5.0  # exposure while traffic shifts back
     gamma: float = 0.995
     obs_floor: float = 1e-3
+    # Pareto sweeps (D48): multiplies every harm term of the reward (bad releases' per-window
+    # exposure and their cost on reaching 100%); 1 = the main model. Harm itself is unchanged.
+    harm_weight: float = 1.0
     # Pins the cost unit (full-outage minutes per reward unit) instead of deriving it from
     # this world's critical bug; see ``cost_unit``. None keeps the derived unit (decision D36).
     reward_unit: float | None = None
@@ -85,6 +88,15 @@ class CanaryParams:
         """
         if self.reward_unit is not None:
             return self.reward_unit
+        return self.critical_outage_minutes
+
+    @property
+    def critical_outage_minutes(self) -> float:
+        """Full-outage minutes of this world's critical bug reaching 100%: excess errors x mitigation time.
+
+        Physical harm, unlike ``cost_unit``, which a misspecification test may pin to the
+        assumed world's value (D36); ``harm_table`` uses this one.
+        """
         return self.excess_error[2] * self.critical_mitigation_minutes
 
     @property
@@ -145,6 +157,35 @@ def belief(params: CanaryParams, stage: int, health_probs) -> np.ndarray:
     return b
 
 
+def harm_table(params: CanaryParams) -> np.ndarray:
+    """Harm to users of taking each action in each state, in full-outage minutes, shape (S, A).
+
+    Decision D48: harm is counted from the start of the rollout, with the same terms as
+    the reward's harm (so it is the reward's harm in physical units, unweighted):
+    * each window a bad release serves: excess error rate x traffic share x 5 minutes
+      (``harm_rate``: a silent bug harms like a regression, D30);
+    * reaching 100%: the outage until the bug is mitigated, priced like the reward's
+      completion cost (a critical bug = this world's ``critical_outage_minutes``, which
+      equals ``cost_unit`` unless a misspecification test pins the unit (D36); regression
+      and silent by their cost ratios);
+    * rolling back: the residual minutes while traffic shifts back.
+    Healthy releases cause none; time, in-flight and false-rollback costs are not harm.
+    """
+    C, live, done = n_stages(params), len(params.stages), done_stage(params)
+    H = np.zeros((len(HEALTH) * C, len(ACTIONS)))
+    at_100 = (0.0, params.regression_cost_ratio, 1.0, params.silent_cost_ratio)
+    rate = params.harm_rate
+    for h in range(1, len(HEALTH)):
+        for c in range(live):
+            s, share = state_index(params, h, c), params.stages[c]
+            nxt = c + 1
+            H[s, PROGRESS] = (at_100[h] * params.critical_outage_minutes if nxt == done
+                              else rate[h] * params.stages[nxt] * params.step_minutes)
+            H[s, HOLD] = rate[h] * share * params.step_minutes
+            H[s, ROLLBACK] = rate[h] * share * params.residual_rollback_minutes
+    return H
+
+
 def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
     params = params or CanaryParams()
     C, live = n_stages(params), len(params.stages)
@@ -153,8 +194,9 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
     term_obs = terminal_symbol(params)
     S, A, Z = len(HEALTH) * C, len(ACTIONS), len(names)
     T, O, R = np.zeros((A, S, S)), np.zeros((A, S, Z)), np.zeros((S, A))
-    completion = (params.healthy_completion, -params.regression_cost_ratio, -1.0,
-                  -params.silent_cost_ratio)
+    w = params.harm_weight
+    completion = (params.healthy_completion, -w * params.regression_cost_ratio, -w * 1.0,
+                  -w * params.silent_cost_ratio)
 
     # P(symbol | health) per live stage, computed once (the same table for every health row).
     symbols = [obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
@@ -176,13 +218,13 @@ def canary_pomdp(params: CanaryParams | None = None) -> TabularPOMDP:
                 R[s, PROGRESS] = completion[h] - params.time_cost
             else:
                 R[s, PROGRESS] = (
-                    -params.exposure(h, params.stages[nxt], params.step_minutes)
+                    -w * params.exposure(h, params.stages[nxt], params.step_minutes)
                     - params.time_cost - inflight
                 )
             T[HOLD, s, s] = 1.0
-            R[s, HOLD] = -params.exposure(h, share, params.step_minutes) - params.time_cost - inflight
+            R[s, HOLD] = -w * params.exposure(h, share, params.step_minutes) - params.time_cost - inflight
             T[ROLLBACK, s, state_index(params, h, back)] = 1.0
-            R[s, ROLLBACK] = -params.exposure(h, share, params.residual_rollback_minutes) - (
+            R[s, ROLLBACK] = -w * params.exposure(h, share, params.residual_rollback_minutes) - (
                 params.false_rollback if h == 0 else 0.0
             )
 

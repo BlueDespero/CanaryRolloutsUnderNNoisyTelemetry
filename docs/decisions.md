@@ -53,6 +53,17 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D39 | 2026-11-14 | Real-data SPRT test: bad-release error rates scaled to each window's baseline | User | Active |
 | D40 | 2026-11-14 | Widen Flagger static's latency grid with 1.02x and 1.03x | User | Active |
 | D41 | 2026-11-14 | Push `iter-3` after each finished step; glossary stays local | User | Active |
+| D42 | 2026-11-14 | Merge iteration 3 into `master`; iteration 4 work on `iter-4` | User | Active |
+| D43 | 2026-11-14 | Alphabet shortlist: top 2 per shape by information plus the next looser line; rerun sweep and misspecification | User | Active |
+| D44 | 2026-11-14 | Two more data searches (bad Wikimedia releases; broad), search and small queries only | User | Active |
+| D45 | 2026-11-14 | Status update: refresh keyword notes and table only; staff questions 3 and 20 | User | Active |
+| D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
+| D47 | 2026-11-15 | Headline uses iteration 3's alphabet protocol (2 per shape); the wider search (D43) is reported as a check | User | Active |
+| D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
+| D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Claude; accepted by the user 16 Nov (refines D48) | Active |
+| D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude; accepted by the user 16 Nov | Active |
+| D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
+| D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
 
@@ -286,6 +297,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Honesty:** this world was chosen *after* seeing real data, so it is not part of the pre-registered list. Code and results label it "post-hoc (added after seeing data)", and it is kept out of any summary of the pre-registered worlds.
 - **Alternatives:** report it only as a finding; build a per-release offset into the main model (larger change, would alter every result).
 - **Staff question:** added as question 21.
+- **Update 2026-11-14:** two more healthy Wikimedia weeks (Mar and Sep 2026, D44) show the same thing: the canary is 7.7% and 6.1% slower than main all week (mean log difference 0.077, 0.059). Three of four measured weeks have a steady slowdown of 5–8%; only one has none. A persistent offset looks like the normal case, not an outlier (`results/iter4/real_false_alarms_notes.md`).
 
 ### D38. Harm in the wrong-baseline world (2026-11-14, User)
 - **Decision:** in the misspecification world whose healthy error rate is 0.15% while monitoring assumes 0.1%, user harm is counted above that world's real healthy rate. A regression (0.3%) therefore does 0.15% excess harm there instead of 0.2%.
@@ -302,3 +314,85 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 
 ### D41. Pushing and publishing (2026-11-14, User)
 - **Decision:** push `iter-3` (never `master`) after each finished step without asking. The glossary page stays a local file (`docs/glossary.html`), not published.
+
+### D42. Merge iteration 3; iteration 4 on its own branch (2026-11-14, User)
+- **Decision:** `iter-3` merged into `master` and pushed (merge commit "Merge iteration 3: stress tests of the result"). Follow-up work, starting with D43, goes on `iter-4` (one branch per iteration, CLAUDE.md).
+
+### D43. Wider alphabet shortlist (2026-11-14, User; extends D35)
+- **Finding:** in 4 of 22 iteration 3 scenarios the tuning picked α = 0.4, the looser of the two shortlisted "slight" lines (D35's revisit condition).
+- **Decision:** per shape, keep the 2 most informative lines and add the next looser one (`experiment.ADD_NEXT_LOOSER`); the offered alphas gain 0.5 and 0.6, so a looser line exists. 7 candidates per scenario. The rule was committed before the rerun. Rerun both the sweep and the misspecification test; the solution cache version is bumped so nothing from the old shortlist is reused.
+- **Alternatives:** the 3rd most informative line (rejected: probably stricter, so it would not test the edge); keep 2 and report the edge.
+- **Caveat kept in view:** looser lines are the ones that misfire most on real Wikimedia windows (D35 result), so a gain here must be read with the real-data check.
+- **Result 2026-11-14 (`results/iter4/sweep_*`):** 18 of 22 scenarios keep their iteration 3 alphabet, with identical results. Four pick a looser line (0.4 or 0.5) on the tuning seed; on the evaluation seed SARSOP's margin over the best tuned rule is then equal or slightly smaller (drift 0.10 main: +3.67 → +3.40 outage-minutes per 100 releases). The looser lines win by tuning-seed noise; the iteration 3 shortlist was not leaving a gain on the table.
+- **Misspecification result 2026-11-15 (`results/iter4/misspec_*`):** the wider search is less robust: 25 of 28 wins (26 before), 3 significant losses (2 before); the reverse case (SARSOP planned as if metrics were clean) worsens from −1.21 to −5.18 outage-minutes per 100 releases at drift 0.10. Summary: `results/iter4/d43_findings.md`. Leads to D47.
+
+### D44. More data searches (2026-11-14, User)
+- **Decision:** two background agents: (1) real canary windows from known-bad Wikimedia releases (deploy and revert times in the Server Admin Log matched to Grafana canary-vs-main windows) plus a few more healthy weeks; (2) a broad search for new canary-vs-control or labelled-deployment datasets.
+- **Scope:** web search, reading pages and small polite cached queries to already-allowed hosts; new hosts and downloads over about 100 MB need the user's approval. Each agent writes its own report under `reports/`; Claude reviews them and merges the sources into `reports/data-search-log.md`.
+
+### D45. Status update content (2026-11-14, User)
+- **Decision:** Claude refreshes only the keyword notes and the numbers table of `docs/status-update/status_update.tex` with iteration 3 results; the prose is the student's (D7). Staff questions 3 (is the evaluation evidence enough) and 20 (tuning SARSOP's labels) go in.
+
+### D46. Iteration 4 needs an approved plan (2026-11-14, User)
+- **Decision:** Claude drafts `docs/plans/iteration-4.md` (cost sweeps, Pareto plot, figures) for approval; no iteration 4 code beyond D43 before then. Project 3 (due 20 Nov) needs the student's time.
+
+### D47. Alphabet protocol for the headline (2026-11-15; decided 2026-11-15, User)
+- **Question:** the paper's headline numbers can use the iteration 3 shortlist (2 per shape, D35; `results/iter3/`) or the wider one (2 + next looser, D43; `results/iter4/`).
+- **Evidence:** the wider search adds nothing measurable in the sweep (margins equal or 0.1–0.3 outage-minutes per 100 releases smaller where it changes the choice), and it is less robust in the misspecified worlds (the reverse case, −1.21 → −5.18 at drift 0.10). Its looser lines also misfire most on real Wikimedia windows.
+- **Options:**
+  - (a) iteration 3's protocol as the headline, and report D43 as a sensitivity check showing that wider tuning overfits;
+  - (b) D43's protocol as the headline (the most thorough tuning, as the edge rule asks);
+  - (c) both side by side.
+- **Recommendation:** (a). The protocol was fixed before any result was seen, and widening was tested honestly. Reporting the wider search as a check shows that the choice of protocol is not cherry-picked: both are in the repository.
+- **Decided 2026-11-15 (User): (a).** Headline numbers come from `results/iter3/` (2 candidates per shape). The D43 rerun (`results/iter4/`) is reported as a sensitivity check: a wider label search adds no gain and is less robust. Iteration 4 code should therefore use `ADD_NEXT_LOOSER = False`.
+
+### D48. Iteration 4 plan approved (2026-11-15, User)
+- **Decision:** build `docs/plans/iteration-4.md` steps 1–4, after a round of questions:
+  - **Harm:** each episode's harm in outage-minutes, counted from the rollout start. Every window a bad release serves costs (excess error rate × share × 5 min). Reaching 100% adds the model's completion cost in outage-minutes (2.94 for a critical bug; mild and silent by their cost ratios). A rollback adds 5 minutes of residual exposure. Healthy releases cause no harm; engineer time and the in-flight penalty are not harm.
+  - **Cost sweeps:** false rollback 0.01/0.1, value of shipping 0.05/1.0, mild-bug cost 0.1×/3×, time 0/0.005, around both main scenarios; SARSOP re-solved and rules re-tuned at each price.
+  - **Pareto plot:** x = minutes to ship a healthy release, y = outage-minutes of harm per 100 releases; every rule setting as a point; SARSOP as a curve from re-solving with a weight on all harm; documented defaults marked.
+  - **Figures:** one script from committed results; final run on the `paper-freeze` tag (29 Nov) so figures, tables and the method text describe the same code.
+- **Also:** sal.toolforge.org, phabricator.wikimedia.org and wikitech.wikimedia.org were added to the environment's allowlist for the bad-release search (D44).
+- **Not in this iteration:** an online solver; modelling the persistent canary offset (waits for staff question 21).
+
+### D49. Pareto speed axis counts false rollbacks (2026-11-15, Claude; refines D48; accepted by the user 2026-11-16)
+- **Problem found in a trial run:** SARSOP solved with a large harm weight (8) rolls back every release immediately. On "minutes per healthy release" it then looks fastest (5 minutes) and almost harmless, although it never ships anything.
+- **Decision:** the x-axis is the expected minutes until a healthy release reaches 100%, counting a false rollback as a retry: minutes per attempt ÷ share of healthy attempts that complete. A policy that never ships gets infinity and is left off the plot (listed in the table). Minutes per attempt is kept as a column.
+- **Alternative:** a third axis or a marker for the false-rollback rate (harder to read).
+- **Revisit if:** the user prefers another speed measure.
+
+### Note 2026-11-15: real bad Wikimedia releases are invisible on the canary (evidence for D17)
+- The bad-release search (D44, `reports/data-search-2026-11-15-bad-releases.md`) timed 14 group1 train rollbacks (Oct 2025 – Oct 2026) and fetched canary-vs-main windows for 5.
+- None shows a canary signal outside normal variation in 5xx or latency. Canary 5xx is about 0.001%, so there are 0–31 errors over 3–39 bad windows.
+- The bugs that forced these rollbacks (WikiLambda, OAuth on metawiki, Wikidata entity ids) were invisible to the canary's aggregate metrics: real "silent" faults. This supports the silent state (D17) and suggests a silent share above 30% for this kind of fault. Not used to change any parameter; a staff-relevant point for the paper's discussion.
+
+### D50. Harm below the silent-bug line on the Pareto plot (2026-11-15, Claude; accepted by the user 2026-11-16, option c; also staff question 22)
+- **Found:** on the Pareto plot the rules' frontier continues below the harm of silent bugs alone (13.2 outage-min per 100 releases). It gets there by rolling back 19–99% of healthy releases: their false alarms also stop some silent bugs by luck. SARSOP never goes there. Raising its harm weight switches it straight from "catch visible bugs" (weight 5: 11.9 outage-min, 10.6% healthy rolled back) to "roll back every release" (weight 5.25). Its model knows a silent bug cannot be told from a healthy release.
+- **Why the region is not a real advantage:**
+  - The speed axis counts a wrong rollback of a healthy release as a retry (D49). The harm axis does not: a silent bug rolled back by chance is never retried.
+  - In practice, engineers would find no cause for that rollback either, retry it, and the silent bug would ship. So harm below the line is bought by an accounting asymmetry, not by detection.
+- **Shown:** a dotted line for SARSOP plus a blind coin flip that rolls back a release at the start with probability q. It is computed exactly from the simulated points, because the coin is independent of the telemetry. It reaches far lower harm than every rule setting at the same speed below the line. For example, at drift 0.05 and about 35 minutes: 5.2 against 12.0 (Kayenta default) and 10.6 (best rule). So pure chance beats the rules there. The figure's legend says that below the dashed line, harm falls only through blind rollbacks.
+- **Alternatives:**
+  - (a) Count retries in harm as well, with every rolled-back release retried until shipped. That is consistent, but needs a retry model for caught visible bugs, which would loop.
+  - (b) Cut the plot at the line.
+  - (c) Keep the region and label it (chosen). It shows the data as simulated and makes the asymmetry visible.
+- **Revisit if:** the user or staff prefer (a) or (b); a staff question could ask how to treat undetectable faults in a speed/harm trade-off.
+
+### D51. Repeated bad-release search (2026-11-16, User)
+- **Decision:** keep running a small search agent in rounds, each refined from the last round's report, until it finds what the paper lacks: real per-window telemetry of a known-bad release while only the canary ran it.
+- **Why that target:**
+  - The 15 Nov check compared canary with main over the whole deploy-to-revert period. After scap's production stage, both serve the new code, so that comparison cannot show a difference.
+  - The signal, if any, is in the few canary-only minutes, or in an error metric split by version.
+- **Scope, as in D44:** search, read pages, and make small polite queries to allowed hosts. Each round has a request cap (80 Grafana requests in round 1). New hosts and downloads over about 100 MB need the user's approval.
+- **When a round stops being useful:** if the leads run out, the agent reports the sourced reason why the canary-only phase cannot be observed in public data, and Claude reports back to the user rather than looping.
+
+### D52. Work until the freeze, and merging (2026-11-16, User)
+- **Until 29 Nov, freeze preparation only:** bad-release search rounds (D51), a final `/code-review`, and tidying tables and figures. No new experiments, so the numbers the paper cites stay stable.
+- **Not done:**
+  - modelling the persistent canary offset (it waits for staff question 21);
+  - an online solver.
+- **Merge:** `iter-4` into `master` now (16 Nov), so `master` carries iteration 4. A second merge at the freeze, after the final review, the `paper-freeze` tag and the figure rerun.
+- **Also decided 16 Nov:**
+  - Iteration 4 keywords, a harm column and the timeline go into the status update notes. The student writes the prose (D7).
+  - Which figures go in the paper's main text is left for later.
+

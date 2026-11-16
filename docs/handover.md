@@ -1,10 +1,10 @@
-# Handover, updated 14 Nov 2026 (cloud session)
+# Handover, updated 15 Nov 2026 afternoon (cloud session)
 
-The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-3.md` (the approved plan, with a glossary at the end), `docs/decisions.md` (every decision, D1–D41, with its reasons) and `results/iter3/tables.md` (the iteration 3 numbers in measurable units).
+The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D50, with its reasons), `results/iter3/tables.md` (the headline numbers, D47) and `results/iter4_findings.md` (iteration 4 so far).
 
 ## 1. Where the code is
 
-- **Branch `iter-3`** holds all current work and is pushed to GitHub. It is built on `master` (iterations 0–2 merged).
+- **Branch `iter-4`** holds all current work and is pushed to GitHub. It is built on `master` (iterations 0–3 merged, D42).
 - **Not in git** (recreate; see section 2): the SARSOP binary in `tools/`, the datasets in `data/` (about 300 MB), the textbook `docs/dm.pdf`, `.venv`, and the solution cache `.cache/solutions`.
 
 ## 2. Setting up the new machine (Claude Code on the web: Linux x86-64)
@@ -14,18 +14,18 @@ The state of the project and what to do next. Read this together with `CLAUDE.md
    - pypi.org, for `uv sync`;
    - for the real-data steps only: zenodo.org, huggingface.co, ita.ee.lbl.gov, grafana.wikimedia.org and the Wikimedia train-stats host.
 
-   If the default "limited" network blocks these, allow them or use full access. Since 14 Nov a personal cloud environment named after the repository allows zenodo.org, ita.ee.lbl.gov, grafana.wikimedia.org and gitlab.wikimedia.org, with a setup script that runs `uv sync` and the SARSOP download (untested in a fresh session so far).
-2. **Clone and branch.** The cloud session clones the GitHub repo. Run `git checkout iter-3`, since all current work is there.
+   If the default "limited" network blocks these, allow them or use full access. Since 14–15 Nov a personal cloud environment named after the repository allows zenodo.org, ita.ee.lbl.gov, grafana.wikimedia.org, gitlab.wikimedia.org, sal.toolforge.org, phabricator.wikimedia.org and wikitech.wikimedia.org, with a setup script that runs `uv sync` and the SARSOP download (untested in a fresh session so far).
+2. **Clone and branch.** The cloud session clones the GitHub repo. Run `git checkout iter-4`, since all current work is there.
 3. **Python.** Install `uv` if it is missing (`pip install uv` or the official installer), then `uv sync` (Python 3.12).
 4. **SARSOP.** `uv run python scripts/fetch_sarsop.py` picks the build for the platform: Linux x86-64 (`SARSOP.v0.96.1.x86_64-linux-gnu-cxx11`, sha256-pinned, needs only the system libstdc++) or Windows x86-64. The Linux build was tested in WSL on 14 Nov and reproduces Tiger (19.3713 / 19.3714). `CANARY_SARSOP_DIR` overrides the directory.
-5. **Tests.** `uv run pytest` should show 150 passed. SARSOP tests skip if the binary is missing.
+5. **Tests.** `uv run pytest` should show 159 passed. SARSOP tests skip if the binary is missing.
 6. **Real data, only when needed:**
    - `uv run python scripts/fetch_data.py` (about 300 MB);
    - `uv run python scripts/wikimedia_canary.py` (about 8 polite requests).
 7. **Textbook.** `docs/dm.pdf` is not in git (copyright). Upload it to the session by hand if a textbook lookup is needed.
 8. **CPU and restarts.** The cloud container had 4 CPUs and was restarted several times on 14 Nov, killing long runs. Run long jobs with `CANARY_SOLUTION_CACHE=.cache/solutions`: solved scenarios are cached, so rerunning the same command resumes. Cloud containers may have few CPUs. `run_scenarios` defaults to half the logical CPUs. Scenario sweeps may run slower than on the 16-thread laptop (a full 13-scenario sweep took about 40–60 minutes there).
 
-## 3. Iteration 3 status
+## 3. Iteration 3 (merged into `master`, D42)
 
 Plan steps refer to `docs/plans/iteration-3.md`.
 
@@ -54,20 +54,31 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - On real healthy Wikimedia windows the tuned "slight" latency flag fires 50% and 81% of the time at drift 0.05, against 30% simulated. The weak flags that win in simulation are the most exposed to the realism gap. The post-hoc slowdown world measures the cost.
 - 7 sweep scenarios keep the known near-tie "non-monotone policy" flag (D21). The bursty scenarios did not converge (evaluated anyway, D27).
 
-## 4. Decisions waiting for the user
+## 4. Iteration 4 (branch `iter-4`, plan approved 15 Nov as D48)
 
-- **Shortlist width (D35):** add a 3rd candidate per alphabet shape so looser "slight" lines are tried? It costs about 40% more solving time.
-- Staff questions 20 and 21 (alphabet tuning; persistent canary offset) are ready for the user to pick for an Ed post or the status update.
+- **D43, wider alphabet shortlist:** no gain in the sweep, less robust under misspecification (`results/iter4/d43_findings.md`). The headline keeps iteration 3's protocol (D47): `results/iter3/` holds the headline numbers.
+- **Real data:** four Wikimedia weeks; a steady 5–8% canary slowdown in 3 of 4 (D37, staff question 21). `results/iter4/real_false_alarms*`.
+- **Real bad releases (D44):** 14 timed Wikimedia train rollbacks; the 5 with canary data show no canary signal. Evidence for silent faults (note after D49).
+- **Status update:** keyword notes, table and timeline refreshed (D45); the student writes the prose.
 
-## 5. Next steps, in order
+| Plan step | Status | Result |
+|---|---|---|
+| 1. Harm in outage-minutes | Done | `harm_table`, `Episode.harm`, `harm_minutes_per_100` in every summary (D48) |
+| 2. Price sweep | Done | `results/iter4/costs_*`: SARSOP beats the best tuned rule at all 18 prices, +0.52 to +5.22 outage-min / 100 releases (`results/iter4_findings.md` section 1) |
+| 3. Pareto points | Done | `results/iter4/pareto_points.csv`: no rule setting is both faster and less harmful than SARSOP; B7 touches its curve at drift 0.05 with 12% wrong rollbacks; harm below the silent-bug line comes only from blind rollbacks (D50) |
+| 4. Figures script | Done | `scripts/make_figures.py`: 9 figures in `figures/paper/`, each checked by eye; the belief traces were redrawn after user feedback (healthy vs mild-bug releases, labelled) |
+| Code review (early) | Done | `/code-review` of `iter-4` on 15 Nov: 6 fixes (physical harm at 100%, stable real-data seeds, headline alphabets in the real-data check, five label levels, figure safeguards), none changing a headline number; 3 findings needed no change; 4 commit subjects over 50 characters left as pushed |
+| 5. Freeze (29 Nov) | Not started | `/code-review`, tag `paper-freeze`, final figures run, merge with the user's OK, `/export` |
 
-1. **User's OK to merge `iter-3` into `master`** and push `master` (D41: `master` is never pushed without asking).
-2. **User decision:** a 3rd candidate per alphabet shape (D35 shortlist edge)? If yes: set `ALPHABETS_PER_SHAPE = 3`, bump `CACHE_VERSION`, rerun the sweep and `run_iter3.py` with the cache (about 3–4 hours on 4 CPUs).
-3. **Iteration 4 (23–29 Nov):** cost sweeps, the Pareto plot, all paper figures from one script; code freeze 29 Nov. The paper is written by the student, 30 Nov – 4 Dec.
+## 5. Next steps
+
+1. **User to review:** D49 (Pareto speed axis) and D50 (harm below the silent-bug line).
+2. Code review of `iter-4` before the 29 Nov freeze; tag `paper-freeze` and rerun `make_figures.py` on it.
+3. Long runs: use `CANARY_SOLUTION_CACHE=.cache/solutions` and detached processes (`setsid nohup`). Containers restart and background watchers stop after 2 hours.
 
 ## 6. Deadlines and course rules
 
-- **Status update:** due Fri 13 Nov, 5pm Pacific; penalty-free until Mon 16 Nov, 5pm Pacific. The skeleton is `docs/status-update/status_update.tex`; its notes reflect iteration 2. If the user wants the newer facts in it, update **only the keyword notes and the table**: the text must be the student's own (CLAUDE.md).
+- **Status update:** due Fri 13 Nov, 5pm Pacific; penalty-free until Mon 16 Nov, 5pm Pacific. The skeleton is `docs/status-update/status_update.tex`; its notes reflect iteration 3 (D45). If the user wants the newer facts in it, update **only the keyword notes and the table**: the text must be the student's own (CLAUDE.md).
 - **Project 3:** due Fri 20 Nov; hand-typed by the student; no Claude code for it.
 - **Final paper:** due Fri 4 Dec. **Peer reviews:** due Fri 11 Dec.
 - **AI audit trail:** every commit carries the Co-Authored-By trailer. Export the transcript of each session (`/export`) before switching machines; local transcripts are not synced.
@@ -77,4 +88,4 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - Use background agents for independent pieces: a smaller model for web or data searches, and a worktree or strictly separate files for code. Always review their code; the SPRT agent's first version silently ignored critical bugs.
 - Keep `reports/data-search-log.md` as the deduplication record for any data search.
 - Record every decision in `docs/decisions.md` when it is made; add staff-relevant ones to `docs/staff-questions.md`.
-- Keep commits small, with subjects of 50 characters or fewer. Push `iter-3` after each finished step (D41); never push `master` without asking.
+- Keep commits small, with subjects of 50 characters or fewer. Push the iteration branch after each finished step (D41); never push `master` without asking.

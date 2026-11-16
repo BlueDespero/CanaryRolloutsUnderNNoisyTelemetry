@@ -447,7 +447,9 @@ def alphabet_rates(windows: pd.DataFrame, base: cm.CanaryParams, flag_alphas: tu
         for j in range(i * draws, (i + 1) * draws):
             s = obs.classify(tel, cal.share, int(sim.errors[j]), float(sim.shift[j]))
             levels["sim"][j] = divmod(s, tel.n_levels)
-    tests = {"any channel at loosest flag": lambda L: (L > 0).any(axis=1),
+    # Without latency data the shift is a constant 0, which a loose latency cut-off at or
+    # below 0 (alpha >= 0.5) would always "flag": count the error channel only then.
+    tests = {"any channel at loosest flag": (lambda L: (L > 0).any(axis=1)) if has_latency else (lambda L: L[:, 0] > 0),
              "error at loosest flag": lambda L: L[:, 0] > 0,
              "latency at loosest flag": lambda L: L[:, 1] > 0}
     incident = windows.incident.to_numpy(bool)
