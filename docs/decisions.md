@@ -60,8 +60,9 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D46 | 2026-11-14 | Iteration 4 plan drafted for approval before any iteration 4 code | User | Active |
 | D47 | 2026-11-15 | Headline uses iteration 3's alphabet protocol (2 per shape); the wider search (D43) is reported as a check | User | Active |
 | D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
-| D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Accepted (refines D48) | Active |
-| D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude (user to review) | Active |
+| D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Claude; accepted by the user 16 Nov (refines D48) | Active |
+| D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude; accepted by the user 16 Nov | Active |
+| D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
 | D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
@@ -354,7 +355,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Also:** sal.toolforge.org, phabricator.wikimedia.org and wikitech.wikimedia.org were added to the environment's allowlist for the bad-release search (D44).
 - **Not in this iteration:** an online solver; modelling the persistent canary offset (waits for staff question 21).
 
-### D49. Pareto speed axis counts false rollbacks (2026-11-15, Claude; refines D48, user to review)
+### D49. Pareto speed axis counts false rollbacks (2026-11-15, Claude; refines D48; accepted by the user 2026-11-16)
 - **Problem found in a trial run:** SARSOP solved with a large harm weight (8) rolls back every release immediately. On "minutes per healthy release" it then looks fastest (5 minutes) and almost harmless, although it never ships anything.
 - **Decision:** the x-axis is the expected minutes until a healthy release reaches 100%, counting a false rollback as a retry: minutes per attempt ÷ share of healthy attempts that complete. A policy that never ships gets infinity and is left off the plot (listed in the table). Minutes per attempt is kept as a column.
 - **Alternative:** a third axis or a marker for the false-rollback rate (harder to read).
@@ -365,7 +366,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - None shows a canary signal outside normal variation in 5xx or latency. Canary 5xx is about 0.001%, so there are 0–31 errors over 3–39 bad windows.
 - The bugs that forced these rollbacks (WikiLambda, OAuth on metawiki, Wikidata entity ids) were invisible to the canary's aggregate metrics: real "silent" faults. This supports the silent state (D17) and suggests a silent share above 30% for this kind of fault. Not used to change any parameter; a staff-relevant point for the paper's discussion.
 
-### D50. Harm below the silent-bug line on the Pareto plot (2026-11-15, Claude; user to review)
+### D50. Harm below the silent-bug line on the Pareto plot (2026-11-15, Claude; accepted by the user 2026-11-16, option c; also staff question 22)
 - **Found:** on the Pareto plot the rules' frontier continues below the harm of silent bugs alone (13.2 outage-min per 100 releases). It gets there by rolling back 19–99% of healthy releases: their false alarms also stop some silent bugs by luck. SARSOP never goes there. Raising its harm weight switches it straight from "catch visible bugs" (weight 5: 11.9 outage-min, 10.6% healthy rolled back) to "roll back every release" (weight 5.25). Its model knows a silent bug cannot be told from a healthy release.
 - **Why the region is not a real advantage:**
   - The speed axis counts a wrong rollback of a healthy release as a retry (D49). The harm axis does not: a silent bug rolled back by chance is never retried.
@@ -384,4 +385,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - The signal, if any, is in the few canary-only minutes, or in an error metric split by version.
 - **Scope, as in D44:** search, read pages, and make small polite queries to allowed hosts. Each round has a request cap (80 Grafana requests in round 1). New hosts and downloads over about 100 MB need the user's approval.
 - **When a round stops being useful:** if the leads run out, the agent reports the sourced reason why the canary-only phase cannot be observed in public data, and Claude reports back to the user rather than looping.
+
+### D52. Work until the freeze, and merging (2026-11-16, User)
+- **Until 29 Nov, freeze preparation only:** bad-release search rounds (D51), a final `/code-review`, and tidying tables and figures. No new experiments, so the numbers the paper cites stay stable.
+- **Not done:**
+  - modelling the persistent canary offset (it waits for staff question 21);
+  - an online solver.
+- **Merge:** `iter-4` into `master` now (16 Nov), so `master` carries iteration 4. A second merge at the freeze, after the final review, the `paper-freeze` tag and the figure rerun.
+- **Also decided 16 Nov:**
+  - Iteration 4 keywords, a harm column and the timeline go into the status update notes. The student writes the prose (D7).
+  - Which figures go in the paper's main text is left for later.
 
