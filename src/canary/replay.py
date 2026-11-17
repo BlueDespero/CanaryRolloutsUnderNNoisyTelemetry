@@ -1,0 +1,94 @@
+"""Replay a policy over a sequence of real telemetry windows at a fixed stage (iteration 5, T2/T3).
+
+Pre-registered in ``docs/plans/iteration-5-preregistration.md`` section 5. A policy
+watches a real canary window by window; the stage is held fixed (a real stand-in canary
+does not move through our stages), so every action except rollback means "keep
+watching", and the policy is told it held (its belief stays at that stage). The first
+rollback is the alarm.
+
+Each window is judged with monitoring calibrated to it, as in the real false-alarm check
+(:mod:`canary.real_windows`, decision D39): the stage serves the window's request count,
+the healthy and silent error rates are the window's baseline (the control's rate), and the
+regression and critical rates keep their ratio to healthy. Request counts and baselines
+are rounded on the same log grids (:func:`real_windows.bins`) so models can be cached.
+Belief-tracking policies (SARSOP, B7) and SPRT read evidence through ``self.model``, so
+each window's calibrated model is put there before the window's observation. The window
+gates (Flagger, Argo, CodeDeploy, SLO burn rate) judge the raw telemetry, as in production.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+import numpy as np
+import pandas as pd
+
+from canary import real_windows as rw
+from canary.models import canary as cm
+from canary.models import observation as obs
+from canary.policies import Policy, SprtPolicy, _BeliefTracking
+
+
+class Replayer:
+    """Calibrated models per (request bin, baseline bin) for one scenario and alphabet."""
+
+    def __init__(self, params: cm.CanaryParams, stage: int):
+        self.params, self.stage = params, stage
+        self.share = params.stages[stage]
+        self._cache: dict[tuple[int, float], tuple[cm.CanaryParams, object]] = {}
+
+    def calibrated(self, n: int, rate: float) -> tuple[cm.CanaryParams, object]:
+        """Params and model whose fixed stage serves ``n`` requests at healthy rate ``rate``."""
+        key = (int(n), float(rate))
+        if key not in self._cache:
+            p = self.params.telemetry.error_rate
+            scale = rate / p[0]
+            tel = replace(self.params.telemetry, requests_per_window=n / self.share,
+                          error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
+            params = replace(self.params, telemetry=tel)
+            self._cache[key] = (params, cm.canary_pomdp(params))
+        return self._cache[key]
+
+    def run(self, policy: Policy, windows: pd.DataFrame) -> int | None:
+        """Index of the window after which the policy first rolls back, or None.
+
+        ``windows`` has the columns of :mod:`canary.real_windows` (requests, errors,
+        latency_shift, baseline_rate). The policy decides before each window from the
+        windows already seen; an alarm "after window i" means it rolled back once window i
+        was observed (index -1: before any window).
+        """
+        n_bin, r_bin = rw.bins(windows)
+        params0, model0 = self.calibrated(int(n_bin[0]), float(r_bin[0]))
+        policy.reset(model0)
+        if isinstance(policy, _BeliefTracking):
+            policy.b = cm.belief(params0, self.stage, params0.prior)
+        for i, w in enumerate(windows.itertuples(index=False)):
+            a = policy.act(self.stage)
+            if a == cm.ROLLBACK:
+                return i - 1
+            params, model = self.calibrated(int(n_bin[i]), float(r_bin[i]))
+            if isinstance(policy, (_BeliefTracking, SprtPolicy)):
+                policy.model = model
+            o = obs.classify(params.telemetry, self.share, int(w.errors), float(w.latency_shift))
+            policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))
+            # The stage stays fixed. A belief policy is told it held (its health belief stays
+            # at this stage). SPRT's "progress" starts a new test (sum back to 0) without the
+            # stage change. The window gates and counters take their real action, whose only
+            # effect is to reset their pass counters, as on a real stage change.
+            if isinstance(policy, _BeliefTracking):
+                a = cm.HOLD
+            elif isinstance(policy, SprtPolicy):
+                if a == cm.PROGRESS:
+                    policy.llr = 0.0
+                a = cm.HOLD
+            policy.observe(a, o)
+        return len(windows) - 1 if policy.act(self.stage) == cm.ROLLBACK else None
+
+
+def first_alarm_times(times: np.ndarray, index: int | None) -> float | None:
+    """Unix time of the end of the window after which the alarm came (None: no alarm)."""
+    if index is None:
+        return None
+    if index < 0:
+        return float(times[0])
+    return float(times[index]) + 300.0
