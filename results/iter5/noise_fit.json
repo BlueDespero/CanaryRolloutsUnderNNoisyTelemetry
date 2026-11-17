@@ -1,0 +1,128 @@
+{
+  "preregistration": "docs/plans/iteration-5-preregistration.md",
+  "p_bad": 0.05,
+  "tau_main": 0.0373,
+  "tau_noisy": 0.0746,
+  "s_main": 0.4628,
+  "sweep": {
+    "drift": [
+      0.0,
+      0.0746,
+      0.3358
+    ],
+    "error_cv": [
+      0.0,
+      0.6372,
+      0.9255
+    ],
+    "silent_share": [
+      0.0,
+      0.7
+    ],
+    "inflight": [
+      0.0,
+      0.02
+    ],
+    "requests": [
+      10000.0,
+      100000.0
+    ],
+    "p_bad": [
+      0.15
+    ]
+  },
+  "worlds": {
+    "p_bad": [
+      0.0167,
+      0.1
+    ],
+    "drift": [
+      0.0,
+      0.3642
+    ],
+    "error_cv": [
+      0.0,
+      0.9255
+    ]
+  },
+  "sources": {
+    "wikimedia": [
+      {
+        "source": "wikimedia_week_a",
+        "windows": 1884,
+        "tau": 0.048482382194493995,
+        "s": 0.4522778183207236,
+        "mean_expected_errors": 0.9614427073354526
+      },
+      {
+        "source": "wikimedia_week_b",
+        "windows": 1883,
+        "tau": 0.020720341499814252,
+        "s": 0.4730050886672093,
+        "mean_expected_errors": 0.544449047785392
+      }
+    ],
+    "ibm": [
+      {
+        "source": "ibm_datacenter1",
+        "windows": 576,
+        "tau": 0.18267797928915142,
+        "s": 0.5111268701797564,
+        "mean_expected_errors": 18.68650326092937
+      },
+      {
+        "source": "ibm_datacenter2",
+        "windows": 576,
+        "tau": 0.5658174956750659,
+        "s": 0.637189130379318,
+        "mean_expected_errors": 7.109010059724593
+      },
+      {
+        "source": "ibm_datacenter3",
+        "windows": 576,
+        "tau": 0.16508055870038077,
+        "s": 0.9344574408379601,
+        "mean_expected_errors": 10.438073849560409
+      },
+      {
+        "source": "ibm_datacenter4",
+        "windows": 576,
+        "tau": 0.15443749578232951,
+        "s": 0.5337681357986152,
+        "mean_expected_errors": 16.832996095551618
+      },
+      {
+        "source": "ibm_datacenter5",
+        "windows": 576,
+        "tau": 1.1164482924209866,
+        "s": 0.4950047252031512,
+        "mean_expected_errors": 1.4089115038354605
+      },
+      {
+        "source": "ibm_datacenter6",
+        "windows": 576,
+        "tau": 0.33583808100807117,
+        "s": 0.6806435674050247,
+        "mean_expected_errors": 7.054934054853756
+      },
+      {
+        "source": "ibm_datacenter7",
+        "windows": 576,
+        "tau": 0.9958336468676324,
+        "s": 1.0869685375774354,
+        "mean_expected_errors": 2.643557034930414
+      }
+    ],
+    "ibm_median": {
+      "tau": 0.33583808100807117,
+      "s": 0.637189130379318
+    },
+    "ipfs": {
+      "source": "ipfs",
+      "windows": 4196,
+      "tau_upper_bound": 0.36423821648846794,
+      "s": 0.6373027378923946,
+      "mean_expected_errors": 174.32483317445187
+    }
+  }
+}
