@@ -1,0 +1,210 @@
+28 test worlds; n_tune 200, n_eval 1500, SARSOP limit 300 s
+
+[   307 s] solved clean (drift 0, wobble 0) / (none: evaluated in its own world): SARSOP [0.2123, 0.2123]
+
+[   315 s] solved main / (none: evaluated in its own world): SARSOP [0.2113, 0.2114]
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+
+[   320 s] solved main / (none: evaluated in its own world): SARSOP [0.2108, 0.2109]
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+
+[   339 s] solved true world solved in itself / silent share 0.0: SARSOP [0.2259, 0.2260]
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+
+[   734 s] solved true world solved in itself / P(bad) 0.0167: SARSOP [0.2303, 0.2304]
+
+[   763 s] solved true world solved in itself / P(bad) 0.10: SARSOP [0.1830, 0.1831]
+  CHECK FAILED: non-monotone policy: 4 switches on a ray
+
+[   763 s] solved true world solved in itself / silent share 0.6: SARSOP [0.1967, 0.1968]
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+
+[  1137 s] solved true world solved in itself / stronger regression (0.5% errors, +10% latency): SARSOP [0.2122, 0.2123]
+
+[  1161 s] solved true world solved in itself / milder critical bug (2% errors): SARSOP [0.2114, 0.2115]
+
+[  1397 s] solved true world solved in itself / latency drift 0.0: SARSOP [0.2122, 0.2123]
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+
+[  1538 s] solved true world solved in itself / latency drift 0.3642: SARSOP [0.2105, 0.2106]
+
+[  1655 s] solved true world solved in itself / error wobble 0.0: SARSOP [0.2121, 0.2122]
+
+[  1833 s] solved true world solved in itself / error wobble 0.9255: SARSOP [0.2091, 0.2092] (NOT converged)
+
+[  2229 s] solved true world solved in itself / post-hoc: canary 5.3% slower for every release: SARSOP [0.2113, 0.2114]
+
+[  2645 s] solved true world solved in itself / weaker regression (0.2% errors, +2.5% latency): SARSOP [0.2071, 0.2072] (NOT converged)
+
+[  2838 s] solved true world solved in itself / P(bad) 0.0167: SARSOP [0.2300, 0.2301]
+
+[  2878 s] solved true world solved in itself / silent share 0.0: SARSOP [0.2252, 0.2253]
+
+[  2984 s] solved true world solved in itself / healthy errors 0.15% (monitoring assumes 0.1%): SARSOP [0.2098, 0.2099]
+
+[  3224 s] solved true world solved in itself / P(bad) 0.10: SARSOP [0.1823, 0.1824]
+
+[  3337 s] solved true world solved in itself / silent share 0.6: SARSOP [0.1964, 0.1965]
+
+[  3606 s] solved true world solved in itself / stronger regression (0.5% errors, +10% latency): SARSOP [0.2120, 0.2121]
+
+[  3722 s] solved true world solved in itself / milder critical bug (2% errors): SARSOP [0.2109, 0.2110]
+  CHECK FAILED: non-monotone policy: 4 switches on a ray
+
+[  3858 s] solved true world solved in itself / error wobble 0.0: SARSOP [0.2121, 0.2122]
+  CHECK FAILED: non-monotone policy: 4 switches on a ray
+
+[  4012 s] solved true world solved in itself / error wobble 0.9255: SARSOP [0.2059, 0.2064] (NOT converged)
+
+[  4432 s] solved true world solved in itself / post-hoc: canary 5.3% slower for every release: SARSOP [0.2108, 0.2109]
+
+[  4465 s] main drift 0.0373, reverse: assumed world ignores wobble:
+  SARSOP - best baseline (B1 flagger default (k=1, N=10)) = +0.0055 +/- 0.0013
+  regret from wrong assumptions: SARSOP +0.0022 +/- 0.0012, best tuned +0.0077 +/- 0.0007
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0029 +/- 0.0016
+
+[  4501 s] main drift 0.0746, reverse: assumed world ignores wobble:
+  SARSOP - best baseline (B1 flagger default (k=1, N=10)) = +0.0043 +/- 0.0023
+  regret from wrong assumptions: SARSOP +0.0080 +/- 0.0019, best tuned +0.0066 +/- 0.0008
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0080 +/- 0.0024
+
+[  4529 s] main drift 0.0373, silent share 0.0:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0055 +/- 0.0008
+  regret from wrong assumptions: SARSOP +0.0001 +/- 0.0001, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret -0.0002 +/- 0.0005
+
+[  4564 s] main drift 0.0373, P(bad) 0.0167:
+  SARSOP - best baseline (B7 belief-threshold (theta=0.7)) = +0.0034 +/- 0.0008
+  regret from wrong assumptions: SARSOP +0.0002 +/- 0.0003, best tuned -0.0001 +/- 0.0006
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0001 +/- 0.0001
+
+[  4601 s] main drift 0.0373, P(bad) 0.10:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0063 +/- 0.0008
+  regret from wrong assumptions: SARSOP +0.0004 +/- 0.0004, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.4, 0.0228); fixed-9-symbol SARSOP regret +0.0001 +/- 0.0005
+
+[  4636 s] main drift 0.0373, silent share 0.6:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0042 +/- 0.0007
+  regret from wrong assumptions: SARSOP +0.0001 +/- 0.0003, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret -0.0002 +/- 0.0003
+
+[  4680 s] main drift 0.0373, stronger regression (0.5% errors, +10% latency):
+  SARSOP - best baseline (B7 belief-threshold (theta=0.7)) = +0.0007 +/- 0.0008
+  regret from wrong assumptions: SARSOP +0.0005 +/- 0.0003, best tuned +0.0003 +/- 0.0004
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0008 +/- 0.0001
+
+[  4727 s] main drift 0.0373, milder critical bug (2% errors):
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0050 +/- 0.0007
+  regret from wrong assumptions: SARSOP -0.0000 +/- 0.0000, best tuned -0.0001 +/- 0.0001
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret -0.0000 +/- 0.0001
+
+[  4762 s] main drift 0.0373, latency drift 0.0:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0072 +/- 0.0007
+  regret from wrong assumptions: SARSOP +0.0004 +/- 0.0001, best tuned +0.0072 +/- 0.0007
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret +0.0041 +/- 0.0004
+
+[  4798 s] main drift 0.0746, latency drift 0.0:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0066 +/- 0.0007
+  regret from wrong assumptions: SARSOP +0.0009 +/- 0.0002, best tuned +0.0071 +/- 0.0007
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret +0.0038 +/- 0.0004
+
+[  4835 s] main drift 0.0373, latency drift 0.3642:
+  SARSOP - best baseline (Argo static (success>=0.999, failureLimit 10)) = +0.0039 +/- 0.0019
+  regret from wrong assumptions: SARSOP +0.0061 +/- 0.0016, best tuned +0.0046 +/- 0.0012
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret +0.0420 +/- 0.0044
+
+[  4871 s] main drift 0.0746, latency drift 0.3642:
+  SARSOP - best baseline (Argo static (success>=0.999, failureLimit 10)) = +0.0084 +/- 0.0011
+  regret from wrong assumptions: SARSOP +0.0016 +/- 0.0006, best tuned +0.0046 +/- 0.0012
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret +0.0052 +/- 0.0008
+
+[  4906 s] main drift 0.0373, error wobble 0.0:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0032 +/- 0.0001
+  regret from wrong assumptions: SARSOP +0.0002 +/- 0.0000, best tuned +0.0030 +/- 0.0005
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0006 +/- 0.0001
+
+[  4958 s] main drift 0.0373, error wobble 0.9255:
+  SARSOP - best baseline (B1 flagger (k=1, N=3)) = +0.0090 +/- 0.0015
+  regret from wrong assumptions: SARSOP +0.0024 +/- 0.0007, best tuned +0.0002 +/- 0.0015
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.4, 0.0228); fixed-9-symbol SARSOP regret +0.0002 +/- 0.0013
+  warning: re-solved SARSOP not converged (relative gap 5.8e-04)
+
+[  4995 s] main drift 0.0373, post-hoc: canary 5.3% slower for every release:
+  SARSOP - best baseline (Kayenta score (fail<25.0, pass>=95.0)) = -0.0021 +/- 0.0027
+  regret from wrong assumptions: SARSOP +0.0114 +/- 0.0024, best tuned +0.0038 +/- 0.0018
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret +0.0238 +/- 0.0033
+
+[  5497 s] main drift 0.0373, weaker regression (0.2% errors, +2.5% latency):
+  SARSOP - best baseline (Flagger static (success>=0.999, latency<=1.25x, threshold 10)) = +0.0057 +/- 0.0015
+  regret from wrong assumptions: SARSOP +0.0061 +/- 0.0008, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0037 +/- 0.0008
+  warning: re-solved SARSOP not converged (relative gap 5.1e-04)
+
+[  5522 s] solved true world solved in itself / weaker regression (0.2% errors, +2.5% latency): SARSOP [0.2061, 0.2063] (NOT converged)
+
+[  5535 s] main drift 0.0746, P(bad) 0.0167:
+  SARSOP - best baseline (B7 belief-threshold (theta=0.5)) = +0.0035 +/- 0.0009
+  regret from wrong assumptions: SARSOP +0.0001 +/- 0.0001, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0003 +/- 0.0003
+
+[  5547 s] main drift 0.0746, silent share 0.0:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0069 +/- 0.0008
+  regret from wrong assumptions: SARSOP -0.0001 +/- 0.0002, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret -0.0000 +/- 0.0003
+
+[  5603 s] main drift 0.0746, P(bad) 0.10:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0082 +/- 0.0009
+  regret from wrong assumptions: SARSOP +0.0002 +/- 0.0002, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0005 +/- 0.0004
+
+[  5677 s] main drift 0.0746, silent share 0.6:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0047 +/- 0.0006
+  regret from wrong assumptions: SARSOP +0.0001 +/- 0.0001, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0002 +/- 0.0003
+
+[  5742 s] main drift 0.0746, stronger regression (0.5% errors, +10% latency):
+  SARSOP - best baseline (B7 belief-threshold (theta=0.5)) = +0.0012 +/- 0.0009
+  regret from wrong assumptions: SARSOP +0.0005 +/- 0.0001, best tuned +0.0002 +/- 0.0005
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0008 +/- 0.0004
+
+[  5815 s] main drift 0.0746, milder critical bug (2% errors):
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0058 +/- 0.0007
+  regret from wrong assumptions: SARSOP -0.0000 +/- 0.0000, best tuned -0.0001 +/- 0.0001
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret -0.0000 +/- 0.0000
+
+[  5859 s] main drift 0.0373, healthy errors 0.15% (monitoring assumes 0.1%):
+  SARSOP - best baseline (B1 flagger (k=1, N=3)) = +0.0054 +/- 0.0024
+  regret from wrong assumptions: SARSOP +0.0064 +/- 0.0020, best tuned +0.0018 +/- 0.0021
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.4, 0.0228); fixed-9-symbol SARSOP regret +0.0062 +/- 0.0024
+
+[  5868 s] main drift 0.0746, error wobble 0.0:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0031 +/- 0.0002
+  regret from wrong assumptions: SARSOP +0.0004 +/- 0.0000, best tuned +0.0030 +/- 0.0005
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0007 +/- 0.0001
+
+[  5905 s] main drift 0.0746, post-hoc: canary 5.3% slower for every release:
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0052 +/- 0.0007
+  regret from wrong assumptions: SARSOP +0.0008 +/- 0.0007, best tuned +0.0002 +/- 0.0002
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.2, 0.0228); fixed-9-symbol SARSOP regret +0.0006 +/- 0.0005
+
+[  5912 s] main drift 0.0746, error wobble 0.9255:
+  SARSOP - best baseline (Flagger static (success>=0.999, latency<=1.5x, threshold 10)) = +0.0093 +/- 0.0011
+  regret from wrong assumptions: SARSOP +0.0036 +/- 0.0009, best tuned +0.0021 +/- 0.0013
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.4, 0.0228); fixed-9-symbol SARSOP regret -0.0016 +/- 0.0016
+  warning: re-solved SARSOP not converged (relative gap 2.6e-03)
+
+[  6394 s] main drift 0.0746, weaker regression (0.2% errors, +2.5% latency):
+  SARSOP - best baseline (Flagger static (success>=0.999, latency<=1.5x, threshold 10)) = +0.0065 +/- 0.0015
+  regret from wrong assumptions: SARSOP +0.0052 +/- 0.0007, best tuned +0.0000 +/- 0.0000
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.4, 0.0228); fixed-9-symbol SARSOP regret +0.0030 +/- 0.0007
+  warning: re-solved SARSOP not converged (relative gap 8.1e-04)
+
+[  6404 s] solved true world solved in itself / healthy errors 0.15% (monitoring assumes 0.1%): SARSOP [0.2076, 0.2077] (NOT converged)
+
+[  6641 s] main drift 0.0746, healthy errors 0.15% (monitoring assumes 0.1%):
+  SARSOP - best baseline (B6 SPRT (alpha=0.001, beta=0.8)) = +0.0013 +/- 0.0033
+  regret from wrong assumptions: SARSOP +0.0143 +/- 0.0030, best tuned +0.0029 +/- 0.0028
+  SARSOP alphabet assumed (0.3, 0.0228), re-tuned (0.3, 0.0228); fixed-9-symbol SARSOP regret +0.0076 +/- 0.0029
+  warning: re-solved SARSOP not converged (relative gap 5.4e-04)
+
+wrote /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5/misspec_table.csv and /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5/misspec_checks.json (6642 s)
