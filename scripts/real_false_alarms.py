@@ -230,7 +230,8 @@ def write_notes(path: Path, sources, n_bins, noise, overlap: str, runtime: float
         "remaining minutes cut into full 5-minute windows. latency_shift = window mean of per-minute mean log "
         "latency - baseline. Latency is the per-second frontend latency (`frontend_latency`, or "
         "`frontend_latency-50`, a median, in runs without the first), not per request. "
-        f"{sources['zenodo'].time.str.split('#').str[0].nunique()} runs contribute windows.",
+        (f"{sources['zenodo'].time.str.split('#').str[0].nunique()} runs contribute windows."
+         if "zenodo" in sources else "(Not used in this run.)"),
         "- NASA: 5-minute sums of per-minute counts on a complete time grid. Baseline error rate = pooled 5xx "
         "rate over the previous 24 hours (window excluded); the first 24 hours and windows with no requests "
         "are dropped. No latency in the logs: latency_shift = 0 in real and simulated windows, so every NASA "
