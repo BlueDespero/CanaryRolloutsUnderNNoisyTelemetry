@@ -63,6 +63,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Claude; accepted by the user 16 Nov (refines D48) | Active |
 | D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude; accepted by the user 16 Nov | Active |
 | D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
+| D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
 | D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
@@ -395,4 +396,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Also decided 16 Nov:**
   - Iteration 4 keywords, a harm column and the timeline go into the status update notes. The student writes the prose (D7).
   - Which figures go in the paper's main text is left for later.
+
+### D53. Search for more production data (2026-11-17, User)
+- **Decision:** after the status update, focus on finding more production data to improve the model and test the policies. This replaces D51's narrow target, the Wikimedia canary-only window. Round 1 showed it lasts only 1–3 minutes, with almost no traffic.
+- **Four parallel search agents** (a small model, low effort, as before):
+  1. GitLab.com's canary stage: public dashboards and the production issue tracker.
+  2. Firefox staged rollouts, with public crash counts per version.
+  3. Other organisations' public production monitoring with deploy or canary information.
+  4. Published production statistics on bad deploys: change failure rate, severity mix, detection, mitigation time and canary practice. These calibrate the prior and the costs.
+- **Scope, as in D44:** web search and reading. Small polite queries only to allowed hosts. Each agent lists the hosts it would need; new hosts are proposed to the user for approval, never worked around.
+- **Freeze:** findings that would change the model or rerun experiments go to the user first (D52 says no new experiments before the freeze unless agreed).
 
