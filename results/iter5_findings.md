@@ -97,7 +97,24 @@ Each rule's per-window firing rate on healthy canary windows, real against simul
 - The static gates almost never fire, as in simulation.
 - Not pass/fail for the whole project: the wrong-model run (section 3) already scores SARSOP in a "canary 5.3% slower" world (a tie at 0.0373, a win at 0.0746).
 
-## 5. T2. IBM incidents — pending
+## 5. T2. IBM incidents: no policy sees much, and SARSOP is no better than the best rule
+
+**Setup.** IBM Cloud Console has no release canary, so each of its 7 data centres in turn plays the canary against the other six pooled, at a fixed 10% stage. Each policy watches 5-minute windows from 90 minutes before each of 25 labelled incidents to 30 minutes after its end (175 runs per policy). "Detected" = first rollback between the incident's start and its end + 30 min; a rollback before the start is a false alarm. Policies were tuned in simulation, never on IBM data. Data: `results/iter5/ibm_incidents_summary.csv`.
+
+**Pre-specified comparison** (detected share at an equal or lower false-alarm rate):
+
+| | drift 0.0373 | drift 0.0746 |
+|---|---|---|
+| SARSOP: runs detected | 6.9% | 7.4% |
+| SARSOP: false alarms per 100 calm windows | 1.27 | 0.68 |
+| Best rule with no more false alarms | Flagger static default: 7.4% detected, 0.46 false alarms | same |
+
+- **A tie: SARSOP is not better than the best rule on IBM.** The best rule at an equal or lower false-alarm rate (Flagger's documented static gate) detects as many runs (7.4% against 6.9% and 7.4%).
+- **Every policy detects little.** The most sensitive rules detect 15–22% of runs, but with 2–6 false alarms per 100 calm windows (a false alarm in 33–59% of runs). Any policy detects at least once in 69% of incident × data-centre pairs, and in all 25 incidents in some data centre.
+- **Why so little (two likely reasons, not tested):** an incident that hits every data centre at once shows no difference between one data centre and the rest; and IBM's healthy noise is about 10 times the main drift (τ 0.34 against 0.037, section 0), so rules tuned for the quieter canary raise false alarms.
+- **SARSOP is among the most conservative policies here**: at drift 0.0746 it has the fewest false alarms of any policy that detects anything, apart from Flagger's default gate and the SLO burn-rate rules.
+
+**Post hoc (D55): starting at the incident's start.** With no calm windows before, a failure is present from the first window, as in the model. SARSOP detects 20% (drift 0.0373) and 11% (0.0746) of runs, with median delays of 43 and 29 minutes. The fail-count rule (B1) detects 55–59% (delay 24–27 minutes) and Kayenta's default 74–75% (13–17 minutes). Not pre-registered, so descriptive only. In the replay the health is fixed, so after calm windows SARSOP's belief is confident the release is healthy and it reacts slowly to a failure that starts later (D55). On the post-hoc windows that cannot be the cause; the likely reason is the 10-times-larger noise, which SARSOP's model attributes to chance.
 
 ## 6. T3. Firefox 151.0 replay (exploratory) — pending
 
