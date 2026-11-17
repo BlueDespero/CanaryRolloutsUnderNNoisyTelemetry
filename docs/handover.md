@@ -1,4 +1,4 @@
-# Handover, updated 15 Nov 2026 afternoon (cloud session)
+# Handover, updated 17 Nov 2026 (cloud session)
 
 The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D50, with its reasons), `results/iter3/tables.md` (the headline numbers, D47) and `results/iter4_findings.md` (iteration 4 so far).
 
@@ -70,11 +70,20 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 | Code review (early) | Done | `/code-review` of `iter-4` on 15 Nov: 6 fixes (physical harm at 100%, stable real-data seeds, headline alphabets in the real-data check, five label levels, figure safeguards), none changing a headline number; 3 findings needed no change; 4 commit subjects over 50 characters left as pushed |
 | 5. Freeze (29 Nov) | Not started | `/code-review`, tag `paper-freeze`, final figures run, merge with the user's OK, `/export` |
 
-## 5. Next steps
+## 5. Iteration 5 (plan `docs/plans/iteration-5.md`, approved 17 Nov as D54)
 
-1. **User to review:** D49 (Pareto speed axis) and D50 (harm below the silent-bug line).
-2. Code review of `iter-4` before the 29 Nov freeze; tag `paper-freeze` and rerun `make_figures.py` on it.
-3. Long runs: use `CANARY_SOLUTION_CACHE=.cache/solutions` and detached processes (`setsid nohup`). Containers restart and background watchers stop after 2 hours.
+| Step | Status | Where |
+|---|---|---|
+| Data search (D53, to the freeze) | Ongoing | `reports/data-search-2026-11-17-*.md`, `reports/data-search-log.md` |
+| 1. Pre-registration | Done (commit 0ecb7f8) | `docs/plans/iteration-5-preregistration.md` |
+| 2. Noise refit | Done (commit 6e212d6, after the pre-registration) | `scripts/fit_noise.py`, `results/iter5/noise_fit.json`: drift 0.037 (mains 0.037 and 0.075), wobble 0.46, P(bad) 0.05 |
+| 3. Full rerun | Running (detached `iter5run/run.sh` in the scratchpad: sweep, misspec, costs, pareto, extra weights) | `results/iter5/` |
+| 4. Real-data tests T1-T4 | Code done and tested; start automatically after the sweep (`iter5run/tests.sh`) | `scripts/real_false_alarms.py`, `ibm_incidents.py`, `firefox_replay.py`, `gitlab_false_alarms.py`; replay in `src/canary/replay.py` |
+| 5. Findings | Not started | `results/iter5_findings.md` |
+| 6. Freeze (by Mon 30 Nov) | Not started | — |
+
+- **Finding while building T2 (D55):** with health fixed for a whole rollout, a belief policy is slow to notice a failure that starts after calm windows. The IBM replay also reports a post-hoc variant that starts at the incident's start.
+- **Restarts:** rerun `iter5run/run.sh` and `iter5run/tests.sh`; finished steps are skipped and the solution cache resumes the rest.
 
 ## 6. Deadlines and course rules
 

@@ -8,7 +8,7 @@ Solo final project for Stanford AA228/CS238 (Decision Making Under Uncertainty),
 
 ## Current state
 
-Iterations 0–3 are merged into `master` (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`, `results/iter3_findings.md`). Iteration 4 (harm in outage-minutes, price sweeps, the speed-vs-harm Pareto plot, one figures script; plan `docs/plans/iteration-4.md`, approved as D48) is in progress on branch `iter-4` (findings so far: `results/iter4_findings.md`); code freeze Sun 29 Nov. The latest status is `docs/handover.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
+Iterations 0–3 are merged into `master` (findings: `results/iter1_findings.md`, `results/iter2_findings.md`, `results/realism_findings.md`, `results/iter3_findings.md`). Iteration 4 (harm in outage-minutes, price sweeps, the speed-vs-harm Pareto plot, one figures script; `results/iter4_findings.md`) is done; iteration 5 (refit on production data with a pre-registered fit/test split, P(bad) 5%, full rerun, real-data tests T1-T4; plan `docs/plans/iteration-5.md`, D54) is in progress on branch `iter-4`; freeze by Mon 30 Nov. The latest status is `docs/handover.md`. Every decision and its reasons are in `docs/decisions.md`. Iteration 2 parameter values are in `scripts/run_iter2.py`; the iteration 1 values and their justification are in `reports/Canary POMDP parameters and risks.md`. The planning material is:
 - `reports/Canary rollout POMDP project plan.md` — the working plan: course requirements, baselines, data/calibration approach, solver stack, and the iteration schedule (iterations 0–6 with exit criteria). Read it before planning any iteration.
 - `research_notes/Canary rollout POMDP project plan/*.md` — detailed, source-cited notes behind the plan (course rules, past projects, textbook map, solver software, canary domain/baselines, telemetry modelling, Claude Code commands).
 
@@ -33,6 +33,9 @@ uv run python scripts/real_false_alarms.py     # Iteration 3 step 5: each rule's
 uv run python scripts/iter3_tables.py [--dir results/iter4]   # tables in measurable units -> <dir>/tables.md
 CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/run_iter4.py costs|pareto [--workers N] [--quick]  # Iteration 4: price sweep (18 scenarios, ~1 h on 3 workers) / Pareto points (~1-2 h) -> results/iter4/
 CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/make_figures.py [--only NAME ...]  # every paper figure from committed results -> figures/paper/
+uv run python scripts/fit_noise.py             # Iteration 5: pre-registered noise refit (docs/plans/iteration-5-preregistration.md) -> results/iter5/noise_fit.json
+CANARY_CALIBRATION=iter5 CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/run_iter2.py --name iter5/sweep  # Iteration 5 rerun on the refitted mains (also run_iter3.py, run_iter4.py costs|pareto, make_figures.py -> figures/paper/iter5)
+CANARY_CALIBRATION=iter5 CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/ibm_incidents.py   # tests T2-T4: ibm_incidents.py, firefox_replay.py, gitlab_false_alarms.py --results results/iter5; T1 = real_false_alarms.py under iter5
 ```
 
 ## Code map
