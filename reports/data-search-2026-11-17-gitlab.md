@@ -72,3 +72,40 @@ Only screenshots (image attachments, e.g. issue 3035 has 3 graphs of canary erro
 ## Updated verdict and next steps
 Verdict: useful for labelled events and operational facts (5% share, 5-min bake, drain delays, many false alarms), still not for time series. Next: (1) read the ~100 remaining canary-titled issues for more change-caused events (use page=2 of the listing; JSON per issue); (2) download the 3035-style screenshots only if image reading is wanted; (3) look for the release-tools "canary checks" code for the actual promotion thresholds (gitlab.com/gitlab-org/release-tools, needs unauthenticated raw file URLs, search API is login-gated).
 Requests used: about 50 to gitlab.com, 2 to handbook.gitlab.com.
+
+---
+# Round 3: all canary issues, counted (gitlab.com v4 API, about 15 more requests)
+
+Full table: `data/gitlab/canary_issues_classified.csv` (640 rows: iid, date, title, severity, RootCause label, kind, cause class, how it was classified, signal, drained?, alert-to-drain minutes, URL). Listing: `.../gl-infra%2Fproduction/issues?search=canary` and `search=cny`, `in=title`, paginated, then title filtered by regex "canar|cny": **640 issues, 2019-09 to 2026-10**.
+
+## Rubric (fixed, applied by a script; read it as a rough, auditable first pass)
+Kind: **planned_change** (a labelled change request or "[C2]/[GPRD]" style title: not an alert); **deploy_pipeline_failure** (title mentions QA, smoke, E2E, migration, deploy, pipeline, k8s, readiness, chatops: blocks a deploy before or without users seeing it); **user_facing_alert** (everything else: error ratio, Apdex, latency, 500s, assets, features broken on canary).
+Cause: **change** (RootCause label Software-Change, Config-Change, Feature-Flag, Release-Compatibility, DB-Migration, Known-Software-Issue; or a deploy-pipeline failure; or a description naming a revert, rollback or deploy), **external** (Malicious-Traffic, Naive-Traffic, External-Dependency, or DDoS/abuse words), **capacity** (Saturation label or CPU/saturation title), **transient** (Flaky-Test label or "false alarm, transient, short, dip, spike, intermittent"), **unknown**.
+Signal: from title: Apdex, error ratio, other SLO, QA tests, pipeline, otherwise human report. Drained: the description mentions draining or disabling canary (a floor: many descriptions have no timeline). Alert-to-drain minutes: first page/alert/declared time to first drain time in the description timeline, where both exist.
+Basis counts: **258 classified by RootCause label, 66 by description text, 316 by title only** (those are weakest; the "unknown" bucket is largest there).
+
+## Per year, user_facing_alert only (355 issues)
+| Year | Alerts | Change-caused | External | Capacity | Transient | Unknown | Drain mentioned | Median alert-to-drain (n) |
+|---|---|---|---|---|---|---|---|---|
+| 2019 (Sep-Dec) | 12 | 2 (17%) | 0 | 0 | 3 | 7 | 2 (17%) | 6 min (1) |
+| 2020 | 68 | 11 (16%) | 2 | 5 | 7 | 43 | 8 (12%) | 20 min (3) |
+| 2021 | 46 | 16 (35%) | 5 | 12 | 0 | 13 | 6 (13%) | 61 min (2) |
+| 2022 | 46 | 22 (48%) | 5 | 3 | 0 | 16 | 1 (2%) | 12 min (1) |
+| 2023 | 40 | 19 (48%) | 7 | 7 | 1 | 6 | 2 (5%) | none |
+| 2024 | 27 | 14 (52%) | 5 | 0 | 0 | 8 | 1 (4%) | none |
+| 2025 | 60 | 17 (28%) | 4 | 4 | 14 | 21 | 2 (3%) | none |
+| 2026 (to Oct) | 56 | 16 (29%) | 4 | 1 | 7 | 28 | 2 (4%) | none |
+| All | 355 | 117 (33%) | 32 (9%) | 32 (9%) | 32 (9%) | 142 (40%) | 24 (7%) | 7 values total |
+Also: 195 deploy-pipeline failures (mostly QA smoke tests, migrations, k8s deploys on staging-canary or production-canary; about 80% change-related, i.e. bad packages caught before or at canary) and 90 planned changes (capacity, routing). Totals by year for all kinds: 2019 27, 2020 80, 2021 60, 2022 107, 2023 87, 2024 57, 2025 111, 2026 104 (counts are of the title-filtered set).
+
+How to read it: roughly a third of user-facing canary alerts have a change cause, so about two thirds are not bad releases (traffic, saturation, transients, unknown). The unknown bucket (40%) is mostly short issues with no root-cause label, so the true change share is probably between 33% and about 55%. Median times are not usable: only 7 issues have both times parseable; individually they range 6 to 61 min (consistent with round 2: drains are manual and slow). Severity: severity::3 is the mode (200 of 395 labelled).
+
+## Promotion-gate code (gitlab.com/gitlab-org/release-tools, public raw files)
+- Production status checks: https://gitlab.com/gitlab-org/release-tools/-/raw/master/lib/release_tools/promotion/production_status.rb : `ALL_CHECKS = active_incidents, change_requests, gitlab_deployment_health, orchestrator_status`, and the promotion check passes only if every check is "fine" (`checks.all?(&:fine?)`).
+- Health query: https://gitlab.com/gitlab-org/release-tools/-/raw/master/lib/release_tools/prometheus/service_health.rb : `last_over_time(gitlab_deployment_health:service{env="gprd", type=~"api|git|web|sidekiq|kas"}[5m])`; value 1 = ok, 0 = trouble, per stage (`cny`/`main`) and type. The check (https://gitlab.com/gitlab-org/release-tools/-/raw/master/lib/release_tools/promotion/checks/gitlab_deployment_health.rb) is fine only if at least one series is ok and **every** service is ok. So the gate is a boolean per service, not a number in this code.
+- Canary-up check (canary not drained): https://gitlab.com/gitlab-org/release-tools/-/raw/master/lib/release_tools/promotion/checks/canary_up.rb : HAProxy backend `canary_.*` status UP averaged over nodes; THRESHOLD = 0.5 (down when fewer than half the nodes see it UP).
+- NOT found: the numeric Apdex and error-ratio thresholds inside `gitlab_deployment_health:service` itself. It is a Prometheus/Mimir recording rule in gitlab-com/runbooks (jsonnet); I could not locate the file without the search API (login-gated) and did not guess further. Issue 3035 (2020) calls it the 6-hour burn-rate based deployment health. Next step: browse gitlab.com/gitlab-com/runbooks/-/tree/master/libsonnet/recording-rules (it exists) for a "deployment-health" rule file.
+- Baking time: 5-minute `baking_time` job (auto-promote doc, round 2).
+
+## Request budget
+About 66 requests to gitlab.com in total across rounds 1 to 3 (slightly above the ~60 guideline, all paced at least 1 s apart); no further requests needed for this task.
