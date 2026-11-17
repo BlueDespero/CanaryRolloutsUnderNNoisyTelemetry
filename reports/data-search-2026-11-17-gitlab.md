@@ -49,3 +49,26 @@ None (data/gitlab/ empty: no telemetry).
 2. Allow dashboards.gitlab.net and test anonymous access once.
 3. Allow handbook.gitlab.com for the gate thresholds and dwell time.
 4. Use the labelled events only as detection-latency/cause evidence; Wikimedia stays the source of telemetry.
+
+
+---
+# Round 2 (gitlab.com and handbook.gitlab.com now reachable)
+
+## Canary design and gates (handbook, release docs)
+Sources: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/environments/canary-stage/ and https://gitlab.com/gitlab-org/release/docs/-/raw/master/general/deploy/auto-deploy.md and .../auto-promote.md
+- Traffic share: 5% of main-stage traffic goes to canary by default (cookie `gitlab_canary` overrides); the baseline is 4.7% via HAProxy weights, varying with zones, time of day and which groups use it. Internal GitLab groups are forced onto canary. Canary covers web, API, git over HTTPS, websockets, registry, pages, shell, Gitaly/Praefect (partly); NOT Sidekiq, Redis, Postgres (shared with main, so database/migration bugs hit both).
+- Pipeline: auto-deploy package is built hourly; goes staging canary, QA smoke tests on staging, production canary, then a **5-minute baking period ("baking_time" job, "canary checks")**, then promotion to production: manual by a release manager, or automatic if AUTO_PROMOTE is on. Hard conditions to reach production canary: staging QA smoke tests pass, and no change-lock window.
+- The exact Apdex/error thresholds for promotion were NOT found in public docs (the runbooks search API needs a login; `deployment-health` runbook path 404). Related public signal: the metric `gitlab_deployment_health:service{env="gprd",stage="cny"}` (seen in issue 3035) and SLO burn-rate alerts titled "Bad canary? The cny stage of the web service has an error-ratio exceeding..." (issues 1682, 1547). Rollback = drain canary with chatops (`/chatops gitlab run canary --disable --production`; the handbook says disabling is disruptive and normally starts with declaring an incident), then a revert or package rollback.
+
+## Events (full machine-readable table: data/gitlab/bad_canary_events.csv, 25 rows)
+Of 198 canary-titled issues on the tracker (2019-09 to 2026-10, list via API `?search=canary&in=title`), I read 34 descriptions. Key finding: **most canary alerts are not bad deploys.** Of 25 rows, 12 were change-caused (software, config, release tooling); 13 were abusive traffic, one IP probing, saturation, transients or false alarms. Many other issues are staging/QA/migration pipeline failures that block a deploy before users see it (not read).
+Change-caused (iid): 1269, 2203, 3440, 4291, 6372, 6736, 7284, 21535, 21873, 22008, 22299, 22777. Others (not caused by a release): 2488, 2889, 1682, 2037, 2340, 3035, 4644, 5527, 8781, 8327, 17071, 19145, 18289. URL pattern: https://gitlab.com/gitlab-com/gl-infra/production/-/issues/N
+Signals: SLO burn-rate alert (error ratio or Apdex) or page in most; humans in some; so detection is a threshold alert plus a human declaring.
+Timings where recorded: alert to declared 3-50 min; declared to drain 2-12 min; drain after impact start 7-30 min; revert/rollback 25-70 min after drain. These are slow compared with a 5-minute window decision, because a human drains.
+
+## Numbers attached to issues
+Only screenshots (image attachments, e.g. issue 3035 has 3 graphs of canary error burn); no tables of canary vs main error ratio or Apdex. Quantitative values in text: 3440 (canary API Puma error ratio 0.01% to 1.5-2.0%); 3035 (6-hour burn rate failing SLO); 22008 (3.7% error over the past hour); 6372 (~5% of web traffic hit, 5,511 unique IPs). Images under gitlab.com/uploads were not downloaded.
+
+## Updated verdict and next steps
+Verdict: useful for labelled events and operational facts (5% share, 5-min bake, drain delays, many false alarms), still not for time series. Next: (1) read the ~100 remaining canary-titled issues for more change-caused events (use page=2 of the listing; JSON per issue); (2) download the 3035-style screenshots only if image reading is wanted; (3) look for the release-tools "canary checks" code for the actual promotion thresholds (gitlab.com/gitlab-org/release-tools, needs unauthenticated raw file URLs, search API is login-gated).
+Requests used: about 50 to gitlab.com, 2 to handbook.gitlab.com.
