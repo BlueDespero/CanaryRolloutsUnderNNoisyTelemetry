@@ -120,9 +120,25 @@ Each rule's per-window firing rate on healthy canary windows, real against simul
 
 ## 7. T4. GitLab false-alarm share — pending
 
-## 8. Prices and speed vs harm — pending
+## 8. Prices: SARSOP wins at every price (18 of 18)
 
-## 9. Robustness: iteration 3–4 results at P(bad) 15%
+Each price varied one at a time around both mains, everything re-solved and re-tuned (as in iteration 4). Data: `results/iter5/costs_*`.
+
+| Price (main value) | Values tried | drift 0.0373 | drift 0.0746 |
+|---|---|---|---|
+| main prices | — | +1.43 ± 0.21 | +1.69 ± 0.20 |
+| False rollback cost (0.03) | 0.01 / 0.1 | +1.43 ± 0.20 / +1.45 ± 0.26 | +1.69 ± 0.19 / +1.73 ± 0.24 |
+| Value of shipping a healthy release (0.25) | 0.05 / 1 | +0.95 ± 0.14 / +3.34 ± 0.64 | +1.15 ± 0.13 / +3.41 ± 0.63 |
+| Mild bug reaching 100%, × a critical bug (1) | 0.1 / 3 | +0.37 ± 0.14 / +2.17 ± 0.32 | +0.33 ± 0.10 / +2.88 ± 0.32 |
+| Time cost per 5-minute window (0.001) | 0 / 0.005 | +1.03 ± 0.21 / +2.45 ± 0.29 | +1.32 ± 0.20 / +2.39 ± 0.31 |
+
+- **Same pattern as iteration 4, at about half the size.** The false-rollback price barely matters; the margin grows when shipping is worth more or waiting costs more.
+- **Smallest margin: cheap mild bugs** (+0.33 to +0.37). The best rule (B7 belief threshold) then ships 52–62% of mild bugs, SARSOP 4–8%, and both are equally fast.
+- **Solver checks:** all 18 converged (gap ≤ 0.05%); 11 carry the near-tie "non-monotone" flag (D21).
+
+## 9. Speed vs harm (Pareto) — pending
+
+## 10. Robustness: iteration 3–4 results at P(bad) 15%
 
 The old results (`results/iter3/`, `results/iter4/`) stay as a robustness check (D54): SARSOP won both mains (+3.00 ± 0.39 and +3.67 ± 0.38), 26 of 28 wrong-model worlds and all 18 prices. Under the new noise the P(bad) 15% sweep point gives +2.29 ± 0.43 and +3.33 ± 0.38, close to the old values.
 
