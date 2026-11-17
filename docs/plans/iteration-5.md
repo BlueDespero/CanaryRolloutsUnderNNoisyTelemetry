@@ -1,4 +1,32 @@
-# Plan: Iteration 5, test against production data, then freeze (draft for approval, 17 Nov 2026)
+# Plan: Iteration 5, test against production data, then freeze (17 Nov 2026)
+
+**Status: approved by the user on 17 Nov 2026 (D54), with these changes to the draft below:**
+- **Bad releases:** the main scenario moves to **5%** (from 15%), and all headline results are rerun.
+- **Refit, written down before fitting:**
+  - Only the healthy-noise settings are refitted: latency drift and error wobble.
+  - Fit data: Wikimedia weeks A+B (Oct–Nov 2026) give the main values; IBM's 2 quiet days and the IPFS gateway logs set the sweep's range.
+  - Bug sizes, the silent share (30% of bad releases), costs and the wrong-model world definitions (relative to the new main) stay unchanged.
+  - Test data, never used for fitting: Wikimedia weeks C+D (Mar, Sep 2026), the IBM incidents, Firefox 151.0 and the GitLab alerts.
+  - The split goes in `docs/plans/iteration-5-preregistration.md`, committed by Thu 19 Nov, before any fitting.
+- **Two main scenarios:** the fitted drift and twice it, both at 5% bad releases.
+- **All three real-data tests** (IBM, Firefox, GitLab) run on the refitted model.
+- **IPFS logs:** 3.9 GB streamed once, kept only as per-minute summaries.
+- **Old results:** the iteration 3–4 results (15% bad, earlier calibration) are kept as a robustness check.
+- **Not in this iteration:** an online solver.
+- **Search:** continues until the freeze. Data found after 19 Nov can only be an extra test, not fit data.
+- **Freeze:** Mon 30 Nov at the latest.
+- **Schedule:**
+
+  | Dates | Work |
+  |---|---|
+  | by Thu 19 Nov | Pre-registration |
+  | by Sat 21 Nov | IPFS and fit |
+  | 21–24 Nov | Rerun: sweep, wrong-model worlds, prices, Pareto (about 12–14 h of computing) |
+  | 24–26 Nov | Real-data tests |
+  | 27–28 Nov | Findings |
+  | by 30 Nov | Freeze |
+
+The draft as first proposed follows.
 
 Branch `iter-4` continues (it is merged into `master` up to 16 Nov, D52). **Code freeze Sun 29 Nov**; the paper (30 Nov – 4 Dec) is written by the student.
 

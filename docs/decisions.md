@@ -64,6 +64,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude; accepted by the user 16 Nov | Active |
 | D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
 | D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
+| D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active |
 | D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
@@ -406,4 +407,24 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   4. Published production statistics on bad deploys: change failure rate, severity mix, detection, mitigation time and canary practice. These calibrate the prior and the costs.
 - **Scope, as in D44:** web search and reading. Small polite queries only to allowed hosts. Each agent lists the hosts it would need; new hosts are proposed to the user for approval, never worked around.
 - **Freeze:** findings that would change the model or rerun experiments go to the user first (D52 says no new experiments before the freeze unless agreed).
+
+### D54. Iteration 5 plan approved (2026-11-17, User)
+- **Share of bad releases:** 5% becomes the main scenario (was 15%). Production sources put about 2–5% of deploys at causing an incident: Prime Video about 5%, a bank 2.4%, DORA elite 5%, Meta 5.4%. Claude recommended keeping 15% (one release bundles many changes) and adding 5% beside it. The user chose to switch. The 15% results stay as a robustness check.
+- **Refit with a split written down first:**
+  - Only the healthy noise is refitted (latency drift, error wobble).
+  - Main values come from Wikimedia weeks A+B (the only real canary data); the IBM quiet days and the IPFS gateway logs set the sweep's range.
+  - Bug sizes, the silent share and costs keep their sourced values, so the bad-event tests stay out-of-sample.
+  - Tests use only data the fit never sees: Wikimedia weeks C+D, the IBM incidents, Firefox 151.0 and the GitLab alerts.
+- **Mains:** the fitted drift and twice it. The wrong-model worlds keep their definitions relative to the new main.
+- **Real-data tests:** all three, run on the refitted model:
+  - IBM incidents: detection, speed and false alarms;
+  - Firefox 151.0 replay;
+  - GitLab's real canary false-alarm share.
+- **IPFS:** the 3.9 GB download is approved over the 100 MB limit, streamed once and condensed to per-minute summaries.
+- **Also decided:**
+  - no online solver in iteration 5 (named as future work);
+  - the data search continues until the freeze;
+  - the freeze moves to Mon 30 Nov at the latest (supersedes the 29 Nov date in D48 and D52).
+  - Hosts allowed on 17 Nov: github.com, raw.githubusercontent.com, lists.ubuntu.com, thevoid.community, www.githubstatus.com and status.atlassian.com, in addition to the Ubuntu, Mozilla, GitLab and paper hosts allowed earlier that day.
+- **Revisit if:** the rerun or a test is not done and checked by the freeze. The paper then keeps the existing results as its headline and reports the finished parts as extra checks.
 
