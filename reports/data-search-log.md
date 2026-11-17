@@ -83,3 +83,14 @@ Every public data source checked for this project, so no search revisits one. Ad
 | Grafana dashboards "MediaWiki Deployment Health", "MediaWiki Exceptions Alerts" | grafana.wikimedia.org/api/dashboards/uid/... | 2026-11-16 | 3 | anonymous | Error counters split by server group only, not by canary, version or wiki group |
 | Logstash exception count, whole mw-web fleet | grafana.wikimedia.org (`log_mediawiki_servergroup_level_channel_doc_count`) | 2026-11-16 | 1 | anonymous | Used: 2026-10-07 and 2026-09-16 bad deploys visible fleet-wide only after main starts |
 | Logstash/OpenSearch dashboards | logstash.wikimedia.org | 2026-11-16 | 1 | needs host (not on allowlist) | Not tried; would show canary exception counts, but the canary-only phase has almost no traffic |
+
+**2026-11-17 searches (D53)**: details in `reports/data-search-2026-11-17-{gitlab,staged-rollouts,public-infra,incident-stats}.md`.
+| Source | URL | Checked | Kind (1-4) | Access | Verdict |
+|---|---|---|---|---|---|
+| IBM Cloud Console anomaly dataset (Zenodo 14062900, CC BY 4.0) | zenodo.org/records/14062900 | 2026-11-17 | 1, 3 | reachable; parquet 2.7 GB each, sorted by time (3,363 row groups of about 40 min, about 0.8 MB each), so time slices can be range-read | Candidate: real production, 7 data centres, 5-minute request counts by status code and latency stats, 25 labelled anomaly windows, 93 downtime windows; no deploys |
+| GitLab.com production issues (canary drains, rollbacks) | gitlab.com/gitlab-com/gl-infra/production | 2026-11-17 | 2 | web fetch only; needs host for scripting | Candidate: 8 bad canary events with times, about 14 more leads; detection to drain 2-14 min |
+| GitLab public Grafana | dashboards.gitlab.net | 2026-11-17 | 1 | does not resolve; reported login-gated | Not usable |
+| Firefox staged rollout, crash-stats | crash-stats.mozilla.org, product-details.mozilla.org, wiki.mozilla.org, bugzilla.mozilla.org | 2026-11-17 | 1, 2 | blocked (needs hosts) | Candidate: 25% then 100% rollout; 4-6 bad releases found from snippets |
+| Ubuntu phased updates (automatic halts on crash spikes) | phased-updates.ubuntu.com, errors.ubuntu.com | 2026-11-17 | 1, 2 | blocked (needs hosts) | Candidate: staged rollout with labelled automatic halts |
+| Kubernetes Prow Grafana, Fedora Grafana, other OSS infra | monitoring-*.prow.k8s.io, grafana.fedoraproject.org | 2026-11-17 | 3 | refused or nothing usable | Prow is CI only; others not found |
+| Production incident statistics (Meta Conveyor OSDI '23, DORA 2024, Gandalf NSDI '20, GitHub availability, Teams SoCC '22) | usenix.org, arxiv.org, github.blog (blocked; snippets) | 2026-11-17 | 2 | snippets only except Gandalf abstract | Used: change failure about 5% (Meta, DORA elite); deploy outages 31-70 min (GitHub 2025); 17% of incidents lacked monitors (Teams) |
