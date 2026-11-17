@@ -99,3 +99,12 @@ Every public data source checked for this project, so no search revisits one. Ad
 | Uber microservice traces, "The Tale of Errors in Microservices" (SIGMETRICS 2025; Zenodo 13947828, superseded by 13947827 / 13952896; CC BY 4.0) | zenodo.org/records/13947828 | 2026-11-17 | 3 | reachable; about 90 pieces of 231 MB plus a 13.9 GB file | Not used: production traces with error tags but no deploy labels; tens of GB; would only add error burstiness |
 | ASOS online-experiment dataset (arXiv 2111.10198, OSF) | osf.io | 2026-11-17 | 2 (indirect) | not checked (host) | Not useful: decision metrics of 70+ A/B tests, no latency or error guardrails reported |
 | Kayenta/Spinnaker canary false-positive studies | spinnaker.io, launchdarkly.com, cloud.google.com | 2026-11-17 | 2 | search only | No published false-positive rates; practitioner notes only (too many metrics cause false failures; at least 50 points per metric) |
+
+**2026-11-17 status histories** (`reports/data-search-2026-11-17-status-histories.md`):
+| Source | URL | Checked | Kind | Access | Verdict |
+|---|---|---|---|---|---|
+| GitHub status history | www.githubstatus.com/history.json?page=N | 2026-11-17 | 2 | public JSON, 14 pages | Used: 698 incidents Jun 2023 to Nov 2026; change-caused 40-46%, median 77 min |
+| Atlassian status | status.atlassian.com/history.json | 2026-11-17 | 2 | public JSON | Not useful: 25 incidents, mostly maintenance |
+| The VOID | thevoid.community | 2026-11-17 | 2 | needs host www.thevoid.community | Not read |
+
+**2026-11-17 dead-end searches (Claude, D53 goal; do not repeat):** public canary-vs-baseline telemetry datasets (vendor blogs only); Kubernetes deployment datasets with rollback labels (none); MSR datasets of GitHub deployment statuses (none; the API keeps statuses only 90 days); mobile staged-rollout halt datasets (vendor blogs only; one unverified "320 releases, 77.5% clean" claim).
