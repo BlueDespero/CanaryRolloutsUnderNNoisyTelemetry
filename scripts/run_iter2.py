@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -39,14 +40,31 @@ from canary.models import canary as cm
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
-MAIN = {"drift": 0.10, "error_cv": 0.5, "silent_share": 0.3, "inflight": 0.005, "requests": 3e4}
-SWEEPS = {
-    "drift": (0.0, 0.05, 0.18),
-    "error_cv": (0.0, 1.0, 1.5),
-    "silent_share": (0.0, 0.7),
-    "inflight": (0.0, 0.02),
-    "requests": (1e4, 1e5),
-}
+
+# Calibration (D54): "iter3" (default) = the values behind iterations 2-4; "iter5" = the
+# pre-registered refit in results/iter5/noise_fit.json (docs/plans/iteration-5-preregistration.md).
+CALIBRATION = os.environ.get("CANARY_CALIBRATION", "iter3")
+if CALIBRATION == "iter5":
+    _FIT = json.loads((ROOT / "results" / "iter5" / "noise_fit.json").read_text())
+    MAIN = {"drift": _FIT["tau_main"], "error_cv": _FIT["s_main"], "silent_share": 0.3, "inflight": 0.005,
+            "requests": 3e4, "p_bad": _FIT["p_bad"]}
+    SWEEPS = {k: tuple(v) for k, v in _FIT["sweep"].items()}
+    MAIN_DRIFTS = (_FIT["tau_main"], _FIT["tau_noisy"])
+    WORLDS = {k: tuple(v) for k, v in _FIT["worlds"].items()}
+elif CALIBRATION == "iter3":
+    MAIN = {"drift": 0.10, "error_cv": 0.5, "silent_share": 0.3, "inflight": 0.005, "requests": 3e4, "p_bad": 0.15}
+    SWEEPS = {
+        "drift": (0.0, 0.05, 0.18),
+        "error_cv": (0.0, 1.0, 1.5),
+        "silent_share": (0.0, 0.7),
+        "inflight": (0.0, 0.02),
+        "requests": (1e4, 1e5),
+    }
+    MAIN_DRIFTS = (0.05, 0.10)  # D34
+    WORLDS = {"p_bad": (0.05, 0.30), "drift": (0.0, 0.18), "error_cv": (0.0, 1.0)}  # run_iter3's test worlds
+else:
+    raise SystemExit(f"unknown CANARY_CALIBRATION {CALIBRATION!r} (iter3 or iter5)")
+KNOB_DEFAULTS = {"p_bad": 0.15}  # knobs missing from older results files
 
 
 def realistic_params(drift, error_cv, silent_share, inflight, requests, p_bad=0.15) -> cm.CanaryParams:
@@ -79,7 +97,7 @@ def scenarios(quick: bool, main_drifts: tuple[float, ...] = (MAIN["drift"],)) ->
 
 
 def _key(d: dict) -> tuple:
-    return tuple(d[k] for k in (*MAIN, "varied"))
+    return tuple(d.get(k, KNOB_DEFAULTS.get(k)) for k in (*MAIN, "varied"))
 
 
 def in_scenario_order(rows: list[dict], checks: list[dict],
@@ -104,7 +122,8 @@ def main() -> None:
                         help="also re-tune baselines on the evaluation episodes (in-sample check)")
     parser.add_argument("--workers", type=int, default=None,
                         help="scenarios run in parallel (default: one per CPU, at most one per scenario)")
-    parser.add_argument("--main-drifts", default=str(MAIN["drift"]),
+    parser.add_argument("--main-drifts",
+                        default=",".join(map(str, MAIN_DRIFTS)) if CALIBRATION == "iter5" else str(MAIN["drift"]),
                         help="comma-separated latency drifts of the main scenarios (D34: 0.05,0.10)")
     parser.add_argument("--fixed-alphabet", action="store_true",
                         help="SARSOP on the default 9 symbols only (iteration 2 behaviour; no D35 tuning)")
@@ -131,7 +150,7 @@ def main() -> None:
         mains = tuple(sorted({c["drift"] for c in all_checks if c["varied"] == "main"})) or mains
         retry = [c for c in all_checks
                  if any("not converged" in f for f in c["failed_checks"] + c.get("warnings", []))]
-        todo = [{k: c[k] for k in (*MAIN, "varied")} for c in retry]
+        todo = [{k: c.get(k, KNOB_DEFAULTS.get(k)) for k in (*MAIN, "varied")} for c in retry]
         retried = {_key(sc) for sc in todo}
         all_checks = [c for c in all_checks if c not in retry]
         all_rows = [r for r in all_rows if _key(r) not in retried]  # their re-run rows replace them

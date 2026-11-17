@@ -34,7 +34,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
-from run_iter2 import MAIN, realistic_params
+from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import simulate as sim
 from canary.experiment import (GRID, SEED_EVAL, configurations, default_workers, defaults, family,
@@ -43,8 +43,7 @@ from canary.models import canary as cm
 from canary.policies import AlphaVectorPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "iter4"
-MAIN_DRIFTS = (0.05, 0.10)
+OUT = ROOT / "results" / ("iter5" if CALIBRATION == "iter5" else "iter4")  # D54
 PRICES = {  # CanaryParams field -> values tried (main value in the docstring table)
     "false_rollback": (0.01, 0.1),
     "healthy_completion": (0.05, 1.0),
