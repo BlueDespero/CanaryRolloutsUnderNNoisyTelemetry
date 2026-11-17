@@ -1,0 +1,189 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+drift: {'drift': 0.0, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2122, 0.2123] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0001 +/- 0.0000
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  warning: Flagger static tuned at the edge of its grid: min_success=0.99 (lowest offered)
+  best baseline B7 belief-threshold (theta=0.9): SARSOP - it = +0.0004 +/- 0.0002
+
+drift: {'drift': 0.3358, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2105, 0.2106] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0022 +/- 0.0004
+  warning: Flagger static tuned at the edge of its grid: max_latency_ratio=3.0 (highest offered)
+  warning: CodeDeploy alarm tuned at the edge of its grid: max_latency_ratio=3.0 (highest offered)
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0054 +/- 0.0007
+
+main: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2113, 0.2114] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0015 +/- 0.0004
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0049 +/- 0.0007
+  best ORACLE-tuned baseline B6 SPRT (alpha=0.0001, beta=0.95) [oracle-tuned]: SARSOP - it = +0.0048 +/- 0.0005
+
+main: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2108, 0.2109] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0024 +/- 0.0005
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0058 +/- 0.0007
+  best ORACLE-tuned baseline B6 SPRT (alpha=0.001, beta=0.95) [oracle-tuned]: SARSOP - it = +0.0054 +/- 0.0008
+
+error_cv: {'drift': 0.0373, 'error_cv': 0.0, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2121, 0.2122] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0001 +/- 0.0000
+  warning: Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)
+  best baseline B7 belief-threshold (theta=0.7): SARSOP - it = +0.0005 +/- 0.0005
+
+silent_share: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.0, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2259, 0.2260] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0022 +/- 0.0005
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0056 +/- 0.0008
+
+error_cv: {'drift': 0.0373, 'error_cv': 0.6372, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2105, 0.2106] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0038 +/- 0.0006
+  best baseline B6 SPRT (alpha=0.0001, beta=0.95): SARSOP - it = +0.0079 +/- 0.0005
+
+silent_share: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.7, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.1919, 0.1920] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0011 +/- 0.0004
+  warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+  best baseline B7 belief-threshold (theta=0.2): SARSOP - it = +0.0037 +/- 0.0012
+
+inflight: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.0, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2123, 0.2124] FIB 0.2279 QMDP 0.2279
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0017 +/- 0.0003
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0045 +/- 0.0006
+
+inflight: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.02, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2086, 0.2087] FIB 0.2269 QMDP 0.2269
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0019 +/- 0.0008
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0066 +/- 0.0009
+
+requests: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 10000.0, 'p_bad': 0.05}  SARSOP [0.2104, 0.2105] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0026 +/- 0.0006
+  warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0065 +/- 0.0007
+
+requests: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 100000.0, 'p_bad': 0.05}  SARSOP [0.2117, 0.2118] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0014 +/- 0.0004
+  warning: Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)
+  best baseline B6 SPRT (alpha=0.0001, beta=0.95): SARSOP - it = +0.0037 +/- 0.0002
+
+error_cv: {'drift': 0.0373, 'error_cv': 0.9255, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2091, 0.2092] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0059 +/- 0.0007
+  warning: SARSOP not converged (relative gap 5.8e-04); its policy is evaluated anyway, so any shortfall counts against SARSOP
+  warning: fixed-alphabet SARSOP not converged (relative gap 2.6e-03)
+  warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
+  warning: Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)
+  warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0112 +/- 0.0007
+
+p_bad: {'drift': 0.0373, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.15}  SARSOP [0.1551, 0.1552] FIB 0.2029 QMDP 0.2029
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0040 +/- 0.0011
+  best baseline B6 SPRT (alpha=0.01, beta=0.8): SARSOP - it = +0.0078 +/- 0.0015
+
+error_cv: {'drift': 0.0746, 'error_cv': 0.0, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2121, 0.2122] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0001 +/- 0.0000
+  CHECK FAILED: non-monotone policy: 4 switches on a ray
+  warning: Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)
+  best baseline B7 belief-threshold (theta=0.7): SARSOP - it = +0.0005 +/- 0.0005
+
+silent_share: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.0, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2252, 0.2253] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0031 +/- 0.0007
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0068 +/- 0.0008
+
+silent_share: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.7, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.1916, 0.1917] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0012 +/- 0.0002
+  warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+  best baseline B7 belief-threshold (theta=0.3): SARSOP - it = +0.0043 +/- 0.0009
+
+error_cv: {'drift': 0.0746, 'error_cv': 0.6372, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2092, 0.2093] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0047 +/- 0.0006
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0091 +/- 0.0006
+
+inflight: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.0, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2119, 0.2120] FIB 0.2279 QMDP 0.2279
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0021 +/- 0.0003
+  best baseline B6 SPRT (alpha=0.0001, beta=0.95): SARSOP - it = +0.0049 +/- 0.0004
+
+inflight: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.02, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2078, 0.2079] FIB 0.2269 QMDP 0.2269
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0026 +/- 0.0006
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0077 +/- 0.0008
+
+requests: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 10000.0, 'p_bad': 0.05}  SARSOP [0.2096, 0.2097] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0034 +/- 0.0006
+  warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
+  warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+  best baseline B6 SPRT (alpha=0.001, beta=0.95): SARSOP - it = +0.0080 +/- 0.0010
+
+requests: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 100000.0, 'p_bad': 0.05}  SARSOP [0.2114, 0.2115] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0015 +/- 0.0004
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0039 +/- 0.0005
+
+p_bad: {'drift': 0.0746, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.15}  SARSOP [0.1541, 0.1542] FIB 0.2029 QMDP 0.2029
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0043 +/- 0.0009
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0113 +/- 0.0013
+
+error_cv: {'drift': 0.0746, 'error_cv': 0.9255, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2059, 0.2064] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0084 +/- 0.0010
+  warning: SARSOP not converged (relative gap 2.6e-03); its policy is evaluated anyway, so any shortfall counts against SARSOP
+  warning: fixed-alphabet SARSOP not converged (relative gap 2.5e-03)
+  warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
+  warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  best baseline Flagger static (success>=0.999, latency<=1.1x, threshold 10): SARSOP - it = +0.0109 +/- 0.0014
+
+ drift                                                                       policy    return    return_se  false_rollback_rate  escape_rate_regression  escape_rate_critical  escape_rate_silent  healthy_mean_steps  sarsop_minus_policy  se_paired
+0.0373                                                                       SARSOP  0.211066 1.954584e-04             0.000667                0.016667              0.000000            1.000000            5.149333             0.000000   0.000000
+0.0373                                                                         QMDP -0.213973 1.053687e-04             0.000667                0.000000              0.000000            0.000000         1998.670667             0.425039   0.000292
+0.0373                                                                          FIB -0.213973 1.053687e-04             0.000667                0.000000              0.000000            0.000000         1998.670667             0.425039   0.000292
+0.0373                                                     SARSOP [fixed 9 symbols]  0.209575 1.593240e-04             0.000000                0.053333              0.000000            1.000000            5.416000             0.001491   0.000215
+0.0373                                                   B0 fixed-schedule (bake 1)  0.174876 1.786998e-19             0.000000                1.000000              1.000000            1.000000            6.000000             0.036190   0.000195
+0.0373                                                        B1 flagger (k=1, N=3)  0.203401 4.946005e-04             0.004000                0.194000              0.000000            0.999333            6.204000             0.007665   0.000447
+0.0373                                              B6 SPRT (alpha=0.001, beta=0.8)  0.206193 3.445132e-04             0.002000                0.062000              0.000000            1.000000            6.568000             0.004873   0.000368
+0.0373                                              B7 belief-threshold (theta=0.7)  0.202156 5.266244e-04             0.004000                0.360000              0.000000            0.998667            4.996667             0.008910   0.000488
+0.0373                Flagger static (success>=0.999, latency<=1.25x, threshold 10)  0.199792 6.783482e-04             0.010000                0.007333              0.000000            0.982000            8.936000             0.011274   0.000701
+0.0373                                Argo static (success>=0.999, failureLimit 10)  0.200567 5.052588e-04             0.005333                0.007333              0.000000            0.991333            8.946667             0.010498   0.000535
+0.0373                       CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)  0.188473 1.336483e-03             0.040000                0.488000              0.000000            0.952000            5.843333             0.022593   0.001351
+0.0373                          SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)  0.187963 1.363663e-03             0.042000                0.461333              0.000000            0.942667            6.189333             0.023103   0.001378
+0.0373                                        Kayenta score (fail<25.0, pass>=95.0)  0.198908 3.621192e-04             0.000667                0.410000              0.000000            0.998000            6.208000             0.012158   0.000397
+0.0373                                               B1 flagger default (k=1, N=10)  0.186871 2.112605e-04             0.000000                0.865333              0.000000            1.000000            6.211333             0.024195   0.000279
+0.0373                                       B6 SPRT default (alpha=0.05, beta=0.2)  0.183691 1.182585e-03             0.036000                0.000000              0.000000            0.974000           14.085333             0.027375   0.001169
+0.0373          Flagger static default (success>=0.99, latency<=1.5x, threshold 10)  0.184327 1.400060e-06             0.000000                1.000000              0.000000            1.000000            6.000667             0.026739   0.000195
+0.0373                          Argo static default (success>=0.95, failureLimit 3)  0.178403 1.179750e-04             0.000000                1.000000              0.590667            1.000000            6.000000             0.032663   0.000228
+0.0373                 CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)  0.185861 2.180944e-04             0.000667                0.955333              0.000000            1.000000            5.997333             0.025205   0.000297
+0.0373                   SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)  0.185018 6.229276e-05             0.000000                0.991333              0.000000            1.000000            6.035333             0.026048   0.000205
+0.0373                                    Kayenta score default (fail<75, pass>=95)  0.164971 2.578742e-03             0.184000                0.029333              0.000000            0.822000            5.656667             0.046094   0.002565
+0.0373                                    B0 fixed-schedule (bake 1) [oracle-tuned]  0.174876 1.786998e-19             0.000000                1.000000              1.000000            1.000000            6.000000             0.036190   0.000195
+0.0373                                         B1 flagger (k=1, N=3) [oracle-tuned]  0.203401 4.946005e-04             0.004000                0.194000              0.000000            0.999333            6.204000             0.007665   0.000447
+0.0373                             B6 SPRT (alpha=0.0001, beta=0.95) [oracle-tuned]  0.206313 1.792312e-04             0.000000                0.071333              0.000000            1.000000            6.538667             0.004752   0.000233
+0.0373                               B7 belief-threshold (theta=0.5) [oracle-tuned]  0.203221 5.980292e-04             0.006000                0.300000              0.000000            0.996667            4.994000             0.007845   0.000560
+0.0373 Flagger static (success>=0.999, latency<=1.25x, threshold 10) [oracle-tuned]  0.199792 6.783482e-04             0.010000                0.007333              0.000000            0.982000            8.936000             0.011274   0.000701
+0.0373                 Argo static (success>=0.999, failureLimit 10) [oracle-tuned]  0.200567 5.052588e-04             0.005333                0.007333              0.000000            0.991333            8.946667             0.010498   0.000535
+0.0373         CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned]  0.188912 1.306078e-03             0.038000                0.490000              0.000000            0.953333            5.851333             0.022154   0.001321
+0.0373         SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned]  0.190723 5.441656e-04             0.004667                0.688667              0.000000            0.991333            6.404667             0.020343   0.000578
+0.0373                         Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]  0.198908 3.621192e-04             0.000667                0.410000              0.000000            0.998000            6.208000             0.012158   0.000397
+0.0746                                                                       SARSOP  0.210831 1.010027e-04             0.000000                0.020000              0.000000            1.000000            5.240667             0.000000   0.000000
+0.0746                                                                         QMDP -0.214132 1.055237e-04             0.000667                0.000000              0.000000            0.000000         1998.670667             0.424964   0.000148
+0.0746                                                                          FIB -0.214132 1.055237e-04             0.000667                0.000000              0.000000            0.000000         1998.670667             0.424964   0.000148
+0.0746                                                     SARSOP [fixed 9 symbols]  0.208465 2.597923e-04             0.000667                0.087333              0.000000            1.000000            5.415333             0.002366   0.000239
+0.0746                                                   B0 fixed-schedule (bake 1)  0.174876 1.786998e-19             0.000000                1.000000              1.000000            1.000000            6.000000             0.035955   0.000101
+0.0746                                                        B1 flagger (k=1, N=2)  0.199633 1.023509e-03             0.022667                0.174000              0.000000            0.984667            6.150000             0.011199   0.001005
+0.0746                                              B6 SPRT (alpha=0.001, beta=0.8)  0.205069 3.666806e-04             0.002000                0.112000              0.000000            1.000000            6.494667             0.005763   0.000348
+0.0746                                              B7 belief-threshold (theta=0.5)  0.201690 5.553049e-04             0.004667                0.372000              0.000000            0.997333            4.996000             0.009141   0.000542
+0.0746                 Flagger static (success>=0.999, latency<=1.5x, threshold 10)  0.199787 6.783031e-04             0.010000                0.007333              0.000000            0.982667            8.933333             0.011044   0.000679
+0.0746                                Argo static (success>=0.999, failureLimit 10)  0.200567 5.052588e-04             0.005333                0.007333              0.000000            0.991333            8.946667             0.010264   0.000505
+0.0746                        CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)  0.188912 1.306078e-03             0.038000                0.490000              0.000000            0.953333            5.851333             0.021919   0.001308
+0.0746                          SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)  0.187963 1.363663e-03             0.042000                0.461333              0.000000            0.942667            6.189333             0.022868   0.001367
+0.0746                                        Kayenta score (fail<25.0, pass>=95.0)  0.190876 3.348148e-04             0.000667                0.731333              0.000000            0.997333            6.200667             0.019955   0.000341
+0.0746                                               B1 flagger default (k=1, N=10)  0.185268 1.535032e-04             0.000000                0.934667              0.000000            1.000000            6.204000             0.025563   0.000177
+0.0746                                       B6 SPRT default (alpha=0.05, beta=0.2)  0.174745 1.574553e-03             0.066000                0.006000              0.000000            0.937333           14.952667             0.036087   0.001558
+0.0746          Flagger static default (success>=0.99, latency<=1.5x, threshold 10)  0.184327 1.417342e-06             0.000000                1.000000              0.000000            1.000000            6.000667             0.026504   0.000101
+0.0746                          Argo static default (success>=0.95, failureLimit 3)  0.178403 1.179750e-04             0.000000                1.000000              0.590667            1.000000            6.000000             0.032428   0.000155
+0.0746                 CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)  0.185861 2.180944e-04             0.000667                0.955333              0.000000            1.000000            5.997333             0.024970   0.000243
+0.0746                   SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)  0.185018 6.229276e-05             0.000000                0.991333              0.000000            1.000000            6.035333             0.025813   0.000118
+0.0746                                    Kayenta score default (fail<75, pass>=95)  0.166693 2.532847e-03             0.175333                0.050667              0.000000            0.817333            5.678000             0.044138   0.002518
+0.0746                                    B0 fixed-schedule (bake 1) [oracle-tuned]  0.174876 1.786998e-19             0.000000                1.000000              1.000000            1.000000            6.000000             0.035955   0.000101
+0.0746                                         B1 flagger (k=1, N=3) [oracle-tuned]  0.200523 5.447764e-04             0.004667                0.302000              0.000000            0.999333            6.196667             0.010309   0.000529
+0.0746                              B6 SPRT (alpha=0.001, beta=0.95) [oracle-tuned]  0.205393 4.032960e-04             0.002667                0.108000              0.000000            0.999333            6.438000             0.005438   0.000387
+0.0746                               B7 belief-threshold (theta=0.7) [oracle-tuned]  0.201897 4.027194e-04             0.001333                0.396667              0.000000            0.998667            4.999333             0.008934   0.000394
+0.0746  Flagger static (success>=0.999, latency<=1.5x, threshold 10) [oracle-tuned]  0.199787 6.783031e-04             0.010000                0.007333              0.000000            0.982667            8.933333             0.011044   0.000679
+0.0746                 Argo static (success>=0.999, failureLimit 10) [oracle-tuned]  0.200567 5.052588e-04             0.005333                0.007333              0.000000            0.991333            8.946667             0.010264   0.000505
+0.0746         CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned]  0.188912 1.306078e-03             0.038000                0.490000              0.000000            0.953333            5.851333             0.021919   0.001308
+0.0746         SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned]  0.190723 5.441656e-04             0.004667                0.688667              0.000000            0.991333            6.404667             0.020108   0.000551
+0.0746                         Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]  0.190876 3.348148e-04             0.000667                0.731333              0.000000            0.997333            6.200667             0.019955   0.000341
+
+6 of 24 scenarios have failed checks (see sweep_checks.json)
