@@ -1,0 +1,116 @@
+# Iteration 5 findings (draft, 17 Nov 2026; sections marked "pending" are still running)
+
+**Question:** do the conclusions survive when the model's noise is fitted to production data under a pre-registered fit/test split, and when bad releases are rarer (P(bad) 5% instead of 15%)? Plan: `docs/plans/iteration-5.md` (D54); fit and test rules: `docs/plans/iteration-5-preregistration.md` (committed in 0ecb7f8 before the fit).
+
+**Numbers:** `results/iter5/tables.md`, built by `scripts/iter3_tables.py --dir results/iter5`. Figures: `figures/paper/iter5/`, built by `CANARY_CALIBRATION=iter5 scripts/make_figures.py`.
+
+**Units:**
+- **Margin:** SARSOP's score minus the best tuned rule's, in outage-equivalent minutes per 100 releases (1 score unit = a critical bug reaching every user = 2.94 full-outage minutes, D9).
+- **Harm** (D48): what users suffered, in full-outage minutes per 100 releases.
+- "±" is a 95% paired interval: every policy sees the same simulated telemetry.
+- A margin whose interval includes 0 is called a **tie**.
+
+## 0. The refit (pre-registered, fit data only)
+
+Two noise numbers were refitted; everything else is unchanged from iteration 3.
+- **Latency drift τ:** how much the canary's average latency wobbles from window to window beyond what the number of requests explains. Estimated as the detrended spread of canary-minus-main log latency, minus the part due to sampling.
+- **Error wobble s:** how much the canary's error rate varies from window to window beyond chance (log-SD), from the excess dispersion of the error counts.
+
+| Source (fit data only) | windows | τ | s |
+|---|---|---|---|
+| Wikimedia week A (canary vs main) | 1,884 | 0.048 | 0.45 |
+| Wikimedia week B | 1,883 | 0.021 | 0.47 |
+| IBM Cloud Console, quiet days, each data centre vs the rest (median of 7) | 576 each | 0.34 | 0.64 |
+| IPFS gateway, 5-minute windows (τ is an upper bound: no control group) | 4,196 | ≤ 0.36 | 0.64 |
+
+- **Main values** (Wikimedia, a real canary against its own main fleet, pooled): τ = **0.0373**, s = **0.46**. The second main uses 2τ = **0.0746** (D54), as iteration 3 used 0.05 and 0.10.
+- IBM and IPFS set the sweep's upper ends (τ 0.34, s 0.64 and 0.93). Their "canary" is a whole data centre or the same series' past, not a release canary, so their noise is larger and serves as a range, not the main value.
+- Compared with iteration 3 (τ 0.05 and 0.10, s 0.5 from a different estimator), the new mains are slightly quieter.
+
+## 1. Main scenarios: SARSOP still wins, by less, because bad releases are rarer
+
+| | drift 0.0373 | drift 0.0746 |
+|---|---|---|
+| Best tuned rule | SPRT (α 0.001, β 0.8) | SPRT (α 0.001, β 0.8) |
+| SARSOP minus it | **+1.43 ± 0.21** | **+1.69 ± 0.20** |
+| SARSOP minus the best documented default | +7.11 ± 0.16 (Flagger fail-count, N=10) | +7.34 ± 0.14 (CodeDeploy alarm) |
+| Tuned labels minus fixed 9 labels (SARSOP vs SARSOP) | +0.44 ± 0.12 | +0.70 ± 0.14 |
+
+What each policy does (1,500 evaluation releases per health state):
+
+| | SARSOP, 0.0373 | SPRT, 0.0373 | SARSOP, 0.0746 | SPRT, 0.0746 |
+|---|---|---|---|---|
+| Healthy releases rolled back | 0.1% | 0.2% | 0.0% | 0.2% |
+| Mild bugs (regressions) shipped to 100% | 1.7% | 6.2% | 2.0% | 11.2% |
+| Critical bugs shipped | 0% | 0% | 0% | 0% |
+| Minutes to ship a healthy release | 26 | 33 | 26 | 32 |
+| Harm, outage-min per 100 releases | 4.6 | 4.9 | 4.6 | 5.3 |
+
+- **SARSOP is faster and ships fewer mild bugs than the best rule, at both drifts.**
+- **The margin is about half of iteration 3's** (+3.00 and +3.67 at P(bad) 15%). With 5% bad releases there is a third as much to catch, and most of the remaining margin is speed on healthy releases.
+- **Harm floor:** silent bugs are 1.5% of releases (30% of 5%) and every policy ships them; that alone is 4.4 outage-min per 100 releases. SARSOP's 4.6 is within 0.2 of the floor. The slow static gates (Argo, Flagger static, 45 minutes per healthy release) reach 4.5 by catching a few silent bugs with false alarms.
+- **Documented defaults lose by 7–14 outage-min per 100 releases.** Most ship nearly every mild bug (86–100%); the SPRT and Kayenta defaults instead roll back 4–18% of healthy releases.
+- **Solver checks:** both mains converged (gap < 0.05%). Both carry the near-tie "non-monotone" flag accepted in D21 (3 switches on one line of beliefs, where two actions are worth almost the same).
+
+## 2. Sweep: one knob at a time around each main (24 scenarios)
+
+**SARSOP beats the best tuned rule in 22 of 24 scenarios and ties in 2; it never loses.**
+- **Ties:** error wobble 0 (no extra error noise): +0.15 ± 0.15 and +0.14 ± 0.15. With clean error counts, a belief-threshold rule (B7) does as well.
+- **Near-tie win:** drift 0 (no latency drift): +0.13 ± 0.05.
+- **Largest margins:** heavy error wobble (s 0.64: +2.32 and +2.67; s 0.93: +3.31 and +3.20) and P(bad) 15% (+2.29 and +3.33).
+- **IBM-sized drift (τ 0.34):** +1.58 ± 0.20.
+- **Unconverged:** the two s = 0.93 scenarios hit the 300 s limit; they are evaluated anyway (D27).
+- The best rule is SPRT in 18 scenarios, B7 belief threshold in 5, Flagger static in 1 (s = 0.93 at drift 0.0746).
+
+## 3. Wrong model: prepared in one world, scored in another (28 worlds)
+
+Worlds were defined from the fit before any run (`noise_fit.json`, D54): P(bad) ÷3 and ×2, drift 0 and 0.36 (the highest fit source), wobble 0 and 2s, plus iteration 3's unchanged worlds and the post-hoc "canary 5.3% slower" world (D37).
+
+- **Pre-registered (26):** SARSOP beats the best rule in **24, ties in 2, loses none.**
+  - Tie: stronger mild bugs than assumed (0.5% errors, +10% latency), drift 0.0373: +0.22 ± 0.22.
+  - Tie: true healthy error rate 0.15% while monitoring assumes 0.1%, drift 0.0746: +0.39 ± 0.96. (In iteration 3 this world was a loss, −1.23 ± 1.18.)
+- **Post-hoc "canary 5.3% slower for every release" (2):** a win at drift 0.0746 (+1.52 ± 0.20) and a tie at 0.0373 (−0.61 ± 0.78).
+- **Where SARSOP is fragile (its regret: what it loses against SARSOP prepared in the true world):**
+  - wrong healthy baseline: 4.2 (drift 0.0746) and 1.9 (0.0373); the best rule's regret there is 0.9 and 0.5;
+  - canary steadily slower (post hoc): 3.4 at drift 0.0373;
+  - planning as if error counts were clean when they are not: 2.4 and 0.7;
+  - weaker mild bugs than assumed: 1.8 and 1.5;
+  - IBM-sized drift: 1.8 at drift 0.0373.
+- The pattern is iteration 3's: SARSOP gains most from an accurate model and loses most when the healthy baseline is wrong. Its lead is still large enough to survive every pre-registered world.
+
+## 4. T1. Real false alarms on held-out Wikimedia weeks C and D
+
+Each rule's per-window firing rate on healthy canary windows, real against simulated under the refitted model. Pre-registered criterion: "calibrated" = real/simulated within [1/3, 3].
+
+| Window test | week C, 0.0373 | week C, 0.0746 | week D, 0.0373 | week D, 0.0746 |
+|---|---|---|---|---|
+| Fixed 9 labels, any flag (B1, Kayenta, SPRT, B7) | 38% vs 3.7% ✗ | 18% vs 3.7% ✗ | 49% vs 3.6% ✗ | 6.3% vs 3.5% ✓ |
+| SARSOP tuned labels, any flag | 70% vs 45% ✓ | 61% vs 45% ✓ | 97% vs 42% ✓ | 91% vs 42% ✓ |
+| — error channel | 18% vs 21% ✓ | 18% vs 21% ✓ | 17% vs 18% ✓ | 17% vs 18% ✓ |
+| — latency channel | 64% vs 30% ✓ | 53% vs 30% ✓ | 97% vs 30% ✗ | 89% vs 30% ✗ (3.02) |
+| SPRT one-window rollback | 0.9% vs 0.04% ✗ | 0.5% vs 0.3% ✓ | 1.2% vs 0.03% ✗ | 0.2% vs 0.09% ✓ |
+| Static gates (Flagger, Argo, CodeDeploy, SLO) | 0–1.0% vs 0% | same | 0–0.3% vs 0% | same |
+
+- **The error channel is calibrated in both weeks** (ratio 0.9).
+- **The latency channel is not, and the cause is a steady offset, not wobble.** On healthy windows the canary was on average 6.0% (week C) and 7.7% (week D) slower than main, with little wobble around that (detrended SD 0.064 and 0.025). The model only has wobble around zero (τ), so a steady offset looks like evidence of a mild bug in almost every window. This is the iteration 3 finding again (week B, 5.3%, D37), now on two more weeks.
+- **Consequence:** at drift 0.0373 the fixed labels fire 10–14 times as often as simulated; at 0.0746 (the "noisy" main) the gap shrinks to 1.8–4.9 times. Only the 2× main is close to calibrated on these weeks.
+- The static gates almost never fire, as in simulation.
+- Not pass/fail for the whole project: the wrong-model run (section 3) already scores SARSOP in a "canary 5.3% slower" world (a tie at 0.0373, a win at 0.0746).
+
+## 5. T2. IBM incidents — pending
+
+## 6. T3. Firefox 151.0 replay (exploratory) — pending
+
+## 7. T4. GitLab false-alarm share — pending
+
+## 8. Prices and speed vs harm — pending
+
+## 9. Robustness: iteration 3–4 results at P(bad) 15%
+
+The old results (`results/iter3/`, `results/iter4/`) stay as a robustness check (D54): SARSOP won both mains (+3.00 ± 0.39 and +3.67 ± 0.38), 26 of 28 wrong-model worlds and all 18 prices. Under the new noise the P(bad) 15% sweep point gives +2.29 ± 0.43 and +3.33 ± 0.38, close to the old values.
+
+## Caveats
+
+- **Real-data intervals treat windows as independent**; neighbouring windows are correlated, so those intervals are too narrow.
+- **Wikimedia's canary is a release canary but its windows are assumed healthy** apart from the incident rule (no labelled bad release falls in 2026).
+- **IBM and IPFS are not release canaries**; they only set ranges.
