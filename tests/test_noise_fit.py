@@ -1,0 +1,53 @@
+"""The noise estimators recover known values from series drawn like the simulator's (D54)."""
+
+import math
+
+import numpy as np
+import pytest
+
+from canary import noise_fit as nf
+from canary.models import observation as obs
+
+
+def simulated_windows(tau, s, n=50_000, windows=4000, seed=0, trend=0.0):
+    """Healthy windows drawn with the simulator's own sampler; an optional slow trend."""
+    tel = obs.TelemetryParams(latency_drift=tau, error_rate_cv=s, requests_per_window=1e6)
+    rng = np.random.default_rng(seed)
+    share = n / 1e6
+    k, x = zip(*(obs.sample_window(tel, share, 0, rng) for _ in range(windows)))
+    nn = np.full(windows, tel.n_requests(share))
+    x = np.asarray(x) + trend * np.sin(np.linspace(0, 6 * math.pi, windows))
+    return np.asarray(k), x, nn, tel.error_rate[0]
+
+
+@pytest.mark.parametrize("tau", [0.02, 0.05, 0.1])
+def test_latency_drift_recovers_tau(tau):
+    _, x, n, _ = simulated_windows(tau, 0.0)
+    assert nf.latency_drift(x, n) == pytest.approx(tau, rel=0.08)
+
+
+def test_detrending_ignores_a_slow_trend():
+    _, x, n, _ = simulated_windows(0.05, 0.0, trend=0.2)
+    assert nf.latency_drift(x, n) == pytest.approx(0.05, rel=0.1)
+    assert np.std(x) > 0.1  # the raw SD is dominated by the trend
+
+
+def test_latency_drift_is_zero_without_drift():
+    _, x, n, _ = simulated_windows(0.0, 0.0)
+    assert nf.latency_drift(x, n) < 0.003
+
+
+@pytest.mark.parametrize("s", [0.5, 1.0])
+def test_error_wobble_recovers_s(s):
+    k, _, n, p = simulated_windows(0.0, s, windows=20_000)
+    assert nf.error_wobble(k, n, np.full(len(k), p)) == pytest.approx(s, rel=0.15)
+
+
+def test_error_wobble_is_near_zero_for_binomial_counts():
+    k, _, n, p = simulated_windows(0.0, 0.0, windows=20_000)
+    assert nf.error_wobble(k, n, np.full(len(k), p)) < 0.15
+
+
+def test_pooled_rms_weights_by_windows():
+    assert nf.pooled_rms([0.03, 0.04], [1, 1]) == pytest.approx(math.sqrt((0.03**2 + 0.04**2) / 2))
+    assert nf.pooled_rms([0.03, float("nan")], [1, 5]) == pytest.approx(0.03)
