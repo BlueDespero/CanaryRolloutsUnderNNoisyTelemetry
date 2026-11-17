@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 from pathlib import Path
 
@@ -36,12 +37,29 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-R3, R4 = ROOT / "results" / "iter3", ROOT / "results" / "iter4"
-OUT = ROOT / "figures" / "paper"
+# CANARY_CALIBRATION=iter5 (D54): every figure from results/iter5 (headline after the refit);
+# the default draws the iteration 3-4 figures from results/iter3 and results/iter4.
+CALIBRATION = os.environ.get("CANARY_CALIBRATION", "iter3")
+if CALIBRATION == "iter5":
+    R3 = R4 = ROOT / "results" / "iter5"
+    _FIT = json.loads((R3 / "noise_fit.json").read_text())
+    MAINS = (_FIT["tau_main"], _FIT["tau_noisy"])
+else:
+    R3, R4 = ROOT / "results" / "iter3", ROOT / "results" / "iter4"
+    MAINS = (0.05, 0.10)
+MEASURED, NOISY = MAINS
+OUT = ROOT / "figures" / "paper" / ("iter5" if CALIBRATION == "iter5" else "")  # D54: kept apart until the headline is chosen
 MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
 INK, MUTED, GRID, CONTEXT = "#0b0b0b", "#52514e", "#e4e3df", "#b8b7b1"
-DRIFT_STYLE = {0.05: (BLUE, "o", "drift 0.05 (measured)"), 0.10: (ORANGE, "s", "drift 0.10 (noisy)")}
+def _drift(x: float) -> str:
+    """0.05 -> "0.05", 0.1 -> "0.10" (the iteration 3-4 labels), 0.0373 -> "0.0373"."""
+    two = f"{x:.2f}"
+    return two if abs(float(two) - x) < 1e-12 else f"{x:g}"
+
+
+DRIFT_STYLE = {MEASURED: (BLUE, "o", f"drift {_drift(MEASURED)} (measured)"),
+               NOISY: (ORANGE, "s", f"drift {_drift(NOISY)} (noisy)")}
 
 plt.rcParams.update({
     "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "legend.fontsize": 7,
@@ -58,7 +76,7 @@ def save(fig, name: str) -> None:
     fig.savefig(OUT / f"{name}.pdf", dpi=300, metadata={"CreationDate": None})
     fig.savefig(OUT / f"{name}.png", dpi=300)
     plt.close(fig)
-    print(f"  wrote figures/paper/{name}.pdf/.png")
+    print(f"  wrote {(OUT / name).relative_to(ROOT)}.pdf/.png")
 
 
 def zero_line(ax, vertical: bool = True) -> None:
@@ -83,7 +101,7 @@ def sweep_margins() -> None:
                      1.96 * c["sarsop_minus_best_baseline_se"] * MIN100))
     names = list(dict.fromkeys(r[0] for r in rows))
     fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(names) + 0.8))
-    offsets = {0.05: -0.15, 0.10: 0.15, None: 0.0}
+    offsets = {MEASURED: -0.15, NOISY: 0.15, None: 0.0}
     for name, drift, m, ci in rows:
         y = names.index(name) + offsets[drift]
         color, marker, _ = DRIFT_STYLE.get(drift, (MUTED, "D", "shared"))
@@ -151,7 +169,7 @@ def cost_margins() -> None:
     fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(names) + 1.0))
     for lab, c in zip(labels, checks):
         color, marker, _ = DRIFT_STYLE[c["main_drift"]]
-        y = names.index(lab) + (-0.15 if c["main_drift"] == 0.05 else 0.15)
+        y = names.index(lab) + (-0.15 if c["main_drift"] == MEASURED else 0.15)
         ax.errorbar(c["sarsop_minus_best_baseline"] * MIN100, y,
                     xerr=1.96 * c["sarsop_minus_best_baseline_se"] * MIN100, fmt=marker, color=color, ms=4, lw=1)
     zero_line(ax)
@@ -285,7 +303,7 @@ def pareto() -> None:
                 transform=ax.transAxes, ha="right", va="top", fontsize=6, color=MUTED, bbox=LABEL_BOX)
         ax.set_xlim(20, PARETO_MAX_MINUTES)
         ax.set_ylim(0, 48)
-        ax.set_title(f"latency drift {d:g} ({'as measured' if d == 0.05 else 'noisier'})", loc="left")
+        ax.set_title(f"latency drift {d:g} ({'as measured' if d == MEASURED else 'noisier'})", loc="left")
         ax.set_xlabel("minutes until a healthy release ships\n(a wrong rollback counts as a retry)")
     np.atleast_1d(axes)[0].set_ylabel("harm to users\n(outage-minutes per 100 releases)")
     handles = [plt.Line2D([], [], marker="o", color=CONTEXT, ls="", ms=3),
@@ -380,7 +398,7 @@ def main_solutions() -> dict:
     # and the same SARSOP value bounds within the solver's gap.
     headline = {c["drift"]: c for c in json.loads((R3 / "sweep_checks.json").read_text()) if c["varied"] == "main"}
     sols = {}
-    for d in (0.05, 0.10):
+    for d in MAINS:
         sol = ex.solve_scenario(realistic_params(**dict(MAIN, drift=d)), n_tune=200)
         h = headline[d]
         same_alphabet = tuple(sol.sarsop_params.telemetry.alphas) == tuple(h["sarsop_alphabet"])
@@ -407,7 +425,7 @@ def policy_maps(sols: dict) -> None:
     from canary.models import canary as cm
 
     grid = ex.simplex_grid(40)
-    stages = sols[0.05].sarsop_params.stages
+    stages = sols[MEASURED].sarsop_params.stages
     fig = plt.figure(figsize=(7.0, 3.3))
     for row, (d, sol) in enumerate(sols.items()):
         params, alphas = sol.sarsop_params, sol.sarsop.policy
@@ -494,7 +512,7 @@ def belief_traces(sols: dict, n: int = 20) -> None:
                              "shipped to 100% of users", "rolled back"],
                    loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=6.5)
         fig.suptitle(f"How SARSOP's estimate changes after each 5-minute window "
-                     f"(latency drift {d:g}, {'as measured on Wikimedia' if d == 0.05 else 'noisier than measured'})",
+                     f"(latency drift {d:g}, {'as measured on Wikimedia' if d == MEASURED else 'noisier than measured'})",
                      x=0.01, ha="left", fontsize=8.5)
         fig.subplots_adjust(bottom=0.27, top=0.83, wspace=0.08)
         save(fig, f"belief_traces_drift_{d:g}")
