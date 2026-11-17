@@ -108,3 +108,9 @@ Every public data source checked for this project, so no search revisits one. Ad
 | The VOID | thevoid.community | 2026-11-17 | 2 | needs host www.thevoid.community | Not read |
 
 **2026-11-17 dead-end searches (Claude, D53 goal; do not repeat):** public canary-vs-baseline telemetry datasets (vendor blogs only); Kubernetes deployment datasets with rollback labels (none); MSR datasets of GitHub deployment statuses (none; the API keeps statuses only 90 days); mobile staged-rollout halt datasets (vendor blogs only; one unverified "320 releases, 77.5% clean" claim).
+| Microsoft cloud-monitoring-dataset | github.com/microsoft/cloud-monitoring-dataset | 2026-11-17 | 3, 4 (generic) | MIT; 9.9 MB; 67 production series hourly/minute, 299 labelled segments | Fetched to `data/cloud-monitoring-dataset/`; not canary or errors; sanity check only |
+| Numenta NAB | github.com/numenta/NAB | 2026-11-17 | 3, 4 (generic) | MIT-style; data 9.3 MB | Fetched to `data/NAB/`; one real latency series with 3 windows |
+| AIOps 2018 KPI | github.com/NetManAIOps/KPI-Anomaly-Detection | 2026-11-17 | 3, 4 (generic) | MIT; anonymous KPIs, 1 and 5 min, 933 segments | Train file in `data/KPI-Anomaly-Detection/`; meanings hidden |
+| mooselab DevOpsDataCollection | github.com/mooselab/DevOpsDataCollection | 2026-11-17 | — | README of links only | Fetched README; no data; nothing new of value |
+| ChronoGraph | arxiv.org/abs/2509.04449, github.com/bit-ml/ChronoGraph | 2026-11-17 | 3 | Apache-2.0; 708 services, 30-min, 17 labels; Git LFS 1.8 GB + 3 x 1.1 GB | Not fetched (size); edge files have 5xx, latency but coarse |
+| LEMMA-RCA | arxiv.org/abs/2406.05375, zenodo.org/records/20516735 | 2026-11-17 | 4 | CC BY(-NC)-ND; data on www.lemmarca.info (blocked), 765 GB | Not fetched; lab-like microservice faults |
