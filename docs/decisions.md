@@ -65,6 +65,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
 | D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
 | D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active |
+| D55 | 2026-11-17 | IBM replay: add a post-hoc variant that starts at each incident's start, beside the pre-registered 90-minute warm-up | Claude (post hoc, user to review) | Active |
 | D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
@@ -427,4 +428,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - the freeze moves to Mon 30 Nov at the latest (supersedes the 29 Nov date in D48 and D52).
   - Hosts allowed on 17 Nov: github.com, raw.githubusercontent.com, lists.ubuntu.com, thevoid.community, www.githubstatus.com and status.atlassian.com, in addition to the Ubuntu, Mozilla, GitLab and paper hosts allowed earlier that day.
 - **Revisit if:** the rerun or a test is not done and checked by the freeze. The paper then keeps the existing results as its headline and reports the finished parts as extra checks.
+
+### D55. IBM replay also from the incident's start (2026-11-17, Claude; post hoc, user to review)
+- **Found while testing the replay** (before any IBM test data was run): the model holds health fixed for a whole rollout, as a bad release is bad from its first canary window. After many calm windows, a belief policy (SARSOP, B7) almost rules a bug out, so a failure that starts later takes about as many windows to show. SPRT recovers faster, because it restarts its sum after each "progress". The finding is recorded in `tests/test_replay.py`.
+- **Consequence for T2:** the pre-registered run starts 90 minutes before each IBM incident, so it measures detection of a failure that begins mid-rollout. That is a case the model does not plan for and that favours rules that forget.
+- **Decision:** keep the pre-registered run unchanged and report it, and add a variant labelled **post hoc** that starts at the incident's start. That variant matches a bad release, which is bad from the start of its canary. The variant's false alarms are not measured (no healthy windows before the start); false alarms come from the pre-registered run only.
+- **Revisit if:** the user prefers reporting only the pre-registered run.
 
