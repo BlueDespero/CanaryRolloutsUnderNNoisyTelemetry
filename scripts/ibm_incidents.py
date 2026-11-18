@@ -22,6 +22,7 @@ Usage: CANARY_CALIBRATION=iter5 CANARY_SOLUTION_CACHE=.cache/solutions uv run py
 
 from __future__ import annotations
 
+import functools
 import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -41,6 +42,8 @@ OUT = ROOT / "results" / ("iter5" if CALIBRATION == "iter5" else "quick/iter5")
 STAGE = 2  # 10%: each data centre carries about 1/7 of the traffic
 WARMUP, AFTER = 90 * 60, 30 * 60
 STEP = 300
+# Per-incident checkpoints (gitignored); "v2" = alarm dating after the 18 Nov code review.
+CHECKPOINTS = ROOT / ".cache" / "ibm_incidents_v2" / CALIBRATION
 
 
 def utc(s: str) -> int:
@@ -79,48 +82,63 @@ def policies(drift: float):
     return out
 
 
-def replay_drift(drift: float) -> list[dict]:
-    """Every incident x data centre x variant x policy at one main drift.
+@functools.lru_cache(maxsize=None)
+def _setup(drift: float):
+    """Per worker process: data-centre frames, incidents, policies and their replayers."""
+    pols = policies(drift)
+    return frames(), pd.read_csv(DATA / "ibm" / "anomaly_windows.csv"), pols, {
+        id(p): replay.Replayer(p, STAGE) for *_, p in pols}
+
+
+def replay_incident(drift: float, number: int) -> list[dict]:
+    """One incident x every data centre x variant x policy at one main drift.
 
     An alarm is dated at the end of the window whose evidence triggered it
     (``replay.first_alarm_times``). It is a false alarm if that window ended by the
     incident's start (no incident data seen), and a detection otherwise; every window in a
     segment starts before end + 30 min, so a detection is always within the segment.
+    Each incident's rows are checkpointed in ``CHECKPOINTS`` so a restarted run resumes.
     """
-    dcs = frames()
-    anom = pd.read_csv(DATA / "ibm" / "anomaly_windows.csv")
-    pols = policies(drift)
-    replayers = {id(p): replay.Replayer(p, STAGE) for *_, p in pols}
+    ckpt = CHECKPOINTS / f"drift{drift:g}_incident{number}.csv"
+    if ckpt.exists():
+        return pd.read_csv(ckpt).to_dict("records")
+    dcs, anom, pols, replayers = _setup(drift)
+    a = anom[anom.number == number].iloc[0]
+    start, end = utc(a.anomaly_start), utc(a.anomaly_end)
     rows = []
-    for a in anom.itertuples(index=False):
-        start, end = utc(a.anomaly_start), utc(a.anomaly_end)
-        for dc, f in dcs.items():
-            for variant, t0 in (("preregistered", start - WARMUP), ("post hoc: from start", start)):
-                seg = f[(f.time >= t0) & (f.time < end + AFTER)].reset_index(drop=True)
-                if len(seg) < 2:
-                    continue
-                for name, kind, pol, p in pols:
-                    idx = replayers[id(p)].run(pol, seg)
-                    t_alarm = replay.first_alarm_times(seg.time.to_numpy(), idx)
-                    after = t_alarm is not None and t_alarm > start
-                    pre = int((seg.time < start).sum())
-                    observed_pre = pre if t_alarm is None or after else int((seg.time < t_alarm).sum())
-                    rows.append({
-                        "main_drift": drift, "variant": variant, "incident": a.number, "source": a.anomaly_source,
-                        "data_centre": dc, "policy": name, "kind": kind, "windows": len(seg),
-                        "pre_windows_observed": observed_pre,
-                        "alarm_time": t_alarm,
-                        "false_alarm": t_alarm is not None and not after,
-                        "detected": after,
-                        "delay_min": (t_alarm - start) / 60 if after else np.nan})
-    print(f"drift {drift}: {len(rows)} runs", flush=True)
+    for dc, f in dcs.items():
+        for variant, t0 in (("preregistered", start - WARMUP), ("post hoc: from start", start)):
+            seg = f[(f.time >= t0) & (f.time < end + AFTER)].reset_index(drop=True)
+            if len(seg) < 2:
+                continue
+            for name, kind, pol, p in pols:
+                idx = replayers[id(p)].run(pol, seg)
+                t_alarm = replay.first_alarm_times(seg.time.to_numpy(), idx)
+                after = t_alarm is not None and t_alarm > start
+                pre = int((seg.time < start).sum())
+                observed_pre = pre if t_alarm is None or after else int((seg.time < t_alarm).sum())
+                rows.append({
+                    "main_drift": drift, "variant": variant, "incident": a.number, "source": a.anomaly_source,
+                    "data_centre": dc, "policy": name, "kind": kind, "windows": len(seg),
+                    "pre_windows_observed": observed_pre,
+                    "alarm_time": t_alarm,
+                    "false_alarm": t_alarm is not None and not after,
+                    "detected": after,
+                    "delay_min": (t_alarm - start) / 60 if after else np.nan})
+    CHECKPOINTS.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(ckpt.with_suffix(".tmp"), index=False)
+    ckpt.with_suffix(".tmp").replace(ckpt)
+    print(f"drift {drift:g}, incident {number}: {len(rows)} runs", flush=True)
     return rows
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    with ProcessPoolExecutor(len(MAIN_DRIFTS)) as pool:
-        rows = [r for part in pool.map(replay_drift, MAIN_DRIFTS) for r in part]
+    numbers = pd.read_csv(DATA / "ibm" / "anomaly_windows.csv").number.tolist()
+    tasks = [(d, n) for d in MAIN_DRIFTS for n in numbers]
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        parts = list(pool.map(replay_incident, *zip(*tasks)))
+    rows = [r for part in parts for r in part]
     runs = pd.DataFrame(rows)
     runs.to_csv(OUT / "ibm_incidents_runs.csv", index=False, float_format="%.6g")
     summary = []
