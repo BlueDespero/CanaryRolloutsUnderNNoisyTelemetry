@@ -643,6 +643,9 @@ def value_ceiling() -> None:
             ("CUSUM, tuned", lambda s: s.startswith("B8")),
             ("belief threshold B7, tuned", lambda s: _is_tuned(s, "B7 belief")),
             ("best tool default", "default")]
+    m0 = vc[np.isclose(vc.main_drift, MEASURED) & (vc.kind == "policy") & vc.row.str.contains("default")]
+    best_default = m0.loc[m0["return"].idxmax()].row
+    rows[-1] = (f"best tool default ({best_default.split(' (')[0].replace(' default', '')})", "default")
     fig, ax = plt.subplots(figsize=(3.4, 2.3))
     y = np.arange(len(rows))[::-1]
     for k, d in enumerate(MAINS):
@@ -656,9 +659,9 @@ def value_ceiling() -> None:
             if match is None:
                 r = dist[np.isclose(dist.main_drift, d) & dist.policy.str.contains("additive")].iloc[0]
                 ret, se = r["return"], r["return_se"]
-            elif match == "default":
-                dd = pol[pol.row.str.contains("default")]
-                r = dd.loc[dd["return"].idxmax()]
+            elif match == "default":  # the measured drift's best default, the same tool at both drifts
+                dd = pol[pol.row == best_default]
+                r = dd.iloc[0]
                 ret, se = r["return"], r["return_se"]
             else:
                 r = pol[pol.row.map(match)].iloc[0]
@@ -696,8 +699,8 @@ def margins_forest() -> None:
         g = m[m.family == fam].sort_values("margin_min_per_100")
         start = row
         for r in g.itertuples():
-            color = DRIFT_STYLE.get(min(MAINS, key=lambda d: abs(d - r.main_drift)), (MUTED,))[0] \
-                if r.main_drift in MAINS or fam == "sweep" else MUTED
+            main = next((d for d in MAINS if np.isclose(d, r.main_drift)), None)
+            color = DRIFT_STYLE[main][0] if main is not None else MUTED  # drift sweep points: no single main
             lo, hi = r.margin_min_per_100 - 1.96 * r.se_min_per_100, r.margin_min_per_100 + 1.96 * r.se_min_per_100
             tie = r.verdict_95 != "win"
             ax.plot([lo, hi], [row, row], color=CONTEXT if not tie else INK, lw=0.8, zorder=2)
@@ -717,8 +720,10 @@ def margins_forest() -> None:
     ax.set_title(f"{wins} of {n} margins favour SARSOP, {n - wins} ties, no losses\n"
                  f"({int(m.win_after_holm.sum())} wins survive a Holm correction)", loc="left", fontsize=7.2)
     handles = [plt.Line2D([], [], marker="o", color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS] + \
-              [plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
-    ax.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS] + ["tie (interval includes 0)"], loc="upper right",
+              [plt.Line2D([], [], marker="o", color=MUTED, ls="", ms=3.5),
+               plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
+    ax.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS] + ["drift sweep point (both mains)",
+                                                              "tie (interval includes 0)"], loc="upper right",
               fontsize=5.8)
     save(fig, "margins_forest")
 
@@ -781,8 +786,8 @@ def model_diagram() -> None:
         _box(ax, x, yb, wb, hb, text, fs=6.2)
     for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
         _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
-    _arrow(ax, (0.765 + wb / 2, yb + hb), (0.64, rail - 0.005), color=INK, rad=0.25)
-    ax.text(0.88, 0.5, "action", fontsize=6, color=INK, ha="left")
+    _arrow(ax, (0.765 + wb / 2, yb + hb), (xs[-1] + w / 2, top - 0.005), color=INK, rad=-0.3)
+    ax.text(0.585, 0.48, "action", fontsize=6, color=INK, ha="left")
     _arrow(ax, (0.1, rail - 0.005), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
     ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=5.8, color=MUTED, ha="left", va="center")
     # Where baselines read the evidence
@@ -893,6 +898,9 @@ def policy_map_row(sols: dict) -> None:
         ax.set_title(f"stage {share:.0%}", pad=12)
     handles = [plt.Line2D([], [], marker=mk, ls="", color=col, ms=5) for col, mk in ACTION_STYLE.values()]
     fig.legend(handles, list(ACTION_STYLE), loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.08))
+    fig.text(0.01, 0.99, f"latency drift {MEASURED:g} (measured). Corners: certain the release is healthy, has a mild "
+             "bug, or a critical bug; silent bugs look healthy, so they are kept at their prior share of the "
+             "healthy-looking mass.", fontsize=6, color=MUTED, ha="left", va="top")
     fig.subplots_adjust(left=0.03, right=0.99, top=0.8, bottom=0.12, wspace=0.45)
     save(fig, "policy_map_row")
 

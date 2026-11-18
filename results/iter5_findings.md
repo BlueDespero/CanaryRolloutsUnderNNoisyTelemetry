@@ -119,7 +119,7 @@ Each rule's per-window firing rate on healthy canary windows, real against simul
 | Best rule with no more false alarms | Flagger static default: 7.4% detected, 0.46 false alarms | same |
 
 - **A tie: SARSOP is not better than the best rule on IBM.** The best rule at an equal or lower false-alarm rate (Flagger's documented static gate) detects as many runs (7.4% against 6.9% and 7.4%).
-- **Every policy detects little.** The most sensitive rules detect 15–22% of runs, but with 2–6 false alarms per 100 calm windows (a false alarm in 33–59% of runs). Any policy detects at least once in 69% of incident × data-centre pairs, and in all 25 incidents in some data centre.
+- **Every policy detects little.** The most sensitive rules detect 15–23% of runs, but with 1.6–5.6 false alarms per 100 calm windows (a false alarm in 26–59% of runs). Any policy detects at least once in 69% of incident × data-centre pairs, and in all 25 incidents in some data centre.
 - **Why so little (two likely reasons, not tested):** an incident that hits every data centre at once shows no difference between one data centre and the rest; and IBM's healthy noise is about 10 times the main drift (τ 0.34 against 0.037, section 0), so rules tuned for the quieter canary raise false alarms.
 - **SARSOP is among the most conservative policies here**: at drift 0.0746 it has the fewest false alarms of any policy that detects anything, apart from Flagger's default gate and the SLO burn-rate rules.
 
@@ -224,7 +224,7 @@ Built from the committed iteration 5 solutions, except the three new experiments
 | 0.0746 | exact points | 99.1% | 99% | 0% | 2.3% | 26 |
 | 0.0746 | additive, rounded to 0.5 | 97.4% | 97% | 0% | 2.9% | 26 |
 
-- It also shows **how SARSOP works**: it progresses from 1% at once, never holds at 10% (it moves on unless the score is high enough to roll back), and does its holding and deciding at 25% and 50%, where a window carries about 5 times the evidence of a 1% window (`evidence_per_window.csv`).
+- It also shows **how SARSOP works** on the beliefs it actually reaches: it progresses from 1% at once, never holds at 10% (it moves on unless the score is high enough to roll back; on the full belief map, hold still covers 40–57% of the 10% triangle, but those beliefs are not reached), and does its holding and deciding at 25% and 50%, where a window carries about 5 times the evidence of a 1% window (`evidence_per_window.csv`).
 
 **Policy structure (`scripts/policy_structure.py`).**
 - The rollback region is consistent with being convex at every stage (100% of midpoints of rollback beliefs are rollbacks), as theory predicts for stopping problems (Lovejoy 1987; Krishnamurthy 2016, ch. 12). Hold and progress regions are not convex, and need not be.
