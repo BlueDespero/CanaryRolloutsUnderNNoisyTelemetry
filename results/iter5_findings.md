@@ -33,6 +33,7 @@ Two noise numbers were refitted; everything else is unchanged from iteration 3.
 - **Main values** (Wikimedia, a real canary against its own main fleet, pooled): τ = **0.0373**, s = **0.46**. The second main uses 2τ = **0.0746** (D54), as iteration 3 used 0.05 and 0.10.
 - IBM and IPFS set the sweep's upper ends (τ 0.34, s 0.64 and 0.93). Their "canary" is a whole data centre or the same series' past, not a release canary, so their noise is larger and serves as a range, not the main value.
 - Compared with iteration 3 (τ 0.05 and 0.10, s 0.5 from a different estimator), the new mains are slightly quieter.
+- **Sensitivity (code review, D56):** the pre-registered estimator also differences across the removed incident windows. Using adjacent windows only gives τ = 0.034 instead of 0.0373 (8% lower). The result is kept as pre-registered; the sweep's drift values (0, 0.0373, 0.0746, 0.34) bracket the difference, and SARSOP wins at each.
 
 ## 1. Main scenarios: SARSOP still wins, by less, because bad releases are rarer
 
