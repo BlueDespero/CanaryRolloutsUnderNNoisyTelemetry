@@ -39,7 +39,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a1,2,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
 0.0373,preregistered,a1,2,datacenter2,B7 belief-threshold (theta=0.7),tuned,32,18,,False,False,
 0.0373,preregistered,a1,2,datacenter2,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,32,18,1.70689e+09,False,True,58
-0.0373,preregistered,a1,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,False,73
+0.0373,preregistered,a1,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,True,73
 0.0373,preregistered,a1,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,18,1.70689e+09,False,True,18
 0.0373,preregistered,a1,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
 0.0373,preregistered,a1,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,1.70689e+09,False,True,18
@@ -90,7 +90,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a1,2,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
 0.0373,post hoc: from start,a1,2,datacenter3,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
 0.0373,post hoc: from start,a1,2,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,14,0,1.70689e+09,False,True,53
-0.0373,post hoc: from start,a1,2,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,False,73
+0.0373,post hoc: from start,a1,2,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,True,73
 0.0373,post hoc: from start,a1,2,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,1.70689e+09,False,True,8
 0.0373,post hoc: from start,a1,2,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,1.70689e+09,False,True,53
 0.0373,post hoc: from start,a1,2,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,1.70689e+09,False,True,8
@@ -464,7 +464,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a2,2,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,49,0,1.70731e+09,False,True,87
 0.0373,post hoc: from start,a2,2,datacenter7,B7 belief-threshold (theta=0.7),tuned,49,0,,False,False,
 0.0373,post hoc: from start,a2,2,datacenter7,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,49,0,1.70732e+09,False,True,232
-0.0373,post hoc: from start,a2,2,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,49,0,1.70732e+09,False,False,247
+0.0373,post hoc: from start,a2,2,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,49,0,1.70732e+09,False,True,247
 0.0373,post hoc: from start,a2,2,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,49,0,1.70731e+09,False,True,82
 0.0373,post hoc: from start,a2,2,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,49,0,1.70731e+09,False,True,82
 0.0373,post hoc: from start,a2,2,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,49,0,,False,False,
@@ -804,7 +804,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a4,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,12,0,1.70776e+09,False,True,48.8667
 0.0373,post hoc: from start,a4,3,datacenter3,B7 belief-threshold (theta=0.7),tuned,12,0,1.70776e+09,False,True,48.8667
 0.0373,post hoc: from start,a4,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,12,0,1.70776e+09,False,True,58.8667
-0.0373,post hoc: from start,a4,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,False,63.8667
+0.0373,post hoc: from start,a4,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,True,63.8667
 0.0373,post hoc: from start,a4,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,12,0,,False,False,
 0.0373,post hoc: from start,a4,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,12,0,,False,False,
 0.0373,post hoc: from start,a4,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,12,0,,False,False,
@@ -906,7 +906,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a4,3,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,12,0,1.70776e+09,False,True,33.8667
 0.0373,post hoc: from start,a4,3,datacenter6,B7 belief-threshold (theta=0.7),tuned,12,0,1.70776e+09,False,True,33.8667
 0.0373,post hoc: from start,a4,3,datacenter6,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,12,0,1.70776e+09,False,True,58.8667
-0.0373,post hoc: from start,a4,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,False,63.8667
+0.0373,post hoc: from start,a4,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,True,63.8667
 0.0373,post hoc: from start,a4,3,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,12,0,1.70776e+09,False,True,48.8667
 0.0373,post hoc: from start,a4,3,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,12,0,,False,False,
 0.0373,post hoc: from start,a4,3,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,12,0,,False,False,
@@ -978,7 +978,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a5,3,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,11,0,1.70776e+09,False,True,12.6
 0.0373,post hoc: from start,a5,3,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,11,0,,False,False,
-0.0373,post hoc: from start,a5,3,datacenter1,"B1 flagger default (k=1, N=10)",default,11,0,1.70776e+09,False,False,57.6
+0.0373,post hoc: from start,a5,3,datacenter1,"B1 flagger default (k=1, N=10)",default,11,0,1.70776e+09,False,True,57.6
 0.0373,post hoc: from start,a5,3,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,11,0,1.70776e+09,False,True,17.6
 0.0373,post hoc: from start,a5,3,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,11,0,,False,False,
@@ -1041,7 +1041,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a5,3,datacenter3,"B1 flagger (k=1, N=3)",tuned,11,0,1.70776e+09,False,True,37.6
 0.0373,post hoc: from start,a5,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,11,0,1.70776e+09,False,True,47.6
 0.0373,post hoc: from start,a5,3,datacenter3,B7 belief-threshold (theta=0.7),tuned,11,0,1.70776e+09,False,True,47.6
-0.0373,post hoc: from start,a5,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,11,0,1.70776e+09,False,False,57.6
+0.0373,post hoc: from start,a5,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,11,0,1.70776e+09,False,True,57.6
 0.0373,post hoc: from start,a5,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,11,0,,False,False,
@@ -1143,7 +1143,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a5,3,datacenter6,"B1 flagger (k=1, N=3)",tuned,11,0,1.70776e+09,False,True,27.6
 0.0373,post hoc: from start,a5,3,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,11,0,1.70776e+09,False,True,32.6
 0.0373,post hoc: from start,a5,3,datacenter6,B7 belief-threshold (theta=0.7),tuned,11,0,1.70776e+09,False,True,32.6
-0.0373,post hoc: from start,a5,3,datacenter6,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,11,0,1.70776e+09,False,False,57.6
+0.0373,post hoc: from start,a5,3,datacenter6,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,11,0,1.70776e+09,False,True,57.6
 0.0373,post hoc: from start,a5,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,11,0,1.70776e+09,False,True,47.6
 0.0373,post hoc: from start,a5,3,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,11,0,,False,False,
@@ -1913,7 +1913,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a9,3,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
-0.0373,preregistered,a9,3,datacenter1,"B1 flagger default (k=1, N=10)",default,28,18,1.70971e+09,False,False,50.8
+0.0373,preregistered,a9,3,datacenter1,"B1 flagger default (k=1, N=10)",default,28,18,1.70971e+09,False,True,50.8
 0.0373,preregistered,a9,3,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,18,1.7097e+09,False,True,40.8
 0.0373,preregistered,a9,3,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
@@ -1931,7 +1931,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a9,3,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter1,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
-0.0373,post hoc: from start,a9,3,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.70971e+09,False,False,50.8
+0.0373,post hoc: from start,a9,3,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.70971e+09,False,True,50.8
 0.0373,post hoc: from start,a9,3,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
@@ -1993,12 +1993,12 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a9,3,datacenter3,"B1 flagger (k=1, N=3)",tuned,10,0,1.7097e+09,False,True,15.8
 0.0373,post hoc: from start,a9,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter3,B7 belief-threshold (theta=0.7),tuned,10,0,,False,False,
-0.0373,post hoc: from start,a9,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.70971e+09,False,False,50.8
+0.0373,post hoc: from start,a9,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.70971e+09,False,True,50.8
 0.0373,post hoc: from start,a9,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7097e+09,False,True,5.8
 0.0373,post hoc: from start,a9,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.7097e+09,False,True,15.8
-0.0373,post hoc: from start,a9,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.70971e+09,False,False,50.8
+0.0373,post hoc: from start,a9,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.70971e+09,False,True,50.8
 0.0373,post hoc: from start,a9,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
@@ -2079,7 +2079,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a9,3,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter6,B7 belief-threshold (theta=0.7),tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter6,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,28,18,1.7097e+09,False,True,45.8
-0.0373,preregistered,a9,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,1.70971e+09,False,False,50.8
+0.0373,preregistered,a9,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,1.70971e+09,False,True,50.8
 0.0373,preregistered,a9,3,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
@@ -2474,7 +2474,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a11,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.70985e+09,False,True,6.75
 0.0373,post hoc: from start,a11,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a11,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.70985e+09,False,True,41.75
-0.0373,post hoc: from start,a11,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.70985e+09,False,False,51.75
+0.0373,post hoc: from start,a11,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.70985e+09,False,True,51.75
 0.0373,post hoc: from start,a11,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.70985e+09,False,True,16.75
 0.0373,post hoc: from start,a11,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0373,post hoc: from start,a11,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
@@ -2503,7 +2503,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a11,3,datacenter4,"B1 flagger (k=1, N=3)",tuned,10,0,1.70985e+09,False,True,21.75
 0.0373,post hoc: from start,a11,3,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.70985e+09,False,True,16.75
 0.0373,post hoc: from start,a11,3,datacenter4,B7 belief-threshold (theta=0.7),tuned,10,0,1.70985e+09,False,True,6.75
-0.0373,post hoc: from start,a11,3,datacenter4,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.70985e+09,False,False,51.75
+0.0373,post hoc: from start,a11,3,datacenter4,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.70985e+09,False,True,51.75
 0.0373,post hoc: from start,a11,3,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a11,3,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.70985e+09,False,True,16.75
 0.0373,post hoc: from start,a11,3,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
@@ -3005,7 +3005,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a13,2,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,112,18,,False,False,
 0.0373,preregistered,a13,2,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,112,18,,False,False,
 0.0373,preregistered,a13,2,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,112,18,,False,False,
-0.0373,preregistered,a13,2,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,112,18,1.71024e+09,False,True,0
+0.0373,preregistered,a13,2,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,112,18,1.71024e+09,True,False,
 0.0373,preregistered,a13,2,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,112,18,,False,False,
 0.0373,preregistered,a13,2,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,112,6,1.71024e+09,True,False,
 0.0373,post hoc: from start,a13,2,datacenter5,SARSOP,SARSOP,94,0,,False,False,
@@ -3141,7 +3141,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a14,2,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,5,1.71028e+09,True,False,
 0.0373,preregistered,a14,2,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,,False,False,
 0.0373,preregistered,a14,2,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
-0.0373,preregistered,a14,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,1.71029e+09,False,True,0
+0.0373,preregistered,a14,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,1.71029e+09,True,False,
 0.0373,preregistered,a14,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
 0.0373,preregistered,a14,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,246,2,1.71028e+09,True,False,
 0.0373,post hoc: from start,a14,2,datacenter2,SARSOP,SARSOP,228,0,,False,False,
@@ -3347,7 +3347,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a15,2,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,123,18,,False,False,
 0.0373,preregistered,a15,2,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,123,18,1.71077e+09,False,True,20
 0.0373,preregistered,a15,2,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,123,18,,False,False,
-0.0373,preregistered,a15,2,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,123,18,1.71077e+09,False,True,0
+0.0373,preregistered,a15,2,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,123,18,1.71077e+09,True,False,
 0.0373,post hoc: from start,a15,2,datacenter1,SARSOP,SARSOP,105,0,,False,False,
 0.0373,post hoc: from start,a15,2,datacenter1,B0 fixed-schedule (bake 1),tuned,105,0,,False,False,
 0.0373,post hoc: from start,a15,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,105,0,1.71078e+09,False,True,110
@@ -3612,12 +3612,12 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a16,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,34,13,1.71084e+09,True,False,
 0.0373,preregistered,a16,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,34,17,1.71084e+09,True,False,
 0.0373,preregistered,a16,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,34,18,1.71084e+09,False,True,4
-0.0373,preregistered,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,34,18,1.71085e+09,False,False,84
+0.0373,preregistered,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,34,18,1.71085e+09,False,True,84
 0.0373,preregistered,a16,2,datacenter2,"B1 flagger default (k=1, N=10)",default,34,18,1.71085e+09,False,True,54
 0.0373,preregistered,a16,2,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,34,6,1.71084e+09,True,False,
 0.0373,preregistered,a16,2,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,34,18,,False,False,
 0.0373,preregistered,a16,2,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,34,18,,False,False,
-0.0373,preregistered,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,34,18,1.71085e+09,False,False,84
+0.0373,preregistered,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,34,18,1.71085e+09,False,True,84
 0.0373,preregistered,a16,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,34,18,,False,False,
 0.0373,preregistered,a16,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,34,4,1.71084e+09,True,False,
 0.0373,post hoc: from start,a16,2,datacenter2,SARSOP,SARSOP,16,0,1.71085e+09,False,True,34
@@ -3629,12 +3629,12 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a16,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,16,0,1.71085e+09,False,True,59
 0.0373,post hoc: from start,a16,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,16,0,1.71084e+09,False,True,9
 0.0373,post hoc: from start,a16,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,16,0,1.71084e+09,False,True,14
-0.0373,post hoc: from start,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,16,0,1.71085e+09,False,False,84
+0.0373,post hoc: from start,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,16,0,1.71085e+09,False,True,84
 0.0373,post hoc: from start,a16,2,datacenter2,"B1 flagger default (k=1, N=10)",default,16,0,,False,False,
 0.0373,post hoc: from start,a16,2,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,16,0,1.71084e+09,False,True,24
 0.0373,post hoc: from start,a16,2,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,16,0,,False,False,
 0.0373,post hoc: from start,a16,2,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,16,0,,False,False,
-0.0373,post hoc: from start,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,16,0,1.71085e+09,False,False,84
+0.0373,post hoc: from start,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,16,0,1.71085e+09,False,True,84
 0.0373,post hoc: from start,a16,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,16,0,,False,False,
 0.0373,post hoc: from start,a16,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,16,0,1.71084e+09,False,True,14
 0.0373,preregistered,a16,2,datacenter3,SARSOP,SARSOP,34,16,1.71084e+09,True,False,
@@ -4646,7 +4646,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a20,1,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,42,0,1.71508e+09,False,True,25.2667
 0.0373,post hoc: from start,a20,1,datacenter4,B7 belief-threshold (theta=0.7),tuned,42,0,1.71508e+09,False,True,15.2667
 0.0373,post hoc: from start,a20,1,datacenter4,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,42,0,1.71508e+09,False,True,50.2667
-0.0373,post hoc: from start,a20,1,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,42,0,1.71509e+09,False,False,210.267
+0.0373,post hoc: from start,a20,1,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,42,0,1.71509e+09,False,True,210.267
 0.0373,post hoc: from start,a20,1,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,42,0,1.71508e+09,False,True,5.26667
 0.0373,post hoc: from start,a20,1,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,42,0,,False,False,
 0.0373,post hoc: from start,a20,1,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,42,0,1.71508e+09,False,True,25.2667
@@ -4817,7 +4817,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a21,2,datacenter2,B7 belief-threshold (theta=0.7),tuned,6,0,1.71653e+09,False,True,28
 0.0373,post hoc: from start,a21,2,datacenter2,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,6,0,,False,False,
-0.0373,post hoc: from start,a21,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,6,0,1.71653e+09,False,False,33
+0.0373,post hoc: from start,a21,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,6,0,1.71653e+09,False,True,33
 0.0373,post hoc: from start,a21,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter2,"B1 flagger default (k=1, N=10)",default,6,0,,False,False,
@@ -4880,7 +4880,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a21,2,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,24,1,1.71652e+09,True,False,
 0.0373,post hoc: from start,a21,2,datacenter4,SARSOP,SARSOP,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter4,B0 fixed-schedule (bake 1),tuned,6,0,,False,False,
-0.0373,post hoc: from start,a21,2,datacenter4,"B1 flagger (k=1, N=3)",tuned,6,0,1.71653e+09,False,False,33
+0.0373,post hoc: from start,a21,2,datacenter4,"B1 flagger (k=1, N=3)",tuned,6,0,1.71653e+09,False,True,33
 0.0373,post hoc: from start,a21,2,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter4,B7 belief-threshold (theta=0.7),tuned,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter4,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,6,0,,False,False,
@@ -5064,7 +5064,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a22,3,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
-0.0373,post hoc: from start,a22,3,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.71654e+09,False,False,53.1667
+0.0373,post hoc: from start,a22,3,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.71654e+09,False,True,53.1667
 0.0373,preregistered,a22,3,datacenter3,SARSOP,SARSOP,28,18,1.71654e+09,False,True,43.1667
 0.0373,preregistered,a22,3,datacenter3,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0373,preregistered,a22,3,datacenter3,"B1 flagger (k=1, N=3)",tuned,28,3,1.71653e+09,True,False,
@@ -5096,7 +5096,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a22,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.71654e+09,False,True,38.1667
 0.0373,post hoc: from start,a22,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
-0.0373,post hoc: from start,a22,3,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.71654e+09,False,False,53.1667
+0.0373,post hoc: from start,a22,3,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.71654e+09,False,True,53.1667
 0.0373,post hoc: from start,a22,3,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.71654e+09,False,True,8.16667
 0.0373,preregistered,a22,3,datacenter4,SARSOP,SARSOP,28,3,1.71653e+09,True,False,
@@ -5121,13 +5121,13 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a22,3,datacenter4,"B1 flagger (k=1, N=3)",tuned,10,0,1.71654e+09,False,True,18.1667
 0.0373,post hoc: from start,a22,3,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter4,B7 belief-threshold (theta=0.7),tuned,10,0,,False,False,
-0.0373,post hoc: from start,a22,3,datacenter4,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.71654e+09,False,False,53.1667
+0.0373,post hoc: from start,a22,3,datacenter4,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.71654e+09,False,True,53.1667
 0.0373,post hoc: from start,a22,3,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.71654e+09,False,True,8.16667
 0.0373,post hoc: from start,a22,3,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.71654e+09,False,True,13.1667
-0.0373,post hoc: from start,a22,3,datacenter4,"B1 flagger default (k=1, N=10)",default,10,0,1.71654e+09,False,False,53.1667
-0.0373,post hoc: from start,a22,3,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.71654e+09,False,False,53.1667
+0.0373,post hoc: from start,a22,3,datacenter4,"B1 flagger default (k=1, N=10)",default,10,0,1.71654e+09,False,True,53.1667
+0.0373,post hoc: from start,a22,3,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.71654e+09,False,True,53.1667
 0.0373,post hoc: from start,a22,3,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.71654e+09,False,True,8.16667
@@ -5614,12 +5614,12 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,preregistered,a24,2,datacenter5,"B1 flagger (k=1, N=3)",tuned,117,18,1.71716e+09,False,True,83
 0.0373,preregistered,a24,2,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter5,B7 belief-threshold (theta=0.7),tuned,117,18,,False,False,
-0.0373,preregistered,a24,2,datacenter5,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,117,18,1.71719e+09,False,False,503
+0.0373,preregistered,a24,2,datacenter5,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,117,18,1.71719e+09,False,True,503
 0.0373,preregistered,a24,2,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,117,10,1.71715e+09,True,False,
 0.0373,preregistered,a24,2,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,117,18,,False,False,
-0.0373,preregistered,a24,2,datacenter5,"B1 flagger default (k=1, N=10)",default,117,18,1.71719e+09,False,False,503
+0.0373,preregistered,a24,2,datacenter5,"B1 flagger default (k=1, N=10)",default,117,18,1.71719e+09,False,True,503
 0.0373,preregistered,a24,2,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,117,18,,False,False,
@@ -5767,7 +5767,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a25,3,datacenter2,"B1 flagger (k=1, N=3)",tuned,10,0,1.7172e+09,False,True,22.75
 0.0373,post hoc: from start,a25,3,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.7172e+09,False,True,37.75
 0.0373,post hoc: from start,a25,3,datacenter2,B7 belief-threshold (theta=0.7),tuned,10,0,1.7172e+09,False,True,27.75
-0.0373,post hoc: from start,a25,3,datacenter2,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.7172e+09,False,False,52.75
+0.0373,post hoc: from start,a25,3,datacenter2,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.7172e+09,False,True,52.75
 0.0373,post hoc: from start,a25,3,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,7.75
 0.0373,post hoc: from start,a25,3,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
@@ -5799,14 +5799,14 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a25,3,datacenter3,SARSOP,SARSOP,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter3,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter3,"B1 flagger (k=1, N=3)",tuned,10,0,1.7172e+09,False,True,17.75
-0.0373,post hoc: from start,a25,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.7172e+09,False,False,52.75
+0.0373,post hoc: from start,a25,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.7172e+09,False,True,52.75
 0.0373,post hoc: from start,a25,3,datacenter3,B7 belief-threshold (theta=0.7),tuned,10,0,1.7172e+09,False,True,27.75
-0.0373,post hoc: from start,a25,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.7172e+09,False,False,52.75
+0.0373,post hoc: from start,a25,3,datacenter3,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,10,0,1.7172e+09,False,True,52.75
 0.0373,post hoc: from start,a25,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,7.75
 0.0373,post hoc: from start,a25,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.7172e+09,False,True,42.75
-0.0373,post hoc: from start,a25,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.7172e+09,False,False,52.75
+0.0373,post hoc: from start,a25,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.7172e+09,False,True,52.75
 0.0373,post hoc: from start,a25,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.7172e+09,False,True,27.75
 0.0373,post hoc: from start,a25,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
@@ -5989,7 +5989,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a1,2,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
 0.0746,preregistered,a1,2,datacenter2,B7 belief-threshold (theta=0.5),tuned,32,18,,False,False,
 0.0746,preregistered,a1,2,datacenter2,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,32,18,1.70689e+09,False,True,58
-0.0746,preregistered,a1,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,False,73
+0.0746,preregistered,a1,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,True,73
 0.0746,preregistered,a1,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,32,18,1.70689e+09,False,True,18
 0.0746,preregistered,a1,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
 0.0746,preregistered,a1,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,1.70689e+09,False,True,18
@@ -6040,7 +6040,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a1,2,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
 0.0746,post hoc: from start,a1,2,datacenter3,B7 belief-threshold (theta=0.5),tuned,14,0,,False,False,
 0.0746,post hoc: from start,a1,2,datacenter3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,14,0,1.70689e+09,False,True,53
-0.0746,post hoc: from start,a1,2,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,False,73
+0.0746,post hoc: from start,a1,2,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,True,73
 0.0746,post hoc: from start,a1,2,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,14,0,1.70689e+09,False,True,8
 0.0746,post hoc: from start,a1,2,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,1.70689e+09,False,True,53
 0.0746,post hoc: from start,a1,2,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,1.70689e+09,False,True,8
@@ -6414,7 +6414,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a2,2,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,49,0,1.70731e+09,False,True,87
 0.0746,post hoc: from start,a2,2,datacenter7,B7 belief-threshold (theta=0.5),tuned,49,0,1.70732e+09,False,True,237
 0.0746,post hoc: from start,a2,2,datacenter7,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,49,0,1.70732e+09,False,True,232
-0.0746,post hoc: from start,a2,2,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,49,0,1.70732e+09,False,False,247
+0.0746,post hoc: from start,a2,2,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,49,0,1.70732e+09,False,True,247
 0.0746,post hoc: from start,a2,2,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,49,0,1.70731e+09,False,True,82
 0.0746,post hoc: from start,a2,2,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,49,0,1.70731e+09,False,True,82
 0.0746,post hoc: from start,a2,2,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,49,0,,False,False,
@@ -6754,7 +6754,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a4,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,12,0,1.70776e+09,False,True,58.8667
 0.0746,post hoc: from start,a4,3,datacenter3,B7 belief-threshold (theta=0.5),tuned,12,0,1.70776e+09,False,True,48.8667
 0.0746,post hoc: from start,a4,3,datacenter3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,12,0,1.70776e+09,False,True,58.8667
-0.0746,post hoc: from start,a4,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,False,63.8667
+0.0746,post hoc: from start,a4,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,True,63.8667
 0.0746,post hoc: from start,a4,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,12,0,,False,False,
@@ -6856,7 +6856,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a4,3,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter6,B7 belief-threshold (theta=0.5),tuned,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter6,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,12,0,1.70776e+09,False,True,58.8667
-0.0746,post hoc: from start,a4,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,False,63.8667
+0.0746,post hoc: from start,a4,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,12,0,1.70776e+09,False,True,63.8667
 0.0746,post hoc: from start,a4,3,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,12,0,,False,False,
@@ -6989,9 +6989,9 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a5,3,datacenter3,SARSOP,SARSOP,11,0,1.70776e+09,False,True,37.6
 0.0746,post hoc: from start,a5,3,datacenter3,B0 fixed-schedule (bake 1),tuned,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter3,"B1 flagger (k=1, N=2)",tuned,11,0,1.70776e+09,False,True,32.6
-0.0746,post hoc: from start,a5,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,11,0,1.70776e+09,False,False,57.6
+0.0746,post hoc: from start,a5,3,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,11,0,1.70776e+09,False,True,57.6
 0.0746,post hoc: from start,a5,3,datacenter3,B7 belief-threshold (theta=0.5),tuned,11,0,1.70776e+09,False,True,47.6
-0.0746,post hoc: from start,a5,3,datacenter3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,11,0,1.70776e+09,False,False,57.6
+0.0746,post hoc: from start,a5,3,datacenter3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,11,0,1.70776e+09,False,True,57.6
 0.0746,post hoc: from start,a5,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,11,0,,False,False,
@@ -7036,7 +7036,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a5,3,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,11,0,,False,False,
-0.0746,post hoc: from start,a5,3,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,11,0,1.70776e+09,False,False,57.6
+0.0746,post hoc: from start,a5,3,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,11,0,1.70776e+09,False,True,57.6
 0.0746,preregistered,a5,3,datacenter5,SARSOP,SARSOP,29,18,,False,False,
 0.0746,preregistered,a5,3,datacenter5,B0 fixed-schedule (bake 1),tuned,29,18,,False,False,
 0.0746,preregistered,a5,3,datacenter5,"B1 flagger (k=1, N=2)",tuned,29,18,,False,False,
@@ -7093,7 +7093,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a5,3,datacenter6,"B1 flagger (k=1, N=2)",tuned,11,0,1.70776e+09,False,True,22.6
 0.0746,post hoc: from start,a5,3,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter6,B7 belief-threshold (theta=0.5),tuned,11,0,,False,False,
-0.0746,post hoc: from start,a5,3,datacenter6,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,11,0,1.70776e+09,False,False,57.6
+0.0746,post hoc: from start,a5,3,datacenter6,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,11,0,1.70776e+09,False,True,57.6
 0.0746,post hoc: from start,a5,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,11,0,,False,False,
@@ -7948,7 +7948,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a9,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,10,0,1.7097e+09,False,True,5.8
 0.0746,post hoc: from start,a9,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a9,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.7097e+09,False,True,15.8
-0.0746,post hoc: from start,a9,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.70971e+09,False,False,50.8
+0.0746,post hoc: from start,a9,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.70971e+09,False,True,50.8
 0.0746,post hoc: from start,a9,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
 0.0746,post hoc: from start,a9,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0746,post hoc: from start,a9,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
@@ -8029,7 +8029,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a9,3,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,18,,False,False,
 0.0746,preregistered,a9,3,datacenter6,B7 belief-threshold (theta=0.5),tuned,28,18,,False,False,
 0.0746,preregistered,a9,3,datacenter6,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,28,18,1.7097e+09,False,True,45.8
-0.0746,preregistered,a9,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,1.70971e+09,False,False,50.8
+0.0746,preregistered,a9,3,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,1.70971e+09,False,True,50.8
 0.0746,preregistered,a9,3,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,28,18,,False,False,
 0.0746,preregistered,a9,3,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
 0.0746,preregistered,a9,3,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
@@ -8453,7 +8453,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a11,3,datacenter4,"B1 flagger (k=1, N=2)",tuned,10,0,1.70985e+09,False,True,16.75
 0.0746,post hoc: from start,a11,3,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.70985e+09,False,True,16.75
 0.0746,post hoc: from start,a11,3,datacenter4,B7 belief-threshold (theta=0.5),tuned,10,0,1.70985e+09,False,True,6.75
-0.0746,post hoc: from start,a11,3,datacenter4,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,10,0,1.70985e+09,False,False,51.75
+0.0746,post hoc: from start,a11,3,datacenter4,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,10,0,1.70985e+09,False,True,51.75
 0.0746,post hoc: from start,a11,3,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a11,3,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a11,3,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
@@ -8674,7 +8674,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a12,2,datacenter4,"B1 flagger (k=1, N=2)",tuned,32,2,1.71017e+09,True,False,
 0.0746,preregistered,a12,2,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,17,1.71018e+09,True,False,
 0.0746,preregistered,a12,2,datacenter4,B7 belief-threshold (theta=0.5),tuned,32,11,1.71017e+09,True,False,
-0.0746,preregistered,a12,2,datacenter4,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,32,18,1.71018e+09,False,True,0
+0.0746,preregistered,a12,2,datacenter4,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,32,18,1.71018e+09,True,False,
 0.0746,preregistered,a12,2,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.71018e+09,False,True,35
 0.0746,preregistered,a12,2,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,32,6,1.71017e+09,True,False,
 0.0746,preregistered,a12,2,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
@@ -8943,19 +8943,19 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a13,2,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,94,0,1.71024e+09,False,True,5
 0.0746,preregistered,a13,2,datacenter5,SARSOP,SARSOP,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,B0 fixed-schedule (bake 1),tuned,112,18,,False,False,
-0.0746,preregistered,a13,2,datacenter5,"B1 flagger (k=1, N=2)",tuned,112,18,1.71024e+09,False,True,0
+0.0746,preregistered,a13,2,datacenter5,"B1 flagger (k=1, N=2)",tuned,112,18,1.71024e+09,True,False,
 0.0746,preregistered,a13,2,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,B7 belief-threshold (theta=0.5),tuned,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,112,18,,False,False,
-0.0746,preregistered,a13,2,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,112,18,1.71024e+09,False,True,0
+0.0746,preregistered,a13,2,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,112,18,1.71024e+09,True,False,
 0.0746,preregistered,a13,2,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"B1 flagger default (k=1, N=10)",default,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,112,18,,False,False,
-0.0746,preregistered,a13,2,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,112,18,1.71024e+09,False,True,0
+0.0746,preregistered,a13,2,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,112,18,1.71024e+09,True,False,
 0.0746,preregistered,a13,2,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,112,6,1.71024e+09,True,False,
 0.0746,post hoc: from start,a13,2,datacenter5,SARSOP,SARSOP,94,0,,False,False,
@@ -9084,14 +9084,14 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a14,2,datacenter2,B7 belief-threshold (theta=0.5),tuned,246,18,1.71029e+09,False,True,25
 0.0746,preregistered,a14,2,datacenter2,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,246,12,1.71029e+09,True,False,
 0.0746,preregistered,a14,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,246,13,1.71029e+09,True,False,
-0.0746,preregistered,a14,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,246,18,1.71029e+09,False,True,0
+0.0746,preregistered,a14,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,246,18,1.71029e+09,True,False,
 0.0746,preregistered,a14,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,,False,False,
 0.0746,preregistered,a14,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,18,1.71035e+09,False,True,1105
 0.0746,preregistered,a14,2,datacenter2,"B1 flagger default (k=1, N=10)",default,246,18,1.71029e+09,False,True,5
 0.0746,preregistered,a14,2,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,18,1.71029e+09,False,True,25
 0.0746,preregistered,a14,2,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,,False,False,
 0.0746,preregistered,a14,2,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
-0.0746,preregistered,a14,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,1.71029e+09,False,True,0
+0.0746,preregistered,a14,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,1.71029e+09,True,False,
 0.0746,preregistered,a14,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
 0.0746,preregistered,a14,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,246,2,1.71028e+09,True,False,
 0.0746,post hoc: from start,a14,2,datacenter2,SARSOP,SARSOP,228,0,,False,False,
@@ -9297,7 +9297,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a15,2,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,123,18,,False,False,
 0.0746,preregistered,a15,2,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,123,18,1.71077e+09,False,True,20
 0.0746,preregistered,a15,2,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,123,18,,False,False,
-0.0746,preregistered,a15,2,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,123,18,1.71077e+09,False,True,0
+0.0746,preregistered,a15,2,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,123,18,1.71077e+09,True,False,
 0.0746,post hoc: from start,a15,2,datacenter1,SARSOP,SARSOP,105,0,,False,False,
 0.0746,post hoc: from start,a15,2,datacenter1,B0 fixed-schedule (bake 1),tuned,105,0,,False,False,
 0.0746,post hoc: from start,a15,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,105,0,1.71078e+09,False,True,110
@@ -9562,12 +9562,12 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a16,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,34,13,1.71084e+09,True,False,
 0.0746,preregistered,a16,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,34,17,1.71084e+09,True,False,
 0.0746,preregistered,a16,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,34,18,1.71084e+09,False,True,4
-0.0746,preregistered,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,34,18,1.71085e+09,False,False,84
+0.0746,preregistered,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,34,18,1.71085e+09,False,True,84
 0.0746,preregistered,a16,2,datacenter2,"B1 flagger default (k=1, N=10)",default,34,18,1.71085e+09,False,True,54
 0.0746,preregistered,a16,2,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,34,6,1.71084e+09,True,False,
 0.0746,preregistered,a16,2,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,34,18,,False,False,
 0.0746,preregistered,a16,2,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,34,18,,False,False,
-0.0746,preregistered,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,34,18,1.71085e+09,False,False,84
+0.0746,preregistered,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,34,18,1.71085e+09,False,True,84
 0.0746,preregistered,a16,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,34,18,,False,False,
 0.0746,preregistered,a16,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,34,4,1.71084e+09,True,False,
 0.0746,post hoc: from start,a16,2,datacenter2,SARSOP,SARSOP,16,0,1.71084e+09,False,True,29
@@ -9579,12 +9579,12 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a16,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,16,0,1.71085e+09,False,True,59
 0.0746,post hoc: from start,a16,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,16,0,1.71084e+09,False,True,9
 0.0746,post hoc: from start,a16,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,16,0,1.71084e+09,False,True,14
-0.0746,post hoc: from start,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,16,0,1.71085e+09,False,False,84
+0.0746,post hoc: from start,a16,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,16,0,1.71085e+09,False,True,84
 0.0746,post hoc: from start,a16,2,datacenter2,"B1 flagger default (k=1, N=10)",default,16,0,,False,False,
 0.0746,post hoc: from start,a16,2,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,16,0,1.71084e+09,False,True,24
 0.0746,post hoc: from start,a16,2,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,16,0,,False,False,
 0.0746,post hoc: from start,a16,2,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,16,0,,False,False,
-0.0746,post hoc: from start,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,16,0,1.71085e+09,False,False,84
+0.0746,post hoc: from start,a16,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,16,0,1.71085e+09,False,True,84
 0.0746,post hoc: from start,a16,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,16,0,,False,False,
 0.0746,post hoc: from start,a16,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,16,0,1.71084e+09,False,True,14
 0.0746,preregistered,a16,2,datacenter3,SARSOP,SARSOP,34,18,1.71085e+09,False,True,49
@@ -10596,7 +10596,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a20,1,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,42,0,1.71508e+09,False,True,30.2667
 0.0746,post hoc: from start,a20,1,datacenter4,B7 belief-threshold (theta=0.5),tuned,42,0,1.71508e+09,False,True,25.2667
 0.0746,post hoc: from start,a20,1,datacenter4,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,42,0,1.71509e+09,False,True,115.267
-0.0746,post hoc: from start,a20,1,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,42,0,1.71509e+09,False,False,210.267
+0.0746,post hoc: from start,a20,1,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,42,0,1.71509e+09,False,True,210.267
 0.0746,post hoc: from start,a20,1,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,42,0,1.71508e+09,False,True,30.2667
 0.0746,post hoc: from start,a20,1,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,42,0,,False,False,
 0.0746,post hoc: from start,a20,1,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,42,0,1.71508e+09,False,True,25.2667
@@ -10760,14 +10760,14 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a21,2,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,24,4,1.71652e+09,True,False,
 0.0746,preregistered,a21,2,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,24,18,,False,False,
 0.0746,preregistered,a21,2,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,24,3,1.71652e+09,True,False,
-0.0746,post hoc: from start,a21,2,datacenter2,SARSOP,SARSOP,6,0,1.71653e+09,False,False,33
+0.0746,post hoc: from start,a21,2,datacenter2,SARSOP,SARSOP,6,0,1.71653e+09,False,True,33
 0.0746,post hoc: from start,a21,2,datacenter2,B0 fixed-schedule (bake 1),tuned,6,0,,False,False,
 0.0746,post hoc: from start,a21,2,datacenter2,"B1 flagger (k=1, N=2)",tuned,6,0,1.71652e+09,False,True,23
 0.0746,post hoc: from start,a21,2,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,6,0,1.71652e+09,False,True,23
 0.0746,post hoc: from start,a21,2,datacenter2,B7 belief-threshold (theta=0.5),tuned,6,0,1.71652e+09,False,True,23
 0.0746,post hoc: from start,a21,2,datacenter2,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,6,0,,False,False,
 0.0746,post hoc: from start,a21,2,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,6,0,,False,False,
-0.0746,post hoc: from start,a21,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,6,0,1.71653e+09,False,False,33
+0.0746,post hoc: from start,a21,2,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,6,0,1.71653e+09,False,True,33
 0.0746,post hoc: from start,a21,2,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,6,0,,False,False,
 0.0746,post hoc: from start,a21,2,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,6,0,,False,False,
 0.0746,post hoc: from start,a21,2,datacenter2,"B1 flagger default (k=1, N=10)",default,6,0,,False,False,
@@ -11014,7 +11014,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a22,3,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
-0.0746,post hoc: from start,a22,3,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.71654e+09,False,False,53.1667
+0.0746,post hoc: from start,a22,3,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.71654e+09,False,True,53.1667
 0.0746,preregistered,a22,3,datacenter3,SARSOP,SARSOP,28,18,,False,False,
 0.0746,preregistered,a22,3,datacenter3,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0746,preregistered,a22,3,datacenter3,"B1 flagger (k=1, N=2)",tuned,28,2,1.71653e+09,True,False,
@@ -11039,14 +11039,14 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a22,3,datacenter3,B7 belief-threshold (theta=0.5),tuned,10,0,1.71654e+09,False,True,43.1667
 0.0746,post hoc: from start,a22,3,datacenter3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
-0.0746,post hoc: from start,a22,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,10,0,1.71654e+09,False,False,53.1667
+0.0746,post hoc: from start,a22,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,10,0,1.71654e+09,False,True,53.1667
 0.0746,post hoc: from start,a22,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.71654e+09,False,True,38.1667
 0.0746,post hoc: from start,a22,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.71654e+09,False,True,38.1667
 0.0746,post hoc: from start,a22,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
-0.0746,post hoc: from start,a22,3,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.71654e+09,False,False,53.1667
+0.0746,post hoc: from start,a22,3,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.71654e+09,False,True,53.1667
 0.0746,post hoc: from start,a22,3,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.71654e+09,False,True,18.1667
 0.0746,preregistered,a22,3,datacenter4,SARSOP,SARSOP,28,3,1.71653e+09,True,False,
@@ -11076,7 +11076,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a22,3,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,10,0,1.71654e+09,False,True,8.16667
 0.0746,post hoc: from start,a22,3,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.71654e+09,False,True,13.1667
-0.0746,post hoc: from start,a22,3,datacenter4,"B1 flagger default (k=1, N=10)",default,10,0,1.71654e+09,False,False,53.1667
+0.0746,post hoc: from start,a22,3,datacenter4,"B1 flagger default (k=1, N=10)",default,10,0,1.71654e+09,False,True,53.1667
 0.0746,post hoc: from start,a22,3,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
@@ -11569,7 +11569,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,preregistered,a24,2,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,117,18,1.71716e+09,False,True,23
 0.0746,preregistered,a24,2,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,117,18,,False,False,
 0.0746,preregistered,a24,2,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,117,18,,False,False,
-0.0746,preregistered,a24,2,datacenter5,"B1 flagger default (k=1, N=10)",default,117,18,1.71719e+09,False,False,503
+0.0746,preregistered,a24,2,datacenter5,"B1 flagger default (k=1, N=10)",default,117,18,1.71719e+09,False,True,503
 0.0746,preregistered,a24,2,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,117,18,,False,False,
 0.0746,preregistered,a24,2,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,117,18,,False,False,
 0.0746,preregistered,a24,2,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,117,18,,False,False,
@@ -11756,7 +11756,7 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a25,3,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,10,0,1.7172e+09,False,True,17.75
 0.0746,post hoc: from start,a25,3,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
 0.0746,post hoc: from start,a25,3,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.7172e+09,False,True,42.75
-0.0746,post hoc: from start,a25,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.7172e+09,False,False,52.75
+0.0746,post hoc: from start,a25,3,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.7172e+09,False,True,52.75
 0.0746,post hoc: from start,a25,3,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
 0.0746,post hoc: from start,a25,3,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
 0.0746,post hoc: from start,a25,3,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,

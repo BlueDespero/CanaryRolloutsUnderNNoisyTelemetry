@@ -1,69 +1,69 @@
 main_drift,variant,policy,kind,runs,detected_share,incidents_detected_any_dc,median_delay_min,false_alarms_per_100_pre_windows,false_alarm_runs_share
-0.0373,post hoc: from start,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2686,14/25,77,,0
+0.0373,post hoc: from start,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2971,16/25,77,,0
 0.0373,post hoc: from start,"Argo static default (success>=0.95, failureLimit 3)",default,175,0,0/25,,,0
 0.0373,post hoc: from start,B0 fixed-schedule (bake 1),tuned,175,0,0/25,,,0
-0.0373,post hoc: from start,"B1 flagger (k=1, N=3)",tuned,175,0.5543,25/25,27.18,,0
-0.0373,post hoc: from start,"B1 flagger default (k=1, N=10)",default,175,0.2457,16/25,60.27,,0
-0.0373,post hoc: from start,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.3371,23/25,43.5,,0
-0.0373,post hoc: from start,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.3886,25/25,30.07,,0
+0.0373,post hoc: from start,"B1 flagger (k=1, N=3)",tuned,175,0.56,25/25,27.18,,0
+0.0373,post hoc: from start,"B1 flagger default (k=1, N=10)",default,175,0.2743,21/25,60.27,,0
+0.0373,post hoc: from start,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.3429,23/25,43.5,,0
+0.0373,post hoc: from start,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.4,25/25,30.07,,0
 0.0373,post hoc: from start,B7 belief-threshold (theta=0.7),tuned,175,0.3429,25/25,32.87,,0
-0.0373,post hoc: from start,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,175,0.6057,25/25,18.13,,0
-0.0373,post hoc: from start,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.3771,22/25,24.62,,0
-0.0373,post hoc: from start,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,175,0.3429,16/25,58.87,,0
+0.0373,post hoc: from start,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,175,0.6114,25/25,18.13,,0
+0.0373,post hoc: from start,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.3886,22/25,24.62,,0
+0.0373,post hoc: from start,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,175,0.3829,21/25,58.87,,0
 0.0373,post hoc: from start,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,175,0.1029,10/25,69.81,,0
-0.0373,post hoc: from start,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.28,23/25,33.6,,0
-0.0373,post hoc: from start,"Kayenta score default (fail<75, pass>=95)",default,175,0.7486,25/25,12.75,,0
+0.0373,post hoc: from start,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.2857,23/25,33.6,,0
+0.0373,post hoc: from start,"Kayenta score default (fail<75, pass>=95)",default,175,0.7543,25/25,12.75,,0
 0.0373,post hoc: from start,SARSOP,SARSOP,175,0.2,18/25,43.17,,0
 0.0373,post hoc: from start,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,175,0.07429,7/25,390,,0
 0.0373,post hoc: from start,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,175,0.02857,2/25,413,,0
-0.0373,preregistered,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2171,18/25,38,1.561,0.2629
+0.0373,preregistered,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2286,19/25,38,1.561,0.2629
 0.0373,preregistered,"Argo static default (success>=0.95, failureLimit 3)",default,175,0,0/25,,0,0
 0.0373,preregistered,B0 fixed-schedule (bake 1),tuned,175,0,0/25,,0,0
 0.0373,preregistered,"B1 flagger (k=1, N=3)",tuned,175,0.2114,16/25,71.75,3.67,0.4571
-0.0373,preregistered,"B1 flagger default (k=1, N=10)",default,175,0.1486,17/25,46.97,1.764,0.2857
+0.0373,preregistered,"B1 flagger default (k=1, N=10)",default,175,0.16,18/25,46.97,1.764,0.2857
 0.0373,preregistered,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.09714,13/25,112,2.165,0.3257
 0.0373,preregistered,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.1086,14/25,44.62,2.752,0.3714
 0.0373,preregistered,B7 belief-threshold (theta=0.7),tuned,175,0.06286,9/25,137,2.26,0.3257
 0.0373,preregistered,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,175,0.1486,17/25,41,5.631,0.5886
-0.0373,preregistered,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.1257,11/25,82,2.654,0.3543
-0.0373,preregistered,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,175,0.1714,18/25,31.75,2.493,0.3886
+0.0373,preregistered,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.12,11/25,84,2.74,0.3657
+0.0373,preregistered,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,175,0.1771,18/25,31.75,2.493,0.3886
 0.0373,preregistered,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,175,0.07429,8/25,65,0.4559,0.08
-0.0373,preregistered,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.08,10/25,40,1.944,0.2914
-0.0373,preregistered,"Kayenta score default (fail<75, pass>=95)",default,175,0.09143,11/25,41.4,10.42,0.7714
+0.0373,preregistered,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.08571,11/25,40,1.944,0.2914
+0.0373,preregistered,"Kayenta score default (fail<75, pass>=95)",default,175,0.08571,10/25,45.8,10.49,0.7771
 0.0373,preregistered,SARSOP,SARSOP,175,0.06857,10/25,88.5,1.266,0.2057
 0.0373,preregistered,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,175,0.06286,6/25,413,0.26,0.04571
 0.0373,preregistered,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,175,0.02857,2/25,413,0,0
-0.0746,post hoc: from start,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2686,14/25,77,,0
+0.0746,post hoc: from start,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2971,16/25,77,,0
 0.0746,post hoc: from start,"Argo static default (success>=0.95, failureLimit 3)",default,175,0,0/25,,,0
 0.0746,post hoc: from start,B0 fixed-schedule (bake 1),tuned,175,0,0/25,,,0
 0.0746,post hoc: from start,"B1 flagger (k=1, N=2)",tuned,175,0.5943,25/25,24.31,,0
-0.0746,post hoc: from start,"B1 flagger default (k=1, N=10)",default,175,0.2057,14/25,65,,0
-0.0746,post hoc: from start,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.1943,19/25,60,,0
+0.0746,post hoc: from start,"B1 flagger default (k=1, N=10)",default,175,0.2229,17/25,65,,0
+0.0746,post hoc: from start,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.2,20/25,60,,0
 0.0746,post hoc: from start,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.3029,24/25,28,,0
 0.0746,post hoc: from start,B7 belief-threshold (theta=0.5),tuned,175,0.2286,23/25,30.27,,0
-0.0746,post hoc: from start,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,175,0.3943,22/25,20,,0
-0.0746,post hoc: from start,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.3771,22/25,24.62,,0
-0.0746,post hoc: from start,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,175,0.3314,16/25,64.62,,0
+0.0746,post hoc: from start,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,175,0.4057,22/25,20,,0
+0.0746,post hoc: from start,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.3886,22/25,24.62,,0
+0.0746,post hoc: from start,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,175,0.3486,18/25,64.62,,0
 0.0746,post hoc: from start,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,175,0.1029,10/25,69.81,,0
-0.0746,post hoc: from start,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.2343,20/25,35,,0
-0.0746,post hoc: from start,"Kayenta score default (fail<75, pass>=95)",default,175,0.7371,25/25,16.75,,0
-0.0746,post hoc: from start,SARSOP,SARSOP,175,0.1143,15/25,29,,0
+0.0746,post hoc: from start,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.24,20/25,35,,0
+0.0746,post hoc: from start,"Kayenta score default (fail<75, pass>=95)",default,175,0.7486,25/25,16.75,,0
+0.0746,post hoc: from start,SARSOP,SARSOP,175,0.12,16/25,29,,0
 0.0746,post hoc: from start,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,175,0.07429,7/25,390,,0
 0.0746,post hoc: from start,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,175,0.02857,2/25,413,,0
-0.0746,preregistered,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2171,18/25,38,1.561,0.2629
+0.0746,preregistered,"Argo static (success>=0.999, failureLimit 10)",tuned,175,0.2286,19/25,38,1.561,0.2629
 0.0746,preregistered,"Argo static default (success>=0.95, failureLimit 3)",default,175,0,0/25,,0,0
 0.0746,preregistered,B0 fixed-schedule (bake 1),tuned,175,0,0/25,,0,0
-0.0746,preregistered,"B1 flagger (k=1, N=2)",tuned,175,0.1829,20/25,24.62,4.545,0.5429
-0.0746,preregistered,"B1 flagger default (k=1, N=10)",default,175,0.1886,20/25,51.57,1.31,0.2171
+0.0746,preregistered,"B1 flagger (k=1, N=2)",tuned,175,0.1771,20/25,26.25,4.593,0.5486
+0.0746,preregistered,"B1 flagger default (k=1, N=10)",default,175,0.1943,20/25,51.57,1.31,0.2171
 0.0746,preregistered,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.1143,15/25,40.65,1.212,0.2
 0.0746,preregistered,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.1029,13/25,50,2.178,0.32
 0.0746,preregistered,B7 belief-threshold (theta=0.5),tuned,175,0.08,11/25,42.41,1.635,0.2571
-0.0746,preregistered,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,175,0.1143,10/25,56.01,3.135,0.4057
-0.0746,preregistered,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.1257,11/25,82,2.654,0.3543
-0.0746,preregistered,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,175,0.1943,20/25,35.88,2.209,0.3543
+0.0746,preregistered,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,175,0.1029,10/25,61.88,3.223,0.4171
+0.0746,preregistered,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.12,11/25,84,2.74,0.3657
+0.0746,preregistered,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,175,0.1886,20/25,36.75,2.244,0.36
 0.0746,preregistered,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,175,0.07429,8/25,65,0.4559,0.08
-0.0746,preregistered,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.08,8/25,45,1.714,0.2629
-0.0746,preregistered,"Kayenta score default (fail<75, pass>=95)",default,175,0.12,15/25,37,9.001,0.7257
+0.0746,preregistered,"Kayenta score (fail<25.0, pass>=95.0)",tuned,175,0.08571,9/25,45,1.714,0.2629
+0.0746,preregistered,"Kayenta score default (fail<75, pass>=95)",default,175,0.1143,14/25,37,9.072,0.7314
 0.0746,preregistered,SARSOP,SARSOP,175,0.07429,10/25,49,0.6754,0.1143
 0.0746,preregistered,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,175,0.06286,6/25,413,0.26,0.04571
 0.0746,preregistered,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,175,0.02857,2/25,413,0,0
