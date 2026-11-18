@@ -1,4 +1,4 @@
-# Iteration 5 findings (draft, 17 Nov 2026; sections marked "pending" are still running)
+# Iteration 5 findings (18 Nov 2026)
 
 **Question:** do the conclusions survive when the model's noise is fitted to production data under a pre-registered fit/test split, and when bad releases are rarer (P(bad) 5% instead of 15%)? Plan: `docs/plans/iteration-5.md` (D54); fit and test rules: `docs/plans/iteration-5-preregistration.md` (committed in 0ecb7f8 before the fit).
 
@@ -9,6 +9,13 @@
 - **Harm** (D48): what users suffered, in full-outage minutes per 100 releases.
 - "±" is a 95% paired interval: every policy sees the same simulated telemetry.
 - A margin whose interval includes 0 is called a **tie**.
+
+## In short
+
+- **In simulation SARSOP still wins everywhere, by about half as much as before.** Main margins +1.43 ± 0.21 and +1.69 ± 0.20 outage-min per 100 releases (iteration 3: +3.00 and +3.67 at P(bad) 15%). It wins 22 of 24 sweep scenarios (2 ties), 24 of 26 pre-registered wrong-model worlds (2 ties, no losses) and all 18 prices. No rule setting is both faster and less harmful.
+- **The lead is mostly speed and fewer wrong rollbacks:** 26 minutes to ship a healthy release against 32–33 for the best rule (SPRT), 0–0.1% healthy releases rolled back, 2% of mild bugs shipped (SPRT: 6–11%). Harm is within 0.2 outage-min of the floor set by silent bugs.
+- **On real data the model is only partly right.** The error channel matches held-out Wikimedia weeks (T1); the latency channel does not, because the healthy canary ran a steady 6–8% slower than main, which the model has no term for. GitLab's real canary alerts are false far more often (27–67%) than the simulated rollbacks (T4).
+- **On real incidents SARSOP shows no advantage.** On IBM (T2) it ties the best rule at an equal false-alarm rate, and all policies detect little; on Firefox 151.0 (T3, exploratory) crash counts without usage cannot separate the bad release.
 
 ## 0. The refit (pre-registered, fit data only)
 
@@ -168,7 +175,15 @@ Each price varied one at a time around both mains, everything re-solved and re-t
 - **Smallest margin: cheap mild bugs** (+0.33 to +0.37). The best rule (B7 belief threshold) then ships 52–62% of mild bugs, SARSOP 4–8%, and both are equally fast.
 - **Solver checks:** all 18 converged (gap ≤ 0.05%); 11 carry the near-tie "non-monotone" flag (D21).
 
-## 9. Speed vs harm (Pareto) — pending
+## 9. Speed vs harm (Pareto): still no rule setting is both faster and less harmful
+
+Same design as iteration 4: every rule setting over its whole tuning grid (450 per drift, 8 families), the 7 documented defaults, and SARSOP re-solved at 15 weights on harm (0.25 to 8). Speed = minutes until a healthy release ships, a wrong rollback counting as a retry (D49); harm in outage-minutes per 100 releases (D48). Data: `results/iter5/pareto_points.csv`; figure `figures/paper/iter5/pareto`.
+
+- **No rule setting is both faster and less harmful than any SARSOP point**, at either drift.
+- **SARSOP's curve is short:** 25–27 minutes at 4.5–4.7 outage-min (drift 0.0373); 26–29 minutes at 4.5–4.8 (0.0746). The silent-bug floor is 4.4, so there is little harm left to trade for speed.
+- **The closest rule** is a very trigger-happy belief threshold (B7, θ 0.1): about as fast (26 minutes) and only slightly more harmful (4.96 and 4.84). It gets there by rolling back 7% of healthy releases (SARSOP: 0–0.1%) and still ships 9–11% of mild bugs (SARSOP: 2%).
+- **The best tuned rule at the main prices (SPRT)** needs 33 minutes for 4.9–5.3 outage-min.
+- **Harm differences are now small** (tenths of an outage-minute per 100 releases): with 5% bad releases most of SARSOP's advantage is speed and fewer wrong rollbacks, not harm.
 
 ## 10. Robustness: iteration 3–4 results at P(bad) 15%
 
@@ -179,3 +194,5 @@ The old results (`results/iter3/`, `results/iter4/`) stay as a robustness check 
 - **Real-data intervals treat windows as independent**; neighbouring windows are correlated, so those intervals are too narrow.
 - **Wikimedia's canary is a release canary but its windows are assumed healthy** apart from the incident rule (no labelled bad release falls in 2026).
 - **IBM and IPFS are not release canaries**; they only set ranges.
+- **T2's replay keeps health fixed** (`canary.replay`): after calm windows a belief policy is slow to react to a failure that starts later (D55). The post-hoc variant from the incident's start removes that effect; SARSOP still detects less than the simpler rules there.
+- **The steady latency offset (T1) is a known gap since iteration 3 (D37).** The wrong-model run scores SARSOP in a "canary 5.3% slower" world (a tie at drift 0.0373, a win at 0.0746); a model term for a per-release offset is a candidate for future work, not part of iteration 5.
