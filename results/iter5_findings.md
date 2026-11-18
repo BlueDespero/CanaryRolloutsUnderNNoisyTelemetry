@@ -116,9 +116,41 @@ Each rule's per-window firing rate on healthy canary windows, real against simul
 
 **Post hoc (D55): starting at the incident's start.** With no calm windows before, a failure is present from the first window, as in the model. SARSOP detects 20% (drift 0.0373) and 11% (0.0746) of runs, with median delays of 43 and 29 minutes. The fail-count rule (B1) detects 55–59% (delay 24–27 minutes) and Kayenta's default 74–75% (13–17 minutes). Not pre-registered, so descriptive only. In the replay the health is fixed, so after calm windows SARSOP's belief is confident the release is healthy and it reacts slowly to a failure that starts later (D55). On the post-hoc windows that cannot be the cause; the likely reason is the 10-times-larger noise, which SARSOP's model attributes to chance.
 
-## 6. T3. Firefox 151.0 replay (exploratory) — pending
+## 6. T3. Firefox 151.0 replay (exploratory): crash counts cannot separate the bad release
 
-## 7. T4. GitLab false-alarm share — pending
+**Setup.** Firefox 151.0 was held at 0% of users after release (a real bad release); 152.0–159.0 are the good comparison releases. With no public per-version usage, each hour since release compares a version's crash count with the median of the other versions at the same hour, at a fixed 25% stage. Each good version is replayed the same way against the others. Data: `results/iter5/firefox_replay.csv`.
+
+| Policy (same at both drifts unless noted) | First flag on 151.0 (hour) | Good releases flagged (of 8) |
+|---|---|---|
+| SARSOP | never | 1 (152.0, hour 9–10) |
+| SPRT (tuned) | 6 | 2 |
+| B7 belief threshold (tuned) | 6 | 2 |
+| B1 fail-count (tuned) | 4–5 | 2–4 |
+| CodeDeploy, SLO burn rate, Kayenta default | 3 | 4–6 |
+| Flagger and Argo static (tuned) | 11–16 | 8 |
+| Flagger, Argo, B1 documented defaults | never | 0 |
+
+- **No policy separates 151.0 from the good releases on crash counts.** In its first 24 hours 151.0 had 1.16 times the median count; two good releases had more (152.0: 1.80, 157.0: 1.62).
+- **The likely reason is the one named in the pre-registration:** a held-back release reaches fewer users, so its crash *count* stays low even if its crash *rate* is high. Without usage numbers this test cannot be decided.
+- **Descriptively:** the tuned SPRT and B7 flag 151.0 at hour 6 and 2 of 8 good releases; SARSOP flags no 151.0 and 1 good release. Exploratory, no pass/fail.
+
+## 7. T4. GitLab: real canary alerts are false far more often than simulated rollbacks
+
+**Real:** of 355 user-facing GitLab.com canary alerts (2019–2026), **27–67% were not caused by a change** (the range counts the unclear ones either way; yearly 17–38% to 48–84%). Source: `reports/data-search-2026-11-17-gitlab.md`.
+
+**Simulated:** the share of rollbacks that hit healthy releases, at the main scenarios.
+
+| Policy | drift 0.0373 | drift 0.0746 |
+|---|---|---|
+| SARSOP | 1.8% | 0% |
+| SPRT (tuned) | 5.4% | 5.6% |
+| B7 belief threshold (tuned) | 13% | 15% |
+| Flagger static (tuned) | 21% | 21% |
+| CodeDeploy alarm, SLO burn rate (tuned) | 61–62% | 61–62% |
+| SPRT default, Kayenta default | 49%, 83% | 64%, 82% |
+
+- **The simulated tuned policies raise far fewer false alarms than GitLab's real canary alerts.** Only loose rules that roll back 4–18% of healthy releases reach GitLab's share.
+- This agrees with T1: real healthy canaries look less healthy than the model says (steady offsets, and noise from causes other than the release). Not like for like: a GitLab alert does not always mean a rollback, and GitLab's share of bad deployments is unknown. No pass/fail.
 
 ## 8. Prices: SARSOP wins at every price (18 of 18)
 
