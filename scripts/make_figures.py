@@ -25,8 +25,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import math
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -37,17 +37,17 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 # CANARY_CALIBRATION=iter5 (D54): every figure from results/iter5 (headline after the refit);
 # the default draws the iteration 3-4 figures from results/iter3 and results/iter4.
-CALIBRATION = os.environ.get("CANARY_CALIBRATION", "iter3")
+# The calibration and its main drifts come from run_iter2, the single source of truth.
+from run_iter2 import CALIBRATION, MAIN_DRIFTS  # noqa: E402
+
 if CALIBRATION == "iter5":
     R3 = R4 = ROOT / "results" / "iter5"
-    _FIT = json.loads((R3 / "noise_fit.json").read_text())
-    MAINS = (_FIT["tau_main"], _FIT["tau_noisy"])
 else:
     R3, R4 = ROOT / "results" / "iter3", ROOT / "results" / "iter4"
-    MAINS = (0.05, 0.10)
-MEASURED, NOISY = MAINS
+MEASURED, NOISY = MAINS = tuple(MAIN_DRIFTS)
 OUT = ROOT / "figures" / "paper" / ("iter5" if CALIBRATION == "iter5" else "")  # D54: kept apart until the headline is chosen
 MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
