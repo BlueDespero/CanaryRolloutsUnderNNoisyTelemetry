@@ -1,0 +1,68 @@
+source,year,alerts,false_alarm_share_low,false_alarm_share_high,main_drift,policy,false_alarm_share,healthy_rolled_back
+GitLab.com canary alerts,2019,12,0.25,0.8333,,,,
+GitLab.com canary alerts,2020,68,0.2059,0.8382,,,,
+GitLab.com canary alerts,2021,46,0.3696,0.6522,,,,
+GitLab.com canary alerts,2022,46,0.1739,0.5217,,,,
+GitLab.com canary alerts,2023,40,0.375,0.525,,,,
+GitLab.com canary alerts,2024,27,0.1852,0.4815,,,,
+GitLab.com canary alerts,2025,60,0.3667,0.7167,,,,
+GitLab.com canary alerts,2026,56,0.2143,0.7143,,,,
+GitLab.com canary alerts,all,355,0.2704,0.6704,,,,
+simulated,,,,,0.0373,SARSOP,0.01808,0.00067
+simulated,,,,,0.0373,QMDP,0.01786,0.00067
+simulated,,,,,0.0373,FIB,0.01786,0.00067
+simulated,,,,,0.0373,SARSOP [fixed 9 symbols],0,0
+simulated,,,,,0.0373,B0 fixed-schedule (bake 1),,0
+simulated,,,,,0.0373,"B1 flagger (k=1, N=3)",0.1123,0.004
+simulated,,,,,0.0373,"B6 SPRT (alpha=0.001, beta=0.8)",0.05381,0.002
+simulated,,,,,0.0373,B7 belief-threshold (theta=0.7),0.1285,0.004
+simulated,,,,,0.0373,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",0.2131,0.01
+simulated,,,,,0.0373,"Argo static (success>=0.999, failureLimit 10)",0.1266,0.00533
+simulated,,,,,0.0373,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.621,0.04
+simulated,,,,,0.0373,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.6242,0.042
+simulated,,,,,0.0373,"Kayenta score (fail<25.0, pass>=95.0)",0.02532,0.00067
+simulated,,,,,0.0373,"B1 flagger default (k=1, N=10)",0,0
+simulated,,,,,0.0373,"B6 SPRT default (alpha=0.05, beta=0.2)",0.4914,0.036
+simulated,,,,,0.0373,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",0,0
+simulated,,,,,0.0373,"Argo static default (success>=0.95, failureLimit 3)",0,0
+simulated,,,,,0.0373,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",0.05726,0.00067
+simulated,,,,,0.0373,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",0,0
+simulated,,,,,0.0373,"Kayenta score default (fail<75, pass>=95)",0.8256,0.184
+simulated,,,,,0.0373,B0 fixed-schedule (bake 1) [oracle-tuned],,0
+simulated,,,,,0.0373,"B1 flagger (k=1, N=3) [oracle-tuned]",0.1123,0.004
+simulated,,,,,0.0373,"B6 SPRT (alpha=0.0001, beta=0.95) [oracle-tuned]",0,0
+simulated,,,,,0.0373,B7 belief-threshold (theta=0.5) [oracle-tuned],0.1725,0.006
+simulated,,,,,0.0373,"Flagger static (success>=0.999, latency<=1.25x, threshold 10) [oracle-tuned]",0.2131,0.01
+simulated,,,,,0.0373,"Argo static (success>=0.999, failureLimit 10) [oracle-tuned]",0.1266,0.00533
+simulated,,,,,0.0373,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned]",0.6096,0.038
+simulated,,,,,0.0373,"SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned]",0.2027,0.00467
+simulated,,,,,0.0373,"Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]",0.02532,0.00067
+simulated,,,,,0.0746,SARSOP,0,0
+simulated,,,,,0.0746,QMDP,0.01786,0.00067
+simulated,,,,,0.0746,FIB,0.01786,0.00067
+simulated,,,,,0.0746,SARSOP [fixed 9 symbols],0.01906,0.00067
+simulated,,,,,0.0746,B0 fixed-schedule (bake 1),,0
+simulated,,,,,0.0746,"B1 flagger (k=1, N=2)",0.4118,0.02267
+simulated,,,,,0.0746,"B6 SPRT (alpha=0.001, beta=0.8)",0.05584,0.002
+simulated,,,,,0.0746,B7 belief-threshold (theta=0.5),0.1482,0.00467
+simulated,,,,,0.0746,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.2131,0.01
+simulated,,,,,0.0746,"Argo static (success>=0.999, failureLimit 10)",0.1266,0.00533
+simulated,,,,,0.0746,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.6096,0.038
+simulated,,,,,0.0746,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.6242,0.042
+simulated,,,,,0.0746,"Kayenta score (fail<25.0, pass>=95.0)",0.03765,0.00067
+simulated,,,,,0.0746,"B1 flagger default (k=1, N=10)",0,0
+simulated,,,,,0.0746,"B6 SPRT default (alpha=0.05, beta=0.2)",0.6366,0.066
+simulated,,,,,0.0746,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",0,0
+simulated,,,,,0.0746,"Argo static default (success>=0.95, failureLimit 3)",0,0
+simulated,,,,,0.0746,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",0.05726,0.00067
+simulated,,,,,0.0746,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",0,0
+simulated,,,,,0.0746,"Kayenta score default (fail<75, pass>=95)",0.8205,0.1753
+simulated,,,,,0.0746,B0 fixed-schedule (bake 1) [oracle-tuned],,0
+simulated,,,,,0.0746,"B1 flagger (k=1, N=3) [oracle-tuned]",0.14,0.00467
+simulated,,,,,0.0746,"B6 SPRT (alpha=0.001, beta=0.95) [oracle-tuned]",0.07294,0.00267
+simulated,,,,,0.0746,B7 belief-threshold (theta=0.7) [oracle-tuned],0.04841,0.00133
+simulated,,,,,0.0746,"Flagger static (success>=0.999, latency<=1.5x, threshold 10) [oracle-tuned]",0.2131,0.01
+simulated,,,,,0.0746,"Argo static (success>=0.999, failureLimit 10) [oracle-tuned]",0.1266,0.00533
+simulated,,,,,0.0746,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned]",0.6096,0.038
+simulated,,,,,0.0746,"SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned]",0.2027,0.00467
+simulated,,,,,0.0746,"Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]",0.03765,0.00067
