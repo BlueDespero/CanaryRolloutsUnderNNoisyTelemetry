@@ -61,13 +61,16 @@ def main() -> None:
     rows = []
     for drift in MAIN_DRIFTS:
         pols = policies(drift)
+        replayers = {id(p): replay.Replayer(p, STAGE) for *_, p in pols}  # one model cache per params
         for version in (BAD, *COMPARISON):
             w = windows(version, table)
             for name, kind, pol, p in pols:
-                idx = replay.Replayer(p, STAGE).run(pol, w.drop(columns=["hour", "ratio_to_median"]))
+                idx = replayers[id(p)].run(pol, w.drop(columns=["hour", "ratio_to_median"]))
+                # hour flagged = end of the triggering hour; 0 = rolled back before any evidence
+                flag = None if idx is None else 0 if idx < 0 else int(w.hour.iloc[idx]) + 1
                 rows.append({"main_drift": drift, "version": version, "bad": version == BAD, "policy": name,
                              "kind": kind, "hours": len(w),
-                             "first_flag_hour": None if idx is None else int(w.hour.iloc[max(idx, 0)]) + 1,
+                             "first_flag_hour": flag,
                              "median_ratio_first_24h": float(np.median(w.ratio_to_median[:24]))})
     out = pd.DataFrame(rows)
     out.to_csv(OUT / "firefox_replay.csv", index=False, float_format="%.4g")
