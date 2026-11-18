@@ -16,6 +16,7 @@
 - **The lead is mostly speed and fewer wrong rollbacks:** 26 minutes to ship a healthy release against 32–33 for the best rule (SPRT), 0–0.1% healthy releases rolled back, 2% of mild bugs shipped (SPRT: 6–11%). Harm is within 0.2 outage-min of the floor set by silent bugs.
 - **On real data the model is only partly right.** The error channel matches held-out Wikimedia weeks (T1); the latency channel does not, because the healthy canary ran a steady 6–8% slower than main, which the model has no term for. GitLab's real canary alerts are false far more often (27–67%) than the simulated rollbacks (T4).
 - **On real incidents SARSOP shows no advantage.** On IBM (T2) it ties the best rule at an equal false-alarm rate, and all policies detect little; on Firefox 151.0 (T3, exploratory) crash counts without usage cannot separate the bad release.
+- **Where the lead comes from (section 11, added 18 Nov, D57).** SARSOP captures about 95% of the gain any monitor could get over ignoring telemetry; the best tuned rule about 80%. Only 0.55–0.62 outage-min per 100 releases are left for any better solver. A CUSUM rule (which forgets old calm windows) does no better than SPRT, in simulation or on IBM. SARSOP's policy fits in a points table with two thresholds per stage that keeps 97–100% of its lead. The win holds on three more tuning seeds (+1.43 to +1.96) and survives a correction for 72 comparisons.
 
 ## 0. The refit (pre-registered, fit data only)
 
@@ -95,7 +96,7 @@ Each rule's per-window firing rate on healthy canary windows, real against simul
 | Fixed 9 labels, any flag (B1, Kayenta, SPRT, B7) | 38% vs 3.7% ✗ | 18% vs 3.7% ✗ | 49% vs 3.6% ✗ | 6.3% vs 3.5% ✓ |
 | SARSOP tuned labels, any flag | 70% vs 45% ✓ | 61% vs 45% ✓ | 97% vs 42% ✓ | 91% vs 42% ✓ |
 | — error channel | 18% vs 21% ✓ | 18% vs 21% ✓ | 17% vs 18% ✓ | 17% vs 18% ✓ |
-| — latency channel | 64% vs 30% ✓ | 53% vs 30% ✓ | 97% vs 30% ✗ | 89% vs 30% ✗ (3.02) |
+| — latency channel | 64% vs 30% ✓ | 53% vs 30% ✓ | 97% vs 30% ✗ | 89% vs 30% ✗ (3.02; block-bootstrap 95% interval 2.92–3.11, on the line) |
 | SPRT one-window rollback | 0.9% vs 0.04% ✗ | 0.5% vs 0.3% ✓ | 1.2% vs 0.03% ✗ | 0.2% vs 0.09% ✓ |
 | Static gates (Flagger, Argo, CodeDeploy, SLO) | 0–1.0% vs 0% | same | 0–0.3% vs 0% | same |
 
@@ -189,6 +190,53 @@ Same design as iteration 4: every rule setting over its whole tuning grid (450 p
 ## 10. Robustness: iteration 3–4 results at P(bad) 15%
 
 The old results (`results/iter3/`, `results/iter4/`) stay as a robustness check (D54): SARSOP won both mains (+3.00 ± 0.39 and +3.67 ± 0.38), 26 of 28 wrong-model worlds and all 18 prices. Under the new noise the P(bad) 15% sweep point gives +2.29 ± 0.43 and +3.33 ± 0.38, close to the old values.
+
+## 11. Paper-improvement analyses (D57, 18 Nov)
+
+Built from the committed iteration 5 solutions, except the three new experiments the user approved (CUSUM, the points table, extra tuning seeds). Numbers: `results/iter5/stats.md` (ladder, statistics), `value_ceiling.csv`, `evidence_per_window.csv`, `cusum_table.csv`, `distilled_eval.csv` and `distilled_tables.csv`, `tuning_seeds.csv`, `policy_structure.csv`. Figures: `scorecard`, `value_ceiling`, `margins_forest`, `model_diagram`, `pareto_simple`, `policy_map_row`, `belief_traces_vs_sprt` in `figures/paper/iter5/`.
+
+**How much is there to win? (value ceiling, `scripts/value_ceiling.py`).** Three reference values, exact by dynamic programming over the stages:
+- **blind:** the best plan that ignores telemetry (0.17702);
+- **visible oracle:** told whether a release has a visible bug, which no telemetry policy can beat (0.21295);
+- **full information:** silent bugs revealed too (0.22807). The 4.4 outage-min/100 between the oracle and full information is the cost of silent bugs, which no monitor can recover.
+
+| main drift | SARSOP | SARSOP, fixed 9 symbols | SPRT, tuned | CUSUM, tuned | B7, tuned | best tool default |
+|---|---|---|---|---|---|---|
+| 0.0373: share of the attainable gain | 95% | 91% | 81% | 80% | 70% | 27% |
+| 0.0746: share of the attainable gain | 94% | 88% | 78% | 78% | 69% | 25% |
+
+- Only **0.55 and 0.62 outage-min per 100 releases** separate SARSOP from the oracle. That bounds what any better solver (online planning, continuous observations) could add in this simulator; the best rule leaves about four times as much.
+- **Why the tuned symbols matter:** per window, the tuned alphabet keeps 76–83% of the raw telemetry's evidence for "mild bug" against "healthy" (Kullback–Leibler divergence); the default 9 symbols keep 36–60%.
+- **Ablation ladder** (`stats.md` section 0): QMDP and FIB never ship (99.9% of healthy releases held to the step cap); B7 tracks the belief exactly but does not look ahead, and ships 36–37% of mild bugs; SPRT 6–11%; SARSOP on the default symbols 5–9%; SARSOP on tuned symbols 2%.
+- QMDP's value at the start (0.22769) is below full information because QMDP picks one first action for the average state; this explains the 0.0004 gap noted in the research.
+
+**CUSUM (B8, `scripts/cusum.py`; Page 1954).** An SPRT whose sum never drops below zero, so calm windows cannot bank evidence of health: the standard rule for a fault that starts at an unknown time. Tuned over 240 settings on the tuning seed.
+- **Simulation:** SARSOP beats it by +1.53 ± 0.22 and +1.66 ± 0.20; CUSUM is level with the tuned SPRT (31–32 minutes to ship, 11% of mild bugs shipped).
+- **IBM (post hoc):** in the pre-registered window it detects 10.3% and 11.4% of runs at 2.22 and 1.25 false alarms per 100 calm windows, close to the tuned SPRT (9.7% and 11.4% at 2.16 and 1.21). From the incident's start it detects 35% and 20%, the same as SPRT. A rule that forgets does no better than one that does not, so **the IBM tie is not explained by the static-health assumption (D55)**; the likelier cause is IBM's 10-times-larger noise, which makes SARSOP cautious.
+- With incidents resampled (cluster bootstrap), SARSOP's lower detection against SPRT and CUSUM in the pre-registered window is within noise (95% intervals of the difference include 0); from the incident's start it is not (SPRT and CUSUM detect 8–15 points more).
+
+**SARSOP as a points table (`scripts/distill_policy.py`).** Every window adds points (its log likelihood ratio of "visible bug" against "healthy" at that stage) to a running score that is never reset; at each stage, roll back at or above one threshold, progress at or below another. Thresholds are fitted to copy SARSOP's actions on the tuning seed (VIPER-style imitation) and scored on the evaluation seed.
+
+| main drift | version | takes SARSOP's action | keeps of SARSOP's lead over SPRT | healthy rolled back | mild bugs shipped | minutes to ship |
+|---|---|---|---|---|---|---|
+| 0.0373 | exact points | 99.3% | 100% | 0.07% | 1.8% | 26 |
+| 0.0373 | additive, rounded to 0.5 (8 numbers per stage) | 98.1% | 101% | 0.07% | 1.5% | 26 |
+| 0.0746 | exact points | 99.1% | 99% | 0% | 2.3% | 26 |
+| 0.0746 | additive, rounded to 0.5 | 97.4% | 97% | 0% | 2.9% | 26 |
+
+- It also shows **how SARSOP works**: it progresses from 1% at once, never holds at 10% (it moves on unless the score is high enough to roll back), and does its holding and deciding at 25% and 50%, where a window carries about 5 times the evidence of a 1% window (`evidence_per_window.csv`).
+
+**Policy structure (`scripts/policy_structure.py`).**
+- The rollback region is consistent with being convex at every stage (100% of midpoints of rollback beliefs are rollbacks), as theory predicts for stopping problems (Lovejoy 1987; Krishnamurthy 2016, ch. 12). Hold and progress regions are not convex, and need not be.
+- **Shipping from 50% is final**, so SARSOP progresses there only while P(mild bug) is below 0.3–0.4%; the "hold" next to the healthy corner on the 50% map is that rule, not a solver artefact.
+- Near-ties (the best two actions within 1e-3, 0.3 outage-min/100) cover 1–13% of each stage's map (D21).
+
+**Statistics (`scripts/paper_stats.py`, `stats.md`).**
+- **72 margins** (24 sweep, 28 wrong-model, 18 prices, 2 CUSUM): 67 wins, 5 ties, 0 losses. All 67 wins survive Holm's correction (family-wise error 5%). The main margins are 13 or more standard errors from zero.
+- **Ties, tested for equivalence** (TOST, ±0.5 outage-min/100): the two error-wobble-0 sweep points (+0.15, +0.14) and the stronger-regression world (+0.22) are equivalent; the canary-5.3%-slower world (−0.61 ± 0.78, post hoc) and the healthy-errors-0.15% world (+0.39 ± 0.96) are inconclusive.
+- **T1 with a block bootstrap** (blocks of one hour): intervals roughly double, and the verdicts stand except week D's latency ratio at drift 0.0746, 3.02 (95% interval 2.92–3.11), which sits on the pass line.
+
+**Tuning seeds (`scripts/tuning_seeds.py`).** SARSOP's alphabet and every rule were re-tuned on seeds 3101, 4201 and 5301. Seed 1001 reproduces the headline exactly. SARSOP's margin over the best tuned rule (always an SPRT) ranges **+1.43 to +1.73** at drift 0.0373 and **+1.60 to +1.96** at 0.0746.
 
 ## Caveats
 

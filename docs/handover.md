@@ -80,7 +80,7 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 | 3. Full rerun | Done (18 Nov) | `results/iter5/`: sweep (24 scenarios), misspec (28 worlds), costs (18 prices), Pareto points with extra weights; all logs in `results/iter5/*_log.txt` |
 | 4. Real-data tests T1-T4 | Done (18 Nov) | `results/iter5/real_false_alarms*` (T1), `ibm_incidents_*` (T2), `firefox_replay*` (T3), `gitlab_false_alarms.csv` (T4) |
 | 5. Findings, tables, figures | Done (18 Nov) | `results/iter5_findings.md`, `results/iter5/tables.md`, `figures/paper/iter5/` (each figure checked by eye) |
-| 6. Paper-improvement work (D57; experiments stop Fri 27 Nov) | In progress | `reports/Improving the canary POMDP paper.md` |
+| 6. Paper-improvement work (D57; experiments stop Fri 27 Nov) | Analyses, CUSUM, points table, tuning seeds and figures done (18 Nov) | `results/iter5_findings.md` section 11; `results/iter5/stats.md`; plan in `reports/Improving the canary POMDP paper.md` |
 | 7. Freeze (by Sun 29 Nov) | Not started | — |
 
 - **Finding while building T2 (D55):** with health fixed for a whole rollout, a belief policy is slow to notice a failure that starts after calm windows. The IBM replay also reports a post-hoc variant that starts at the incident's start.
