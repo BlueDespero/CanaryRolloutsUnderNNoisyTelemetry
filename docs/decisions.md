@@ -66,6 +66,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
 | D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active |
 | D55 | 2026-11-17 | IBM replay: add a post-hoc variant that starts at each incident's start, beside the pre-registered 90-minute warm-up | Claude (post hoc, user to review) | Active |
+| D56 | 2026-11-18 | Code review: keep the pre-registered drift fit (0.0373) although differences across removed windows inflate it; report the adjacent-only value (0.034) as a sensitivity; fix and rerun T2/T3 alarm dating | Claude (user to review) | Active |
 | D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
@@ -434,4 +435,12 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Consequence for T2:** the pre-registered run starts 90 minutes before each IBM incident, so it measures detection of a failure that begins mid-rollout. That is a case the model does not plan for and that favours rules that forget.
 - **Decision:** keep the pre-registered run unchanged and report it, and add a variant labelled **post hoc** that starts at the incident's start. That variant matches a bad release, which is bad from the start of its canary. The variant's false alarms are not measured (no healthy windows before the start); false alarms come from the pre-registered run only.
 - **Revisit if:** the user prefers reporting only the pre-registered run.
+
+### D56. Code review of iteration 5: keep the fitted drift, fix T2/T3 (2026-11-18, Claude; user to review)
+- **Finding:** `noise_fit.detrended_sd` takes differences between consecutive *remaining* rows. In the Wikimedia fit, the incident windows (top 5% of main's error rate) were removed first, so 56 (week A) and 67 (week B) of about 1,880 differences span a gap. Counting only adjacent 5-minute windows gives τ = 0.044 instead of 0.049 (week A) and 0.020 instead of 0.021 (week B); pooled, **0.034 instead of 0.0373** (8% lower).
+- **Decision:** keep 0.0373. The pre-registration specifies "SD of first differences ... as in `scripts/wikimedia_canary.py`" and the code does exactly that; changing the estimator after seeing results would break the pre-registration and cost about 12 hours of reruns. The difference is small against the range already tested: the sweep runs drift 0, 0.0373, 0.0746 and 0.34, and SARSOP wins at each. The findings report 0.034 as a sensitivity.
+- **Fixed (no result changed):** the estimators' edge cases (a negative log argument, a missing estimate read as 0), the duplicated window calibration in the replay, and the figures' second copy of the main drifts. `noise_fit.json`, T1 and every figure regenerate byte-identical.
+- **Fixed and rerun:** T2 dated an alarm by the end of its triggering window but compared it with the incident's start using "<", so an alarm triggered by the last calm window counted as a 0-minute detection; and an alarm on a segment's last window could count as neither. Now a false alarm is one whose triggering window ended by the start; any later alarm is a detection. T3 reported a rollback before any evidence as hour 1 (now 0) and rebuilt models for every run.
+- **Left as pushed:** two commit subjects of 51 and 52 characters.
+- **Revisit if:** the user prefers refitting with adjacent windows only and rerunning iteration 5 (about 12 hours of computing).
 
