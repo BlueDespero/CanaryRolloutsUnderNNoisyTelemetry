@@ -237,6 +237,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a1,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
 0.0373,post hoc: from start,a1,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
 0.0373,post hoc: from start,a1,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,8
+0.0373,preregistered,a1,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a1,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a1,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a1,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a1,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a1,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a1,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,5,1.70688e+09,True,False,
+0.0373,post hoc: from start,a1,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,1.70689e+09,False,True,48
+0.0373,preregistered,a1,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a1,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a1,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a1,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a1,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,12,1.70689e+09,True,False,
+0.0373,post hoc: from start,a1,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
 0.0373,preregistered,a2,2,datacenter1,SARSOP,SARSOP,67,18,,False,False,
 0.0373,preregistered,a2,2,datacenter1,B0 fixed-schedule (bake 1),tuned,67,18,,False,False,
 0.0373,preregistered,a2,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,67,18,1.70731e+09,False,True,157
@@ -475,6 +489,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a2,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,49,0,1.70731e+09,False,True,82
 0.0373,post hoc: from start,a2,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,49,0,,False,False,
 0.0373,post hoc: from start,a2,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,49,0,1.70731e+09,False,True,82
+0.0373,preregistered,a2,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,18,,False,False,
+0.0373,post hoc: from start,a2,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,,False,False,
+0.0373,preregistered,a2,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,18,,False,False,
+0.0373,post hoc: from start,a2,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,,False,False,
+0.0373,preregistered,a2,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,18,,False,False,
+0.0373,post hoc: from start,a2,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,,False,False,
+0.0373,preregistered,a2,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,18,1.70731e+09,False,True,127
+0.0373,post hoc: from start,a2,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,1.70731e+09,False,True,127
+0.0373,preregistered,a2,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,18,,False,False,
+0.0373,post hoc: from start,a2,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,,False,False,
+0.0373,preregistered,a2,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,18,,False,False,
+0.0373,post hoc: from start,a2,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,,False,False,
+0.0373,preregistered,a2,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),67,14,1.7073e+09,True,False,
+0.0373,post hoc: from start,a2,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),49,0,1.70731e+09,False,True,87
 0.0373,preregistered,a3,3,datacenter1,SARSOP,SARSOP,31,18,,False,False,
 0.0373,preregistered,a3,3,datacenter1,B0 fixed-schedule (bake 1),tuned,31,18,,False,False,
 0.0373,preregistered,a3,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,31,11,1.70775e+09,True,False,
@@ -713,6 +741,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a3,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,13,0,,False,False,
 0.0373,post hoc: from start,a3,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,13,0,,False,False,
 0.0373,post hoc: from start,a3,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,13,0,,False,False,
+0.0373,preregistered,a3,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,18,1.70776e+09,False,True,43.1333
+0.0373,post hoc: from start,a3,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,1.70776e+09,False,True,43.1333
+0.0373,preregistered,a3,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,18,,False,False,
+0.0373,post hoc: from start,a3,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,,False,False,
+0.0373,preregistered,a3,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,12,1.70775e+09,True,False,
+0.0373,post hoc: from start,a3,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,1.70776e+09,False,True,43.1333
+0.0373,preregistered,a3,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,18,,False,False,
+0.0373,post hoc: from start,a3,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,,False,False,
+0.0373,preregistered,a3,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,18,,False,False,
+0.0373,post hoc: from start,a3,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,,False,False,
+0.0373,preregistered,a3,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,5,1.70775e+09,True,False,
+0.0373,post hoc: from start,a3,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,1.70776e+09,False,True,33.1333
+0.0373,preregistered,a3,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),31,18,,False,False,
+0.0373,post hoc: from start,a3,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),13,0,,False,False,
 0.0373,preregistered,a4,3,datacenter1,SARSOP,SARSOP,30,18,,False,False,
 0.0373,preregistered,a4,3,datacenter1,B0 fixed-schedule (bake 1),tuned,30,18,,False,False,
 0.0373,preregistered,a4,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,30,10,1.70775e+09,True,False,
@@ -951,6 +993,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a4,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,12,0,,False,False,
 0.0373,post hoc: from start,a4,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,12,0,,False,False,
 0.0373,post hoc: from start,a4,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,12,0,,False,False,
+0.0373,preregistered,a4,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,18,1.70776e+09,False,True,38.8667
+0.0373,post hoc: from start,a4,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,1.70776e+09,False,True,38.8667
+0.0373,preregistered,a4,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,18,,False,False,
+0.0373,post hoc: from start,a4,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,,False,False,
+0.0373,preregistered,a4,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,11,1.70775e+09,True,False,
+0.0373,post hoc: from start,a4,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,1.70776e+09,False,True,48.8667
+0.0373,preregistered,a4,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,18,,False,False,
+0.0373,post hoc: from start,a4,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,,False,False,
+0.0373,preregistered,a4,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,18,,False,False,
+0.0373,post hoc: from start,a4,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,,False,False,
+0.0373,preregistered,a4,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,4,1.70775e+09,True,False,
+0.0373,post hoc: from start,a4,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,1.70776e+09,False,True,28.8667
+0.0373,preregistered,a4,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),30,18,,False,False,
+0.0373,post hoc: from start,a4,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),12,0,,False,False,
 0.0373,preregistered,a5,3,datacenter1,SARSOP,SARSOP,29,18,,False,False,
 0.0373,preregistered,a5,3,datacenter1,B0 fixed-schedule (bake 1),tuned,29,18,,False,False,
 0.0373,preregistered,a5,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,29,10,1.70775e+09,True,False,
@@ -1189,6 +1245,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a5,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,11,0,,False,False,
 0.0373,post hoc: from start,a5,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,11,0,,False,False,
+0.0373,preregistered,a5,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,18,1.70776e+09,False,True,37.6
+0.0373,post hoc: from start,a5,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,1.70776e+09,False,True,37.6
+0.0373,preregistered,a5,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,18,,False,False,
+0.0373,post hoc: from start,a5,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,,False,False,
+0.0373,preregistered,a5,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,11,1.70775e+09,True,False,
+0.0373,post hoc: from start,a5,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,1.70776e+09,False,True,47.6
+0.0373,preregistered,a5,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,18,,False,False,
+0.0373,post hoc: from start,a5,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,,False,False,
+0.0373,preregistered,a5,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,18,,False,False,
+0.0373,post hoc: from start,a5,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,,False,False,
+0.0373,preregistered,a5,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,4,1.70775e+09,True,False,
+0.0373,post hoc: from start,a5,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,1.70776e+09,False,True,27.6
+0.0373,preregistered,a5,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),29,18,,False,False,
+0.0373,post hoc: from start,a5,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),11,0,,False,False,
 0.0373,preregistered,a6,3,datacenter1,SARSOP,SARSOP,33,18,,False,False,
 0.0373,preregistered,a6,3,datacenter1,B0 fixed-schedule (bake 1),tuned,33,18,,False,False,
 0.0373,preregistered,a6,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,33,18,1.70908e+09,False,True,19.6167
@@ -1427,6 +1497,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a6,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,15,0,1.70909e+09,False,True,54.6167
 0.0373,post hoc: from start,a6,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,15,0,,False,False,
 0.0373,post hoc: from start,a6,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,15,0,1.70909e+09,False,True,54.6167
+0.0373,preregistered,a6,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,18,,False,False,
+0.0373,post hoc: from start,a6,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,,False,False,
+0.0373,preregistered,a6,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,18,,False,False,
+0.0373,post hoc: from start,a6,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,,False,False,
+0.0373,preregistered,a6,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,18,,False,False,
+0.0373,post hoc: from start,a6,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,,False,False,
+0.0373,preregistered,a6,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,5,1.70908e+09,True,False,
+0.0373,post hoc: from start,a6,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,1.70908e+09,False,True,24.6167
+0.0373,preregistered,a6,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,18,,False,False,
+0.0373,post hoc: from start,a6,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,,False,False,
+0.0373,preregistered,a6,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,18,,False,False,
+0.0373,post hoc: from start,a6,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,,False,False,
+0.0373,preregistered,a6,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),33,18,,False,False,
+0.0373,post hoc: from start,a6,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),15,0,,False,False,
 0.0373,preregistered,a7,2,datacenter1,SARSOP,SARSOP,56,18,,False,False,
 0.0373,preregistered,a7,2,datacenter1,B0 fixed-schedule (bake 1),tuned,56,18,,False,False,
 0.0373,preregistered,a7,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,56,18,1.70927e+09,False,True,172
@@ -1665,6 +1749,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a7,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,38,0,,False,False,
 0.0373,post hoc: from start,a7,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,38,0,,False,False,
 0.0373,post hoc: from start,a7,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,38,0,1.70926e+09,False,True,37
+0.0373,preregistered,a7,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,18,,False,False,
+0.0373,post hoc: from start,a7,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,,False,False,
+0.0373,preregistered,a7,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,18,,False,False,
+0.0373,post hoc: from start,a7,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,,False,False,
+0.0373,preregistered,a7,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,18,1.70926e+09,False,True,117
+0.0373,post hoc: from start,a7,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,1.70927e+09,False,True,187
+0.0373,preregistered,a7,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,6,1.70925e+09,True,False,
+0.0373,post hoc: from start,a7,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,1.70926e+09,False,True,42
+0.0373,preregistered,a7,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,18,,False,False,
+0.0373,post hoc: from start,a7,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,,False,False,
+0.0373,preregistered,a7,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,18,1.70926e+09,False,True,107
+0.0373,post hoc: from start,a7,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,1.70926e+09,False,True,107
+0.0373,preregistered,a7,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),56,18,,False,False,
+0.0373,post hoc: from start,a7,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),38,0,,False,False,
 0.0373,preregistered,a8,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0373,preregistered,a8,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0373,preregistered,a8,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
@@ -1903,6 +2001,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a8,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a8,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a8,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0373,preregistered,a8,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a8,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a8,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,1.7093e+09,False,True,6.65
+0.0373,post hoc: from start,a8,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a8,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,7,1.70929e+09,True,False,
+0.0373,post hoc: from start,a8,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.7093e+09,False,True,46.65
+0.0373,preregistered,a8,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,9,1.70929e+09,True,False,
+0.0373,post hoc: from start,a8,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.7093e+09,False,True,36.65
+0.0373,preregistered,a8,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a8,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a8,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,4,1.70929e+09,True,False,
+0.0373,post hoc: from start,a8,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.7093e+09,False,True,21.65
+0.0373,preregistered,a8,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a8,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
 0.0373,preregistered,a9,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0373,preregistered,a9,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,28,10,1.7097e+09,True,False,
@@ -2141,6 +2253,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a9,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a9,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0373,preregistered,a9,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,1.70971e+09,False,True,50.8
+0.0373,post hoc: from start,a9,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.70971e+09,False,True,50.8
+0.0373,preregistered,a9,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a9,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a9,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,15,1.7097e+09,True,False,
+0.0373,post hoc: from start,a9,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a9,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,2,1.7097e+09,True,False,
+0.0373,post hoc: from start,a9,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a9,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a9,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a9,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a9,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a9,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a9,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
 0.0373,preregistered,a10,1,datacenter1,SARSOP,SARSOP,50,18,,False,False,
 0.0373,preregistered,a10,1,datacenter1,B0 fixed-schedule (bake 1),tuned,50,18,,False,False,
 0.0373,preregistered,a10,1,datacenter1,"B1 flagger (k=1, N=3)",tuned,50,18,1.70979e+09,False,True,105.55
@@ -2379,6 +2505,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a10,1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,0,,False,False,
 0.0373,post hoc: from start,a10,1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,0,,False,False,
 0.0373,post hoc: from start,a10,1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,32,0,,False,False,
+0.0373,preregistered,a10,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,18,1.7098e+09,False,True,155.55
+0.0373,post hoc: from start,a10,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,1.7098e+09,False,True,155.55
+0.0373,preregistered,a10,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,7,1.70978e+09,True,False,
+0.0373,post hoc: from start,a10,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,1.70979e+09,False,True,20.55
+0.0373,preregistered,a10,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,18,,False,False,
+0.0373,post hoc: from start,a10,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,,False,False,
+0.0373,preregistered,a10,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,18,1.70979e+09,False,True,5.55
+0.0373,post hoc: from start,a10,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,1.70979e+09,False,True,10.55
+0.0373,preregistered,a10,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,18,,False,False,
+0.0373,post hoc: from start,a10,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,,False,False,
+0.0373,preregistered,a10,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,18,,False,False,
+0.0373,post hoc: from start,a10,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,,False,False,
+0.0373,preregistered,a10,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),50,18,,False,False,
+0.0373,post hoc: from start,a10,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,0,,False,False,
 0.0373,preregistered,a11,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0373,preregistered,a11,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0373,preregistered,a11,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,28,4,1.70985e+09,True,False,
@@ -2617,6 +2757,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a11,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a11,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a11,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0373,preregistered,a11,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,14,1.70985e+09,True,False,
+0.0373,post hoc: from start,a11,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a11,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a11,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a11,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,8,1.70985e+09,True,False,
+0.0373,post hoc: from start,a11,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.70985e+09,False,True,21.75
+0.0373,preregistered,a11,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,3,1.70985e+09,True,False,
+0.0373,post hoc: from start,a11,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.70985e+09,False,True,16.75
+0.0373,preregistered,a11,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a11,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a11,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a11,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a11,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a11,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
 0.0373,preregistered,a12,2,datacenter1,SARSOP,SARSOP,32,18,,False,False,
 0.0373,preregistered,a12,2,datacenter1,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
 0.0373,preregistered,a12,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,32,18,,False,False,
@@ -2855,6 +3009,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a12,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
 0.0373,post hoc: from start,a12,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
 0.0373,post hoc: from start,a12,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,14,0,,False,False,
+0.0373,preregistered,a12,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a12,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a12,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,11,1.71017e+09,True,False,
+0.0373,post hoc: from start,a12,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,1.71018e+09,False,True,60
+0.0373,preregistered,a12,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,3,1.71017e+09,True,False,
+0.0373,post hoc: from start,a12,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,1.71018e+09,False,True,25
+0.0373,preregistered,a12,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,9,1.71017e+09,True,False,
+0.0373,post hoc: from start,a12,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,1.71018e+09,False,True,20
+0.0373,preregistered,a12,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a12,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a12,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a12,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
+0.0373,preregistered,a12,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),32,18,,False,False,
+0.0373,post hoc: from start,a12,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),14,0,,False,False,
 0.0373,preregistered,a13,2,datacenter1,SARSOP,SARSOP,112,18,,False,False,
 0.0373,preregistered,a13,2,datacenter1,B0 fixed-schedule (bake 1),tuned,112,18,,False,False,
 0.0373,preregistered,a13,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,112,18,,False,False,
@@ -3093,6 +3261,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a13,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,94,0,,False,False,
 0.0373,post hoc: from start,a13,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,94,0,,False,False,
 0.0373,post hoc: from start,a13,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,94,0,1.71026e+09,False,True,240
+0.0373,preregistered,a13,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,18,,False,False,
+0.0373,post hoc: from start,a13,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,,False,False,
+0.0373,preregistered,a13,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,18,1.71025e+09,False,True,45
+0.0373,post hoc: from start,a13,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,1.71025e+09,False,True,45
+0.0373,preregistered,a13,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,3,1.71024e+09,True,False,
+0.0373,post hoc: from start,a13,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,1.71025e+09,False,True,55
+0.0373,preregistered,a13,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,13,1.71024e+09,True,False,
+0.0373,post hoc: from start,a13,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,1.71025e+09,False,True,105
+0.0373,preregistered,a13,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,18,,False,False,
+0.0373,post hoc: from start,a13,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,,False,False,
+0.0373,preregistered,a13,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,12,1.71024e+09,True,False,
+0.0373,post hoc: from start,a13,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,1.71025e+09,False,True,60
+0.0373,preregistered,a13,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),112,18,,False,False,
+0.0373,post hoc: from start,a13,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),94,0,,False,False,
 0.0373,preregistered,a14,2,datacenter1,SARSOP,SARSOP,246,18,,False,False,
 0.0373,preregistered,a14,2,datacenter1,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
 0.0373,preregistered,a14,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,246,18,,False,False,
@@ -3331,6 +3513,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a14,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71034e+09,False,True,845
 0.0373,post hoc: from start,a14,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,1.71034e+09,False,True,845
 0.0373,post hoc: from start,a14,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,105
+0.0373,preregistered,a14,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,18,,False,False,
+0.0373,post hoc: from start,a14,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,,False,False,
+0.0373,preregistered,a14,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,10,1.71028e+09,True,False,
+0.0373,post hoc: from start,a14,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,1.71029e+09,False,True,25
+0.0373,preregistered,a14,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,6,1.71028e+09,True,False,
+0.0373,post hoc: from start,a14,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,1.7103e+09,False,True,260
+0.0373,preregistered,a14,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,16,1.71029e+09,True,False,
+0.0373,post hoc: from start,a14,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,1.71029e+09,False,True,55
+0.0373,preregistered,a14,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,18,1.71029e+09,False,True,80
+0.0373,post hoc: from start,a14,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,1.71029e+09,False,True,80
+0.0373,preregistered,a14,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,10,1.71028e+09,True,False,
+0.0373,post hoc: from start,a14,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,,False,False,
+0.0373,preregistered,a14,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),246,18,,False,False,
+0.0373,post hoc: from start,a14,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),228,0,,False,False,
 0.0373,preregistered,a15,2,datacenter1,SARSOP,SARSOP,123,18,,False,False,
 0.0373,preregistered,a15,2,datacenter1,B0 fixed-schedule (bake 1),tuned,123,18,,False,False,
 0.0373,preregistered,a15,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,123,18,1.71077e+09,False,True,35
@@ -3569,6 +3765,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a15,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,105,0,,False,False,
 0.0373,post hoc: from start,a15,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,105,0,,False,False,
 0.0373,post hoc: from start,a15,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,105,0,1.71077e+09,False,True,55
+0.0373,preregistered,a15,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,18,1.71079e+09,False,True,285
+0.0373,post hoc: from start,a15,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,1.71079e+09,False,True,285
+0.0373,preregistered,a15,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,8,1.71077e+09,True,False,
+0.0373,post hoc: from start,a15,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,1.7108e+09,False,True,470
+0.0373,preregistered,a15,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,7,1.71077e+09,True,False,
+0.0373,post hoc: from start,a15,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,1.71077e+09,False,True,20
+0.0373,preregistered,a15,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,8,1.71077e+09,True,False,
+0.0373,post hoc: from start,a15,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,1.71077e+09,False,True,50
+0.0373,preregistered,a15,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,18,,False,False,
+0.0373,post hoc: from start,a15,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,,False,False,
+0.0373,preregistered,a15,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,5,1.71076e+09,True,False,
+0.0373,post hoc: from start,a15,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,1.71077e+09,False,True,25
+0.0373,preregistered,a15,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),123,18,,False,False,
+0.0373,post hoc: from start,a15,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),105,0,,False,False,
 0.0373,preregistered,a16,2,datacenter1,SARSOP,SARSOP,34,18,,False,False,
 0.0373,preregistered,a16,2,datacenter1,B0 fixed-schedule (bake 1),tuned,34,18,,False,False,
 0.0373,preregistered,a16,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,34,18,,False,False,
@@ -3807,6 +4017,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a16,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,16,0,,False,False,
 0.0373,post hoc: from start,a16,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,16,0,,False,False,
 0.0373,post hoc: from start,a16,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,16,0,1.71084e+09,False,True,19
+0.0373,preregistered,a16,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,18,,False,False,
+0.0373,post hoc: from start,a16,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,,False,False,
+0.0373,preregistered,a16,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,18,1.71084e+09,False,True,4
+0.0373,post hoc: from start,a16,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,1.71084e+09,False,True,29
+0.0373,preregistered,a16,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,9,1.71084e+09,True,False,
+0.0373,post hoc: from start,a16,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,1.71084e+09,False,True,19
+0.0373,preregistered,a16,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,8,1.71084e+09,True,False,
+0.0373,post hoc: from start,a16,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,1.71085e+09,False,True,74
+0.0373,preregistered,a16,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,18,,False,False,
+0.0373,post hoc: from start,a16,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,,False,False,
+0.0373,preregistered,a16,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,9,1.71084e+09,True,False,
+0.0373,post hoc: from start,a16,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,,False,False,
+0.0373,preregistered,a16,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),34,18,,False,False,
+0.0373,post hoc: from start,a16,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),16,0,,False,False,
 0.0373,preregistered,a17,3,datacenter1,SARSOP,SARSOP,60,18,,False,False,
 0.0373,preregistered,a17,3,datacenter1,B0 fixed-schedule (bake 1),tuned,60,18,,False,False,
 0.0373,preregistered,a17,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,60,18,,False,False,
@@ -4045,6 +4269,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a17,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,42,0,1.71309e+09,False,True,6.25
 0.0373,post hoc: from start,a17,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,42,0,,False,False,
 0.0373,post hoc: from start,a17,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,42,0,1.71309e+09,False,True,6.25
+0.0373,preregistered,a17,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a17,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a17,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a17,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a17,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,1.7131e+09,False,True,186.25
+0.0373,post hoc: from start,a17,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,1.7131e+09,False,True,206.25
+0.0373,preregistered,a17,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,13,1.71309e+09,True,False,
+0.0373,post hoc: from start,a17,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,1.71309e+09,False,True,21.25
+0.0373,preregistered,a17,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a17,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a17,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a17,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a17,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a17,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
 0.0373,preregistered,a18,3,datacenter1,SARSOP,SARSOP,27,18,,False,False,
 0.0373,preregistered,a18,3,datacenter1,B0 fixed-schedule (bake 1),tuned,27,18,,False,False,
 0.0373,preregistered,a18,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,27,17,1.7145e+09,True,False,
@@ -4283,6 +4521,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a18,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,9,0,,False,False,
 0.0373,post hoc: from start,a18,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,9,0,,False,False,
 0.0373,post hoc: from start,a18,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,18,,False,False,
+0.0373,post hoc: from start,a18,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,11,1.7145e+09,True,False,
+0.0373,post hoc: from start,a18,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,16,1.7145e+09,True,False,
+0.0373,post hoc: from start,a18,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,7,1.7145e+09,True,False,
+0.0373,post hoc: from start,a18,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,18,,False,False,
+0.0373,post hoc: from start,a18,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,18,,False,False,
+0.0373,post hoc: from start,a18,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
+0.0373,preregistered,a18,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),27,18,,False,False,
+0.0373,post hoc: from start,a18,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),9,0,,False,False,
 0.0373,preregistered,a19,1,datacenter1,SARSOP,SARSOP,238,18,,False,False,
 0.0373,preregistered,a19,1,datacenter1,B0 fixed-schedule (bake 1),tuned,238,18,,False,False,
 0.0373,preregistered,a19,1,datacenter1,"B1 flagger (k=1, N=3)",tuned,238,18,1.71502e+09,False,True,941.75
@@ -4521,6 +4773,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a19,1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,220,0,,False,False,
 0.0373,post hoc: from start,a19,1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,220,0,,False,False,
 0.0373,post hoc: from start,a19,1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,220,0,1.71496e+09,False,True,31.75
+0.0373,preregistered,a19,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,18,,False,False,
+0.0373,post hoc: from start,a19,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,,False,False,
+0.0373,preregistered,a19,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,13,1.71496e+09,True,False,
+0.0373,post hoc: from start,a19,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,1.71497e+09,False,True,66.75
+0.0373,preregistered,a19,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,18,1.71497e+09,False,True,151.75
+0.0373,post hoc: from start,a19,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,1.71497e+09,False,True,156.75
+0.0373,preregistered,a19,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,3,1.71496e+09,True,False,
+0.0373,post hoc: from start,a19,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,1.71496e+09,False,True,11.75
+0.0373,preregistered,a19,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,18,,False,False,
+0.0373,post hoc: from start,a19,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,,False,False,
+0.0373,preregistered,a19,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,18,,False,False,
+0.0373,post hoc: from start,a19,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,,False,False,
+0.0373,preregistered,a19,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),238,18,,False,False,
+0.0373,post hoc: from start,a19,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),220,0,,False,False,
 0.0373,preregistered,a20,1,datacenter1,SARSOP,SARSOP,60,18,,False,False,
 0.0373,preregistered,a20,1,datacenter1,B0 fixed-schedule (bake 1),tuned,60,18,,False,False,
 0.0373,preregistered,a20,1,datacenter1,"B1 flagger (k=1, N=3)",tuned,60,18,,False,False,
@@ -4759,6 +5025,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a20,1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,42,0,,False,False,
 0.0373,post hoc: from start,a20,1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,42,0,,False,False,
 0.0373,post hoc: from start,a20,1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,42,0,,False,False,
+0.0373,preregistered,a20,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a20,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a20,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,17,1.71508e+09,True,False,
+0.0373,post hoc: from start,a20,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,1.71509e+09,False,True,130.267
+0.0373,preregistered,a20,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,4,1.71508e+09,True,False,
+0.0373,post hoc: from start,a20,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,1.71508e+09,False,True,30.2667
+0.0373,preregistered,a20,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,7,1.71508e+09,True,False,
+0.0373,post hoc: from start,a20,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,1.71508e+09,False,True,20.2667
+0.0373,preregistered,a20,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a20,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a20,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a20,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
+0.0373,preregistered,a20,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),60,18,,False,False,
+0.0373,post hoc: from start,a20,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),42,0,,False,False,
 0.0373,preregistered,a21,2,datacenter1,SARSOP,SARSOP,24,18,,False,False,
 0.0373,preregistered,a21,2,datacenter1,B0 fixed-schedule (bake 1),tuned,24,18,,False,False,
 0.0373,preregistered,a21,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,24,18,,False,False,
@@ -4997,6 +5277,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a21,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,6,0,,False,False,
 0.0373,post hoc: from start,a21,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,6,0,,False,False,
+0.0373,preregistered,a21,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,18,,False,False,
+0.0373,post hoc: from start,a21,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,,False,False,
+0.0373,preregistered,a21,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,5,1.71652e+09,True,False,
+0.0373,post hoc: from start,a21,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,1.71652e+09,False,True,23
+0.0373,preregistered,a21,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,18,,False,False,
+0.0373,post hoc: from start,a21,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,,False,False,
+0.0373,preregistered,a21,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,10,1.71652e+09,True,False,
+0.0373,post hoc: from start,a21,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,,False,False,
+0.0373,preregistered,a21,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,18,,False,False,
+0.0373,post hoc: from start,a21,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,,False,False,
+0.0373,preregistered,a21,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,18,,False,False,
+0.0373,post hoc: from start,a21,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,,False,False,
+0.0373,preregistered,a21,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),24,18,,False,False,
+0.0373,post hoc: from start,a21,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),6,0,,False,False,
 0.0373,preregistered,a22,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0373,preregistered,a22,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0373,preregistered,a22,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
@@ -5235,6 +5529,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a22,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a22,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0373,preregistered,a22,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a22,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a22,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,11,1.71654e+09,True,False,
+0.0373,post hoc: from start,a22,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a22,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,11,1.71654e+09,True,False,
+0.0373,post hoc: from start,a22,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.71654e+09,False,True,38.1667
+0.0373,preregistered,a22,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,3,1.71653e+09,True,False,
+0.0373,post hoc: from start,a22,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a22,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a22,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a22,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a22,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a22,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a22,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
 0.0373,preregistered,a23,2,datacenter1,SARSOP,SARSOP,25,18,,False,False,
 0.0373,preregistered,a23,2,datacenter1,B0 fixed-schedule (bake 1),tuned,25,18,,False,False,
 0.0373,preregistered,a23,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,25,18,,False,False,
@@ -5473,6 +5781,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a23,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,7,0,,False,False,
 0.0373,post hoc: from start,a23,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,7,0,,False,False,
 0.0373,post hoc: from start,a23,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,7,0,,False,False,
+0.0373,preregistered,a23,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,18,,False,False,
+0.0373,post hoc: from start,a23,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,,False,False,
+0.0373,preregistered,a23,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,13,1.7167e+09,True,False,
+0.0373,post hoc: from start,a23,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,,False,False,
+0.0373,preregistered,a23,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,15,1.7167e+09,True,False,
+0.0373,post hoc: from start,a23,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,,False,False,
+0.0373,preregistered,a23,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,7,1.7167e+09,True,False,
+0.0373,post hoc: from start,a23,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,1.71671e+09,False,True,25
+0.0373,preregistered,a23,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,18,,False,False,
+0.0373,post hoc: from start,a23,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,,False,False,
+0.0373,preregistered,a23,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,18,,False,False,
+0.0373,post hoc: from start,a23,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,,False,False,
+0.0373,preregistered,a23,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),25,18,,False,False,
+0.0373,post hoc: from start,a23,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),7,0,,False,False,
 0.0373,preregistered,a24,2,datacenter1,SARSOP,SARSOP,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter1,B0 fixed-schedule (bake 1),tuned,117,18,,False,False,
 0.0373,preregistered,a24,2,datacenter1,"B1 flagger (k=1, N=3)",tuned,117,18,,False,False,
@@ -5711,6 +6033,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a24,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,99,0,,False,False,
 0.0373,post hoc: from start,a24,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,99,0,,False,False,
 0.0373,post hoc: from start,a24,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,99,0,1.71716e+09,False,True,83
+0.0373,preregistered,a24,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,18,,False,False,
+0.0373,post hoc: from start,a24,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,,False,False,
+0.0373,preregistered,a24,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,18,1.71717e+09,False,True,288
+0.0373,post hoc: from start,a24,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,1.71717e+09,False,True,288
+0.0373,preregistered,a24,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,6,1.71715e+09,True,False,
+0.0373,post hoc: from start,a24,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,1.71716e+09,False,True,13
+0.0373,preregistered,a24,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,18,1.71716e+09,False,True,3
+0.0373,post hoc: from start,a24,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,1.71716e+09,False,True,113
+0.0373,preregistered,a24,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,18,,False,False,
+0.0373,post hoc: from start,a24,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,,False,False,
+0.0373,preregistered,a24,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,18,,False,False,
+0.0373,post hoc: from start,a24,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,,False,False,
+0.0373,preregistered,a24,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),117,18,,False,False,
+0.0373,post hoc: from start,a24,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),99,0,,False,False,
 0.0373,preregistered,a25,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0373,preregistered,a25,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0373,preregistered,a25,3,datacenter1,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
@@ -5949,6 +6285,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0373,post hoc: from start,a25,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0373,post hoc: from start,a25,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0373,preregistered,a25,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a25,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a25,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,6,1.71719e+09,True,False,
+0.0373,post hoc: from start,a25,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.7172e+09,False,True,37.75
+0.0373,preregistered,a25,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,14,1.7172e+09,True,False,
+0.0373,post hoc: from start,a25,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.7172e+09,False,True,52.75
+0.0373,preregistered,a25,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,5,1.71719e+09,True,False,
+0.0373,post hoc: from start,a25,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,1.7172e+09,False,True,17.75
+0.0373,preregistered,a25,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a25,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a25,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a25,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
+0.0373,preregistered,a25,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),28,18,,False,False,
+0.0373,post hoc: from start,a25,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),10,0,,False,False,
 0.0746,preregistered,a1,2,datacenter1,SARSOP,SARSOP,32,18,,False,False,
 0.0746,preregistered,a1,2,datacenter1,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
 0.0746,preregistered,a1,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,32,18,,False,False,
@@ -6187,6 +6537,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a1,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
 0.0746,post hoc: from start,a1,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
 0.0746,post hoc: from start,a1,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,8
+0.0746,preregistered,a1,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a1,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a1,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a1,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a1,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a1,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a1,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a1,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a1,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a1,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a1,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a1,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a1,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,12,1.70689e+09,True,False,
+0.0746,post hoc: from start,a1,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
 0.0746,preregistered,a2,2,datacenter1,SARSOP,SARSOP,67,18,,False,False,
 0.0746,preregistered,a2,2,datacenter1,B0 fixed-schedule (bake 1),tuned,67,18,,False,False,
 0.0746,preregistered,a2,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,67,18,1.70731e+09,False,True,147
@@ -6425,6 +6789,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a2,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,49,0,1.70731e+09,False,True,82
 0.0746,post hoc: from start,a2,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,49,0,,False,False,
 0.0746,post hoc: from start,a2,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,49,0,1.70731e+09,False,True,82
+0.0746,preregistered,a2,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,18,,False,False,
+0.0746,post hoc: from start,a2,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,,False,False,
+0.0746,preregistered,a2,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,18,,False,False,
+0.0746,post hoc: from start,a2,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,,False,False,
+0.0746,preregistered,a2,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,18,,False,False,
+0.0746,post hoc: from start,a2,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,,False,False,
+0.0746,preregistered,a2,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,18,,False,False,
+0.0746,post hoc: from start,a2,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,,False,False,
+0.0746,preregistered,a2,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,18,,False,False,
+0.0746,post hoc: from start,a2,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,,False,False,
+0.0746,preregistered,a2,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,18,,False,False,
+0.0746,post hoc: from start,a2,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,,False,False,
+0.0746,preregistered,a2,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),67,14,1.7073e+09,True,False,
+0.0746,post hoc: from start,a2,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),49,0,1.70731e+09,False,True,87
 0.0746,preregistered,a3,3,datacenter1,SARSOP,SARSOP,31,18,,False,False,
 0.0746,preregistered,a3,3,datacenter1,B0 fixed-schedule (bake 1),tuned,31,18,,False,False,
 0.0746,preregistered,a3,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,31,18,1.70776e+09,False,True,13.1333
@@ -6663,6 +7041,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a3,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,13,0,,False,False,
 0.0746,post hoc: from start,a3,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,13,0,,False,False,
 0.0746,post hoc: from start,a3,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,13,0,,False,False,
+0.0746,preregistered,a3,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,18,,False,False,
+0.0746,post hoc: from start,a3,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,,False,False,
+0.0746,preregistered,a3,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,18,,False,False,
+0.0746,post hoc: from start,a3,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,,False,False,
+0.0746,preregistered,a3,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,12,1.70775e+09,True,False,
+0.0746,post hoc: from start,a3,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,1.70776e+09,False,True,53.1333
+0.0746,preregistered,a3,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,18,,False,False,
+0.0746,post hoc: from start,a3,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,,False,False,
+0.0746,preregistered,a3,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,18,,False,False,
+0.0746,post hoc: from start,a3,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,,False,False,
+0.0746,preregistered,a3,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,18,1.70776e+09,False,True,33.1333
+0.0746,post hoc: from start,a3,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,,False,False,
+0.0746,preregistered,a3,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),31,18,,False,False,
+0.0746,post hoc: from start,a3,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),13,0,,False,False,
 0.0746,preregistered,a4,3,datacenter1,SARSOP,SARSOP,30,18,,False,False,
 0.0746,preregistered,a4,3,datacenter1,B0 fixed-schedule (bake 1),tuned,30,18,,False,False,
 0.0746,preregistered,a4,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,30,18,1.70776e+09,False,True,8.86667
@@ -6901,6 +7293,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a4,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,12,0,,False,False,
 0.0746,post hoc: from start,a4,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,12,0,,False,False,
+0.0746,preregistered,a4,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,18,,False,False,
+0.0746,post hoc: from start,a4,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,,False,False,
+0.0746,preregistered,a4,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,18,,False,False,
+0.0746,post hoc: from start,a4,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,,False,False,
+0.0746,preregistered,a4,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,11,1.70775e+09,True,False,
+0.0746,post hoc: from start,a4,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,1.70776e+09,False,True,58.8667
+0.0746,preregistered,a4,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,18,,False,False,
+0.0746,post hoc: from start,a4,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,,False,False,
+0.0746,preregistered,a4,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,18,,False,False,
+0.0746,post hoc: from start,a4,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,,False,False,
+0.0746,preregistered,a4,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,18,1.70776e+09,False,True,28.8667
+0.0746,post hoc: from start,a4,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,,False,False,
+0.0746,preregistered,a4,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),30,18,,False,False,
+0.0746,post hoc: from start,a4,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),12,0,,False,False,
 0.0746,preregistered,a5,3,datacenter1,SARSOP,SARSOP,29,18,,False,False,
 0.0746,preregistered,a5,3,datacenter1,B0 fixed-schedule (bake 1),tuned,29,18,,False,False,
 0.0746,preregistered,a5,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,29,18,1.70776e+09,False,True,7.6
@@ -7139,6 +7545,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a5,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,11,0,,False,False,
 0.0746,post hoc: from start,a5,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,11,0,,False,False,
+0.0746,preregistered,a5,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,18,,False,False,
+0.0746,post hoc: from start,a5,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,,False,False,
+0.0746,preregistered,a5,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,18,,False,False,
+0.0746,post hoc: from start,a5,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,,False,False,
+0.0746,preregistered,a5,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,11,1.70775e+09,True,False,
+0.0746,post hoc: from start,a5,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,1.70776e+09,False,True,57.6
+0.0746,preregistered,a5,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,18,,False,False,
+0.0746,post hoc: from start,a5,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,,False,False,
+0.0746,preregistered,a5,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,18,,False,False,
+0.0746,post hoc: from start,a5,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,,False,False,
+0.0746,preregistered,a5,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,18,1.70776e+09,False,True,27.6
+0.0746,post hoc: from start,a5,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,,False,False,
+0.0746,preregistered,a5,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),29,18,,False,False,
+0.0746,post hoc: from start,a5,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),11,0,,False,False,
 0.0746,preregistered,a6,3,datacenter1,SARSOP,SARSOP,33,18,,False,False,
 0.0746,preregistered,a6,3,datacenter1,B0 fixed-schedule (bake 1),tuned,33,18,,False,False,
 0.0746,preregistered,a6,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,33,18,1.70909e+09,False,True,59.6167
@@ -7377,6 +7797,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a6,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,15,0,1.70909e+09,False,True,54.6167
 0.0746,post hoc: from start,a6,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,15,0,,False,False,
 0.0746,post hoc: from start,a6,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,15,0,1.70909e+09,False,True,54.6167
+0.0746,preregistered,a6,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,18,,False,False,
+0.0746,post hoc: from start,a6,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,,False,False,
+0.0746,preregistered,a6,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,18,,False,False,
+0.0746,post hoc: from start,a6,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,,False,False,
+0.0746,preregistered,a6,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,18,,False,False,
+0.0746,post hoc: from start,a6,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,,False,False,
+0.0746,preregistered,a6,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,5,1.70908e+09,True,False,
+0.0746,post hoc: from start,a6,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,1.70908e+09,False,True,24.6167
+0.0746,preregistered,a6,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,18,,False,False,
+0.0746,post hoc: from start,a6,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,,False,False,
+0.0746,preregistered,a6,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,18,,False,False,
+0.0746,post hoc: from start,a6,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,,False,False,
+0.0746,preregistered,a6,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),33,18,,False,False,
+0.0746,post hoc: from start,a6,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),15,0,,False,False,
 0.0746,preregistered,a7,2,datacenter1,SARSOP,SARSOP,56,18,,False,False,
 0.0746,preregistered,a7,2,datacenter1,B0 fixed-schedule (bake 1),tuned,56,18,,False,False,
 0.0746,preregistered,a7,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,56,18,1.70927e+09,False,True,187
@@ -7615,6 +8049,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a7,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,38,0,,False,False,
 0.0746,post hoc: from start,a7,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,38,0,,False,False,
 0.0746,post hoc: from start,a7,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,38,0,1.70926e+09,False,True,37
+0.0746,preregistered,a7,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,,False,False,
+0.0746,post hoc: from start,a7,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,,False,False,
+0.0746,preregistered,a7,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,,False,False,
+0.0746,post hoc: from start,a7,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,,False,False,
+0.0746,preregistered,a7,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,,False,False,
+0.0746,post hoc: from start,a7,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,,False,False,
+0.0746,preregistered,a7,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,1.70926e+09,False,True,2
+0.0746,post hoc: from start,a7,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,1.70926e+09,False,True,47
+0.0746,preregistered,a7,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,,False,False,
+0.0746,post hoc: from start,a7,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,,False,False,
+0.0746,preregistered,a7,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,1.70926e+09,False,True,107
+0.0746,post hoc: from start,a7,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,1.70926e+09,False,True,107
+0.0746,preregistered,a7,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),56,18,,False,False,
+0.0746,post hoc: from start,a7,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),38,0,,False,False,
 0.0746,preregistered,a8,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0746,preregistered,a8,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0746,preregistered,a8,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,28,18,1.7093e+09,False,True,11.65
@@ -7853,6 +8301,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a8,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a8,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a8,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a8,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,1.7093e+09,False,True,6.65
+0.0746,post hoc: from start,a8,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,11,1.70929e+09,True,False,
+0.0746,post hoc: from start,a8,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a8,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a8,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,4,1.70929e+09,True,False,
+0.0746,post hoc: from start,a8,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a8,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a8,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
 0.0746,preregistered,a9,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0746,preregistered,a9,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0746,preregistered,a9,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,28,7,1.7097e+09,True,False,
@@ -8091,6 +8553,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a9,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a9,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a9,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a9,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a9,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a9,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,6,1.7097e+09,True,False,
+0.0746,post hoc: from start,a9,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a9,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a9,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a9,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a9,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
 0.0746,preregistered,a10,1,datacenter1,SARSOP,SARSOP,50,18,,False,False,
 0.0746,preregistered,a10,1,datacenter1,B0 fixed-schedule (bake 1),tuned,50,18,,False,False,
 0.0746,preregistered,a10,1,datacenter1,"B1 flagger (k=1, N=2)",tuned,50,5,1.70978e+09,True,False,
@@ -8329,6 +8805,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a10,1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,0,,False,False,
 0.0746,post hoc: from start,a10,1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,0,,False,False,
 0.0746,post hoc: from start,a10,1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,32,0,,False,False,
+0.0746,preregistered,a10,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,18,1.7098e+09,False,True,155.55
+0.0746,post hoc: from start,a10,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,1.7098e+09,False,True,155.55
+0.0746,preregistered,a10,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,7,1.70978e+09,True,False,
+0.0746,post hoc: from start,a10,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,1.70979e+09,False,True,20.55
+0.0746,preregistered,a10,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,18,,False,False,
+0.0746,post hoc: from start,a10,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,,False,False,
+0.0746,preregistered,a10,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,18,,False,False,
+0.0746,post hoc: from start,a10,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,,False,False,
+0.0746,preregistered,a10,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,18,,False,False,
+0.0746,post hoc: from start,a10,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,,False,False,
+0.0746,preregistered,a10,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,18,,False,False,
+0.0746,post hoc: from start,a10,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,,False,False,
+0.0746,preregistered,a10,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),50,18,,False,False,
+0.0746,post hoc: from start,a10,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,0,,False,False,
 0.0746,preregistered,a11,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0746,preregistered,a11,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0746,preregistered,a11,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,28,3,1.70985e+09,True,False,
@@ -8567,6 +9057,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a11,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a11,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a11,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0746,preregistered,a11,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a11,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a11,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a11,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a11,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,8,1.70985e+09,True,False,
+0.0746,post hoc: from start,a11,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a11,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,3,1.70985e+09,True,False,
+0.0746,post hoc: from start,a11,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,1.70985e+09,False,True,16.75
+0.0746,preregistered,a11,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a11,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a11,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a11,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a11,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a11,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
 0.0746,preregistered,a12,2,datacenter1,SARSOP,SARSOP,32,18,,False,False,
 0.0746,preregistered,a12,2,datacenter1,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
 0.0746,preregistered,a12,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,32,18,,False,False,
@@ -8805,6 +9309,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a12,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
 0.0746,post hoc: from start,a12,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
 0.0746,post hoc: from start,a12,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,14,0,,False,False,
+0.0746,preregistered,a12,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a12,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a12,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,12,1.71018e+09,True,False,
+0.0746,post hoc: from start,a12,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a12,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,4,1.71017e+09,True,False,
+0.0746,post hoc: from start,a12,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,1.71018e+09,False,True,25
+0.0746,preregistered,a12,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,16,1.71018e+09,True,False,
+0.0746,post hoc: from start,a12,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a12,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a12,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a12,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a12,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
+0.0746,preregistered,a12,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),32,18,,False,False,
+0.0746,post hoc: from start,a12,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),14,0,,False,False,
 0.0746,preregistered,a13,2,datacenter1,SARSOP,SARSOP,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter1,B0 fixed-schedule (bake 1),tuned,112,18,,False,False,
 0.0746,preregistered,a13,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,112,18,1.71027e+09,False,True,440
@@ -9043,6 +9561,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a13,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,94,0,,False,False,
 0.0746,post hoc: from start,a13,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,94,0,,False,False,
 0.0746,post hoc: from start,a13,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,94,0,1.71026e+09,False,True,240
+0.0746,preregistered,a13,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,18,,False,False,
+0.0746,post hoc: from start,a13,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,,False,False,
+0.0746,preregistered,a13,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,18,,False,False,
+0.0746,post hoc: from start,a13,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,,False,False,
+0.0746,preregistered,a13,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,9,1.71024e+09,True,False,
+0.0746,post hoc: from start,a13,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,1.71025e+09,False,True,180
+0.0746,preregistered,a13,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,18,1.71026e+09,False,True,345
+0.0746,post hoc: from start,a13,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,1.71026e+09,False,True,345
+0.0746,preregistered,a13,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,18,,False,False,
+0.0746,post hoc: from start,a13,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,,False,False,
+0.0746,preregistered,a13,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,12,1.71024e+09,True,False,
+0.0746,post hoc: from start,a13,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,1.71025e+09,False,True,60
+0.0746,preregistered,a13,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),112,18,,False,False,
+0.0746,post hoc: from start,a13,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),94,0,,False,False,
 0.0746,preregistered,a14,2,datacenter1,SARSOP,SARSOP,246,18,,False,False,
 0.0746,preregistered,a14,2,datacenter1,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
 0.0746,preregistered,a14,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,246,18,,False,False,
@@ -9281,6 +9813,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a14,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71034e+09,False,True,845
 0.0746,post hoc: from start,a14,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,1.71034e+09,False,True,845
 0.0746,post hoc: from start,a14,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71033e+09,False,True,645
+0.0746,preregistered,a14,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,18,,False,False,
+0.0746,post hoc: from start,a14,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,,False,False,
+0.0746,preregistered,a14,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,18,1.71032e+09,False,True,480
+0.0746,post hoc: from start,a14,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,1.71032e+09,False,True,480
+0.0746,preregistered,a14,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,16,1.71029e+09,True,False,
+0.0746,post hoc: from start,a14,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,1.71033e+09,False,True,640
+0.0746,preregistered,a14,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,18,1.71029e+09,False,True,65
+0.0746,post hoc: from start,a14,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,1.71029e+09,False,True,65
+0.0746,preregistered,a14,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,18,1.71029e+09,False,True,80
+0.0746,post hoc: from start,a14,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,1.71029e+09,False,True,80
+0.0746,preregistered,a14,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,10,1.71028e+09,True,False,
+0.0746,post hoc: from start,a14,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,,False,False,
+0.0746,preregistered,a14,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),246,18,,False,False,
+0.0746,post hoc: from start,a14,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),228,0,,False,False,
 0.0746,preregistered,a15,2,datacenter1,SARSOP,SARSOP,123,18,,False,False,
 0.0746,preregistered,a15,2,datacenter1,B0 fixed-schedule (bake 1),tuned,123,18,,False,False,
 0.0746,preregistered,a15,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,123,18,1.71077e+09,False,True,20
@@ -9519,6 +10065,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a15,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,105,0,,False,False,
 0.0746,post hoc: from start,a15,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,105,0,,False,False,
 0.0746,post hoc: from start,a15,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,105,0,1.71077e+09,False,True,55
+0.0746,preregistered,a15,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,18,,False,False,
+0.0746,post hoc: from start,a15,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,,False,False,
+0.0746,preregistered,a15,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,18,,False,False,
+0.0746,post hoc: from start,a15,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,,False,False,
+0.0746,preregistered,a15,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,18,1.71077e+09,False,True,65
+0.0746,post hoc: from start,a15,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,1.71077e+09,False,True,65
+0.0746,preregistered,a15,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,9,1.71077e+09,True,False,
+0.0746,post hoc: from start,a15,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,1.71078e+09,False,True,135
+0.0746,preregistered,a15,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,18,,False,False,
+0.0746,post hoc: from start,a15,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,,False,False,
+0.0746,preregistered,a15,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,11,1.71077e+09,True,False,
+0.0746,post hoc: from start,a15,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,1.71077e+09,False,True,25
+0.0746,preregistered,a15,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),123,18,,False,False,
+0.0746,post hoc: from start,a15,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),105,0,,False,False,
 0.0746,preregistered,a16,2,datacenter1,SARSOP,SARSOP,34,18,,False,False,
 0.0746,preregistered,a16,2,datacenter1,B0 fixed-schedule (bake 1),tuned,34,18,,False,False,
 0.0746,preregistered,a16,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,34,18,,False,False,
@@ -9757,6 +10317,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a16,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,16,0,,False,False,
 0.0746,post hoc: from start,a16,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,16,0,,False,False,
 0.0746,post hoc: from start,a16,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,16,0,1.71084e+09,False,True,19
+0.0746,preregistered,a16,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,18,,False,False,
+0.0746,post hoc: from start,a16,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,,False,False,
+0.0746,preregistered,a16,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,18,1.71084e+09,False,True,4
+0.0746,post hoc: from start,a16,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,1.71084e+09,False,True,29
+0.0746,preregistered,a16,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,18,1.71084e+09,False,True,29
+0.0746,post hoc: from start,a16,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,1.71084e+09,False,True,29
+0.0746,preregistered,a16,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,18,,False,False,
+0.0746,post hoc: from start,a16,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,,False,False,
+0.0746,preregistered,a16,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,18,,False,False,
+0.0746,post hoc: from start,a16,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,,False,False,
+0.0746,preregistered,a16,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,9,1.71084e+09,True,False,
+0.0746,post hoc: from start,a16,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,,False,False,
+0.0746,preregistered,a16,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),34,18,,False,False,
+0.0746,post hoc: from start,a16,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),16,0,,False,False,
 0.0746,preregistered,a17,3,datacenter1,SARSOP,SARSOP,60,18,,False,False,
 0.0746,preregistered,a17,3,datacenter1,B0 fixed-schedule (bake 1),tuned,60,18,,False,False,
 0.0746,preregistered,a17,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,60,18,,False,False,
@@ -9995,6 +10569,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a17,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,42,0,1.71309e+09,False,True,6.25
 0.0746,post hoc: from start,a17,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,42,0,,False,False,
 0.0746,post hoc: from start,a17,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,42,0,1.71309e+09,False,True,6.25
+0.0746,preregistered,a17,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a17,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a17,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a17,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a17,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a17,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a17,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,17,1.71309e+09,True,False,
+0.0746,post hoc: from start,a17,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,1.71309e+09,False,True,21.25
+0.0746,preregistered,a17,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a17,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a17,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a17,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a17,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a17,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
 0.0746,preregistered,a18,3,datacenter1,SARSOP,SARSOP,27,18,,False,False,
 0.0746,preregistered,a18,3,datacenter1,B0 fixed-schedule (bake 1),tuned,27,18,,False,False,
 0.0746,preregistered,a18,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,27,18,1.7145e+09,False,True,12.2
@@ -10233,6 +10821,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a18,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,9,0,,False,False,
 0.0746,post hoc: from start,a18,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,9,0,,False,False,
 0.0746,post hoc: from start,a18,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,18,,False,False,
+0.0746,post hoc: from start,a18,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,18,,False,False,
+0.0746,post hoc: from start,a18,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,16,1.7145e+09,True,False,
+0.0746,post hoc: from start,a18,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,8,1.7145e+09,True,False,
+0.0746,post hoc: from start,a18,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,18,,False,False,
+0.0746,post hoc: from start,a18,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,18,,False,False,
+0.0746,post hoc: from start,a18,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
+0.0746,preregistered,a18,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),27,18,,False,False,
+0.0746,post hoc: from start,a18,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),9,0,,False,False,
 0.0746,preregistered,a19,1,datacenter1,SARSOP,SARSOP,238,18,,False,False,
 0.0746,preregistered,a19,1,datacenter1,B0 fixed-schedule (bake 1),tuned,238,18,,False,False,
 0.0746,preregistered,a19,1,datacenter1,"B1 flagger (k=1, N=2)",tuned,238,18,1.71502e+09,False,True,1001.75
@@ -10471,6 +11073,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a19,1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,220,0,,False,False,
 0.0746,post hoc: from start,a19,1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,220,0,,False,False,
 0.0746,post hoc: from start,a19,1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,220,0,1.71496e+09,False,True,31.75
+0.0746,preregistered,a19,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,18,,False,False,
+0.0746,post hoc: from start,a19,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,,False,False,
+0.0746,preregistered,a19,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,16,1.71496e+09,True,False,
+0.0746,post hoc: from start,a19,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,1.71497e+09,False,True,66.75
+0.0746,preregistered,a19,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,18,1.71498e+09,False,True,336.75
+0.0746,post hoc: from start,a19,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,1.71498e+09,False,True,351.75
+0.0746,preregistered,a19,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,4,1.71496e+09,True,False,
+0.0746,post hoc: from start,a19,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,1.71496e+09,False,True,11.75
+0.0746,preregistered,a19,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,18,,False,False,
+0.0746,post hoc: from start,a19,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,,False,False,
+0.0746,preregistered,a19,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,18,,False,False,
+0.0746,post hoc: from start,a19,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,,False,False,
+0.0746,preregistered,a19,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),238,18,,False,False,
+0.0746,post hoc: from start,a19,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),220,0,,False,False,
 0.0746,preregistered,a20,1,datacenter1,SARSOP,SARSOP,60,18,,False,False,
 0.0746,preregistered,a20,1,datacenter1,B0 fixed-schedule (bake 1),tuned,60,18,,False,False,
 0.0746,preregistered,a20,1,datacenter1,"B1 flagger (k=1, N=2)",tuned,60,18,,False,False,
@@ -10709,6 +11325,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a20,1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,42,0,,False,False,
 0.0746,post hoc: from start,a20,1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,42,0,,False,False,
 0.0746,post hoc: from start,a20,1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,42,0,,False,False,
+0.0746,preregistered,a20,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a20,1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a20,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,17,1.71508e+09,True,False,
+0.0746,post hoc: from start,a20,1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,1.71509e+09,False,True,175.267
+0.0746,preregistered,a20,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,11,1.71508e+09,True,False,
+0.0746,post hoc: from start,a20,1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,1.71508e+09,False,True,50.2667
+0.0746,preregistered,a20,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,1.71508e+09,False,True,25.2667
+0.0746,post hoc: from start,a20,1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,1.71508e+09,False,True,30.2667
+0.0746,preregistered,a20,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a20,1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a20,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a20,1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
+0.0746,preregistered,a20,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),60,18,,False,False,
+0.0746,post hoc: from start,a20,1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),42,0,,False,False,
 0.0746,preregistered,a21,2,datacenter1,SARSOP,SARSOP,24,18,,False,False,
 0.0746,preregistered,a21,2,datacenter1,B0 fixed-schedule (bake 1),tuned,24,18,,False,False,
 0.0746,preregistered,a21,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,24,18,,False,False,
@@ -10947,6 +11577,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a21,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,6,0,,False,False,
 0.0746,post hoc: from start,a21,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,6,0,,False,False,
 0.0746,post hoc: from start,a21,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,6,0,,False,False,
+0.0746,preregistered,a21,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,18,,False,False,
+0.0746,post hoc: from start,a21,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,,False,False,
+0.0746,preregistered,a21,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,5,1.71652e+09,True,False,
+0.0746,post hoc: from start,a21,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,1.71652e+09,False,True,23
+0.0746,preregistered,a21,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,18,,False,False,
+0.0746,post hoc: from start,a21,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,,False,False,
+0.0746,preregistered,a21,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,13,1.71652e+09,True,False,
+0.0746,post hoc: from start,a21,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,,False,False,
+0.0746,preregistered,a21,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,18,,False,False,
+0.0746,post hoc: from start,a21,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,,False,False,
+0.0746,preregistered,a21,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,18,,False,False,
+0.0746,post hoc: from start,a21,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,,False,False,
+0.0746,preregistered,a21,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),24,18,,False,False,
+0.0746,post hoc: from start,a21,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),6,0,,False,False,
 0.0746,preregistered,a22,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0746,preregistered,a22,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0746,preregistered,a22,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,28,18,,False,False,
@@ -11185,6 +11829,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a22,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a22,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0746,preregistered,a22,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a22,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a22,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,11,1.71654e+09,True,False,
+0.0746,post hoc: from start,a22,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a22,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,1.71654e+09,False,True,43.1667
+0.0746,post hoc: from start,a22,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,1.71654e+09,False,True,43.1667
+0.0746,preregistered,a22,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,5,1.71653e+09,True,False,
+0.0746,post hoc: from start,a22,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a22,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a22,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a22,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a22,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a22,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a22,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
 0.0746,preregistered,a23,2,datacenter1,SARSOP,SARSOP,25,18,,False,False,
 0.0746,preregistered,a23,2,datacenter1,B0 fixed-schedule (bake 1),tuned,25,18,,False,False,
 0.0746,preregistered,a23,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,25,18,,False,False,
@@ -11423,6 +12081,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a23,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,7,0,,False,False,
 0.0746,post hoc: from start,a23,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,7,0,,False,False,
 0.0746,post hoc: from start,a23,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,18,,False,False,
+0.0746,post hoc: from start,a23,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,13,1.7167e+09,True,False,
+0.0746,post hoc: from start,a23,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,18,,False,False,
+0.0746,post hoc: from start,a23,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,16,1.7167e+09,True,False,
+0.0746,post hoc: from start,a23,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,18,,False,False,
+0.0746,post hoc: from start,a23,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,18,,False,False,
+0.0746,post hoc: from start,a23,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
+0.0746,preregistered,a23,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),25,18,,False,False,
+0.0746,post hoc: from start,a23,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),7,0,,False,False,
 0.0746,preregistered,a24,2,datacenter1,SARSOP,SARSOP,117,18,,False,False,
 0.0746,preregistered,a24,2,datacenter1,B0 fixed-schedule (bake 1),tuned,117,18,,False,False,
 0.0746,preregistered,a24,2,datacenter1,"B1 flagger (k=1, N=2)",tuned,117,18,,False,False,
@@ -11661,6 +12333,20 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a24,2,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,99,0,,False,False,
 0.0746,post hoc: from start,a24,2,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,99,0,,False,False,
 0.0746,post hoc: from start,a24,2,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,99,0,1.71716e+09,False,True,83
+0.0746,preregistered,a24,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,,False,False,
+0.0746,post hoc: from start,a24,2,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,,False,False,
+0.0746,preregistered,a24,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,,False,False,
+0.0746,post hoc: from start,a24,2,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,,False,False,
+0.0746,preregistered,a24,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,1.71716e+09,False,True,8
+0.0746,post hoc: from start,a24,2,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,1.71716e+09,False,True,88
+0.0746,preregistered,a24,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,1.71717e+09,False,True,188
+0.0746,post hoc: from start,a24,2,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,1.71717e+09,False,True,188
+0.0746,preregistered,a24,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,,False,False,
+0.0746,post hoc: from start,a24,2,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,,False,False,
+0.0746,preregistered,a24,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,,False,False,
+0.0746,post hoc: from start,a24,2,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,,False,False,
+0.0746,preregistered,a24,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),117,18,,False,False,
+0.0746,post hoc: from start,a24,2,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),99,0,,False,False,
 0.0746,preregistered,a25,3,datacenter1,SARSOP,SARSOP,28,18,,False,False,
 0.0746,preregistered,a25,3,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
 0.0746,preregistered,a25,3,datacenter1,"B1 flagger (k=1, N=2)",tuned,28,18,,False,False,
@@ -11899,3 +12585,17 @@ main_drift,variant,incident,source,data_centre,policy,kind,windows,pre_windows_o
 0.0746,post hoc: from start,a25,3,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a25,3,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
 0.0746,post hoc: from start,a25,3,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+0.0746,preregistered,a25,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a25,3,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a25,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,1.7172e+09,False,True,2.75
+0.0746,post hoc: from start,a25,3,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a25,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a25,3,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a25,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,5,1.71719e+09,True,False,
+0.0746,post hoc: from start,a25,3,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,1.7172e+09,False,True,17.75
+0.0746,preregistered,a25,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a25,3,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a25,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a25,3,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,
+0.0746,preregistered,a25,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),28,18,,False,False,
+0.0746,post hoc: from start,a25,3,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),10,0,,False,False,

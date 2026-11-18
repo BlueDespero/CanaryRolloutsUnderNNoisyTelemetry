@@ -13,6 +13,8 @@ every policy runs with ``canary.replay`` at a fixed 10% stage:
 
 Policies, from the main scenario's cached solution under the iter5 calibration (tuned in
 simulation, never on IBM data): SARSOP, each family's tuned rule, and the documented defaults.
+CUSUM (B8, decision D57) is added when ``results/iter5/cusum_tuned.json`` exists (written by
+``scripts/cusum.py``); its kind is "tuned (post hoc)", as it was added after T2 was seen.
 The quiet days used for the noise fit are never part of these windows.
 
 Writes results/iter5/ibm_incidents_runs.csv (one row per incident x data centre x policy x
@@ -23,6 +25,7 @@ Usage: CANARY_CALIBRATION=iter5 CANARY_SOLUTION_CACHE=.cache/solutions uv run py
 from __future__ import annotations
 
 import functools
+import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -34,7 +37,7 @@ from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
 from canary import experiment as ex
 from canary import real_windows as rw
 from canary import replay
-from canary.policies import AlphaVectorPolicy
+from canary.policies import AlphaVectorPolicy, CusumPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
@@ -79,6 +82,11 @@ def policies(drift: float):
     out = [("SARSOP", "SARSOP", AlphaVectorPolicy(sol.sarsop.policy, name="SARSOP"), sol.sarsop_params)]
     out += [(pol.name, "tuned", pol, sol.params) for pol in sol.tuned.values()]
     out += [(pol.name, "default", pol, sol.params) for pol in ex.defaults()]
+    cusum = OUT / "cusum_tuned.json"
+    if cusum.exists():
+        c = json.loads(cusum.read_text())[f"{drift:g}"]
+        pol = CusumPolicy(h=c["h"], bake=c["bake"], clear=c["clear"], name=c["name"])
+        out.append((pol.name, "tuned (post hoc)", pol, sol.params))
     return out
 
 
@@ -97,12 +105,15 @@ def replay_incident(drift: float, number: int) -> list[dict]:
     (``replay.first_alarm_times``). It is a false alarm if that window ended by the
     incident's start (no incident data seen), and a detection otherwise; every window in a
     segment starts before end + 30 min, so a detection is always within the segment.
-    Each incident's rows are checkpointed in ``CHECKPOINTS`` so a restarted run resumes.
+    Each incident's rows are checkpointed in ``CHECKPOINTS`` so a restarted run resumes;
+    a policy added later (CUSUM) is run alone and appended to the checkpoint.
     """
     ckpt = CHECKPOINTS / f"drift{drift:g}_incident{number}.csv"
-    if ckpt.exists():
-        return pd.read_csv(ckpt).to_dict("records")
+    done = pd.read_csv(ckpt).to_dict("records") if ckpt.exists() else []
     dcs, anom, pols, replayers = _setup(drift)
+    pols = [p for p in pols if p[0] not in {r["policy"] for r in done}]
+    if not pols:
+        return done
     a = anom[anom.number == number].iloc[0]
     start, end = utc(a.anomaly_start), utc(a.anomaly_end)
     rows = []
@@ -125,6 +136,7 @@ def replay_incident(drift: float, number: int) -> list[dict]:
                     "false_alarm": t_alarm is not None and not after,
                     "detected": after,
                     "delay_min": (t_alarm - start) / 60 if after else np.nan})
+    rows = done + rows
     CHECKPOINTS.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(ckpt.with_suffix(".tmp"), index=False)
     ckpt.with_suffix(".tmp").replace(ckpt)

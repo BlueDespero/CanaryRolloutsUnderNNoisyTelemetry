@@ -7,6 +7,7 @@ main_drift,variant,policy,kind,runs,detected_share,incidents_detected_any_dc,med
 0.0373,post hoc: from start,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.3429,23/25,43.5,,0
 0.0373,post hoc: from start,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.4,25/25,30.07,,0
 0.0373,post hoc: from start,B7 belief-threshold (theta=0.7),tuned,175,0.3429,25/25,32.87,,0
+0.0373,post hoc: from start,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),175,0.3486,24/25,43.13,,0
 0.0373,post hoc: from start,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,175,0.6114,25/25,18.13,,0
 0.0373,post hoc: from start,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.3886,22/25,24.62,,0
 0.0373,post hoc: from start,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,175,0.3829,21/25,58.87,,0
@@ -24,6 +25,7 @@ main_drift,variant,policy,kind,runs,detected_share,incidents_detected_any_dc,med
 0.0373,preregistered,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.09714,13/25,112,2.165,0.3257
 0.0373,preregistered,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.1086,14/25,44.62,2.752,0.3714
 0.0373,preregistered,B7 belief-threshold (theta=0.7),tuned,175,0.06286,9/25,137,2.26,0.3257
+0.0373,preregistered,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned (post hoc),175,0.1029,15/25,65.4,2.224,0.3314
 0.0373,preregistered,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,175,0.1486,17/25,41,5.631,0.5886
 0.0373,preregistered,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.12,11/25,84,2.74,0.3657
 0.0373,preregistered,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",tuned,175,0.1771,18/25,31.75,2.493,0.3886
@@ -41,6 +43,7 @@ main_drift,variant,policy,kind,runs,detected_share,incidents_detected_any_dc,med
 0.0746,post hoc: from start,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.2,20/25,60,,0
 0.0746,post hoc: from start,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.3029,24/25,28,,0
 0.0746,post hoc: from start,B7 belief-threshold (theta=0.5),tuned,175,0.2286,23/25,30.27,,0
+0.0746,post hoc: from start,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),175,0.2,20/25,58.87,,0
 0.0746,post hoc: from start,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,175,0.4057,22/25,20,,0
 0.0746,post hoc: from start,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.3886,22/25,24.62,,0
 0.0746,post hoc: from start,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,175,0.3486,18/25,64.62,,0
@@ -58,6 +61,7 @@ main_drift,variant,policy,kind,runs,detected_share,incidents_detected_any_dc,med
 0.0746,preregistered,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,175,0.1143,15/25,40.65,1.212,0.2
 0.0746,preregistered,"B6 SPRT default (alpha=0.05, beta=0.2)",default,175,0.1029,13/25,50,2.178,0.32
 0.0746,preregistered,B7 belief-threshold (theta=0.5),tuned,175,0.08,11/25,42.41,1.635,0.2571
+0.0746,preregistered,"B8 CUSUM (h=5, bake 1, clear 0)",tuned (post hoc),175,0.1143,15/25,38.15,1.254,0.2057
 0.0746,preregistered,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,175,0.1029,10/25,61.88,3.223,0.4171
 0.0746,preregistered,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,175,0.12,11/25,84,2.74,0.3657
 0.0746,preregistered,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,175,0.1886,20/25,36.75,2.244,0.36
