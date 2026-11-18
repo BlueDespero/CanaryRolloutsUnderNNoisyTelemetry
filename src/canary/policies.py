@@ -279,3 +279,78 @@ class CusumPolicy(SprtPolicy):
             return
         self.seen += 1
         self.llr = max(0.0, self.llr + self.log_ratio(action, observation))
+
+
+def points_table(model: TabularPOMDP, step: float = 0.0, additive: bool = False) -> np.ndarray:
+    """Per landing stage and symbol: log P(symbol | visible bug) - log P(symbol | healthy).
+
+    "Visible bug" is the prior mix of regression and critical, as in :class:`SprtPolicy`.
+    Rows are stages (a symbol is scored at the stage the window was seen), columns the
+    model's symbols (the terminal symbol scores 0). ``step`` > 0 rounds the points to
+    multiples of ``step`` nats, so the table can be printed and added up by hand.
+    ``additive``: score each channel on its own (the error level's points plus the
+    latency level's points, from each channel's marginal probabilities), so a stage needs
+    2 x levels numbers instead of levels^2.
+    """
+    C = model.n_states // len(HEALTH)
+    w = np.array([model.b0[HEALTH.index(h) * C] for h in ("regression", "critical")])
+    w = w / w.sum() if w.sum() > 0 else np.array([1.0, 0.0])
+    a = HOLD  # the observation table does not depend on the action that led to the state
+    pts = np.zeros((C, model.O.shape[2]))
+    for c in range(C):
+        p_ok = model.O[a, HEALTH.index("healthy") * C + c]
+        p_bad = sum(wi * model.O[a, HEALTH.index(h) * C + c] for wi, h in zip(w, ("regression", "critical")))
+        pts[c] = np.log(np.maximum(p_bad, 1e-12)) - np.log(np.maximum(p_ok, 1e-12))
+        if additive:
+            L = int(round(np.sqrt(model.O.shape[2] - 1)))  # symbol = error level * L + latency level
+            q_ok, q_bad = p_ok[:-1].reshape(L, L), p_bad[:-1].reshape(L, L)
+            err = np.log(np.maximum(q_bad.sum(1), 1e-12)) - np.log(np.maximum(q_ok.sum(1), 1e-12))
+            lat = np.log(np.maximum(q_bad.sum(0), 1e-12)) - np.log(np.maximum(q_ok.sum(0), 1e-12))
+            if step > 0:
+                err, lat = np.round(err / step) * step, np.round(lat / step) * step
+            pts[c, :-1] = (err[:, None] + lat[None, :]).ravel()
+    pts[:, terminal_index(model)] = 0.0
+    if step > 0 and not additive:
+        pts = np.round(pts / step) * step
+    return pts
+
+
+@dataclass
+class DistilledTable(Policy):
+    """SARSOP's policy distilled into a points table and two thresholds per stage (decision D57).
+
+    A running score adds each window's points (:func:`points_table`, from the model's
+    observation table) and is never reset: the health is fixed for the rollout, as in
+    the POMDP, so evidence from earlier stages still counts. At stage c the rule rolls
+    back if the score is at least ``rollback_at[c]``, progresses if it is at most
+    ``progress_at[c]``, and holds otherwise. The thresholds are fitted to imitate
+    SARSOP's actions (``scripts/distill_policy.py``), in the spirit of VIPER (Bastani et
+    al. 2018): a small rule a release engineer can read, check and run without a solver.
+    """
+
+    progress_at: tuple[float, ...] = ()
+    rollback_at: tuple[float, ...] = ()
+    step: float = 0.0
+    additive: bool = False
+    name: str = "SARSOP distilled table"
+
+    def reset(self, model: TabularPOMDP) -> None:
+        self.points = points_table(model, self.step, self.additive)
+        self.terminal = terminal_index(model)
+        self.score = 0.0
+        self.stage = 0
+
+    def act(self, stage: int) -> int:
+        self.stage = stage
+        if self.score >= self.rollback_at[stage]:
+            return ROLLBACK
+        if self.score <= self.progress_at[stage]:
+            return PROGRESS
+        return HOLD
+
+    def observe(self, action: int, observation: int) -> None:
+        if action == PROGRESS:
+            self.stage += 1
+        if observation == self.terminal:
+            return
+        self.score += self.points[self.stage, observation]

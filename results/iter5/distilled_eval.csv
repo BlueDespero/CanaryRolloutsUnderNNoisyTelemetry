@@ -1,0 +1,7 @@
+main_drift,policy,return,return_se,sarsop_minus_policy,se_paired,policy_minus_tuned_sprt,se_paired_sprt,share_of_sarsop_lead_over_sprt_kept,agreement_with_sarsop_eval,false_rollback_rate,escape_rate_regression,escape_rate_critical,healthy_mean_steps,harm_minutes_per_100
+0.0373,SARSOP distilled table (exact points),0.211056,0.000196345,9.6847e-06,2.37623e-05,0.00486343,0.000368,0.998013,0.993415,0.000666667,0.018,0,5.13867,4.62413
+0.0373,SARSOP distilled table (points rounded to 0.5),0.211067,0.000195784,-9.08058e-07,2.8999e-05,0.00487403,0.000366969,1.00019,0.991447,0.000666667,0.0173333,0,5.146,4.61889
+0.0373,"SARSOP distilled table (additive, rounded to 0.5)",0.211096,0.000193662,-3.03478e-05,4.12104e-05,0.00490347,0.000368614,1.00623,0.981032,0.000666667,0.0153333,0,5.15133,4.60438
+0.0746,SARSOP distilled table (exact points),0.210777,0.000105829,5.37847e-05,3.69976e-05,0.00570887,0.000348434,0.990667,0.991158,0,0.0233333,0,5.22267,4.67582
+0.0746,SARSOP distilled table (points rounded to 0.5),0.210767,0.000110195,6.37552e-05,5.02681e-05,0.0056989,0.000347848,0.988936,0.986257,0,0.026,0,5.20133,4.69539
+0.0746,"SARSOP distilled table (additive, rounded to 0.5)",0.210648,0.000113983,0.000183469,6.07031e-05,0.00557918,0.000348474,0.968162,0.973611,0,0.0286667,0,5.206,4.71694

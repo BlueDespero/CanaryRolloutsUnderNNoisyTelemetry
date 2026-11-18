@@ -197,3 +197,37 @@ def test_cusum_smoke_simulation_completes():
     from canary.policies import CusumPolicy
     eps = simulate.run(M, P, CusumPolicy(), n=5, seed=1)
     assert eps and all(e.outcome != "truncated" for e in eps)
+
+
+def test_points_table_scores_alarms_up_and_normal_windows_down():
+    from canary.policies import points_table
+    pts = points_table(M)
+    assert pts.shape == (M.n_states // len(cm.HEALTH), len(M.observations))
+    assert (pts[:5, ALARM] > 0).all() and (pts[:5, ALL_NORMAL] < 0).all()
+    assert (pts[:, cm.TERMINAL_SYMBOL] == 0).all()
+    rounded = points_table(M, step=0.5)
+    assert np.allclose(rounded * 2, np.round(rounded * 2))
+
+
+def test_distilled_table_follows_its_thresholds_and_keeps_the_score_across_stages():
+    from canary.policies import DistilledTable, points_table
+    n = M.n_states // len(cm.HEALTH)
+    pol = DistilledTable(progress_at=(0.0,) * n, rollback_at=(3.0,) * n)
+    pol.reset(M)
+    assert pol.act(0) == cm.PROGRESS  # score 0 is at the progress threshold
+    pol.observe(cm.PROGRESS, REGRESSION_LIKE)
+    assert pol.stage == 1 and math.isclose(pol.score, points_table(M)[1, REGRESSION_LIKE])
+    while pol.act(1) != cm.ROLLBACK:
+        pol.observe(cm.HOLD, ALARM)
+    assert pol.score >= 3.0
+
+
+def test_additive_points_are_error_points_plus_latency_points():
+    from canary.policies import points_table
+    pts = points_table(M, additive=True)[:, :-1]  # the default alphabet: 3 levels per channel
+    C = pts.shape[0]
+    grid = pts.reshape(C, 3, 3)
+    # rank-one in the additive sense: grid[c, e, l] = err[c, e] + lat[c, l]
+    err = grid[:, :, 0] - grid[:, 0, 0][:, None]
+    lat = grid[:, 0, :]
+    assert np.allclose(grid, err[:, :, None] + lat[:, None, :])
