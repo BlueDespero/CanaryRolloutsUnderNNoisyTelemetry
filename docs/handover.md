@@ -1,6 +1,6 @@
-# Handover, updated 17 Nov 2026 (cloud session)
+# Handover, updated 18 Nov 2026 (cloud session)
 
-The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D50, with its reasons), `results/iter3/tables.md` (the headline numbers, D47) and `results/iter4_findings.md` (iteration 4 so far).
+The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D55, with its reasons), `results/iter5_findings.md` and `results/iter5/tables.md` (iteration 5, the headline under D54), and `results/iter3/`, `results/iter4/` (the P(bad) 15% results, kept as a robustness check).
 
 ## 1. Where the code is
 
@@ -77,13 +77,15 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 | Data search (D53, to the freeze) | Ongoing | `reports/data-search-2026-11-17-*.md`, `reports/data-search-log.md` |
 | 1. Pre-registration | Done (commit 0ecb7f8) | `docs/plans/iteration-5-preregistration.md` |
 | 2. Noise refit | Done (commit 6e212d6, after the pre-registration) | `scripts/fit_noise.py`, `results/iter5/noise_fit.json`: drift 0.037 (mains 0.037 and 0.075), wobble 0.46, P(bad) 0.05 |
-| 3. Full rerun | Running (detached `iter5run/run.sh` in the scratchpad: sweep, misspec, costs, pareto, extra weights) | `results/iter5/` |
-| 4. Real-data tests T1-T4 | Code done and tested; start automatically after the sweep (`iter5run/tests.sh`) | `scripts/real_false_alarms.py`, `ibm_incidents.py`, `firefox_replay.py`, `gitlab_false_alarms.py`; replay in `src/canary/replay.py` |
-| 5. Findings | Not started | `results/iter5_findings.md` |
+| 3. Full rerun | Done (18 Nov) | `results/iter5/`: sweep (24 scenarios), misspec (28 worlds), costs (18 prices), Pareto points with extra weights; all logs in `results/iter5/*_log.txt` |
+| 4. Real-data tests T1-T4 | Done (18 Nov) | `results/iter5/real_false_alarms*` (T1), `ibm_incidents_*` (T2), `firefox_replay*` (T3), `gitlab_false_alarms.csv` (T4) |
+| 5. Findings, tables, figures | Done (18 Nov) | `results/iter5_findings.md`, `results/iter5/tables.md`, `figures/paper/iter5/` (each figure checked by eye) |
 | 6. Freeze (by Mon 30 Nov) | Not started | — |
 
 - **Finding while building T2 (D55):** with health fixed for a whole rollout, a belief policy is slow to notice a failure that starts after calm windows. The IBM replay also reports a post-hoc variant that starts at the incident's start.
-- **Restarts:** rerun `iter5run/run.sh` and `iter5run/tests.sh`; finished steps are skipped and the solution cache resumes the rest.
+- **Headline results (iteration 5):** SARSOP beats the best tuned rule in both mains (+1.43 ± 0.21 and +1.69 ± 0.20 outage-min / 100 releases), 22 of 24 sweep scenarios (2 ties), 24 of 26 pre-registered wrong-model worlds (2 ties, no losses) and all 18 prices; no rule setting is both faster and less harmful.
+- **Real-data results (iteration 5):** T1: error channel calibrated, latency channel not (steady 6–8% canary slowdown on the held-out weeks). T2: SARSOP ties the best rule on IBM incidents at an equal false-alarm rate; every policy detects little. T3: crash counts cannot separate Firefox 151.0. T4: GitLab's real canary alerts are false in 27–67% of cases, simulated rollbacks of tuned policies in 0–21%.
+- **Open lead needing the user's OK:** MongoDB CI change-point dataset (Zenodo 5138516, one 3.07 GB archive), a second real "share of automated alerts that were noise" beside T4.
 
 ## 6. Deadlines and course rules
 
