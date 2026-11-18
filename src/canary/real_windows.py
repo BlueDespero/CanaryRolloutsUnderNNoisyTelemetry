@@ -212,6 +212,22 @@ class Calibration:
     llr: np.ndarray  # log P(symbol | bad) - log P(symbol | healthy), shape (9,)
 
 
+def calibrated_telemetry(tel: obs.TelemetryParams, share: float, n: int, rate: float) -> obs.TelemetryParams:
+    """``tel`` with a stage of ``share`` serving ``n`` requests at healthy error rate ``rate``.
+
+    The healthy and silent error rates become ``rate``; the regression and critical rates
+    keep their ratios to healthy (decision D39, capped at 1). Used by the real false-alarm
+    check (:func:`calibrate`) and the replay (:mod:`canary.replay`).
+    """
+    p = tel.error_rate
+    scale = rate / p[0]
+    out = replace(tel, requests_per_window=n / share,
+                  error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
+    if out.n_requests(share) != n:  # pragma: no cover - float round-trip guard
+        raise ValueError(f"calibration gives {out.n_requests(share)} requests, not {n}")
+    return out
+
+
 def calibrate(base: cm.CanaryParams, n: int, rate: float) -> Calibration:
     """The base scenario's monitoring, with its first stage serving n requests at ``rate``.
 
@@ -223,12 +239,7 @@ def calibrate(base: cm.CanaryParams, n: int, rate: float) -> Calibration:
     parameters, i.e. the floored observation table the planning model would use.
     """
     share = base.stages[0]
-    p = base.telemetry.error_rate
-    scale = rate / p[0]
-    tel = replace(base.telemetry, requests_per_window=n / share,
-                  error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
-    if tel.n_requests(share) != n:  # pragma: no cover - float round-trip guard
-        raise ValueError(f"calibration gives {tel.n_requests(share)} requests, not {n}")
+    tel = calibrated_telemetry(base.telemetry, share, n, rate)
     model = cm.canary_pomdp(replace(base, telemetry=tel, stages=(share,)))
     sprt = SprtPolicy()
     sprt.reset(model)

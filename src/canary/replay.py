@@ -41,10 +41,7 @@ class Replayer:
         """Params and model whose fixed stage serves ``n`` requests at healthy rate ``rate``."""
         key = (int(n), float(rate))
         if key not in self._cache:
-            p = self.params.telemetry.error_rate
-            scale = rate / p[0]
-            tel = replace(self.params.telemetry, requests_per_window=n / self.share,
-                          error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
+            tel = rw.calibrated_telemetry(self.params.telemetry, self.share, n, rate)
             params = replace(self.params, telemetry=tel)
             self._cache[key] = (params, cm.canary_pomdp(params))
         return self._cache[key]
