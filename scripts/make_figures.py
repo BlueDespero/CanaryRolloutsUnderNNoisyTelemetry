@@ -12,6 +12,11 @@ Sources (decision D47: the headline uses iteration 3's alphabet protocol):
 - results/iter4/costs_checks.json, results/iter4/pareto_points.csv: prices and Pareto;
 - results/iter4/real_false_alarms.csv: per-window false alarms on real windows.
 
+Under CANARY_CALIBRATION=iter5, the D57 figures are added (results/iter5 only): scorecard
+(four practitioner measures), value_ceiling (share of the attainable gain), margins_forest
+(all 72 margins), model_diagram, pareto_simple (one zoomed panel), and d57_policy_pictures
+(one row of policy maps; belief traces with the tuned SPRT's decision times).
+
 Writes figures/paper/<name>.pdf and .png. Colours: the reference categorical palette's
 first three slots (blue, orange, aqua; valid for overlapping marks in both colour-vision
 checks), greys for context, and marker shapes as a second cue so print in black and
@@ -470,8 +475,8 @@ def belief_traces(sols: dict, n: int = 20) -> None:
     One figure per main scenario (belief_traces_drift_<d>). Each line is one simulated
     release; each point is SARSOP's estimate after one 5-minute window. Left: healthy
     releases; right: releases with a mild bug (regression). The estimate starts at the
-    prior share of bad releases (15%). It cannot fall below P(silent | looks healthy),
-    about 5%, because silent bugs produce healthy telemetry. One release per panel is
+    prior share of bad releases. It cannot fall below P(silent | looks healthy),
+    because silent bugs produce healthy telemetry. One release per panel is
     drawn darker to make a single path easy to follow.
     """
     from canary import experiment as ex
@@ -535,9 +540,420 @@ def policy_pictures() -> None:
     belief_traces(sols)
 
 
+# ------------------------------------------------------------- D57 paper figures (iteration 5)
+#
+# Added for the paper-improvement plan (decision D57). They read results/iter5 only.
+
+D57 = ROOT / "results" / "iter5"
+
+
+def _wilson(rate: float, n: int = 1500, z: float = 1.96) -> tuple[float, float]:
+    k = round(rate * n)
+    p = k / n
+    centre = (p + z**2 / (2 * n)) / (1 + z**2 / n)
+    half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    return max(centre - half, 0.0), centre + half
+
+
+def _is_tuned(name: str, prefix: str) -> bool:
+    return name.startswith(prefix) and "default" not in name and "oracle" not in name
+
+
+def scorecard_rows(drift: float, default_name: str | None = None) -> list[tuple[str, dict]]:
+    """(label, measures) for the practitioner scorecard at one main drift.
+
+    The tool default shown is ``default_name`` (the measured drift's best default, so both
+    drifts show the same tool), or this drift's best default if None.
+    """
+    sweep = pd.read_csv(R3 / "sweep_table.csv")
+    m = sweep[(sweep.varied == "main") & np.isclose(sweep.drift, drift)]
+    cusum = pd.read_csv(D57 / "cusum_table.csv")
+    c = cusum[np.isclose(cusum.main_drift, drift) & cusum.policy.str.startswith("B8")].iloc[0]
+    dist = pd.read_csv(D57 / "distilled_eval.csv")
+    t = dist[np.isclose(dist.main_drift, drift) & dist.policy.str.contains("additive")].iloc[0]
+    defaults = m[m.policy.str.contains("default")]
+    best_default = (defaults[defaults.policy == default_name].iloc[0] if default_name
+                    else defaults.loc[defaults["return"].idxmax()])
+
+    def pick(prefix: str):
+        return m[m.policy.map(lambda s: _is_tuned(s, prefix))].iloc[0]
+
+    rows = [("SARSOP (POMDP)", m[m.policy == "SARSOP"].iloc[0]),
+            ("SARSOP as a points table", t),
+            ("SPRT, tuned (best rule)", pick("B6 SPRT")),
+            ("CUSUM, tuned", c),
+            ("belief threshold B7, tuned", pick("B7 belief")),
+            (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '')}", best_default)]
+    out = []
+    for label, r in rows:
+        out.append((label, {
+            "healthy": (r.false_rollback_rate, *_wilson(r.false_rollback_rate)),
+            "mild": (r.escape_rate_regression, *_wilson(r.escape_rate_regression)),
+            "minutes": (5 * r.healthy_mean_steps, np.nan, np.nan),
+            "harm": (r.harm_minutes_per_100, r.harm_minutes_per_100 - 1.96 * r.get("harm_minutes_per_100_se", np.nan),
+                     r.harm_minutes_per_100 + 1.96 * r.get("harm_minutes_per_100_se", np.nan))}))
+    return out
+
+
+def scorecard() -> None:
+    """Four practitioner measures, one panel each; both main drifts; 95% intervals.
+
+    Percentages carry Wilson intervals (1,500 releases per health); harm a normal interval;
+    minutes are means over 1,500 healthy releases (their interval is narrower than the dot).
+    """
+    panels = [("healthy", "healthy releases\nwrongly rolled back (%)", 100),
+              ("mild", "mild bugs shipped\nto everyone (%)", 100),
+              ("minutes", "minutes a healthy\nrelease takes to ship", 1),
+              ("harm", "harm to users (outage-\nminutes per 100 releases)", 1)]
+    sweep = pd.read_csv(R3 / "sweep_table.csv")
+    m = sweep[(sweep.varied == "main") & np.isclose(sweep.drift, MEASURED) & sweep.policy.str.contains("default")]
+    best_default = m.loc[m["return"].idxmax()].policy
+    data = {d: scorecard_rows(d, best_default) for d in MAINS}
+    labels = [lab for lab, _ in data[MEASURED]]
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 2.4), sharey=True)
+    y = np.arange(len(labels))[::-1]
+    for ax, (key, title, scale) in zip(axes, panels):
+        for k, d in enumerate(MAINS):
+            color, marker, _ = DRIFT_STYLE[d]
+            off = 0.14 if k == 0 else -0.14
+            vals = np.array([meas[key] for _, meas in data[d]], float) * scale
+            err = np.clip(np.nan_to_num([vals[:, 0] - vals[:, 1], vals[:, 2] - vals[:, 0]]), 0, None)
+            ax.errorbar(vals[:, 0], y + off, xerr=None if key == "minutes" else err,
+                        fmt=marker, color=color, ms=3.5, lw=0.9, capsize=0, zorder=3)
+        ax.axhspan(len(labels) - 1.5, len(labels) - 0.5, color=GRID, alpha=0.5, zorder=0, lw=0)
+        ax.set_title(title, loc="left", fontsize=7.2)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlim(0, ax.get_xlim()[1] * 1.08)
+    axes[0].set_yticks(y, labels, fontsize=6.8)
+    axes[0].set_ylim(-0.6, len(labels) - 0.4)
+    handles = [plt.Line2D([], [], marker=DRIFT_STYLE[d][1], color=DRIFT_STYLE[d][0], ls="", ms=4) for d in MAINS]
+    fig.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS], loc="lower center", ncol=2, bbox_to_anchor=(0.55, -0.03))
+    fig.subplots_adjust(left=0.22, right=0.99, top=0.82, bottom=0.2, wspace=0.12)
+    save(fig, "scorecard")
+
+
+def value_ceiling() -> None:
+    """Share of the attainable gain each policy captures (0 = ignore telemetry, 100% = visible-bug oracle)."""
+    vc = pd.read_csv(D57 / "value_ceiling.csv")
+    dist = pd.read_csv(D57 / "distilled_eval.csv")
+    rows = [("SARSOP (POMDP)", lambda s: s == "SARSOP"),
+            ("SARSOP as a points table", None),
+            ("SARSOP, fixed 9 symbols", lambda s: s == "SARSOP [fixed 9 symbols]"),
+            ("SPRT, tuned", lambda s: _is_tuned(s, "B6 SPRT")),
+            ("CUSUM, tuned", lambda s: s.startswith("B8")),
+            ("belief threshold B7, tuned", lambda s: _is_tuned(s, "B7 belief")),
+            ("best tool default", "default")]
+    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    y = np.arange(len(rows))[::-1]
+    for k, d in enumerate(MAINS):
+        color, marker, label = DRIFT_STYLE[d]
+        v = vc[np.isclose(vc.main_drift, d)]
+        ref = v[v.kind == "reference"].set_index("row")["return"]
+        span = ref["visible_oracle"] - ref["blind"]
+        pol = v[v.kind == "policy"]
+        shares, errs = [], []
+        for name, match in rows:
+            if match is None:
+                r = dist[np.isclose(dist.main_drift, d) & dist.policy.str.contains("additive")].iloc[0]
+                ret, se = r["return"], r["return_se"]
+            elif match == "default":
+                dd = pol[pol.row.str.contains("default")]
+                r = dd.loc[dd["return"].idxmax()]
+                ret, se = r["return"], r["return_se"]
+            else:
+                r = pol[pol.row.map(match)].iloc[0]
+                ret, se = r["return"], r["return_se"]
+            shares.append(100 * (ret - ref["blind"]) / span)
+            errs.append(100 * 1.96 * se / span)
+        off = 0.15 if k == 0 else -0.15
+        ax.barh(y + off, shares, height=0.28, color=color, alpha=0.9, label=label, zorder=3)
+        ax.errorbar(shares, y + off, xerr=errs, fmt="none", ecolor=INK, lw=0.7, zorder=4)
+        for yy, s, e in zip(y + off, shares, errs):
+            ax.text(s + e + 1.0, yy, f"{s:.0f}%", va="center", fontsize=5.6, color=MUTED)
+    ax.axvline(100, color=MUTED, lw=0.8, ls="--")
+    ax.text(100, len(rows) - 0.45, "100% = an oracle told about\nevery visible bug", ha="right", va="bottom",
+            fontsize=5.8, color=MUTED)
+    ax.set_ylim(-0.6, len(rows) + 0.2)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=6.8)
+    ax.set_xlim(0, 112)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("share of the attainable gain over ignoring telemetry (%)")
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="lower right", fontsize=6, bbox_to_anchor=(1.0, -0.02))
+    save(fig, "value_ceiling")
+
+
+FOREST_FAMILY = {"sweep": "one knob changed\n(24 scenarios)", "wrong-model world": "wrong model\n(28 worlds)",
+                 "price": "different prices\n(18 settings)", "CUSUM (D57)": "vs CUSUM\n(2 mains)"}
+
+
+def margins_forest() -> None:
+    """Every SARSOP-minus-best-rule margin the paper reports, with 95% intervals (results/iter5/stats_margins.csv)."""
+    m = pd.read_csv(D57 / "stats_margins.csv")
+    fig, ax = plt.subplots(figsize=(3.4, 3.6))
+    y, ticks, row = [], [], 0
+    for fam, label in FOREST_FAMILY.items():
+        g = m[m.family == fam].sort_values("margin_min_per_100")
+        start = row
+        for r in g.itertuples():
+            color = DRIFT_STYLE.get(min(MAINS, key=lambda d: abs(d - r.main_drift)), (MUTED,))[0] \
+                if r.main_drift in MAINS or fam == "sweep" else MUTED
+            lo, hi = r.margin_min_per_100 - 1.96 * r.se_min_per_100, r.margin_min_per_100 + 1.96 * r.se_min_per_100
+            tie = r.verdict_95 != "win"
+            ax.plot([lo, hi], [row, row], color=CONTEXT if not tie else INK, lw=0.8, zorder=2)
+            ax.scatter(r.margin_min_per_100, row, s=9, marker="s" if r.post_hoc else "o",
+                       facecolors="white" if tie else color, edgecolors=color if not tie else INK,
+                       linewidths=0.7, zorder=3)
+            row += 1
+        ticks.append(((start + row - 1) / 2, label))
+        ax.axhline(row + 0.5, color=GRID, lw=0.8)
+        row += 1.5
+    zero_line(ax)
+    ax.set_yticks([t for t, _ in ticks], [lab for _, lab in ticks], fontsize=6.5)
+    ax.invert_yaxis()
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("SARSOP minus the best tuned rule\n(outage-minutes per 100 releases, 95% interval)")
+    n, wins = len(m), int((m.verdict_95 == "win").sum())
+    ax.set_title(f"{wins} of {n} margins favour SARSOP, {n - wins} ties, no losses\n"
+                 f"({int(m.win_after_holm.sum())} wins survive a Holm correction)", loc="left", fontsize=7.2)
+    handles = [plt.Line2D([], [], marker="o", color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS] + \
+              [plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
+    ax.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS] + ["tie (interval includes 0)"], loc="upper right",
+              fontsize=5.8)
+    save(fig, "margins_forest")
+
+
+def _box(ax, x, y, w, h, text, fc="white", ec=None, fs=6.5, color=None, weight="normal"):
+    from matplotlib.patches import FancyBboxPatch
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.01,rounding_size=0.02", fc=fc,
+                                ec=ec or MUTED, lw=0.8))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=color or INK, weight=weight)
+
+
+def _arrow(ax, a, b, color=None, text=None, fs=5.8, rad=0.0, ls="-"):
+    ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color=color or MUTED, lw=0.8,
+                                                    shrinkA=1, shrinkB=1, ls=ls,
+                                                    connectionstyle=f"arc3,rad={rad}"))
+    if text:
+        ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.025, text, ha="center", va="bottom", fontsize=fs,
+                color=color or MUTED)
+
+
+def model_diagram() -> None:
+    """The rollout POMDP at a glance: stages and actions (top), the monitoring loop (bottom),
+    and where each family of baselines reads the evidence."""
+    fig, ax = plt.subplots(figsize=(7.0, 3.1))
+    ax.set_xlim(-0.01, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    ax.text(0.0, 0.97, "State: stage (observed) × release health (hidden, fixed for the rollout): healthy, mild bug, "
+            "critical bug, or silent bug (a bug with healthy-looking telemetry)", fontsize=6.8, color=INK, ha="left",
+            va="top")
+    # Top row: stages, with hold loops, progress arrows and a rollback rail under them
+    stages = ["1%", "5%", "10%", "25%", "50%"]
+    w, h, top = 0.075, 0.12, 0.66
+    xs = np.linspace(0.02, 0.6, len(stages))
+    for i, (x, s) in enumerate(zip(xs, stages)):
+        _box(ax, x, top, w, h, f"{s}\nof users", fc="#eef4fc", ec=BLUE, fs=6.3)
+        ax.annotate("", xy=(x + 0.058, top + h), xytext=(x + 0.027, top + h),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.7, connectionstyle="arc3,rad=-1.3",
+                                    shrinkA=0, shrinkB=0))
+        if i:
+            _arrow(ax, (xs[i - 1] + w, top + h / 2), (x, top + h / 2), color=BLUE)
+        ax.plot([x + w / 2, x + w / 2], [top, top - 0.06], color=ORANGE, lw=0.8)
+    rail = top - 0.06
+    ax.plot([xs[0] + w / 2, 0.75], [rail, rail], color=ORANGE, lw=0.8)
+    _box(ax, 0.75, top + 0.02, 0.11, 0.08, "100%: shipped", fc="#e8f7f1", ec=AQUA, fs=6.3)
+    _box(ax, 0.75, rail - 0.04, 0.11, 0.08, "rolled back", fc="#fdeee7", ec=ORANGE, fs=6.3)
+    _arrow(ax, (xs[-1] + w, top + h / 2), (0.75, top + 0.06), color=BLUE)
+    ax.text(0.875, top + 0.06, "+ value of shipping", fontsize=5.8, color=MUTED, va="center")
+    ax.text(0.875, rail, "− cost if it was healthy", fontsize=5.8, color=MUTED, va="center")
+    ax.text(0.0, 0.9, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
+            "roll back from any stage (orange). Harm to users grows with the share exposed to a bug; "
+            "waiting costs time.", fontsize=5.8, color=MUTED, ha="left", va="top")
+    # Bottom row: the monitoring loop
+    yb, hb, wb = 0.2, 0.2, 0.215
+    boxes = [(0.005, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
+             (0.255, "symbols: each channel\nnormal / slight /\nelevated / severe"),
+             (0.51, "belief: P(healthy, mild,\ncritical, silent) from\nan exact Bayes filter"),
+             (0.765, "SARSOP policy: the\nbest action for this\nbelief and stage")]
+    for x, text in boxes:
+        _box(ax, x, yb, wb, hb, text, fs=6.2)
+    for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
+        _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
+    _arrow(ax, (0.765 + wb / 2, yb + hb), (0.64, rail - 0.005), color=INK, rad=0.25)
+    ax.text(0.88, 0.5, "action", fontsize=6, color=INK, ha="left")
+    _arrow(ax, (0.1, rail - 0.005), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
+    ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=5.8, color=MUTED, ha="left", va="center")
+    # Where baselines read the evidence
+    readers = ["read here: Flagger, Argo,\nCodeDeploy and SLO burn-\nrate gates (raw metrics)",
+               "read here: Flagger's\nfailure counter (B1),\nKayenta-style score",
+               "read here: SPRT and CUSUM\n(sum the evidence), belief\nthreshold B7",
+               "distilled for engineers:\na points table with two\nthresholds per stage"]
+    for (x, _), text in zip(boxes, readers):
+        ax.text(x + wb / 2, 0.09, text, fontsize=5.6, color=MUTED, ha="center", va="center")
+    save(fig, "model_diagram")
+
+
+def pareto_simple() -> None:
+    """Speed vs harm at the measured drift only, zoomed on where the good policies are, labelled directly."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_iter2 import MAIN, realistic_params
+
+    p = pd.read_csv(R4 / "pareto_points.csv")
+    d = MEASURED
+    q = p[np.isclose(p.main_drift, d)]
+    rules, sarsop, dflt = q[q.kind == "rule"], q[q.kind == "sarsop"], q[q.kind == "default"]
+    fin = rules[np.isfinite(rules.minutes_to_ship_healthy)]
+    xmax = 60
+    shown = fin[fin.minutes_to_ship_healthy <= xmax]
+    fig, ax = plt.subplots(figsize=(3.4, 2.6))
+    ax.scatter(shown.minutes_to_ship_healthy, shown.harm_minutes_per_100, s=5, color=CONTEXT, edgecolors="none",
+               zorder=2)
+    f = frontier(fin.minutes_to_ship_healthy.to_numpy(), fin.harm_minutes_per_100.to_numpy())
+    ax.step(fin.minutes_to_ship_healthy.to_numpy()[f], fin.harm_minutes_per_100.to_numpy()[f], where="post",
+            color=MUTED, lw=1.1, zorder=3)
+    params = realistic_params(**dict(MAIN, drift=d))
+    floor = 100 * params.prior[3] * params.silent_cost_ratio * params.critical_outage_minutes
+    ax.axhline(floor, color=MUTED, lw=0.7, ls="--", zorder=1)
+    s = sarsop[np.isfinite(sarsop.minutes_to_ship_healthy)]
+    sf = frontier(s.minutes_to_ship_healthy.to_numpy(), s.harm_minutes_per_100.to_numpy())
+    ax.plot(s.minutes_to_ship_healthy.to_numpy()[sf], s.harm_minutes_per_100.to_numpy()[sf], "-o", color=BLUE,
+            ms=3, lw=1.6, zorder=5)
+    top = 9.0
+    in_view = dflt[(dflt.minutes_to_ship_healthy <= xmax) & (dflt.harm_minutes_per_100 <= top)]
+    above = dflt[dflt.harm_minutes_per_100 > top]
+    ax.scatter(in_view.minutes_to_ship_healthy, in_view.harm_minutes_per_100, marker="^", s=22, color=ORANGE,
+               edgecolors="white", linewidths=0.5, zorder=6)
+    if len(above):
+        ax.text(0.98, 0.98, f"{len(above)} other tool defaults: {above.harm_minutes_per_100.min():.0f}–"
+                f"{above.harm_minutes_per_100.max():.0f} outage-min,\nabove the plot (they ship almost every mild bug)",
+                transform=ax.transAxes, ha="right", va="top", fontsize=5.6, color=ORANGE, bbox=LABEL_BOX)
+    ax.set_xlim(20, xmax)
+    ax.set_ylim(floor - 1.2, top)
+    xs = s.minutes_to_ship_healthy.to_numpy()[sf]
+    ys = s.harm_minutes_per_100.to_numpy()[sf]
+    ax.annotate("SARSOP", (xs[-1], ys[-1]), xytext=(6, -12), textcoords="offset points", color=BLUE, fontsize=6.5,
+                weight="bold", bbox=LABEL_BOX)
+    fx, fy = fin.minutes_to_ship_healthy.to_numpy()[f], fin.harm_minutes_per_100.to_numpy()[f]
+    k = np.argmin(np.abs(fx - 33))
+    ax.annotate(f"best of {len(rules)} rule settings\n(nothing faster with less harm)", (fx[k], fy[k]), xytext=(8, 14),
+                textcoords="offset points", fontsize=6, color=MUTED, bbox=LABEL_BOX,
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
+    for _, r in in_view.iterrows():
+        ax.annotate(f"{r.family.replace('B6 ', '')} default: rolls back\n{100 * r.false_rollback_rate:.0f}% of healthy "
+                    f"releases", (r.minutes_to_ship_healthy, r.harm_minutes_per_100),
+                    xytext=(5, -14), textcoords="offset points", fontsize=5.6, color=ORANGE, bbox=LABEL_BOX)
+    mx, my = coin_flip_mix(sarsop)
+    keep = mx <= xmax
+    ax.plot(mx[keep], my[keep], color=BLUE, lw=1.0, ls=":", zorder=4)
+    if keep.any():
+        j = np.flatnonzero(keep)[-1]
+        ax.annotate("SARSOP + a blind coin-flip\nrollback at the start", (mx[j], my[j]), xytext=(-4, -16),
+                    textcoords="offset points", ha="right", fontsize=5.6, color=BLUE, bbox=LABEL_BOX)
+    ax.text(xmax - 0.5, floor + 0.08, "harm from silent bugs alone (no monitor sees them)", ha="right", va="bottom",
+            fontsize=5.6, color=MUTED)
+    ax.annotate("better:\nfaster, less harm", xy=(20.6, 6.2), xytext=(22.2, 7.7), fontsize=5.8, color=INK,
+                ha="left", arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.8))
+    hidden = len(rules) - len(shown)
+    ax.set_title(f"latency drift {d:g}: {len(rules)} rule settings, {hidden} off the plot", loc="left", fontsize=7.2)
+    ax.set_xlabel("minutes until a healthy release ships\n(a wrong rollback counts as a retry)")
+    ax.set_ylabel("harm (outage-minutes\nper 100 releases)")
+    save(fig, "pareto_simple")
+
+
+def policy_map_row(sols: dict) -> None:
+    """One row of SARSOP's policy maps (measured drift), for the paper body."""
+    import mpltern  # noqa: F401
+
+    from canary import experiment as ex
+    from canary.models import canary as cm
+
+    grid = ex.simplex_grid(40)
+    sol = sols[MEASURED]
+    params, alphas = sol.sarsop_params, sol.sarsop.policy
+    stages = params.stages
+    fig = plt.figure(figsize=(7.0, 1.75))
+    for c, share in enumerate(stages):
+        ax = fig.add_subplot(1, len(stages), c + 1, projection="ternary")
+        actions = np.array([alphas.action(ex.reachable_belief(params, c, v)) for v in grid])
+        for a, name in enumerate(cm.ACTIONS):
+            mk = actions == a
+            color, marker = ACTION_STYLE[name]
+            ax.scatter(grid[mk, 0], grid[mk, 1], grid[mk, 2], s=2.2, marker=marker, color=color,
+                       edgecolors="none", rasterized=True)
+        ax.grid(False)
+        for axis in (ax.taxis, ax.laxis, ax.raxis):
+            axis.set_ticks([])
+        ax.set_tlabel("healthy", fontsize=6, labelpad=1)
+        ax.set_llabel("mild", fontsize=6, labelpad=1)
+        ax.set_rlabel("critical", fontsize=6, labelpad=1)
+        ax.set_title(f"stage {share:.0%}", pad=12)
+    handles = [plt.Line2D([], [], marker=mk, ls="", color=col, ms=5) for col, mk in ACTION_STYLE.values()]
+    fig.legend(handles, list(ACTION_STYLE), loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.08))
+    fig.subplots_adjust(left=0.03, right=0.99, top=0.8, bottom=0.12, wspace=0.45)
+    save(fig, "policy_map_row")
+
+
+def belief_traces_vs_sprt(sols: dict, n: int = 20) -> None:
+    """SARSOP's estimate per window (measured drift) with the tuned SPRT's decision on the same releases.
+
+    Same simulated releases for both (common random numbers): each orange tick on the
+    bottom strip marks when SPRT decided the same release (shipped it, left; rolled it
+    back, right), so the gap to SARSOP's end points is the speed difference.
+    """
+    from canary import experiment as ex
+    from canary import simulate as sim
+
+    sol = sols[MEASURED]
+    params, model = sol.sarsop_params, sol.sarsop_model
+    sprt = sol.tuned["B6 SPRT"]
+    prior_bad = 1 - params.prior[0]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    for ax, (health, title) in zip(axes, ((0, "healthy releases"), (1, "releases with a mild bug"))):
+        s_end, p_end = [], []
+        for i in range(n):
+            pol = ex.RecordingAlphaPolicy(sol.sarsop.policy, name="SARSOP")
+            ep = sim.run_episode(model, params, pol, health=health, seed=ex.SEED_EVAL, episode=i)
+            y = [prior_bad] + pol.trace
+            minutes = np.arange(len(y)) * params.step_minutes
+            ax.plot(minutes, y, color=BLUE, lw=0.8, alpha=0.4, zorder=2)
+            s_end.append(minutes[-1])
+            ep2 = sim.run_episode(sol.model, sol.params, sprt, health=health, seed=ex.SEED_EVAL, episode=i)
+            p_end.append(ep2.steps * params.step_minutes)
+        ax.scatter(s_end, np.full(n, -0.04), marker="|", s=40, color=BLUE, zorder=4)
+        ax.scatter(p_end, np.full(n, -0.1), marker="|", s=40, color=ORANGE, zorder=4)
+        ax.set_title(f"{n} {title}; median decision after\n{np.median(s_end):.0f} min (SARSOP), "
+                     f"{np.median(p_end):.0f} min (tuned SPRT)", loc="left")
+        ax.set_xlabel("minutes since the rollout started")
+    axes[0].set_ylabel("SARSOP's estimate:\nP(release is bad)")
+    axes[0].set_ylim(-0.14, 1.03)
+    axes[0].set_yticks(np.linspace(0, 1, 6))
+    handles = [plt.Line2D([], [], color=BLUE, lw=0.8, alpha=0.6),
+               plt.Line2D([], [], marker="|", color=BLUE, ls="", ms=7),
+               plt.Line2D([], [], marker="|", color=ORANGE, ls="", ms=7)]
+    fig.legend(handles, ["SARSOP's estimate for one release", "SARSOP decides (ships or rolls back)",
+                         "tuned SPRT decides the same release"], loc="lower center", ncol=3,
+               bbox_to_anchor=(0.5, -0.02), fontsize=6.5)
+    fig.subplots_adjust(bottom=0.3, top=0.88, wspace=0.08)
+    save(fig, "belief_traces_vs_sprt")
+
+
+def d57_policy_pictures() -> None:
+    sols = main_solutions()
+    policy_map_row(sols)
+    belief_traces_vs_sprt(sols)
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
+if CALIBRATION == "iter5":  # D57 figures read results/iter5 only
+    FIGURES.update({"scorecard": scorecard, "value_ceiling": value_ceiling, "margins_forest": margins_forest,
+                    "model_diagram": model_diagram, "pareto_simple": pareto_simple,
+                    "d57_policy_pictures": d57_policy_pictures})
 
 
 def main() -> None:
