@@ -158,3 +158,24 @@ def test_alphabet_rates_ignore_latency_without_latency_data():
     out = rw.alphabet_rates(windows, BASE, (0.5, 0.0228), draws=50, rng=np.random.default_rng(2), has_latency=False)
     any_row = out[(out.window_kind == "healthy") & (out.test == "any channel at loosest flag")].iloc[0]
     assert any_row.real_rate == 0.0 and any_row.sim_rate < 0.6
+
+
+def test_block_bootstrap_widens_the_interval_for_runs_of_alarms():
+    from canary.real_windows import block_bootstrap_means
+    rng = np.random.default_rng(0)
+    n = 2400
+    iid = rng.random(n) < 0.2
+    sticky = np.zeros(n, bool)  # a persistent on/off chain: alarms come in long runs
+    for i in range(1, n):
+        flip = rng.random() < (0.02 if sticky[i - 1] else 0.005)
+        sticky[i] = sticky[i - 1] != flip
+    binomial = lambda x: np.sqrt(x.mean() * (1 - x.mean()) / n)  # noqa: E731
+    se_iid, se_sticky = block_bootstrap_means(iid).std(), block_bootstrap_means(sticky).std()
+    assert abs(se_iid - binomial(iid)) < 0.3 * binomial(iid)  # independent windows: about binomial
+    assert se_sticky > 2 * binomial(sticky)  # correlated windows: much wider
+
+
+def test_block_bootstrap_of_too_few_windows_is_the_plain_rate():
+    from canary.real_windows import block_bootstrap_means
+    x = np.array([True, False, True])
+    assert np.allclose(block_bootstrap_means(x), 2 / 3)

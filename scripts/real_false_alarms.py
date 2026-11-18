@@ -201,8 +201,10 @@ def write_notes(path: Path, sources, n_bins, noise, overlap: str, runtime: float
          f"error-rate variation (log-sd) {MAIN['error_cv']}; P(bad) {MAIN['p_bad']} with silent share {MAIN['silent_share']} "
          f"(prior {tuple(round(p, 4) for p in base.prior)}).",
          f"- Runtime {runtime:.0f} s (2 processes, one per drift).",
-         "- Standard errors are binomial and treat windows as independent; adjacent real windows are "
-         "autocorrelated, so the real SEs are lower bounds.", "",
+         "- Standard errors (`real_se`, `sim_se`) are binomial and treat windows as independent; adjacent "
+         "real windows are autocorrelated, so `real_se` is a lower bound. `real_se_block` and the ratio's "
+         "95% interval (`ratio_lo`, `ratio_hi`) come from a moving-block bootstrap of the real windows "
+         "(blocks of 12 windows = 1 hour, 2,000 resamples; decision D57).", "",
          "## Data sources", ""]
     for s in (s for s in SOURCES if s in sources):
         w = sources[s]
