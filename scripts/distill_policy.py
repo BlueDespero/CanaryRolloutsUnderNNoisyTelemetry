@@ -143,7 +143,8 @@ def one_main(drift: float) -> tuple[list[dict], list[dict], str]:
                       "escape_rate_regression": s["escape_rate_regression"],
                       "escape_rate_critical": s["escape_rate_critical"],
                       "healthy_mean_steps": s["healthy_mean_steps"],
-                      "harm_minutes_per_100": s.get("harm_minutes_per_100", np.nan)})
+                      "harm_minutes_per_100": s.get("harm_minutes_per_100", np.nan),
+                      "harm_minutes_per_100_se": s.get("harm_minutes_per_100_se", np.nan)})
         e = evals[-1]
         text.append(f"  {variant:<26} SARSOP minus it {d * UNIT:+.2f} +/- {1.96 * se * UNIT:.2f} outage-min/100; "
                     f"it minus tuned SPRT {d_sprt * UNIT:+.2f} +/- {1.96 * se_sprt * UNIT:.2f}; keeps "
