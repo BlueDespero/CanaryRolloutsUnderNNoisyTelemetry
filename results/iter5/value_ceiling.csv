@@ -1,0 +1,71 @@
+main_drift,row,kind,return,return_se,share_of_attainable_gain,share_se,gap_to_visible_oracle_min_per_100,gain_over_blind_min_per_100
+0.0373,blind,reference,0.17702,0,,,,
+0.0373,visible_oracle,reference,0.212954,0,,,,
+0.0373,full_information,reference,0.228074,0,,,,
+0.0373,qmdp_at_b0,reference,0.227691,0,,,,
+0.0373,sarsop_lower_bound,reference,0.211335,0,,,,
+0.0373,SARSOP,policy,0.21107,0.0002,0.947557,0.00556574,0.554037,10.0106
+0.0373,QMDP,policy,-0.21397,0.00011,-10.8808,0.00306116,125.516,-114.951
+0.0373,FIB,policy,-0.21397,0.00011,-10.8808,0.00306116,125.516,-114.951
+0.0373,SARSOP [fixed 9 symbols],policy,0.20957,0.00016,0.905814,0.00445259,0.995037,9.5696
+0.0373,B0 fixed-schedule (bake 1),policy,0.17488,0,-0.059563,0,11.1939,-0.629262
+0.0373,"B1 flagger (k=1, N=3)",policy,0.2034,0.00049,0.734111,0.0136361,2.80902,7.75562
+0.0373,"B6 SPRT (alpha=0.001, beta=0.8)",policy,0.20619,0.00034,0.811753,0.00946176,1.98876,8.57588
+0.0373,B7 belief-threshold (theta=0.7),policy,0.20216,0.00053,0.699604,0.0147492,3.17358,7.39106
+0.0373,"Flagger static (success>=0.999, latency<=1.25x, threshold 10)",policy,0.19979,0.00068,0.63365,0.0189235,3.87036,6.69428
+0.0373,"Argo static (success>=0.999, failureLimit 10)",policy,0.20057,0.00051,0.655356,0.0141926,3.64104,6.9236
+0.0373,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",policy,0.18847,0.00134,0.318629,0.0372904,7.19844,3.3662
+0.0373,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",policy,0.18796,0.00136,0.304436,0.037847,7.34838,3.21626
+0.0373,"Kayenta score (fail<25.0, pass>=95.0)",policy,0.19891,0.00036,0.60916,0.0100183,4.12908,6.43556
+0.0373,"B1 flagger default (k=1, N=10)",policy,0.18687,0.00021,0.274103,0.00584403,7.66884,2.8958
+0.0373,"B6 SPRT default (alpha=0.05, beta=0.2)",policy,0.18369,0.00118,0.185608,0.0328379,8.60376,1.96088
+0.0373,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",policy,0.18433,0,0.203418,0,8.4156,2.14904
+0.0373,"Argo static default (success>=0.95, failureLimit 3)",policy,0.1784,0.00012,0.038394,0.00333944,10.159,0.405618
+0.0373,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",policy,0.18586,0.00022,0.245996,0.00612231,7.96578,2.59886
+0.0373,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",policy,0.18502,6e-05,0.22262,0.00166972,8.21274,2.3519
+0.0373,"Kayenta score default (fail<75, pass>=95)",policy,0.16497,0.00258,-0.335345,0.071798,14.1074,-3.5428
+0.0373,B0 fixed-schedule (bake 1) [oracle-tuned],policy,0.17488,0,-0.059563,0,11.1939,-0.629262
+0.0373,"B1 flagger (k=1, N=3) [oracle-tuned]",policy,0.2034,0.00049,0.734111,0.0136361,2.80902,7.75562
+0.0373,"B6 SPRT (alpha=0.0001, beta=0.95) [oracle-tuned]",policy,0.20631,0.00018,0.815093,0.00500916,1.95348,8.61116
+0.0373,B7 belief-threshold (theta=0.5) [oracle-tuned],policy,0.20322,0.0006,0.729102,0.0166972,2.86194,7.7027
+0.0373,"Flagger static (success>=0.999, latency<=1.25x, threshold 10) [oracle-tuned]",policy,0.19979,0.00068,0.63365,0.0189235,3.87036,6.69428
+0.0373,"Argo static (success>=0.999, failureLimit 10) [oracle-tuned]",policy,0.20057,0.00051,0.655356,0.0141926,3.64104,6.9236
+0.0373,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned]",policy,0.18891,0.00131,0.330874,0.0364556,7.06908,3.49556
+0.0373,"SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned]",policy,0.19072,0.00054,0.381243,0.0150275,6.53694,4.0277
+0.0373,"Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]",policy,0.19891,0.00036,0.60916,0.0100183,4.12908,6.43556
+0.0373,"B8 CUSUM (h=5, bake 1, clear 0.25)",policy,0.205854,0.000364462,0.802403,0.0101425,2.08754,8.47709
+0.0746,blind,reference,0.17702,0,,,,
+0.0746,visible_oracle,reference,0.212954,0,,,,
+0.0746,full_information,reference,0.228074,0,,,,
+0.0746,qmdp_at_b0,reference,0.227691,0,,,,
+0.0746,sarsop_lower_bound,reference,0.210823,0,,,,
+0.0746,SARSOP,policy,0.21083,0.0001,0.940878,0.00278287,0.624597,9.94004
+0.0746,QMDP,policy,-0.21413,0.00011,-10.8852,0.00306116,125.563,-114.998
+0.0746,FIB,policy,-0.21413,0.00011,-10.8852,0.00306116,125.563,-114.998
+0.0746,SARSOP [fixed 9 symbols],policy,0.20847,0.00026,0.875203,0.00723546,1.31844,9.2462
+0.0746,B0 fixed-schedule (bake 1),policy,0.17488,0,-0.059563,0,11.1939,-0.629262
+0.0746,"B1 flagger (k=1, N=2)",policy,0.19963,0.00102,0.629197,0.0283853,3.9174,6.64724
+0.0746,"B6 SPRT (alpha=0.001, beta=0.8)",policy,0.20507,0.00037,0.780585,0.0102966,2.31804,8.2466
+0.0746,B7 belief-threshold (theta=0.5),policy,0.20169,0.00056,0.686524,0.0155841,3.31176,7.25288
+0.0746,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",policy,0.19979,0.00068,0.63365,0.0189235,3.87036,6.69428
+0.0746,"Argo static (success>=0.999, failureLimit 10)",policy,0.20057,0.00051,0.655356,0.0141926,3.64104,6.9236
+0.0746,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",policy,0.18891,0.00131,0.330874,0.0364556,7.06908,3.49556
+0.0746,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",policy,0.18796,0.00136,0.304436,0.037847,7.34838,3.21626
+0.0746,"Kayenta score (fail<25.0, pass>=95.0)",policy,0.19088,0.00033,0.385696,0.00918347,6.4899,4.07474
+0.0746,"B1 flagger default (k=1, N=10)",policy,0.18527,0.00015,0.229577,0.0041743,8.13924,2.4254
+0.0746,"B6 SPRT default (alpha=0.05, beta=0.2)",policy,0.17474,0.00157,-0.0634591,0.043691,11.2351,-0.670422
+0.0746,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",policy,0.18433,0,0.203418,0,8.4156,2.14904
+0.0746,"Argo static default (success>=0.95, failureLimit 3)",policy,0.1784,0.00012,0.038394,0.00333944,10.159,0.405618
+0.0746,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",policy,0.18586,0.00022,0.245996,0.00612231,7.96578,2.59886
+0.0746,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",policy,0.18502,6e-05,0.22262,0.00166972,8.21274,2.3519
+0.0746,"Kayenta score default (fail<75, pass>=95)",policy,0.16669,0.00253,-0.28748,0.0704066,13.6018,-3.03712
+0.0746,B0 fixed-schedule (bake 1) [oracle-tuned],policy,0.17488,0,-0.059563,0,11.1939,-0.629262
+0.0746,"B1 flagger (k=1, N=3) [oracle-tuned]",policy,0.20052,0.00054,0.653965,0.0150275,3.65574,6.9089
+0.0746,"B6 SPRT (alpha=0.001, beta=0.95) [oracle-tuned]",policy,0.20539,0.0004,0.78949,0.0111315,2.22396,8.34068
+0.0746,B7 belief-threshold (theta=0.7) [oracle-tuned],policy,0.2019,0.0004,0.692368,0.0111315,3.25002,7.31462
+0.0746,"Flagger static (success>=0.999, latency<=1.5x, threshold 10) [oracle-tuned]",policy,0.19979,0.00068,0.63365,0.0189235,3.87036,6.69428
+0.0746,"Argo static (success>=0.999, failureLimit 10) [oracle-tuned]",policy,0.20057,0.00051,0.655356,0.0141926,3.64104,6.9236
+0.0746,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned]",policy,0.18891,0.00131,0.330874,0.0364556,7.06908,3.49556
+0.0746,"SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned]",policy,0.19072,0.00054,0.381243,0.0150275,6.53694,4.0277
+0.0746,"Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]",policy,0.19088,0.00033,0.385696,0.00918347,6.4899,4.07474
+0.0746,"B8 CUSUM (h=5, bake 1, clear 0)",policy,0.205183,0.000367738,0.78373,0.0102337,2.28482,8.27982
