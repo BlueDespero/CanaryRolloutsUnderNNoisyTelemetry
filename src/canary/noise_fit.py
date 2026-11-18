@@ -45,6 +45,8 @@ def latency_drift(diff, n_canary, n_control=None, sigma_log: float = 1.0) -> flo
     if n_control is not None:
         sampling = sampling + sigma_log**2 / np.asarray(n_control, float)
     sd = detrended_sd(diff)
+    if not math.isfinite(sd):  # fewer than 3 windows: no estimate (max(0, nan) would give 0)
+        return float("nan")
     return float(math.sqrt(max(0.0, sd**2 - float(np.median(sampling)))))
 
 
@@ -67,7 +69,10 @@ def error_wobble(k, n, rate, floor: float = 0.0) -> float:
     ok = mu > 0
     d = pearson_dispersion(np.asarray(k, float)[ok], mu[ok])
     m = float(np.mean(mu[ok]))
-    return float(math.sqrt(max(0.0, math.log(1 + (d - 1) / m)))) if m > 0 else float("nan")
+    if not m > 0:
+        return float("nan")
+    arg = 1 + (d - 1) / m  # <= 1 when counts vary no more than chance: no over-dispersion
+    return float(math.sqrt(math.log(arg))) if arg > 1 else 0.0
 
 
 def pooled_rms(values, weights) -> float:

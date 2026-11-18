@@ -51,3 +51,13 @@ def test_error_wobble_is_near_zero_for_binomial_counts():
 def test_pooled_rms_weights_by_windows():
     assert nf.pooled_rms([0.03, 0.04], [1, 1]) == pytest.approx(math.sqrt((0.03**2 + 0.04**2) / 2))
     assert nf.pooled_rms([0.03, float("nan")], [1, 5]) == pytest.approx(0.03)
+
+
+def test_error_wobble_is_zero_when_counts_vary_less_than_chance():
+    # mean expected 0.3 errors, none seen: dispersion 0.3, so ln(1 + (D - 1)/m) has a
+    # negative argument; that means no over-dispersion, not an error
+    assert nf.error_wobble([0, 0, 0], [1000] * 3, [0.0003] * 3) == 0.0
+
+
+def test_latency_drift_is_nan_with_too_few_windows():
+    assert math.isnan(nf.latency_drift([0.1, 0.2], [100, 100]))
