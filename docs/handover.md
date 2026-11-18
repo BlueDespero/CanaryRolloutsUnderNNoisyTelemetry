@@ -80,7 +80,8 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 | 3. Full rerun | Done (18 Nov) | `results/iter5/`: sweep (24 scenarios), misspec (28 worlds), costs (18 prices), Pareto points with extra weights; all logs in `results/iter5/*_log.txt` |
 | 4. Real-data tests T1-T4 | Done (18 Nov) | `results/iter5/real_false_alarms*` (T1), `ibm_incidents_*` (T2), `firefox_replay*` (T3), `gitlab_false_alarms.csv` (T4) |
 | 5. Findings, tables, figures | Done (18 Nov) | `results/iter5_findings.md`, `results/iter5/tables.md`, `figures/paper/iter5/` (each figure checked by eye) |
-| 6. Freeze (by Mon 30 Nov) | Not started | — |
+| 6. Paper-improvement work (D57; experiments stop Fri 27 Nov) | In progress | `reports/Improving the canary POMDP paper.md` |
+| 7. Freeze (by Sun 29 Nov) | Not started | — |
 
 - **Finding while building T2 (D55):** with health fixed for a whole rollout, a belief policy is slow to notice a failure that starts after calm windows. The IBM replay also reports a post-hoc variant that starts at the incident's start.
 - **Headline results (iteration 5):** SARSOP beats the best tuned rule in both mains (+1.43 ± 0.21 and +1.69 ± 0.20 outage-min / 100 releases), 22 of 24 sweep scenarios (2 ties), 24 of 26 pre-registered wrong-model worlds (2 ties, no losses) and all 18 prices; no rule setting is both faster and less harmful.
