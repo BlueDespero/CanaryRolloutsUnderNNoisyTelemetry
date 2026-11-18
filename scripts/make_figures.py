@@ -86,7 +86,7 @@ def zero_line(ax, vertical: bool = True) -> None:
 # ----------------------------------------------------------------------------- sweep
 
 SCENARIO_LABEL = {"drift": "latency drift", "error_cv": "error-rate wobble", "silent_share": "silent share",
-                  "inflight": "in-flight cost", "requests": "requests / window"}
+                  "inflight": "in-flight cost", "requests": "requests / window", "p_bad": "share of bad releases"}
 
 
 def sweep_margins() -> None:
@@ -273,36 +273,42 @@ def pareto() -> None:
                 ms=3.5, lw=1.8, zorder=5)
         ax.scatter(s.minutes_to_ship_healthy[~on], s.harm_minutes_per_100[~on], s=14, facecolors="white",
                    edgecolors=BLUE, linewidths=1.0, zorder=5)
+        # Axis height and label places follow the harm scale: iteration 4 (P(bad) 0.15) reaches
+        # about 45 outage-min; iteration 5 (P(bad) 0.05) stays under about 15.
+        top = max(shown.harm_minutes_per_100.max(), dflt.harm_minutes_per_100.max(), s.harm_minutes_per_100.max())
+        small = top < 30
+        ymax = 2 * np.ceil(0.6 * top) if small else 48
+        cut = 2.3 * floor if small else 30  # defaults above this ship almost every mild bug
         main = s[s.harm_weight == 1.0].iloc[0]
         ax.annotate("SARSOP,\nmain prices", (main.minutes_to_ship_healthy, main.harm_minutes_per_100),
-                    xytext=(21, 2), textcoords="data", ha="left", va="bottom", fontsize=6.5, color=BLUE,
+                    xytext=(21, 2 * ymax / 48), textcoords="data", ha="left", va="bottom", fontsize=6.5, color=BLUE,
                     bbox=LABEL_BOX, arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
         b = rules[rules.setting == best[d]].iloc[0]
         ax.scatter(b.minutes_to_ship_healthy, b.harm_minutes_per_100, marker="D", s=26, color=INK,
                    edgecolors="white", linewidths=0.6, zorder=6)
         ax.annotate(f"best tuned rule,\nmain prices ({b.family})", (b.minutes_to_ship_healthy, b.harm_minutes_per_100),
-                    xytext=(10, 16), textcoords="offset points", fontsize=6.5, color=INK,
+                    xytext=(45, 6) if small else (10, 16), textcoords="offset points", fontsize=6.5, color=INK,
                     bbox=LABEL_BOX, arrowprops=dict(arrowstyle="-", color=INK, lw=0.6))
         ax.scatter(dflt.minutes_to_ship_healthy, dflt.harm_minutes_per_100, marker="^", s=28, color=ORANGE,
                    edgecolors="white", linewidths=0.6, zorder=6)
-        cluster = dflt[dflt.harm_minutes_per_100 > 30]
+        cluster = dflt[dflt.harm_minutes_per_100 > cut]
         if len(cluster):
             ax.annotate("Flagger, Argo, CodeDeploy,\nSLO burn rate, B1 defaults:\nship almost every mild bug",
                         (cluster.minutes_to_ship_healthy.max(), cluster.harm_minutes_per_100.median()),
                         xytext=(12, 0), textcoords="offset points", va="center", fontsize=6.5, color=MUTED,
                         bbox=LABEL_BOX)
-        for _, r in dflt[dflt.harm_minutes_per_100 <= 30].iterrows():
+        for _, r in dflt[dflt.harm_minutes_per_100 <= cut].iterrows():
             below = r.minutes_to_ship_healthy < 50  # the Kayenta default sits next to SARSOP's curve
             ax.annotate(f"{r.family.replace('B6 ', '')} default", (r.minutes_to_ship_healthy, r.harm_minutes_per_100),
-                        xytext=(8, -12) if below else (0, 9), textcoords="offset points",
-                        ha="left" if below else "center", fontsize=6.5, color=MUTED, bbox=LABEL_BOX,
+                        xytext=(8, -12) if below else (-4, -13) if small else (0, 9), textcoords="offset points",
+                        ha="left" if below or small else "center", fontsize=6.5, color=MUTED, bbox=LABEL_BOX,
                         arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6) if below else None)
         hidden = len(rules) - len(shown)
         ax.text(0.98, 0.98, f"{len(rules)} rule settings; {hidden} slower ones\n"
                 f"(they roll back most healthy releases) are off the plot",
                 transform=ax.transAxes, ha="right", va="top", fontsize=6, color=MUTED, bbox=LABEL_BOX)
         ax.set_xlim(20, PARETO_MAX_MINUTES)
-        ax.set_ylim(0, 48)
+        ax.set_ylim(0, ymax)
         ax.set_title(f"latency drift {d:g} ({'as measured' if d == MEASURED else 'noisier'})", loc="left")
         ax.set_xlabel("minutes until a healthy release ships\n(a wrong rollback counts as a retry)")
     np.atleast_1d(axes)[0].set_ylabel("harm to users\n(outage-minutes per 100 releases)")
@@ -352,7 +358,11 @@ def real_false_alarms() -> None:
     ax0.invert_yaxis()
     handles = [plt.Line2D([], [], marker="o", color=BLUE, ls="", ms=4.5),
                plt.Line2D([], [], marker="s", color=ORANGE, ls="", ms=4.5)]
-    fig.legend(handles, ["simulated", "real"], loc="upper right", ncol=2, bbox_to_anchor=(1.0, 1.08))
+    if len(srcs) > 3:
+        fig.legend(handles, ["simulated", "real"], loc="upper right", ncol=2, bbox_to_anchor=(1.0, 1.08))
+    else:  # a short figure: the legend would cover a panel title
+        fig.legend(handles, ["simulated", "real"], loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
+        fig.subplots_adjust(bottom=0.42)
     save(fig, "real_false_alarms")
 
 
@@ -496,7 +506,7 @@ def belief_traces(sols: dict, n: int = 20) -> None:
             ax.set_xlabel("minutes since the rollout started")
         ax0 = axes[0]
         x_right = ax0.get_xlim()[1]
-        ax0.text(x_right, prior_bad + 0.015, "start: 15% of releases are bad", ha="right", va="bottom",
+        ax0.text(x_right, prior_bad + 0.015, f"start: {100 * prior_bad:.0f}% of releases are bad", ha="right", va="bottom",
                  fontsize=6.5, color=MUTED)
         ax1 = axes[1]  # its bottom strip is empty: the floor's label goes there
         ax1.text(ax1.get_xlim()[1], floor - 0.008, "lowest possible: silent bugs look healthy", ha="right",
