@@ -230,3 +230,52 @@ class SprtPolicy(Policy):
         p_bad = float(self.bad_weights @ O[action, s_bad, observation])
         # Guard against log(0) for models built without an observation floor.
         return math.log(max(p_bad, 1e-12)) - math.log(max(float(O[action, s_ok, observation]), 1e-12))
+
+
+@dataclass
+class CusumPolicy(SprtPolicy):
+    """B8, Page's CUSUM (Page 1954): an SPRT whose sum forgets old calm evidence.
+
+    Each window adds the same log likelihood ratio as :class:`SprtPolicy` (bad = the
+    prior mix of regression and critical), but the sum never drops below 0:
+    ``S = max(0, S + llr)``. A long calm stretch therefore cannot bank evidence of
+    health, so a fault that starts mid-rollout is caught as fast as one present from
+    the start. That is the textbook change-detection rule, the minimax-optimal test for
+    a change at an unknown time (Lorden 1971), unlike the POMDP, which assumes the
+    health is fixed for the whole rollout (decisions D16, D55, D57). The sum carries
+    over stage changes.
+
+    Roll back once ``S >= h``. Otherwise progress once ``bake`` windows have been seen
+    at the current stage and ``S <= clear * h`` (``clear`` = 1: progress whenever no
+    alarm; 0: only with no outstanding suspicion). Otherwise hold.
+    """
+
+    h: float = 4.0
+    bake: int = 1
+    clear: float = 1.0
+    name: str = "B8 CUSUM"
+
+    def __post_init__(self):
+        if self.h <= 0 or self.bake < 1 or not 0 <= self.clear <= 1:
+            raise ValueError(f"CUSUM needs h > 0, bake >= 1 and 0 <= clear <= 1, got {self.h}, {self.bake}, {self.clear}")
+
+    def reset(self, model: TabularPOMDP) -> None:
+        super().reset(model)
+        self.seen = 0  # windows observed at the current stage
+
+    def act(self, stage: int) -> int:
+        self.stage = stage
+        if self.llr >= self.h:
+            return ROLLBACK
+        if self.seen >= self.bake and self.llr <= self.clear * self.h:
+            return PROGRESS
+        return HOLD
+
+    def observe(self, action: int, observation: int) -> None:
+        if action == PROGRESS:
+            self.stage += 1
+            self.seen = 0
+        if observation == self.terminal:
+            return
+        self.seen += 1
+        self.llr = max(0.0, self.llr + self.log_ratio(action, observation))

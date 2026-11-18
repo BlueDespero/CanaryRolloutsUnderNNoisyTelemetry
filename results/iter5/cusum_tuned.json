@@ -1,0 +1,22 @@
+{
+  "0.0373": {
+    "main_drift": 0.0373,
+    "h": 5.0,
+    "bake": 1,
+    "clear": 0.25,
+    "tuning_return": 0.20782872598086516,
+    "tuning_return_se": 0.0004178597052238271,
+    "name": "B8 CUSUM (h=5, bake 1, clear 0.25)",
+    "grid_edges": []
+  },
+  "0.0746": {
+    "main_drift": 0.0746,
+    "h": 5.0,
+    "bake": 1,
+    "clear": 0.0,
+    "tuning_return": 0.20665573572093307,
+    "tuning_return_se": 0.0005016036134465387,
+    "name": "B8 CUSUM (h=5, bake 1, clear 0)",
+    "grid_edges": []
+  }
+}

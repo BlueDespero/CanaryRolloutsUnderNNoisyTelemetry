@@ -136,3 +136,64 @@ def test_sprt_ignores_terminal_symbol():
 def test_sprt_smoke_simulation_completes():
     eps = simulate.run(M, P, SprtPolicy(), n=5, seed=1)
     assert eps and all(e.outcome != "truncated" for e in eps)
+
+
+def test_cusum_rolls_back_on_alarms_and_progresses_after_bake():
+    from canary.policies import CusumPolicy
+    bad = CusumPolicy(h=3.0, bake=2)
+    bad.reset(M)
+    assert bad.act(0) == cm.HOLD  # nothing seen yet
+    for _ in range(50):
+        bad.observe(cm.HOLD, REGRESSION_LIKE)
+        if bad.act(0) == cm.ROLLBACK:
+            break
+    assert bad.act(0) == cm.ROLLBACK
+
+    ok = CusumPolicy(h=3.0, bake=2)
+    ok.reset(M)
+    ok.observe(cm.HOLD, ALL_NORMAL)
+    assert ok.act(0) == cm.HOLD  # one window, bake is 2
+    ok.observe(cm.HOLD, ALL_NORMAL)
+    assert ok.act(0) == cm.PROGRESS
+    ok.observe(cm.PROGRESS, ALL_NORMAL)  # the landing window counts at the new stage
+    assert ok.stage == 1 and ok.seen == 1
+
+
+def test_cusum_sum_never_goes_below_zero_and_carries_over_stages():
+    from canary.policies import CusumPolicy
+    pol = CusumPolicy(h=100.0, bake=1)
+    pol.reset(M)
+    for _ in range(20):
+        pol.observe(cm.HOLD, ALL_NORMAL)
+    assert pol.llr == 0.0  # calm windows cannot bank evidence of health
+    pol.observe(cm.HOLD, REGRESSION_LIKE)
+    up = pol.llr
+    assert up > 0
+    pol.observe(cm.PROGRESS, cm.TERMINAL_SYMBOL)  # a stage change does not reset the sum
+    assert pol.llr == up
+
+
+def test_cusum_detects_a_late_fault_faster_than_sprt_after_calm_windows():
+    # After many calm windows SPRT's sum sits far below 0 (it banks health evidence);
+    # CUSUM's sits at 0, so it needs fewer alarm windows. Both see the same stream.
+    from canary.policies import CusumPolicy
+    sprt, cusum = SprtPolicy(alpha=1e-4, beta=1e-4), CusumPolicy(h=math.log(1e4))
+    for pol in (sprt, cusum):
+        pol.reset(M)
+        for _ in range(30):
+            pol.observe(cm.HOLD, ALL_NORMAL)
+    sprt.llr = max(sprt.llr, sprt.lower + 1e-9)  # keep SPRT testing (it would have progressed)
+    counts = []
+    for pol in (sprt, cusum):
+        n = 0
+        while pol.llr < math.log(1e4) and n < 100:
+            pol.observe(cm.HOLD, REGRESSION_LIKE)
+            n += 1
+        counts.append(n)
+    assert counts[1] <= counts[0]
+
+
+def test_cusum_smoke_simulation_completes():
+    from canary.policies import CusumPolicy
+    eps = simulate.run(M, P, CusumPolicy(), n=5, seed=1)
+    assert eps and all(e.outcome != "truncated" for e in eps)

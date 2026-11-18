@@ -26,7 +26,7 @@ import pandas as pd
 from canary import real_windows as rw
 from canary.models import canary as cm
 from canary.models import observation as obs
-from canary.policies import Policy, SprtPolicy, _BeliefTracking
+from canary.policies import CusumPolicy, Policy, SprtPolicy, _BeliefTracking
 
 
 class Replayer:
@@ -70,9 +70,14 @@ class Replayer:
             policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))
             # The stage stays fixed. A belief policy is told it held (its health belief stays
             # at this stage). SPRT's "progress" starts a new test (sum back to 0) without the
-            # stage change. The window gates and counters take their real action, whose only
-            # effect is to reset their pass counters, as on a real stage change.
+            # stage change; CUSUM keeps its sum. The window gates and counters take their real
+            # action, whose only effect is to reset their pass counters, as on a real stage change.
             if isinstance(policy, _BeliefTracking):
+                a = cm.HOLD
+            elif isinstance(policy, CusumPolicy):
+                # CUSUM's sum carries over stage changes; only its bake count restarts.
+                if a == cm.PROGRESS:
+                    policy.seen = 0
                 a = cm.HOLD
             elif isinstance(policy, SprtPolicy):
                 if a == cm.PROGRESS:
