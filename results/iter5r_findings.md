@@ -87,3 +87,66 @@ a filled black square.
   costs SARSOP more. At the fitted drift, SARSOP loses that post-hoc world to a lax
   tool default. Re-solving with the offset known removes the loss. That points to
   modelling the offset (future work, D59 template §7).
+
+## 5. Post-hoc additions decided on 24 Nov (D61-D66)
+
+All are labelled post hoc. The headline (section 1) does not change.
+
+### D61: offset-aware SARSOP (`scripts/offset_model.py`, `results/iter5r/offset_model.csv`)
+
+A hidden canary latency offset (0 or +5.3%, prior 50/50, fixed within a rollout) gives
+56 states. SARSOP ran 900 s per main without reaching the 1e-3 relative gap (gap 1.9e-3
+and 2.3e-3); the policy is evaluated anyway.
+
+| World | Policy | fitted drift 0.0344: healthy rolled back; mild shipped; offset model minus it (outage-min/100) | 2× drift 0.0688: same |
+|---|---|---|---|
+| no offset | SARSOP-offset | 0.00%; 3.3%; — | 0.00%; 2.5%; — |
+| no offset | headline SARSOP | 0.00%; 1.9%; −0.12 ± 0.02 | 0.00%; 1.9%; −0.02 ± 0.02 |
+| no offset | tuned SPRT | 0.20%; 5.2%; +1.29 ± 0.10 | 0.20%; 10.9%; +1.69 ± 0.10 |
+| no offset | Flagger default | 0.00%; 84.5%; +6.90 ± 0.07 | 0.00%; 93.1%; +7.49 ± 0.05 |
+| canary +5.3% | SARSOP-offset | 0.07%; 1.1%; — | 0.00%; 1.5%; — |
+| canary +5.3% | headline SARSOP | 6.53%; 0.1%; +6.06 ± 0.48 | 0.40%; 0.9%; +0.38 ± 0.12 |
+| canary +5.3% | tuned SPRT | 9.87%; 0.2%; +10.38 ± 0.58 | 0.20%; 4.6%; +1.85 ± 0.10 |
+| canary +5.3% | Flagger default | 0.00%; 7.9%; +2.39 ± 0.07 | 0.00%; 79.2%; +6.83 ± 0.08 |
+
+- **With the offset:** at the fitted drift the post-hoc loss becomes a win of +2.39 ± 0.07
+  over Flagger's default, and +6.06 over the headline SARSOP.
+- **Without an offset:** the extension costs 0.12 outage-min/100 (fitted drift), under
+  D61's 0.5 limit, so it is close to a free fix rather than a trade-off.
+
+### D62: P(bad) = 1% (`scripts/low_prior.py`, `results/iter5r/low_prior_table.csv`)
+
+SARSOP minus the best tuned rule (now the belief threshold B7): +0.72 ± 0.09 (fitted drift)
+and +0.68 ± 0.12 (2× drift) outage-min/100. SARSOP ships 3.0% and 4.7% of mild bugs, against
+6.4% and 11.5% for the tuned SPRT, with no healthy rollbacks.
+
+### D63: T3 relabel (`scripts/firefox_replay.py --relabel`, `results/iter5r/firefox_replay_relabel.csv`)
+
+In this version 153.0, 154.0, 155.0 and 158.0 count as bad, and the baseline is the four
+clean releases. No policy flags any of the four held releases within 10 days at either drift.
+- **151.0:** flagged at hour 4 by the tuned SPRT and CUSUM and at hour 5 by Flagger (fitted
+  drift); SARSOP flags it only at the 2× drift (hour 6).
+- **Clean releases flagged:** Flagger 152.0, 157.0 and 159.0; SPRT and CUSUM 157.0 and 159.0;
+  SARSOP none.
+- **Why:** releases held at 25% reach fewer users, so their crash counts stay low (the
+  counts-not-rates caveat in T3's pre-registration). The commit message of 836e453 says
+  SARSOP flags nothing; that holds for the fitted drift only.
+
+### D64: Flagger common practice (`scripts/common_practice.py`, `results/iter5r/common_practice.csv`)
+
+With threshold 5 instead of the documented 10, B1 Flagger ships 39.7% of mild bugs instead of
+84.5%. SARSOP's lead over it falls from +7.02 to +3.66 outage-min/100 (fitted drift; +7.51 to
++4.94 at 2×). Flagger static ships every mild bug at either threshold: its 1.5× latency limit
+never trips on +5%.
+
+### D65: noise shares (`results/rustc_triage`, `results/dotnet_noise`; `paper/tables/realdata.tex`)
+
+- **Rust compiler perf triage, 2025:** 33.0% (Wilson 24.9–42.3%).
+- **.NET auto-filed issues, closed, 2023–25:** 23.3%; by year 28.1%, 23.6%, 18.2%. The
+  definitions were committed before the counts were taken.
+
+### D66: Kubernetes #144231 (`scripts/k8s_regression.py`, `figures/paper/k8s_regression.pdf`)
+
+Pod DELETE p99 median 739 → 3,049 ms (25 runs before, 7 after; load phase). A one-sided CUSUM
+on log p99 (k 0.5, h 4 SDs of the runs before the change) never alarms before the change and
+first alarms on the 3rd run after it.

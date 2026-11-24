@@ -1,0 +1,22 @@
+
+drift 0.0344: offset model 56 states solved in 922s, converged False, relative gap 1.93e-03, value at b0 [0.21096, 0.21137]
+  no offset (main)                   SARSOP-offset (56 states, post hoc D61)      return 0.21080  healthy rolled back  0.00%  mild shipped  3.27%  offset model minus it  +0.00 ± 0.00 outage-min/100
+  no offset (main)                   SARSOP (28 states, headline)                 return 0.21122  healthy rolled back  0.00%  mild shipped  1.93%  offset model minus it  -0.12 ± 0.02 outage-min/100
+  no offset (main)                   B6 SPRT (alpha=0.001, beta=0.8)              return 0.20640  healthy rolled back  0.20%  mild shipped  5.20%  offset model minus it  +1.29 ± 0.10 outage-min/100
+  no offset (main)                   B1 flagger default (k=1, N=10)               return 0.18734  healthy rolled back  0.00%  mild shipped 84.53%  offset model minus it  +6.90 ± 0.07 outage-min/100
+  canary 5.3% slower for every relea SARSOP-offset (56 states, post hoc D61)      return 0.21088  healthy rolled back  0.07%  mild shipped  1.07%  offset model minus it  +0.00 ± 0.00 outage-min/100
+  canary 5.3% slower for every relea SARSOP (28 states, headline)                 return 0.19028  healthy rolled back  6.53%  mild shipped  0.07%  offset model minus it  +6.06 ± 0.48 outage-min/100
+  canary 5.3% slower for every relea B6 SPRT (alpha=0.001, beta=0.8)              return 0.17559  healthy rolled back  9.87%  mild shipped  0.20%  offset model minus it +10.38 ± 0.58 outage-min/100
+  canary 5.3% slower for every relea B1 flagger default (k=1, N=10)               return 0.20274  healthy rolled back  0.00%  mild shipped  7.93%  offset model minus it  +2.39 ± 0.07 outage-min/100
+
+drift 0.0688: offset model 56 states solved in 917s, converged False, relative gap 2.30e-03, value at b0 [0.21078, 0.21127]
+  no offset (main)                   SARSOP-offset (56 states, post hoc D61)      return 0.21082  healthy rolled back  0.00%  mild shipped  2.53%  offset model minus it  +0.00 ± 0.00 outage-min/100
+  no offset (main)                   SARSOP (28 states, headline)                 return 0.21090  healthy rolled back  0.00%  mild shipped  1.87%  offset model minus it  -0.02 ± 0.02 outage-min/100
+  no offset (main)                   B6 SPRT (alpha=0.001, beta=0.8)              return 0.20507  healthy rolled back  0.20%  mild shipped 10.93%  offset model minus it  +1.69 ± 0.10 outage-min/100
+  no offset (main)                   B1 flagger default (k=1, N=10)               return 0.18536  healthy rolled back  0.00%  mild shipped 93.07%  offset model minus it  +7.49 ± 0.05 outage-min/100
+  canary 5.3% slower for every relea SARSOP-offset (56 states, post hoc D61)      return 0.21089  healthy rolled back  0.00%  mild shipped  1.47%  offset model minus it  +0.00 ± 0.00 outage-min/100
+  canary 5.3% slower for every relea SARSOP (28 states, headline)                 return 0.20961  healthy rolled back  0.40%  mild shipped  0.93%  offset model minus it  +0.38 ± 0.12 outage-min/100
+  canary 5.3% slower for every relea B6 SPRT (alpha=0.001, beta=0.8)              return 0.20462  healthy rolled back  0.20%  mild shipped  4.60%  offset model minus it  +1.85 ± 0.10 outage-min/100
+  canary 5.3% slower for every relea B1 flagger default (k=1, N=10)               return 0.18767  healthy rolled back  0.00%  mild shipped 79.20%  offset model minus it  +6.83 ± 0.08 outage-min/100
+
+wrote /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5r/offset_model.csv
