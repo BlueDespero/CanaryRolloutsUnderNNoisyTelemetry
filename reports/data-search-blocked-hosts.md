@@ -11,3 +11,10 @@ CONNECT) and would unlock the leads below. Ask once, in one request.
 | chromium.googlesource.com | Catapult dashboard API docs: export of Chromium perf alerts with triage state | data-search-2026-11-24-round2-leads.md |
 | skia.googlesource.com | Skia Perf API docs (same) | data-search-2026-11-24-round2-leads.md |
 | api.ioda.inetintel.cc.gatech.edu | IODA outage signals (external evidence only, no staged exposure) | data-search-2026-11-24-outage-telemetry.md |
+| osf.io | ASOS Digital Experiments Dataset (78 real A/B tests, daily checkpoints): spread of arm differences as a noise scale | data-search-2026-11-24-ab-experiments.md |
+
+## Downloads over 100 MB that need approval
+
+| Source | Size | Lead | Found in |
+|---|---|---|---|
+| Zenodo 18889836 (replication package of arXiv 2610.09023, CC BY 4.0) | 2,286.5 MB | about 1,500 labelled performance series (GraalVM, MongoDB, SAP HANA): false-alarm rate of change-point methods on stable series | data-search-2026-11-24-ab-experiments.md |

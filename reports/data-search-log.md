@@ -171,3 +171,12 @@ Every public data source checked for this project, so no search revisits one. Ad
 | OpenAI status feed | status.openai.com/api/v2/incidents.json | 2026-11-24 | 2 | Public JSON, 200, 25 incidents | Dead end: no rollback or canary wording |
 | GitHub repo search (outage, rollback, canary datasets) | api.github.com via gh | 2026-11-24 | 2, 3, 4 | Public API | Dead end: demos and unrelated repos only |
 | arXiv export API; OSF, figshare, DOI, data.gov, CAIDA | export.arxiv.org and others | 2026-11-24 | — | Refused by the proxy | Not reachable |
+| ASOS Digital Experiments Dataset (OSF 64jsb; arXiv 2111.10198) | osf.io/64jsb | 2026-11-24 | 2 | OSF blocked (CONNECT 403); daily/12-hourly cumulative checkpoints, 78 real A/B experiments, A/A not stated | Candidate, best lead: see data-search-2026-11-24-ab-experiments.md |
+| arXiv 2610.09023 replication package (CPD, labelled perf series) | zenodo.org/records/18889836 | 2026-11-24 | 2, 4 | arXiv reachable; Zenodo 2,286.5 MB, CC BY 4.0, not downloaded | Candidate (labelled alerts, not A/B) |
+| arXiv 2301.03034 Hunter; MongoDB perf dataset on Zenodo | arxiv.org/abs/2301.03034 | 2026-11-24 | 2 | arXiv reachable; Zenodo record not fetched (timeouts) | Candidate: check Zenodo size before any download |
+| Upworthy Research Archive | osf.io/jd64p | 2026-11-24 | 2 (indirect) | OSF blocked; CC BY 4.0; overall results only per ASOS survey | Dead end for per-interval data |
+| Criteo uplift; Hillstrom (MineThatData) | criteo.com; minethatdata.com | 2026-11-24 | — | both blocked (CONNECT 403) | Dead end: single snapshot, no A/A |
+| Yahoo! R6 / R6B | research.yahoo.com; webscope.sandbox.yahoo.com | 2026-11-24 | — | both blocked (CONNECT 403) | Dead end: bandit logs |
+| Open Bandit Dataset (ZOZOTOWN) | github.com/zozotech/open-bandit-pipeline; open.obp.ai | 2026-11-24 | — | GitHub 403; open.obp.ai blocked; PyPI obp reachable (code only) | Dead end: impression-level bandit logs |
+| Expedia / Booking published A/A results | web search | 2026-11-24 | 1 | none public per-interval found | Dead end |
+| Kaggle A/B sets (Ad A/B Testing; Synthetical A/B-Tests) | kaggle.com | 2026-11-24 | — | kaggle.com blocked | Dead end: synthetic or overall-only per ASOS survey |
