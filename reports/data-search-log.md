@@ -210,3 +210,7 @@ Every public data source checked for this project, so no search revisits one. Ad
 | Ganatra et al. 2023 (Microsoft monitoring gaps) | jonathanmace.github.io/papers/ganatra2023detection.pdf | 2026-11-24 | 2 | Snippet only | No customer-first share in snippet; not verified |
 | Mozilla 2010 security-fix regressions analysis; Mantyla 2013 ICSM Firefox rapid releases | blog.mozilla.org/security/2010/02/10/...; mmantyla.github.io | 2026-11-24 | 2 | Web | No telemetry-vs-user split |
 | bmo.readthedocs.io (Bugzilla API docs) | bmo.readthedocs.io/en/latest/api/ | 2026-11-24 | — | CONNECT 403 | Blocked; not worked around |
+| PyPI yanked files (PEP 592), 50 popular packages | pypi.org/pypi/<pkg>/json | 2026-11-24 | 2 | Public JSON API, reachable; 10,369 versions | 89 yanked (0.86% pooled, median 1.25%); 55 broken-looking reasons (about 0.5% of versions); see reports/data-search-2026-11-24-yanked-releases.md |
+| crates.io yanked versions, 50 most-downloaded crates | crates.io/api/v1/crates/<crate>/versions | 2026-11-24 | 2 | Public API, reachable; 4,741 versions | 305 yanked (6.4% pooled, median 3.6%); no reasons given; upper-end support for 5%, but all yanks, not reason-checked |
+| npm deprecated versions, 48 popular packages | registry.npmjs.org/<pkg> | 2026-11-24 | 2 | Public registry, reachable; 23,492 versions | 1,375 deprecated (5.9% pooled, median 0.2%); deprecation is weak evidence of "bad" |
+| hugovk.github.io top-pypi-packages list | hugovk.github.io/top-pypi-packages/ | 2026-11-24 | — | CONNECT 403 | Blocked; hand-made PyPI list used instead |
