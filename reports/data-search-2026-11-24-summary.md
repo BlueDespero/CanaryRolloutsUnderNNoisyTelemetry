@@ -25,6 +25,7 @@ table of facts, not paper text.
 | Ten large OSS projects, 2025 | merged PRs titled "revert" | 0.77% per change (0.46–1.42%) | no | data-search-2026-11-24-revert-rates.md |
 | PyPI / crates.io / npm, top packages | yanked or deprecated versions | 0.86% / 6.4% / 5.9% | no | data-search-2026-11-24-yanked-releases.md |
 | GitLab.com incidents with a root-cause label | change-caused | 46.6% (912 of 1,957) | yes | data-search-2026-11-24-change-incidents.md |
+| Wikimedia weekly trains, 2016–Nov 2023 (staged group0→group2) | trains with at least one rollback (about 300 patches each) | 49% (163 of 330); 39.5% in 2023 | yes | data-search-2026-11-24-wikimedia-train-rollbacks.md |
 
 All of these are per package update or per change. A service release bundles many
 changes, so per-release rates are higher. 5% is within the range but not measured.
