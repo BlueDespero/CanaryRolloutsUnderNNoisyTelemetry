@@ -30,7 +30,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D16 | 2026-11-12 | No delayed-onset faults, not even as a stress test | User | Active |
 | D17 | 2026-11-12 | Add a 4th health state, "silent" (30% of bad releases) | Accepted | Active |
 | D18 | 2026-11-12 | Binomial errors with per-window rate variation, not Poisson | Accepted | Active |
-| D19 | 2026-11-12 | Latency drift τ = 0.10 per window | Accepted | Active |
+| D19 | 2026-11-12 | Latency drift τ = 0.10 per window | Accepted | Superseded (values by D34, then D54/D58) |
 | D20 | 2026-11-12 | No AR(1) noise | Accepted | Active |
 | D21 | 2026-11-12 | Leave the near-tie non-monotone ray check flagged | Accepted | Active |
 | D22 | 2026-11-13 | Optimise the simulator before rerunning; scenarios in parallel | User | Active |
@@ -45,7 +45,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | User, 24 Nov (D59) | Closed: future work |
 | D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
-| D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
+| D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Superseded for the headline by D54, then D58 (iter3/iter4 results keep it) |
 | D35 | 2026-11-13 | Tune SARSOP's observation cut-offs per scenario, like the baselines' thresholds | User | Active (decided 2026-11-14) |
 | D36 | 2026-11-14 | Misspecified worlds price harm in the assumed world's outage unit | User (confirmed) | Active |
 | D37 | 2026-11-14 | Add a post-hoc "steady canary slowdown" test world, labelled as added after seeing data | User | Active |
@@ -62,16 +62,16 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
 | D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Claude; accepted by the user 16 Nov (refines D48) | Active |
 | D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude; accepted by the user 16 Nov | Active |
-| D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
+| D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Superseded by D53 |
+| D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active (freeze date moved to 29 Nov by D57) |
 | D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
-| D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active |
+| D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active (freeze date superseded by D57; drift by D58) |
 | D55 | 2026-11-17 | IBM replay: add a post-hoc variant that starts at each incident's start, beside the pre-registered 90-minute warm-up | Claude (post hoc, user to review) | Active |
 | D56 | 2026-11-18 | Code review: keep the pre-registered drift fit (0.0373) although differences across removed windows inflate it; report the adjacent-only value (0.034) as a sensitivity; fix and rerun T2/T3 alarm dating | Claude; superseded by D58 (user, 24 Nov) | Superseded by D58 |
 | D57 | 2026-11-18 | Paper-improvement plan: analyses from committed results, plus three new experiments (CUSUM baseline, distilled per-stage table, extra tuning seeds); no new experiments after Fri 27 Nov, freeze by Sun 29 Nov | User | Active |
 | D58 | 2026-11-24 | Refit the latency drift from adjacent windows only (0.0344, noisy main 0.0688) as the paper's headline; the pre-registered 0.0373 results become robustness; rerun everything, most important first, until Sat 28 Nov noon | User | Active |
 | D59 | 2026-11-24 | Paper and freeze: IEEE two-column; figures keep their text, disclosed; disclosure names Opus 5.5 and Fable 5.2; repo private; no Ed post (6 pages incl. references assumed); keep the IBM from-start variant; D31 closed as future work; merge and push at the freeze | User | Active |
 | D60 | 2026-11-24 | MongoDB CI performance data (Zenodo 5138516, 3.07 GB) approved; test T5 = share of automated change-point alerts triaged as noise, pre-registered before the labels are read | User | Active |
-| D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
 

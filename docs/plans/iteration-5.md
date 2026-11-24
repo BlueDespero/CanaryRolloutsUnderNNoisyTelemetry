@@ -1,6 +1,6 @@
 # Plan: Iteration 5, refit on production data, retest, freeze
 
-**Status: approved by the user on 17 Nov 2026 (decision D54).** Branch `iter-4`. Freeze by **Mon 30 Nov** at the latest; the paper (to 4 Dec) is written by the student.
+**Status: approved by the user on 17 Nov 2026 (decision D54).** Branch `iter-4`. Freeze by **Mon 30 Nov** at the latest (moved to Sun 29 Nov by D57); the paper (to 4 Dec) is written by the student.
 
 ## Why this iteration
 
@@ -67,7 +67,7 @@ Data found after 19 Nov can only be an extra test, never fit data.
 - They state plainly where SARSOP does worse, if it does.
 - The old 15% results are reported as a robustness check.
 
-**6. Freeze (by Mon 30 Nov).**
+**6. Freeze (by Mon 30 Nov; Sun 29 Nov per D57).**
 - Final `/code-review`, tag `paper-freeze`, regenerate every table and figure on the tag, merge into `master` with the user's OK, `/export` the transcript.
 - Choose the paper's main figures.
 - **If not done in time:** if the new headline is not finished and checked by the freeze, the paper keeps the current results and reports the finished parts as extra checks.

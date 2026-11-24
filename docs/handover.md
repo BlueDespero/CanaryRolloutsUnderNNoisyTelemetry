@@ -1,11 +1,11 @@
-# Handover, updated 18 Nov 2026 (cloud session)
+# Handover, updated 24 Nov 2026 (cloud session)
 
-The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D55, with its reasons), `results/iter5_findings.md` and `results/iter5/tables.md` (iteration 5, the headline under D54), and `results/iter3/`, `results/iter4/` (the P(bad) 15% results, kept as a robustness check).
+The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D60, with its reasons), `results/iter5r/` (the headline from 24 Nov: drift refitted from adjacent windows, D58), `results/iter5_findings.md` and `results/iter5/tables.md` (the pre-registered iteration 5 results, now robustness), and `results/iter3/`, `results/iter4/` (the P(bad) 15% results, kept as a robustness check).
 
 ## 1. Where the code is
 
 - **Branch `iter-4`** holds all current work and is pushed to GitHub. It is built on `master` (iterations 0–3 merged, D42).
-- **Not in git** (recreate; see section 2): the SARSOP binary in `tools/`, the datasets in `data/` (about 300 MB), the textbook `docs/dm.pdf`, `.venv`, and the solution cache `.cache/solutions`.
+- **Not in git** (recreate; see section 2): the SARSOP binary in `tools/`, the datasets in `data/` (about 500 MB, plus the 3 GB MongoDB archive for T5, D60), the textbook `docs/dm.pdf`, `.venv`, and the solution cache `.cache/solutions`.
 
 ## 2. Setting up the new machine (Claude Code on the web: Linux x86-64)
 
@@ -18,7 +18,7 @@ The state of the project and what to do next. Read this together with `CLAUDE.md
 2. **Clone and branch.** The cloud session clones the GitHub repo. Run `git checkout iter-4`, since all current work is there.
 3. **Python.** Install `uv` if it is missing (`pip install uv` or the official installer), then `uv sync` (Python 3.12).
 4. **SARSOP.** `uv run python scripts/fetch_sarsop.py` picks the build for the platform: Linux x86-64 (`SARSOP.v0.96.1.x86_64-linux-gnu-cxx11`, sha256-pinned, needs only the system libstdc++) or Windows x86-64. The Linux build was tested in WSL on 14 Nov and reproduces Tiger (19.3713 / 19.3714). `CANARY_SARSOP_DIR` overrides the directory.
-5. **Tests.** `uv run pytest` should show 159 passed. SARSOP tests skip if the binary is missing.
+5. **Tests.** `uv run pytest` should show 194 passed (190 without the SARSOP tests, `-m "not sarsop"`). SARSOP tests skip if the binary is missing.
 6. **Real data, only when needed:**
    - `uv run python scripts/fetch_data.py` (about 300 MB);
    - `uv run python scripts/wikimedia_canary.py` (about 8 polite requests).
@@ -101,3 +101,11 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - Keep `reports/data-search-log.md` as the deduplication record for any data search.
 - Record every decision in `docs/decisions.md` when it is made; add staff-relevant ones to `docs/staff-questions.md`.
 - Keep commits small, with subjects of 50 characters or fewer. Push the iteration branch after each finished step (D41); never push `master` without asking.
+
+## 24 Nov: what is running and what is left (D58-D60)
+
+- **Rerun at the refitted drift** (`CANARY_CALIBRATION=iter5r uv run python scripts/run_all.py`, resumable; markers in `.cache/run_all/iter5r/`). Order: sweep, wrong-model worlds, CUSUM, T1-T4, value ceiling, points table, policy structure, tuning seeds, prices, Pareto, statistics, tables, figures, paper tables. Anything not done by Sat 28 Nov noon keeps its iter5 result, labelled (D58). After a container restart, rerun the same command.
+- **MongoDB T5** (D60): pre-register the test in `docs/plans/t5-mongodb-preregistration.md` before reading the triage labels, then compute the share of alerts triaged as noise.
+- **Paper package** in `paper/` (D59): skeleton, `refs.bib` (unverified fields marked), generated tables and figures. The student writes every sentence.
+- **Freeze by Sun 29 Nov:** `/code-review` of everything since `be26a38`; `run_all.py --analysis-only` on a clean tree must leave `git status` clean; tag `paper-freeze`; merge `iter-4` into `master` and push both (allowed by D59); the student runs `/export`.
+
