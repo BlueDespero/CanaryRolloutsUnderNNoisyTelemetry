@@ -1364,6 +1364,173 @@
       "failed_checks": [],
       "warnings": [],
       "seconds": 412.95141864499965
+    },
+    {
+      "main_drift": NaN,
+      "assumed": "true world solved in itself",
+      "world": "stronger regression (0.5% errors, +10% latency)",
+      "changed": "",
+      "post_hoc": false,
+      "sarsop_alphabet": [
+        0.3,
+        0.0228
+      ],
+      "sarsop_n_symbols": 16,
+      "alphabet_candidates": [
+        {
+          "shape": "default",
+          "flag_alphas": null,
+          "information_bits": 0.1753250193968589,
+          "n_symbols": 9,
+          "sarsop_lower": 0.21211,
+          "sarsop_upper": 0.21221,
+          "sarsop_relative_gap": 0.00047123132745872833,
+          "sarsop_converged": true,
+          "sarsop_seconds": 0.033811219000199344,
+          "tuning_return": 0.21218209628734297,
+          "tuning_return_se": 2.0291216783089512e-05,
+          "chosen": false
+        },
+        {
+          "shape": "slight level",
+          "flag_alphas": [
+            0.2,
+            0.0228
+          ],
+          "information_bits": 0.19145743697544848,
+          "n_symbols": 16,
+          "sarsop_lower": 0.212182,
+          "sarsop_upper": 0.212281,
+          "sarsop_relative_gap": 0.0004663629811428625,
+          "sarsop_converged": true,
+          "sarsop_seconds": 0.02410577299997385,
+          "tuning_return": 0.21223079087174054,
+          "tuning_return_se": 1.8324120286293986e-05,
+          "chosen": false
+        },
+        {
+          "shape": "slight level",
+          "flag_alphas": [
+            0.3,
+            0.0228
+          ],
+          "information_bits": 0.19116147601113254,
+          "n_symbols": 16,
+          "sarsop_lower": 0.212179,
+          "sarsop_upper": 0.212268,
+          "sarsop_relative_gap": 0.0004192812859215979,
+          "sarsop_converged": true,
+          "sarsop_seconds": 0.022701764999510488,
+          "tuning_return": 0.2122617543628961,
+          "tuning_return_se": 1.3587172917796432e-05,
+          "chosen": true
+        },
+        {
+          "shape": "moved line",
+          "flag_alphas": [
+            0.05
+          ],
+          "information_bits": 0.17889676863460915,
+          "n_symbols": 9,
+          "sarsop_lower": 0.212134,
+          "sarsop_upper": 0.212225,
+          "sarsop_relative_gap": 0.00042879019908120033,
+          "sarsop_converged": true,
+          "sarsop_seconds": 0.028292346999478468,
+          "tuning_return": 0.21222036237534778,
+          "tuning_return_se": 1.57277383019454e-05,
+          "chosen": false
+        },
+        {
+          "shape": "moved line",
+          "flag_alphas": [
+            0.1
+          ],
+          "information_bits": 0.17540902541080397,
+          "n_symbols": 9,
+          "sarsop_lower": 0.212127,
+          "sarsop_upper": 0.212222,
+          "sarsop_relative_gap": 0.00044764444779515786,
+          "sarsop_converged": true,
+          "sarsop_seconds": 0.021989482000208227,
+          "tuning_return": 0.21216305929995277,
+          "tuning_return_se": 3.566225943097478e-05,
+          "chosen": false
+        }
+      ],
+      "fixed_sarsop_lower": 0.21211,
+      "fixed_sarsop_upper": 0.21221,
+      "fixed_sarsop_relative_gap": 0.00047123132745872833,
+      "fixed_sarsop_converged": true,
+      "sarsop_lower": 0.212179,
+      "sarsop_upper": 0.212268,
+      "sarsop_relative_gap": 0.0004192812859215979,
+      "sarsop_converged": true,
+      "sarsop_seconds": 0.022701764999510488,
+      "fib": 0.22767759092016515,
+      "qmdp": 0.22767759092016518,
+      "baws": -8.333333333333325,
+      "observation_information_bits": {
+        "1%": 0.13000250638431282,
+        "5%": 0.18810974377947795,
+        "10%": 0.20424870948569473,
+        "25%": 0.21475182197142345,
+        "50%": 0.2186945984347538
+      },
+      "fixed_observation_information_bits": {
+        "1%": 0.10929780300030938,
+        "5%": 0.1693483835806026,
+        "10%": 0.1878786895614049,
+        "25%": 0.20241809093003002,
+        "50%": 0.20768212991194762
+      },
+      "bounds_ordered": true,
+      "sarsop_mc_return_model": 0.2122554964642556,
+      "sarsop_mc_se_model": 1.5532632399137746e-05,
+      "mc_matches_bound": true,
+      "tuned_at_grid_edge": {},
+      "tuned_minus_fixed_sarsop": 0.00011648758660780333,
+      "tuned_minus_fixed_sarsop_se": 2.535605043818925e-05,
+      "sarsop_telemetry_return": 0.21225020696445018,
+      "sarsop_telemetry_se": 6.567640025767047e-06,
+      "vertex_failures": [],
+      "max_action_switches_on_rays": 2,
+      "max_action_switches_incl_near_ties": 2,
+      "sarsop_vs_b7_disagreement": {
+        "1%": 0.7076612903225806,
+        "5%": 0.7439516129032258,
+        "10%": 0.8165322580645161,
+        "25%": 0.8205645161290323,
+        "50%": 0.7741935483870968
+      },
+      "sarsop_holds": {
+        "healthy_mean_holds": 0.006666666666666667,
+        "regression_mean_holds": 0.31733333333333336,
+        "critical_mean_holds": 1.0006666666666666,
+        "silent_mean_holds": 0.004
+      },
+      "bound_policies_truncated": {
+        "QMDP": 1.0,
+        "FIB": 1.0
+      },
+      "truncated_rate_max": 0.0,
+      "tuned_baselines": {
+        "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+        "B1 flagger": "B1 flagger (k=1, N=3)",
+        "B6 SPRT": "B6 SPRT (alpha=0.001, beta=0.95)",
+        "B7 belief-threshold": "B7 belief-threshold (theta=0.5)",
+        "Flagger static": "Flagger static (success>=0.995, latency<=1.1x, threshold 2)",
+        "Argo static": "Argo static (success>=0.995, failureLimit 1)",
+        "CodeDeploy alarm": "CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",
+        "SLO burn rate": "SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x)",
+        "Kayenta score": "Kayenta score (fail<25.0, pass>=95.0)"
+      },
+      "best_baseline": "B7 belief-threshold (theta=0.5)",
+      "sarsop_minus_best_baseline": 0.0008948113696141804,
+      "sarsop_minus_best_baseline_se": 0.00038904476819602135,
+      "failed_checks": [],
+      "warnings": [],
+      "seconds": 389.6703387640009
     }
   ],
   "misspecified": []
