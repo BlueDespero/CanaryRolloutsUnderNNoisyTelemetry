@@ -177,6 +177,10 @@ def main() -> None:
              "\"Shipped\" = reached 100% of users."]
     if (d / "sweep_table.csv").exists():
         sweep, checks = pd.read_csv(d / "sweep_table.csv"), json.loads((d / "sweep_checks.json").read_text())
+        if (d / "cusum_table.csv").exists():  # D57: the tuned CUSUM (B8), evaluated on the same releases
+            cu = pd.read_csv(d / "cusum_table.csv")
+            cu = cu[cu.policy.str.startswith("B8")].rename(columns={"main_drift": "drift"}).assign(varied="main")
+            sweep = pd.concat([sweep, cu], ignore_index=True)
         parts += ["## 1. Main scenarios", main_tables(sweep, checks), "## 2. Sweep around each main", sweep_table(checks)]
     if (d / "misspec_checks.json").exists():
         parts += ["## 3. Misspecification (prepared in the assumed world, scored in the true one)",
