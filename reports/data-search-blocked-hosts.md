@@ -26,3 +26,9 @@ CONNECT) and would unlock the leads below. Ask once, in one request.
 | treeherder.mozilla.org | Mozilla test failures classified intermittent vs fixed by commit; backouts (reachable on 13 Nov, refused on 24 Nov) | data-search-2026-11-24-ci-gates.md |
 | sippy.dptools.openshift.org, amd64.ocp.releases.ci.openshift.org | OpenShift payloads accepted or rejected per stage; regression triage | data-search-2026-11-24-ci-gates.md |
 | Zenodo 24021904 ("Can LLM and VLM Judges Enhance Automated Canary Analysis?" result data, CC BY 4.0) | 200.4 MB | 180 labelled synthetic fault-injection canary scenarios, Kayenta-style: a second labelled canary benchmark | data-search-2026-11-24-zenodo-sweep.md |
+
+## Engineering blogs (24 Nov, all refused)
+
+netflixtechblog.com, github.blog and 18 other company blogs (full list in
+data-search-2026-11-24-eng-blogs.md). Likeliest to hold canary or rollback figures:
+netflixtechblog.com and github.blog.
