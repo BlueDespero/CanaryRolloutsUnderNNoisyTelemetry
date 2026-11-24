@@ -72,13 +72,13 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D58 | 2026-11-24 | Refit the latency drift from adjacent windows only (0.0344, noisy main 0.0688) as the paper's headline; the pre-registered 0.0373 results become robustness; rerun everything, most important first, until Sat 28 Nov noon | User | Active |
 | D59 | 2026-11-24 | Paper and freeze: IEEE two-column; figures keep their text, disclosed; disclosure names Opus 5.5 and Fable 5.2; repo private; no Ed post (6 pages incl. references assumed); keep the IBM from-start variant; D31 closed as future work; merge and push at the freeze | User | Active |
 | D60 | 2026-11-24 | MongoDB CI performance data (Zenodo 5138516, 3.07 GB) approved; test T5 = share of automated change-point alerts triaged as noise, pre-registered before the labels are read | User | Active |
-| D61 | 2026-11-25 | Offset-aware model (post hoc): a hidden canary latency offset {0, +5.3%}, prior 50/50, static per rollout (56 states), tested in worlds with and without the offset at both mains | User | Active |
-| D62 | 2026-11-25 | Add a post-hoc P(bad) = 1% scenario at both mains, beside 5% (main) and 15% | User | Active |
-| D63 | 2026-11-25 | T3: keep as registered, state the flaw, and add a post-hoc relabel with 153.0, 154.0, 155.0, 158.0 counted as bad | User | Active |
-| D64 | 2026-11-25 | Add a post-hoc 'common practice' Flagger default row: documented default with threshold 5 | User | Active |
-| D65 | 2026-11-25 | Real-data table gains post-hoc rows: Rust perf triage (2025) and .NET auto-filed perf issues (closed, 2023-25; definitions committed before extraction) | User | Active |
-| D66 | 2026-11-25 | Kubernetes #144231 before/after figure: built, optional in main.tex, second to cut | User | Active |
-| D67 | 2026-11-25 | Blocked hosts and the 200 MB canary benchmark: approve all, but only when the user signals they are at a computer; the background data search stays continuous until Sat 28 Nov noon; order of work: D61, D62, D63, D64, D65, D66 | User | Active |
+| D61 | 2026-11-24 | Offset-aware model (post hoc): a hidden canary latency offset {0, +5.3%}, prior 50/50, static per rollout (56 states), tested in worlds with and without the offset at both mains | User | Active |
+| D62 | 2026-11-24 | Add a post-hoc P(bad) = 1% scenario at both mains, beside 5% (main) and 15% | User | Active |
+| D63 | 2026-11-24 | T3: keep as registered, state the flaw, and add a post-hoc relabel with 153.0, 154.0, 155.0, 158.0 counted as bad | User | Active |
+| D64 | 2026-11-24 | Add a post-hoc 'common practice' Flagger default row: documented default with threshold 5 | User | Active |
+| D65 | 2026-11-24 | Real-data table gains post-hoc rows: Rust perf triage (2025) and .NET auto-filed perf issues (closed, 2023-25; definitions committed before extraction) | User | Active |
+| D66 | 2026-11-24 | Kubernetes #144231 before/after figure: built, optional in main.tex, second to cut | User | Active |
+| D67 | 2026-11-24 | Blocked hosts and the 200 MB canary benchmark: approve all, but only when the user signals they are at a computer; the background data search stays continuous until Sat 28 Nov noon; order of work: D61, D62, D63, D64, D65, D66 | User | Active |
 
 ## Entries
 
@@ -490,14 +490,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Not done:** replaying our policies on the CI series (benchmarks are not canary traffic).
 - **Revisit if:** the data lacks usable triage labels (then T5 is reported as not possible).
 
-### D61. Offset-aware model as a post-hoc extension (2026-11-25, User)
+### D61. Offset-aware model as a post-hoc extension (2026-11-24, User)
 - **Why:** under the D58 headline fit, the post-hoc world where the canary is 5.3% slower for every release (the steady healthy offset T1 measured in Wikimedia data) became a loss: SARSOP rolls back 6.5% of healthy releases and is 3.66 outage-min/100 behind Flagger's documented default (`results/iter5r_findings.md`). Re-solved with the offset known, the loss disappears, but a deployer does not know the offset in advance.
 - **Decision:** add a hidden factor "canary offset" taking 0 or +5.3% latency, prior 50/50, fixed within a rollout, so the state becomes health x offset x stage (56 states). Evaluate at both iter5r mains in the true worlds without an offset and with +5.3%.
 - **Alternatives:** assume +5.3% fixed (shows only the cost of a wrong assumption); estimate the offset from an A/A warm-up (needs a warm-up length); three offset values {0, 3, 6%} (84 states).
 - **Status:** a labelled post-hoc extension; the headline model and numbers (D58) do not change. Reported as the answer to the main limitation.
 - **Revisit if:** it costs more than about 0.5 outage-min/100 in the no-offset world, which would mean it is a trade-off rather than a fix.
 
-### D62-D66. Post-hoc additions after the 24 Nov data search (2026-11-25, User)
+### D62-D66. Post-hoc additions after the 24 Nov data search (2026-11-24, User)
 - **D62:** P(bad) = 1% at both mains. Sources found on 24 Nov give 0.4-0.9% per single change and far more per bundled release (`reports/data-search-2026-11-24-summary.md`).
 - **D63:** T3 relabel. Mozilla's meeting notes show 4 of T3's 8 good releases were held at 25% (`reports/data-search-2026-11-24-firefox-labels.md`). The pre-registered T3 stays as it is.
 - **D64:** a Flagger row at threshold 5, the median of 23 public configs, against the docs example of 10 (`reports/data-search-2026-11-24-canary-configs.md`).
@@ -505,7 +505,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **D66:** a Kubernetes #144231 figure (pods DELETE latency over 32 runs) as an optional figure, second to cut after the policy map.
 - **All:** labelled post hoc in tables and text.
 
-### D67. Network approvals, search pace and order (2026-11-25, User)
+### D67. Network approvals, search pace and order (2026-11-24, User)
 - **Approvals:** every host in `reports/data-search-blocked-hosts.md` plus the 200 MB canary benchmark (Zenodo 24021904); not the 2.3 GB package. The request is sent only after the user says they are at a computer, because the prompt cannot be answered from the phone app.
 - **Search:** continuous background rounds until Sat 28 Nov noon. New data after that is future work only (D58).
 - **Order:** D61, D62, D63, D64, D65, D66. Whatever is unfinished by Sat noon becomes future work.
