@@ -1,0 +1,6 @@
+main_drift,kind,family,setting,minutes_to_ship_healthy,minutes_per_healthy_release,harm_minutes_per_100,harm_minutes_per_100_se,return,return_se,false_rollback_rate,escape_rate_regression,escape_rate_critical,harm_weight,sarsop_alphabet,sarsop_converged,weighted_return
+0.0344,sarsop,SARSOP,SARSOP (harm weight 0.25),25.3407,25.29,4.68903,0.0309953,0.210686,0.00031823,0.002,0.026,0,0.25,"(0.3, 0.0228)",True,0.222409
+0.0344,sarsop,SARSOP,SARSOP (harm weight 0.5),25.4533,25.4533,4.66762,0.0294135,0.211198,0.00010161,0,0.0233333,0,0.5,"(0.2, 0.0228)",True,0.218976
+0.0344,sarsop,SARSOP,SARSOP (harm weight 1.0),25.6767,25.6767,4.63371,0.0268433,0.211215,9.49788e-05,0,0.0193333,0,1,"(0.2, 0.0228)",True,0.211215
+0.0344,sarsop,SARSOP,SARSOP (harm weight 2.0),25.9333,25.9333,4.56943,0.0206586,0.211329,7.82528e-05,0,0.0113333,0,2,"(0.3, 0.0228)",True,0.196107
+0.0344,sarsop,SARSOP,SARSOP (harm weight 3.0),26.1367,26.1367,4.55737,0.0194322,0.211282,7.61844e-05,0,0.01,0,3,"(0.3, 0.0228)",True,0.180927
