@@ -214,3 +214,18 @@ Every public data source checked for this project, so no search revisits one. Ad
 | crates.io yanked versions, 50 most-downloaded crates | crates.io/api/v1/crates/<crate>/versions | 2026-11-24 | 2 | Public API, reachable; 4,741 versions | 305 yanked (6.4% pooled, median 3.6%); no reasons given; upper-end support for 5%, but all yanks, not reason-checked |
 | npm deprecated versions, 48 popular packages | registry.npmjs.org/<pkg> | 2026-11-24 | 2 | Public registry, reachable; 23,492 versions | 1,375 deprecated (5.9% pooled, median 0.2%); deprecation is weak evidence of "bad" |
 | hugovk.github.io top-pypi-packages list | hugovk.github.io/top-pypi-packages/ | 2026-11-24 | — | CONNECT 403 | Blocked; hand-made PyPI list used instead |
+
+| GitHub search, kubernetes/kubernetes 2025 merged PRs and "revert in:title" | api.github.com search/issues | 2026-11-24 | 2 | Public API; token invalid, unauthenticated; total 3,000 (monthly split sums to 3,000); revert 33 | Used: revert share 1.10%; re-run with valid token to confirm the 3,000 cap |
+| GitHub search, grafana/grafana 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 11,013; revert 93 | Used: revert share 0.84% |
+| GitHub search, prometheus/prometheus 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 1,010; revert 5 | Used: revert share 0.50% |
+| GitHub search, envoyproxy/envoy 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 2,748; revert 39 | Used: revert share 1.42% |
+| GitHub search, hashicorp/terraform 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 1,074; revert 6 | Used: revert share 0.56% |
+| GitHub search, mastodon/mastodon 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 2,388; revert 11 | Used: revert share 0.46% |
+| GitHub search, home-assistant/core 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 12,760; revert 64 | Used: revert share 0.50% |
+| GitHub search, cockroachdb/cockroach 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 9,400; revert 52; 3 of 5 spot-checked titles are not reverts | Used: revert share 0.55%; title match over-counts |
+| GitHub search, elastic/elasticsearch 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 14,245; revert 141 | Used: revert share 0.99% |
+| GitHub search, apache/airflow 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; merged 8,859; revert 70 | Used: revert share 0.79% |
+| GitHub search, mozilla/gecko-dev 2025 | api.github.com search/issues | 2026-11-24 | 2 | Public API; 0 merged PRs (mirror) | Dead end: no PRs, skipped |
+| Shimagaki et al., ICSME 2016, reverted commits (Sony Mobile and OSS) | swag.uwaterloo.ca/publications/why-are-commits-being-reverted-a-comparative-study-of-industrial-and-open-source-projects.html | 2026-11-24 | 2 | Search-result summary only; PDF not opened | Candidate citation: at most 5% reverted (proprietary), about 1% (OSS); verify before citing |
+| Google/Meta revert-rate papers | web search | 2026-11-24 | 2 | None found | Dead end: Meta arXiv 2504.12517 is about code improvement, not reverts |
+| arXiv/academic change-failure-rate measurements at large companies | web search | 2026-11-24 | 2 | None found; Noureddine et al. SANER 2016 (botched releases, e-commerce) has no clean rate in snippet | Dead end for a rate; cause list only |
