@@ -238,3 +238,13 @@ Every public data source checked for this project, so no search revisits one. Ad
 | ACM Digital Library (dl.acm.org) and PeerJ preprints | dl.acm.org; peerj.com | 2026-11-24 | 2 | Refused (HTTP 403 at CONNECT) | Blocked: not read |
 | usenix.org (NSDI PDFs) | usenix.org/system/files/... | 2026-11-24 | 2 | Refused (HTTP 403 at CONNECT); Uta et al. read via arXiv | Blocked: not worked around |
 | arXiv search, instance and straggler variability | arxiv.org/search | 2026-11-24 | 2 | Public; search works, export.arxiv.org refused | Dead end: 2212.09515, 1511.02960, 1611.04167, 1906.10664 not about identical-instance offsets |
+| Wikimedia calm-window 5xx dispersion (internal anchor, from wikimedia-feasibility.md) | reports/wikimedia-feasibility.md | 2026-11-24 | 3 | Repo | Used: calm dispersion 1.3-1.4 implies s about 0.5-0.6 at mu = 1; s = 0.46 typical at small counts (data-search-2026-11-24-error-overdispersion.md) |
+| Koide, IBM rt0428 (2001), HTTP log count variance/mean | dominoweb.draco.res.ibm.com/reports/rt0428.pdf | 2026-11-24 | 3 | PDF; snippet only, not read in full | Direction only: variance/mean rises with interval; no number. Read if cited |
+| Koizumi et al., arXiv 0906.3923 (WWW traffic, time-varying Poisson) | arxiv.org/abs/0906.3923 | 2026-11-24 | 3 | arXiv abstract read (200) | Not usable: arrival Poisson, k is not an error dispersion |
+| Hazelton, arXiv 1501.02514 (network tomography, integer traffic) | arxiv.org/abs/1501.02514 | 2026-11-24 | 3 | arXiv abstract read (200) | Not usable: link traffic, not web errors |
+| FineServe, arXiv 2607.19349 (LLM serving arrivals) | arxiv.org/pdf/2607.19349 | 2026-11-24 | 3 | Snippet only | Method precedent (NB for over-dispersed counts); no value; not usable for s |
+| Google SRE Workbook ch. 5 and low-traffic burn-rate blogs (Pydantic, Nobl9, OneUptime) | sre.google/workbook/alerting-on-slos/ | 2026-11-24 | 2 | Search snippets only | Qualitative: short-window error ratios noisy at low traffic; no dispersion number |
+| Netflix sequential canary paper, arXiv 2205.14762; Airbnb safeguards post | arxiv.org/abs/2205.14762 | 2026-11-24 | 2 | Snippet only | Qualitative false-alarm argument; no measured A/A rate or dispersion |
+| NB and beta-binomial method references (UVA, Cambio, Wikipedia) | library.virginia.edu; en.wikipedia.org | 2026-11-24 | — | Public web | Method only; not evidence on s |
+| WorldCup98 per-minute 5xx dispersion (literature search) | ita.ee.lbl.gov/html/contrib/WorldCup.html | 2026-11-24 | 3 | Search only; no published dispersion | Dead end for literature; compute from binary logs if wanted |
+| ClarkNet HTTP logs | ita.ee.lbl.gov (ClarkNet) | 2026-11-24 | 3 | Not fetched | Candidate for 5xx dispersion; size and status fields not checked |
