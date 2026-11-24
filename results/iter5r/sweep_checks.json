@@ -2276,5 +2276,521 @@
       "Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)"
     ],
     "seconds": 398.0185324009999
+  },
+  {
+    "drift": 0.0344,
+    "error_cv": 0.4628,
+    "silent_share": 0.3,
+    "inflight": 0.005,
+    "requests": 30000.0,
+    "p_bad": 0.15,
+    "varied": "p_bad",
+    "sarsop_alphabet": [
+      0.4,
+      0.0228
+    ],
+    "sarsop_n_symbols": 16,
+    "alphabet_candidates": [
+      {
+        "shape": "default",
+        "flag_alphas": null,
+        "information_bits": 0.28292176036508476,
+        "n_symbols": 9,
+        "sarsop_lower": 0.151777,
+        "sarsop_upper": 0.151874,
+        "sarsop_relative_gap": 0.000638687332920801,
+        "sarsop_converged": true,
+        "sarsop_seconds": 7.7792590640001436,
+        "tuning_return": 0.15291132004222038,
+        "tuning_return_se": 0.0008603735925997969,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.3,
+          0.0228
+        ],
+        "information_bits": 0.33025821475902006,
+        "n_symbols": 16,
+        "sarsop_lower": 0.155198,
+        "sarsop_upper": 0.155297,
+        "sarsop_relative_gap": 0.0006374881678331713,
+        "sarsop_converged": true,
+        "sarsop_seconds": 7.21166763599922,
+        "tuning_return": 0.15585220594953908,
+        "tuning_return_se": 0.00011703644157195134,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.4,
+          0.0228
+        ],
+        "information_bits": 0.32784779727766167,
+        "n_symbols": 16,
+        "sarsop_lower": 0.155162,
+        "sarsop_upper": 0.155262,
+        "sarsop_relative_gap": 0.0006440725998635644,
+        "sarsop_converged": true,
+        "sarsop_seconds": 9.393593908000184,
+        "tuning_return": 0.1558696273251875,
+        "tuning_return_se": 0.0004491500554686039,
+        "chosen": true
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.1
+        ],
+        "information_bits": 0.30463331757501305,
+        "n_symbols": 9,
+        "sarsop_lower": 0.154176,
+        "sarsop_upper": 0.154273,
+        "sarsop_relative_gap": 0.0006287555178157291,
+        "sarsop_converged": true,
+        "sarsop_seconds": 2.1549404480001613,
+        "tuning_return": 0.15416785091508386,
+        "tuning_return_se": 0.0011760131220823293,
+        "chosen": false
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.2
+        ],
+        "information_bits": 0.303124888722137,
+        "n_symbols": 9,
+        "sarsop_lower": 0.154372,
+        "sarsop_upper": 0.15447,
+        "sarsop_relative_gap": 0.0006344273969054638,
+        "sarsop_converged": true,
+        "sarsop_seconds": 2.0533164799999213,
+        "tuning_return": 0.1540517489826283,
+        "tuning_return_se": 0.001166954215504598,
+        "chosen": false
+      }
+    ],
+    "fixed_sarsop_lower": 0.151777,
+    "fixed_sarsop_upper": 0.151874,
+    "fixed_sarsop_relative_gap": 0.000638687332920801,
+    "fixed_sarsop_converged": true,
+    "sarsop_lower": 0.155162,
+    "sarsop_upper": 0.155262,
+    "sarsop_relative_gap": 0.0006440725998635644,
+    "sarsop_converged": true,
+    "sarsop_seconds": 9.393593908000184,
+    "fib": 0.20289991405638833,
+    "qmdp": 0.20289991405638838,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.23144774704463567,
+      "5%": 0.3083132669059484,
+      "10%": 0.3393007133310445,
+      "25%": 0.37361367590803823,
+      "50%": 0.3865635831986416
+    },
+    "fixed_observation_information_bits": {
+      "1%": 0.20346217980053843,
+      "5%": 0.2606127415226903,
+      "10%": 0.2879092696951918,
+      "25%": 0.3234724455725009,
+      "50%": 0.3391521652345021
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return_model": 0.15476929109350884,
+    "sarsop_mc_se_model": 0.0003811232121179333,
+    "mc_matches_bound": true,
+    "tuned_at_grid_edge": {},
+    "tuned_minus_fixed_sarsop": 0.003720453050658744,
+    "tuned_minus_fixed_sarsop_se": 0.00045686223829494697,
+    "sarsop_telemetry_return": 0.15513448039496802,
+    "sarsop_telemetry_se": 0.00023850499531262676,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "max_action_switches_incl_near_ties": 3,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.5907258064516129,
+      "5%": 0.7237903225806451,
+      "10%": 0.7883064516129032,
+      "25%": 0.7923387096774194,
+      "50%": 0.7217741935483871
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.25333333333333335,
+      "regression_mean_holds": 0.9233333333333333,
+      "critical_mean_holds": 0.0006666666666666666,
+      "silent_mean_holds": 0.232
+    },
+    "bound_policies_truncated": {
+      "QMDP": 1.0,
+      "FIB": 1.0
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=2)",
+      "B6 SPRT": "B6 SPRT (alpha=0.01, beta=0.8)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.5)",
+      "Flagger static": "Flagger static (success>=0.999, latency<=1.25x, threshold 10)",
+      "Argo static": "Argo static (success>=0.999, failureLimit 10)",
+      "CodeDeploy alarm": "CodeDeploy alarm (bake 2, errors>0.005, latency>1.25x)",
+      "SLO burn rate": "SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",
+      "Kayenta score": "Kayenta score (fail<25.0, pass>=95.0)"
+    },
+    "best_baseline": "B6 SPRT (alpha=0.01, beta=0.8)",
+    "sarsop_minus_best_baseline": 0.007627618672070009,
+    "sarsop_minus_best_baseline_se": 0.000716743026774164,
+    "failed_checks": [],
+    "warnings": [
+      "SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)"
+    ],
+    "seconds": 433.3363135740001
+  },
+  {
+    "drift": 0.0688,
+    "error_cv": 0.0,
+    "silent_share": 0.3,
+    "inflight": 0.005,
+    "requests": 30000.0,
+    "p_bad": 0.05,
+    "varied": "error_cv",
+    "sarsop_alphabet": [
+      0.3,
+      0.0228
+    ],
+    "sarsop_n_symbols": 16,
+    "alphabet_candidates": [
+      {
+        "shape": "default",
+        "flag_alphas": null,
+        "information_bits": 0.15075004493473304,
+        "n_symbols": 9,
+        "sarsop_lower": 0.211988,
+        "sarsop_upper": 0.212083,
+        "sarsop_relative_gap": 0.0004479378356586053,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.024925943999733136,
+        "tuning_return": 0.21208522872818003,
+        "tuning_return_se": 3.162532734075044e-05,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.3,
+          0.0228
+        ],
+        "information_bits": 0.15948719301095945,
+        "n_symbols": 16,
+        "sarsop_lower": 0.212079,
+        "sarsop_upper": 0.212174,
+        "sarsop_relative_gap": 0.0004477457181370561,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.05804941600035818,
+        "tuning_return": 0.21217599663931005,
+        "tuning_return_se": 1.6273951016131217e-05,
+        "chosen": true
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.4,
+          0.0228
+        ],
+        "information_bits": 0.15897600105963172,
+        "n_symbols": 16,
+        "sarsop_lower": 0.212065,
+        "sarsop_upper": 0.212164,
+        "sarsop_relative_gap": 0.00046662016176159945,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.043108683000355086,
+        "tuning_return": 0.21215743793493413,
+        "tuning_return_se": 2.4157956810721645e-05,
+        "chosen": false
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.05
+        ],
+        "information_bits": 0.14664882915336402,
+        "n_symbols": 9,
+        "sarsop_lower": 0.211986,
+        "sarsop_upper": 0.212075,
+        "sarsop_relative_gap": 0.00041966285512203574,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.03676701400036109,
+        "tuning_return": 0.21209814047613554,
+        "tuning_return_se": 1.9420667328811432e-05,
+        "chosen": false
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.1
+        ],
+        "information_bits": 0.13728872743129056,
+        "n_symbols": 9,
+        "sarsop_lower": 0.211887,
+        "sarsop_upper": 0.211986,
+        "sarsop_relative_gap": 0.0004670119724888235,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.037185454999416834,
+        "tuning_return": 0.21205825545958903,
+        "tuning_return_se": 7.895245720285304e-05,
+        "chosen": false
+      }
+    ],
+    "fixed_sarsop_lower": 0.211988,
+    "fixed_sarsop_upper": 0.212083,
+    "fixed_sarsop_relative_gap": 0.0004479378356586053,
+    "fixed_sarsop_converged": true,
+    "sarsop_lower": 0.212079,
+    "sarsop_upper": 0.212174,
+    "sarsop_relative_gap": 0.0004477457181370561,
+    "sarsop_converged": true,
+    "sarsop_seconds": 0.05804941600035818,
+    "fib": 0.22769138853921295,
+    "qmdp": 0.2276913885392128,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.09153422240724317,
+      "5%": 0.1320715566442082,
+      "10%": 0.16709814759955022,
+      "25%": 0.1996757306229755,
+      "50%": 0.20705630778082026
+    },
+    "fixed_observation_information_bits": {
+      "1%": 0.08180974742085896,
+      "5%": 0.11741604224122539,
+      "10%": 0.1526196994501521,
+      "25%": 0.19665825912479967,
+      "50%": 0.20524647643662905
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return_model": 0.2121651290440932,
+    "sarsop_mc_se_model": 1.268069160386762e-05,
+    "mc_matches_bound": true,
+    "tuned_at_grid_edge": {
+      "Argo static": [
+        "failure_limit=20 (highest offered)"
+      ]
+    },
+    "tuned_minus_fixed_sarsop": 7.783846393162483e-05,
+    "tuned_minus_fixed_sarsop_se": 1.5942115888535602e-05,
+    "sarsop_telemetry_return": 0.212180183053578,
+    "sarsop_telemetry_se": 1.1504177864730474e-05,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 2,
+    "max_action_switches_incl_near_ties": 2,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.4153225806451613,
+      "5%": 0.5604838709677419,
+      "10%": 0.780241935483871,
+      "25%": 0.8064516129032258,
+      "50%": 0.7721774193548387
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.005333333333333333,
+      "regression_mean_holds": 0.4013333333333333,
+      "critical_mean_holds": 1.0,
+      "silent_mean_holds": 0.0033333333333333335
+    },
+    "bound_policies_truncated": {
+      "QMDP": 1.0,
+      "FIB": 1.0
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=3)",
+      "B6 SPRT": "B6 SPRT (alpha=0.001, beta=0.8)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)",
+      "Flagger static": "Flagger static (success>=0.999, latency<=1.5x, threshold 20)",
+      "Argo static": "Argo static (success>=0.999, failureLimit 20)",
+      "CodeDeploy alarm": "CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",
+      "SLO burn rate": "SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",
+      "Kayenta score": "Kayenta score (fail<25.0, pass>=95.0)"
+    },
+    "best_baseline": "B7 belief-threshold (theta=0.7)",
+    "sarsop_minus_best_baseline": 0.000497998299830383,
+    "sarsop_minus_best_baseline_se": 0.00025496643758497257,
+    "failed_checks": [],
+    "warnings": [
+      "Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)"
+    ],
+    "seconds": 392.4114109439997
+  },
+  {
+    "drift": 0.0688,
+    "error_cv": 0.4628,
+    "silent_share": 0.0,
+    "inflight": 0.005,
+    "requests": 30000.0,
+    "p_bad": 0.05,
+    "varied": "silent_share",
+    "sarsop_alphabet": [
+      0.2,
+      0.0228
+    ],
+    "sarsop_n_symbols": 16,
+    "alphabet_candidates": [
+      {
+        "shape": "default",
+        "flag_alphas": null,
+        "information_bits": 0.14754033873000227,
+        "n_symbols": 9,
+        "sarsop_lower": 0.222589,
+        "sarsop_upper": 0.22268,
+        "sarsop_relative_gap": 0.00040865816418169564,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.2864611369996055,
+        "tuning_return": 0.22367367759006143,
+        "tuning_return_se": 0.0005445645259654561,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.3,
+          0.0228
+        ],
+        "information_bits": 0.16644417646042653,
+        "n_symbols": 16,
+        "sarsop_lower": 0.225346,
+        "sarsop_upper": 0.225442,
+        "sarsop_relative_gap": 0.00042583014700017184,
+        "sarsop_converged": true,
+        "sarsop_seconds": 2.2839092220001476,
+        "tuning_return": 0.2253379232793459,
+        "tuning_return_se": 0.0003758075843425176,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.2,
+          0.0228
+        ],
+        "information_bits": 0.1654185843510938,
+        "n_symbols": 16,
+        "sarsop_lower": 0.225226,
+        "sarsop_upper": 0.225326,
+        "sarsop_relative_gap": 0.0004438014254901298,
+        "sarsop_converged": true,
+        "sarsop_seconds": 1.878581939000469,
+        "tuning_return": 0.2253822941416781,
+        "tuning_return_se": 0.0003066104876250621,
+        "chosen": true
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.1
+        ],
+        "information_bits": 0.15323766726529803,
+        "n_symbols": 9,
+        "sarsop_lower": 0.224386,
+        "sarsop_upper": 0.224485,
+        "sarsop_relative_gap": 0.00044100942156486176,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.6419202119996044,
+        "tuning_return": 0.22491898703125984,
+        "tuning_return_se": 0.0003154809083836581,
+        "chosen": false
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.05
+        ],
+        "information_bits": 0.1529752450077421,
+        "n_symbols": 9,
+        "sarsop_lower": 0.223954,
+        "sarsop_upper": 0.224053,
+        "sarsop_relative_gap": 0.00044185973854407546,
+        "sarsop_converged": true,
+        "sarsop_seconds": 0.2977419329999975,
+        "tuning_return": 0.22438206560492835,
+        "tuning_return_se": 0.0004654069981684099,
+        "chosen": false
+      }
+    ],
+    "fixed_sarsop_lower": 0.222589,
+    "fixed_sarsop_upper": 0.22268,
+    "fixed_sarsop_relative_gap": 0.00040865816418169564,
+    "fixed_sarsop_converged": true,
+    "sarsop_lower": 0.225226,
+    "sarsop_upper": 0.225326,
+    "sarsop_relative_gap": 0.0004438014254901298,
+    "sarsop_converged": true,
+    "sarsop_seconds": 1.878581939000469,
+    "fib": 0.22765949568206992,
+    "qmdp": 0.22765949568206995,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.11918663409747164,
+      "5%": 0.1519254920695669,
+      "10%": 0.17031247703745278,
+      "25%": 0.188554173665351,
+      "50%": 0.19711414488562667
+    },
+    "fixed_observation_information_bits": {
+      "1%": 0.11036452481409859,
+      "5%": 0.13550414234654218,
+      "10%": 0.14878977559515352,
+      "25%": 0.1672799914192852,
+      "50%": 0.17576325947493193
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return_model": 0.22525482596496305,
+    "sarsop_mc_se_model": 0.00012874500088382918,
+    "mc_matches_bound": true,
+    "tuned_at_grid_edge": {},
+    "tuned_minus_fixed_sarsop": 0.002809922632168194,
+    "tuned_minus_fixed_sarsop_se": 0.0002818539759592156,
+    "sarsop_telemetry_return": 0.22519875181670318,
+    "sarsop_telemetry_se": 0.0001367120170554575,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 3,
+    "max_action_switches_incl_near_ties": 3,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.4657258064516129,
+      "5%": 0.5645161290322581,
+      "10%": 0.6935483870967742,
+      "25%": 0.3245967741935484,
+      "50%": 0.5383064516129032
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.31666666666666665,
+      "regression_mean_holds": 1.5453333333333332,
+      "critical_mean_holds": 0.9993333333333333
+    },
+    "bound_policies_truncated": {
+      "QMDP": 0.0,
+      "FIB": 0.0
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=2)",
+      "B6 SPRT": "B6 SPRT (alpha=0.001, beta=0.8)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.7)",
+      "Flagger static": "Flagger static (success>=0.999, latency<=1.5x, threshold 10)",
+      "Argo static": "Argo static (success>=0.999, failureLimit 10)",
+      "CodeDeploy alarm": "CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",
+      "SLO burn rate": "SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",
+      "Kayenta score": "Kayenta score (fail<25.0, pass>=95.0)"
+    },
+    "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "sarsop_minus_best_baseline": 0.006768536850131834,
+    "sarsop_minus_best_baseline_se": 0.0003934059173153157,
+    "failed_checks": [
+      "non-monotone policy: 3 switches on a ray"
+    ],
+    "warnings": [],
+    "seconds": 94.51515274099984
   }
 ]
