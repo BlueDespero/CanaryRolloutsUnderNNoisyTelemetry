@@ -78,25 +78,32 @@ class Recorder(AlphaVectorPolicy):
 
 
 def fit_thresholds(stage_log: np.ndarray) -> tuple[float, float, float]:
-    """(progress_at, rollback_at, agreement) maximising agreement with SARSOP at one stage."""
+    """(progress_at, rollback_at, agreement) maximising agreement with SARSOP at one stage.
+
+    Every distinct score is a candidate cut. Progress if score <= p = cuts[i], roll back if
+    score >= r = cuts[j] (j > i), hold strictly in between; agreement(i, j) =
+    progress(<= p) + hold(< r) - hold(<= p) + rollback(>= r). For each i the best j comes from
+    a running maximum over j from the right, so the search is linear in the number of cuts.
+    """
     score, act = stage_log[:, 1], stage_log[:, 2].astype(int)
     cuts = np.unique(np.concatenate([[-np.inf, np.inf], score]))
-    if len(cuts) > 400:  # thin to quantiles (then "score < cuts[j]" is approximate)
-        cuts = np.unique(np.concatenate([[-np.inf, np.inf], np.quantile(score, np.linspace(0, 1, 401))]))
-    # counts[a][i] = number of SARSOP actions a with score <= cuts[i]
-    counts = {a: np.searchsorted(np.sort(score[act == a]), cuts, side="right") for a in range(3)}
-    total = {a: int((act == a).sum()) for a in range(3)}
+    le = {a: np.searchsorted(np.sort(score[act == a]), cuts, side="right") for a in range(3)}  # <= cut
+    lt = {a: np.searchsorted(np.sort(score[act == a]), cuts, side="left") for a in range(3)}  # < cut
+    total_roll = int((act == cm.ROLLBACK).sum())
+    f = lt[cm.HOLD] + (total_roll - lt[cm.ROLLBACK])  # hold below r + rollback at or above r
+    # best_j[i] = argmax of f over j > i (the first such j on ties)
+    best_j = np.empty(len(cuts), int)
+    run, arg = -np.inf, len(cuts) - 1
+    for k in range(len(cuts) - 1, -1, -1):
+        best_j[k] = arg
+        if f[k] >= run:
+            run, arg = f[k], k
     best = (-1, cuts[0], cuts[-1])
-    for i, p in enumerate(cuts):  # progress if score <= p
-        prog = counts[cm.PROGRESS][i]
-        # rollback if score >= r = cuts[j] (j > i), hold strictly in between; with every score
-        # a cut, "score < cuts[j]" is "score <= cuts[j - 1]"
-        for j in range(i + 1, len(cuts)):
-            hold = counts[cm.HOLD][j - 1] - counts[cm.HOLD][i]
-            roll = total[cm.ROLLBACK] - counts[cm.ROLLBACK][j - 1]
-            agree = prog + hold + roll
-            if agree > best[0]:
-                best = (agree, p, cuts[j])
+    for i in range(len(cuts) - 1):
+        jj = best_j[i]
+        agree = le[cm.PROGRESS][i] + f[jj] - le[cm.HOLD][i]
+        if agree > best[0]:
+            best = (int(agree), cuts[i], cuts[jj])
     return float(best[1]), float(best[2]), best[0] / len(score)
 
 
