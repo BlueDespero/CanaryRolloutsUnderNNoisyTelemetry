@@ -53,7 +53,9 @@ No real numbers were obtained for healthy-canary deviation, canary false-positiv
 ## Access note (coordinator, 24 Nov)
 
 The proxy refuses sre.google, research.google, chromium.googlesource.com and
-skia.googlesource.com (HTTP 403 on CONNECT). Allowing them was proposed and
-declined on 24 Nov, so later rounds skip leads 1-3. arxiv.org is allowed and
+skia.googlesource.com (HTTP 403 on CONNECT). Allowing them was proposed on
+24 Nov while the user was on a phone, where the approval cannot be given; it
+is queued until they are at a computer, and later rounds skip leads 1-3 until
+then. arxiv.org is allowed and
 answers to curl; the fetch tool's failure on it was a fetch-tool issue, so
 lead 4 can be re-checked with curl.
