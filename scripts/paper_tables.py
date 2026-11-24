@@ -132,6 +132,19 @@ def realdata_table() -> str:
         rows.append(("T5 MongoDB CI change-point alerts",
                      f"share triaged noise ({a.false_positive + a.true_positive:,.0f} alerts with a verdict)",
                      f"{pct(a.share, 0)} ({pct(a.boot_lo, 0)}--{pct(a.boot_hi, 0)}); per commit {pct(c.share, 0)}"))
+    rust = ROOT / "results" / "rustc_triage" / "noise_share.csv"  # D65, post hoc
+    if rust.exists():
+        r = pd.read_csv(rust).iloc[0]
+        rows.append(("Rust compiler perf triage, 2025 (post hoc)", f"share of flagged regressions judged noise "
+                     f"({r.flagged:.0f} flagged)", f"{pct(r.noise_share, 0)} ({pct(r.wilson_lo, 0)}--"
+                     f"{pct(r.wilson_hi, 0)})"))
+    dotnet = ROOT / "results" / "dotnet_noise" / "noise_share.csv"  # D65, post hoc
+    if dotnet.exists():
+        d = pd.read_csv(dotnet, dtype={"year": str})
+        p = d[d.year == "2023-2025"].iloc[0]
+        rows.append((".NET auto-filed perf issues, 2023--25 (post hoc)",
+                     f"closed issues labelled Noise ({p.noise + p.real:,.0f} closed, Look Again excluded)",
+                     f"{pct(p.noise_share, 0)}; by year {', '.join(pct(x, 0) for x in d[d.year != '2023-2025'].noise_share)}"))
     body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
     return ("\\begin{tabular}{@{}p{0.27\\linewidth}p{0.3\\linewidth}p{0.35\\linewidth}@{}}\n\\toprule\n"
             "Test & Measure & Result \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
