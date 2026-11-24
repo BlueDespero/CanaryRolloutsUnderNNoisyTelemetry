@@ -1,0 +1,17 @@
+drift 0.0344, seed 1001 done
+drift 0.0344, seed 5301 done
+drift 0.0344, seed 3101 done
+drift 0.0344, seed 4201 done
+drift 0.0688, seed 1001 done
+drift 0.0688, seed 3101 done
+drift 0.0688, seed 5301 done
+drift 0.0688, seed 4201 done
+
+drift 0.0344, tuning seed 1001: SARSOP 0.21122 (alphabet (0.2, 0.0228)); best rule B6 SPRT (alpha=0.001, beta=0.8): SARSOP minus it +1.42 +/- 0.19 outage-min/100
+drift 0.0344, tuning seed 3101: SARSOP 0.21114 (alphabet (0.3, 0.0228)); best rule B6 SPRT (alpha=0.01, beta=0.8): SARSOP minus it +1.79 +/- 0.39 outage-min/100
+drift 0.0344, tuning seed 4201: SARSOP 0.21122 (alphabet (0.2, 0.0228)); best rule B6 SPRT (alpha=0.0001, beta=0.8): SARSOP minus it +1.45 +/- 0.09 outage-min/100
+drift 0.0344, tuning seed 5301: SARSOP 0.21114 (alphabet (0.3, 0.0228)); best rule B6 SPRT (alpha=0.001, beta=0.95): SARSOP minus it +1.64 +/- 0.32 outage-min/100
+drift 0.0688, tuning seed 1001: SARSOP 0.21090 (alphabet (0.3, 0.0228)); best rule B6 SPRT (alpha=0.001, beta=0.8): SARSOP minus it +1.71 +/- 0.20 outage-min/100
+drift 0.0688, tuning seed 3101: SARSOP 0.21074 (alphabet (0.2, 0.0228)); best rule B6 SPRT (alpha=0.01, beta=0.8): SARSOP minus it +1.94 +/- 0.38 outage-min/100
+drift 0.0688, tuning seed 4201: SARSOP 0.21090 (alphabet (0.3, 0.0228)); best rule B6 SPRT (alpha=0.0001, beta=0.95): SARSOP minus it +1.64 +/- 0.11 outage-min/100
+drift 0.0688, tuning seed 5301: SARSOP 0.21090 (alphabet (0.3, 0.0228)); best rule B6 SPRT (alpha=0.001, beta=0.95): SARSOP minus it +1.60 +/- 0.22 outage-min/100
