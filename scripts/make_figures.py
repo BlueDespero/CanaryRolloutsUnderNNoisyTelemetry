@@ -679,7 +679,8 @@ def value_ceiling() -> None:
         ax.barh(y + off, shares, height=0.28, color=color, alpha=0.9, label=label, zorder=3)
         ax.errorbar(shares, y + off, xerr=errs, fmt="none", ecolor=INK, lw=0.7, zorder=4)
         for yy, s, e in zip(y + off, shares, errs):
-            ax.text(s + e + 1.0, yy, f"{s:.0f}%", va="center", fontsize=5.6, color=MUTED)
+            # inside the bar, left of the error bar, so the 100% oracle line never crosses a label
+            ax.text(s - e - 1.0, yy, f"{s:.0f}%", va="center", ha="right", fontsize=5.6, color="white")
     ax.axvline(100, color=MUTED, lw=0.8, ls="--")
     ax.text(100, len(rows) - 0.45, "100% = an oracle told about\nevery visible bug", ha="right", va="bottom",
             fontsize=5.8, color=MUTED)
@@ -709,11 +710,11 @@ def margins_forest() -> None:
             main = next((d for d in MAINS if np.isclose(d, r.main_drift)), None)
             color = DRIFT_STYLE[main][0] if main is not None else MUTED  # drift sweep points: no single main
             lo, hi = r.margin_min_per_100 - 1.96 * r.se_min_per_100, r.margin_min_per_100 + 1.96 * r.se_min_per_100
-            tie = r.verdict_95 != "win"
-            ax.plot([lo, hi], [row, row], color=CONTEXT if not tie else INK, lw=0.8, zorder=2)
+            tie, loss = r.verdict_95 == "tie", r.verdict_95 == "loss"
+            ax.plot([lo, hi], [row, row], color=INK if (tie or loss) else CONTEXT, lw=0.8, zorder=2)
             ax.scatter(r.margin_min_per_100, row, s=9, marker="s" if r.post_hoc else "o",
-                       facecolors="white" if tie else color, edgecolors=color if not tie else INK,
-                       linewidths=0.7, zorder=3)
+                       facecolors=INK if loss else ("white" if tie else color),
+                       edgecolors=INK if (tie or loss) else color, linewidths=0.7, zorder=3)
             row += 1
         ticks.append(((start + row - 1) / 2, label))
         ax.axhline(row + 0.5, color=GRID, lw=0.8)
@@ -722,19 +723,24 @@ def margins_forest() -> None:
     ax.set_yticks([t for t, _ in ticks], [lab for _, lab in ticks], fontsize=6.5)
     ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("SARSOP minus the best tuned rule\n(outage-minutes per 100 releases, 95% interval)")
-    n, wins = len(m), int((m.verdict_95 == "win").sum())
+    ax.set_xlabel("SARSOP minus the best rule, tuned or default\n(outage-minutes per 100 releases, 95% interval)")
+    n = len(m)
+    wins, ties, losses = (int((m.verdict_95 == v).sum()) for v in ("win", "tie", "loss"))
     n_post = int(m.post_hoc.sum())
-    ax.set_title(f"{wins} of {n} margins favour SARSOP, {n - wins} ties, no losses\n"
+    lost = f"{losses} loss{'es' if losses != 1 else ''}" if losses else "no losses"
+    ax.set_title(f"{wins} of {n} margins favour SARSOP, {ties} tie{'s' if ties != 1 else ''}, {lost}\n"
                  f"({int(m.win_after_holm.sum())} wins survive a Holm correction; {n_post} worlds post hoc)",
                  loc="left", fontsize=7.2)
     handles = [plt.Line2D([], [], marker="o", color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS] + \
               [plt.Line2D([], [], marker="o", color=MUTED, ls="", ms=3.5),
-               plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5),
-               plt.Line2D([], [], marker="s", color=MUTED, ls="", ms=3.5)]
-    fig.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS] + ["drift sweep point (both mains)",
-                                                               "tie (interval includes 0)", "post-hoc world (square)"],
-               loc="upper center", ncol=2, fontsize=5.8, bbox_to_anchor=(0.55, -0.02))
+               plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
+    labels = [DRIFT_STYLE[d][2] for d in MAINS] + ["drift sweep point (both mains)", "tie (interval includes 0)"]
+    if losses:
+        handles.append(plt.Line2D([], [], marker="o", color=INK, ls="", ms=3.5))
+        labels.append("loss (interval below 0)")
+    handles.append(plt.Line2D([], [], marker="s", color=MUTED, ls="", ms=3.5))
+    labels.append("post-hoc world (square)")
+    fig.legend(handles, labels, loc="upper center", ncol=2, fontsize=5.8, bbox_to_anchor=(0.55, -0.02))
     fig.subplots_adjust(bottom=0.2)
     save(fig, "margins_forest")
 
