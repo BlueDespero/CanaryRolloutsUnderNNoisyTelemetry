@@ -159,3 +159,15 @@ Every public data source checked for this project, so no search revisits one. Ad
 | rust-lang/rustc-perf triage folder | github.com/rust-lang/rustc-perf/triage | 2026-11-24 | 2 | tree page HTTP 403; repo contents not enabled for session | Candidate, blocked here: needs add_repo |
 | speed.python.org, LLVM compile-time tracker | speed.python.org, llvm-compile-time-tracker.com | 2026-11-24 | 3 | proxy CONNECT 403 | Dead end here |
 | Go, PyPy, V8/WebKit, Julia Nanosoldier, Kubernetes perf-tests | (listed in brief) | 2026-11-24 | 2, 3 | not opened | Not checked this session |
+| IODA public API (outage signals, country and AS level) | api.ioda.inetintel.cc.gatech.edu | 2026-11-24 | 3, 4 | Proxy-blocked (403) this session; public API, no token expected (unverified) | Candidate, blocked: no canary split; Facebook 2021 BGP push was not staged |
+| RIPE RIS, RIPE Atlas, RIPE Stat | data.ris.ripe.net, ris-live.ripe.net, atlas.ripe.net, stat.ripe.net | 2026-11-24 | 2, 3 | Proxy-blocked (403) this session | Candidate, blocked: BGP pushes are rarely staged, low fit |
+| Cloudflare Radar (site and API) | radar.cloudflare.com, api.radar.cloudflare.com | 2026-11-24 | 3 | Proxy-blocked (403); API likely needs a token (unverified) | Blocked; not requested (token) |
+| Cloudflare blog post-mortems | blog.cloudflare.com | 2026-11-24 | 2 | Proxy-blocked (403) | Not read |
+| Facebook engineering outage post (2021) | engineering.fb.com | 2026-11-24 | 2 | Proxy-blocked (403) | Not read |
+| Internet Archive / Wayback status pages | archive.org, web.archive.org | 2026-11-24 | 2 | Proxy-blocked (403) | Not read |
+| ThousandEyes outage pages, Catchpoint | thousandeyes.com, catchpoint.com | 2026-11-24 | 3 | Proxy-blocked (403) | Not read |
+| Cloudflare status incidents (www.) | www.cloudflarestatus.com/api/v2/incidents.json | 2026-11-24 | 2 | Public JSON, 200, 50 incidents (11 to 24 Nov 2026) | Weak: 2 with rollback wording, no telemetry |
+| GitLab production incident issues (API) | gitlab.com/api/v4/projects/gitlab-com%2Fgl-infra%2Fproduction/issues | 2026-11-24 | 2 | Public API, anonymous, 200; 144 issues via search | Candidate: about 10 canary or rollback incidents with dates (e.g. 19957, 20516, 21873); text only, no numbers or charts |
+| OpenAI status feed | status.openai.com/api/v2/incidents.json | 2026-11-24 | 2 | Public JSON, 200, 25 incidents | Dead end: no rollback or canary wording |
+| GitHub repo search (outage, rollback, canary datasets) | api.github.com via gh | 2026-11-24 | 2, 3, 4 | Public API | Dead end: demos and unrelated repos only |
+| arXiv export API; OSF, figshare, DOI, data.gov, CAIDA | export.arxiv.org and others | 2026-11-24 | — | Refused by the proxy | Not reachable |
