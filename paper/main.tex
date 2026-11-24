@@ -1,0 +1,135 @@
+% Skeleton for the AA228/CS238 final paper (decision D59: IEEE two-column conference).
+% It contains structure only: headings, page budgets, keyword placeholders (\note), and
+% figure/table environments. Every sentence of the paper, captions included, is the
+% student's own (course rule, decision D7). The plan behind each \note is in
+% reports/Canary POMDP paper template.md (cited below as "T§n").
+%
+% Overleaf: upload this folder (main.tex, refs.bib, tables/, figures/). Figures are copied
+% from figures/paper/iter5r/ at the freeze. Set \finaltrue before submitting: any \note
+% left in the text then stops the build.
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newif\iffinal
+\finalfalse
+\newcommand{\note}[1]{\iffinal\PackageError{notes}{Unresolved note: #1}{Remove every note before the final build}\else\textcolor{red}{[#1]}\fi}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{\note{title}}
+\author{\IEEEauthorblockN{\note{author}}
+\IEEEauthorblockA{\note{affiliation, email}}}
+\maketitle
+
+\begin{abstract}
+\note{T§Abstract, 0.25 page: problem; method; headline numbers in practitioner units (min to ship, \% wrong rollbacks, \% mild bugs shipped, outage-min/100); real-data result; one limitation}
+\end{abstract}
+
+% ---------------------------------------------------------------- 1. Introduction (0.6 page)
+\section{Introduction}
+\note{T§1: concrete release example; why thresholds struggle (noise, small canary, false alarms); research question}
+\note{contribution bullets, each with its evidence section}
+
+% ---------------------------------------------------------------- 2. Formulation (1.0 page)
+\section{Problem Formulation}
+\note{T§2: POMDP tuple; why hidden health and observed stage; silent bugs; reward in outage-minutes; observation model; tuned symbols}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{model_diagram.pdf}
+  \caption{\note{caption: model diagram, your words}}
+  \label{fig:model}
+\end{figure*}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: model elements and parameters}}
+  \label{tab:model}
+  \input{tables/model.tex}
+\end{table}
+
+% ---------------------------------------------------------------- 3. Solver and baselines (0.6 page)
+\section{Solution Method and Baselines}
+\note{T§3: SARSOP and why; validation (Tiger, bounds, Monte Carlo check); QMDP/FIB failure mechanism; baseline families B0--B8 tuned on a separate seed; documented defaults}
+
+% ---------------------------------------------------------------- 4. Calibration and protocol (0.45 page)
+\section{Calibration and Experimental Protocol}
+\note{T§4: pre-registered fit/test split; refit after code review (D58, post hoc); seeds 1001/2002, 200 tune and 1500 eval per health; common random numbers; paired 95\% intervals; Holm, TOST}
+
+% ---------------------------------------------------------------- 5. Results in simulation (1.7 pages)
+\section{Results in Simulation}
+\note{T§5: headline margins; scorecard; ablation ladder and value ceiling; Pareto; all margins (forest); robustness (tuning seeds, P(bad) 15\%, pre-registered drift)}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{scorecard.pdf}
+  \caption{\note{caption: scorecard}}
+  \label{fig:scorecard}
+\end{figure*}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: ablation ladder}}
+  \label{tab:ladder}
+  \resizebox{\columnwidth}{!}{\input{tables/ladder.tex}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{pareto_simple.pdf}
+  \caption{\note{caption: speed vs harm}}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{margins_forest.pdf}
+  \caption{\note{caption: all margins}}
+  \label{fig:forest}
+\end{figure}
+
+% Optional, first to cut if over 6 pages (D59):
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{policy_map_row.pdf}
+%   \caption{\note{caption: policy maps}}
+%   \label{fig:policymap}
+% \end{figure*}
+
+% ---------------------------------------------------------------- 6. Real-data tests (0.45 page)
+\section{Tests on Real Data}
+\note{T§6: T1--T5 as assumption checks; label post hoc parts (IBM from-start, CUSUM on IBM, MongoDB T5 if after the fit)}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: real-data tests}}
+  \label{tab:realdata}
+  \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
+\end{table}
+
+% ---------------------------------------------------------------- 7. Discussion and limitations (0.45 page)
+\section{Discussion and Limitations}
+\note{T§7: where the lead comes from; when it vanishes; static health; latency offset; synthetic evaluation; assumed prices; future work (onset hazard, offset model, human reports of silent bugs D31)}
+
+% ---------------------------------------------------------------- 8. Related work (0.35 page)
+\section{Related Work}
+\note{T§8: sequential testing (Wald, Page, mSPRT, Netflix); staged rollout (Uber, Li et al., Pritchard); production systems (Meta SHC, Google CAS); POMDP stopping and inspection}
+
+% ---------------------------------------------------------------- 9. Conclusion (0.15 page)
+\section{Conclusion}
+\note{T§9: answer; limit; next step}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% ---------------------------------------------------------------- After the references
+\section*{AI Use Disclosure}
+\note{required at the end (syllabus): tools Claude Opus 5.5 and Claude Fable 5.2 (D59); uses: research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique; prose and captions your own; audit trail: commit trailers, exported transcripts}
+
+\end{document}

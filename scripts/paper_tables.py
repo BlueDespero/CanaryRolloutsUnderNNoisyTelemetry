@@ -1,0 +1,153 @@
+"""LaTeX tables for the paper from committed results (D59): numbers and short labels only.
+
+Writes ``paper/tables/{model,ladder,realdata}.tex`` and copies the main-text figure PDFs into
+``paper/figures/`` for ``CANARY_CALIBRATION`` (iter5r, the
+headline per D58, or iter5). Captions are left to the student (``\\note`` placeholders in
+``paper/main.tex``): the course requires the paper's prose to be the student's own (D7).
+
+* ``model.tex``: the POMDP's elements and parameter values, read from the model code and
+  ``results/<cal>/noise_fit.json``, with the decision behind each value.
+* ``ladder.tex``: the ablation ladder (``results/<cal>/stats_ladder.csv``) at both mains.
+* ``realdata.tex``: one row per real-data test with its headline numbers.
+
+Usage: CANARY_CALIBRATION=iter5r uv run python scripts/paper_tables.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from run_iter2 import CAL_RESULTS, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params  # noqa: E402
+
+from canary.models import canary as cm  # noqa: E402
+
+OUT = ROOT / "paper" / "tables"
+
+
+def pct(x: float, digits: int = 1) -> str:
+    return f"{100 * x:.{digits}f}\\%"
+
+
+def model_table() -> str:
+    p = realistic_params(**MAIN)
+    t = p.telemetry
+    fit = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
+    prior = ", ".join(f"{x:.4g}" for x in p.prior)
+    n = [round(s * t.requests_per_window) for s in p.stages]
+    rows = [
+        ("Hidden health $h$", "healthy, mild bug (regression), critical, silent", "D8, D17"),
+        ("Observed stage $c$", "1, 5, 10, 25, 50\\% live; 100\\% and rolled back absorbing", "D8"),
+        ("$|\\mathcal{S}|$, $|\\mathcal{A}|$", f"{len(cm.HEALTH)} $\\times$ {cm.n_stages(p)} = "
+         f"{len(cm.HEALTH) * cm.n_stages(p)}; 3 (progress, hold, roll back)", ""),
+        ("$|\\mathcal{O}|$", f"{t.n_symbols + 1} (default) or 17 (tuned), incl.\\ terminal", "D35"),
+        ("Transitions", "stage deterministic; health fixed in a rollout", "D16"),
+        ("Window", f"{p.step_minutes:g} min; {t.requests_per_window:,.0f} requests at 100\\%; "
+         f"canary $n$ = {', '.join(f'{x:,}' for x in n)}", ""),
+        ("Error rate $p_h$", ", ".join(pct(x) for x in t.error_rate), "D18"),
+        ("Latency increase", ", ".join(f"+{100 * x:.0f}\\%" for x in t.latency_increase), ""),
+        ("Latency drift $\\tau$", f"{MAIN_DRIFTS[0]:g} (fit), {MAIN_DRIFTS[1]:g} (2$\\times$)", "D54, D58"),
+        ("Error wobble $s$", f"{fit['s_main']:g}", "D54"),
+        ("Prior $b_0(h)$", f"({prior}); P(bad) {pct(MAIN['p_bad'], 0)}, silent {pct(MAIN['silent_share'], 0)} of bad",
+         "D54"),
+        ("Cost unit", f"critical bug at 100\\% = $-1$ = {p.critical_outage_minutes:.2f} outage-min", "D9, D36"),
+        ("Rewards", f"ship healthy $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
+         f"per step $-${p.time_cost:g}, bad deployed $-${MAIN['inflight']:g}", "D9, D15"),
+        ("Discount $\\gamma$", f"{p.gamma:g}", "D9"),
+    ]
+    body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
+    return ("\\begin{tabular}{@{}p{0.2\\linewidth}p{0.6\\linewidth}l@{}}\n\\toprule\n"
+            "Element & Value & Decision \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+def ladder_table() -> str:
+    lad = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
+    d0, d1 = MAIN_DRIFTS
+    lines = []
+    for step in lad.step.unique():
+        a = lad[(lad.step == step) & np.isclose(lad.main_drift, d0)].iloc[0]
+        b = lad[(lad.step == step) & np.isclose(lad.main_drift, d1)].iloc[0]
+        label = step.split(" (")[0]
+        if a.healthy_never_shipped > 0.5:
+            cells = ["never ships"] * 2 + ["---"] * 4
+        else:
+            cells = [f"{100 * a.share_of_attainable_gain:.0f}\\%", f"{100 * b.share_of_attainable_gain:.0f}\\%",
+                     f"{a.behind_sarsop_min_per_100:+.2f}", f"{b.behind_sarsop_min_per_100:+.2f}",
+                     pct(a.mild_shipped), f"{a.minutes_to_ship:.0f}"]
+        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    return ("\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
+            f" & \\multicolumn{{2}}{{c}}{{share of gain}} & \\multicolumn{{2}}{{c}}{{behind SARSOP}} & mild & min \\\\\n"
+            f"Policy & {d0:g} & {d1:g} & {d0:g} & {d1:g} & shipped & to ship \\\\\n\\midrule\n"
+            + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+def realdata_table() -> str:
+    d0, d1 = MAIN_DRIFTS
+    rows = []
+    rfa = pd.read_csv(CAL_RESULTS / "real_false_alarms.csv")
+    h = rfa[(rfa.window_kind == "healthy") & (rfa.family == "SARSOP tuned alphabet")]
+    for ch, name in (("error at loosest flag", "errors"), ("latency at loosest flag", "latency")):
+        cells = []
+        for week in ("wikimedia_week_c", "wikimedia_week_d"):
+            r = h[(h.source == week) & np.isclose(h.main_drift, d0) & (h.test == ch)].iloc[0]
+            cells.append(f"{r.ratio:.2f} ({r.ratio_lo:.2f}--{r.ratio_hi:.2f})")
+        rows.append(("T1 Wikimedia (held-out weeks C, D)", f"real/simulated flag rate, {name}", "; ".join(cells)))
+    ibm = pd.read_csv(CAL_RESULTS / "ibm_incidents_summary.csv")
+    pre = ibm[(ibm.variant == "preregistered") & np.isclose(ibm.main_drift, d0)]
+    s = pre[pre.policy == "SARSOP"].iloc[0]
+    rules = pre[(pre.policy != "SARSOP") & (pre.false_alarms_per_100_pre_windows <= s.false_alarms_per_100_pre_windows)]
+    best = rules.loc[rules.detected_share.idxmax()]
+    rows.append(("T2 IBM incidents (25 $\\times$ 7 runs)", "detected; false alarms / 100 calm windows",
+                 f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_pre_windows:.2f}; best rule "
+                 f"{pct(best.detected_share)}, {best.false_alarms_per_100_pre_windows:.2f}"))
+    ff = pd.read_csv(CAL_RESULTS / "firefox_replay.csv")
+    f0 = ff[np.isclose(ff.main_drift, d0)]
+    n_good = f0[~f0.bad].version.nunique()
+
+    def firefox(policy_match) -> str:
+        g = f0[f0.policy.map(policy_match)]
+        bad = g[g.bad & g.first_flag_hour.notna()]
+        good = g[~g.bad & g.first_flag_hour.notna()].version.nunique()
+        hour = f"hour {bad.first_flag_hour.min():.0f}" if len(bad) else "not flagged"
+        return f"151.0 {hour}, {good} of {n_good} good flagged"
+
+    sprt = lambda s: s.startswith("B6 SPRT (")  # noqa: E731  (the tuned SPRT)
+    rows.append(("T3 Firefox 151.0 (exploratory)", "when the bad release is flagged; good releases flagged",
+                 f"SARSOP: {firefox(lambda s: s == 'SARSOP')}; SPRT: {firefox(sprt)}"))
+    gl = pd.read_csv(CAL_RESULTS / "gitlab_false_alarms.csv")
+    a = gl[gl.policy.isna() & (gl.year.astype(str) == "all")].iloc[0]  # the all-years row
+    tot, lo, hi = a.alerts, a.false_alarm_share_low, a.false_alarm_share_high
+    rows.append(("T4 GitLab canary alerts", f"share not change-caused ({tot:.0f} alerts)", f"{pct(lo, 0)}--{pct(hi, 0)}"))
+    body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
+    return ("\\begin{tabular}{@{}p{0.27\\linewidth}p{0.3\\linewidth}p{0.35\\linewidth}@{}}\n\\toprule\n"
+            "Test & Measure & Result \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+FIGURES = ("model_diagram", "scorecard", "pareto_simple", "margins_forest", "policy_map_row", "value_ceiling",
+           "belief_traces_vs_sprt")  # main-text candidates (D59); PDFs copied into paper/figures
+
+
+def main() -> None:
+    if not ITER5_FAMILY:
+        raise SystemExit("set CANARY_CALIBRATION=iter5r (or iter5)")
+    OUT.mkdir(parents=True, exist_ok=True)
+    figs = ROOT / "figures" / "paper" / CAL_RESULTS.name
+    (ROOT / "paper" / "figures").mkdir(exist_ok=True)
+    for name in FIGURES:
+        src = figs / f"{name}.pdf"
+        if src.exists():
+            (ROOT / "paper" / "figures" / f"{name}.pdf").write_bytes(src.read_bytes())
+            print(f"copied {src.relative_to(ROOT)}")
+    for name, fn in (("model", model_table), ("ladder", ladder_table), ("realdata", realdata_table)):
+        (OUT / f"{name}.tex").write_text(f"% generated by scripts/paper_tables.py from {CAL_RESULTS.name}\n" + fn())
+        print(f"wrote paper/tables/{name}.tex")
+
+
+if __name__ == "__main__":
+    main()

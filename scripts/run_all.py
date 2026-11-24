@@ -48,6 +48,7 @@ STEPS = [
     ("stats", ["scripts/paper_stats.py"], "stats", False),
     ("tables", ["scripts/iter3_tables.py", "--dir", "results/{cal}"], "tables", False),
     ("figures", ["scripts/make_figures.py"], "figures", False),
+    ("paper_tables", ["scripts/paper_tables.py"], "paper_tables", False),
 ]
 NOISE = ("UV_NATIVE_TLS", "RuntimeWarning", "np.nanmedian(")
 
@@ -82,7 +83,7 @@ def main() -> None:
             code = subprocess.call(PY + [c.format(cal=cal) for c in cmd], cwd=ROOT, env=env, stdout=f,
                                    stderr=subprocess.STDOUT)
         lines = [ln for ln in raw.read_text(errors="replace").splitlines() if not any(n in ln for n in NOISE)]
-        if log not in ("stats", "tables", "figures"):
+        if log not in ("stats", "tables", "figures", "paper_tables"):
             (results / f"{log}_log.txt").write_text("\n".join(lines) + "\n")
         minutes = (time.time() - t0) / 60
         if code != 0:
