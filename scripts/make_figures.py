@@ -253,6 +253,7 @@ def pareto() -> None:
             if c["price"] == "main"}
     drifts = sorted(p.main_drift.unique())
     fig, axes = plt.subplots(1, len(drifts), figsize=(7.0, 3.0), sharey=True)
+    coin_drawn = False
     for ax, d in zip(np.atleast_1d(axes), drifts):
         q = p[p.main_drift == d]
         rules, sarsop, dflt = q[q.kind == "rule"], q[q.kind == "sarsop"], q[q.kind == "default"]
@@ -268,6 +269,7 @@ def pareto() -> None:
         ax.axhline(floor, color=MUTED, lw=0.7, ls="--", zorder=1)
         mx, my = coin_flip_mix(sarsop)
         ax.plot(mx, my, color=BLUE, lw=1.2, ls=":", zorder=4)
+        coin_drawn = coin_drawn or len(mx) > 0
         s = sarsop[np.isfinite(sarsop.minutes_to_ship_healthy)].sort_values("harm_weight")
         # SARSOP's own frontier as a line; a weight whose solve is beaten by another weight's
         # (a timed-out solve that tuned to a different alphabet) as a hollow dot.
@@ -324,11 +326,14 @@ def pareto() -> None:
                plt.Line2D([], [], marker="^", color=ORANGE, ls="", ms=5),
                plt.Line2D([], [], color=MUTED, lw=0.7, ls="--"),
                plt.Line2D([], [], color=BLUE, lw=1.2, ls=":")]
-    fig.legend(handles, ["one rule setting (8 families, whole tuning grid)", "best rules: nothing faster with less harm",
-                         "SARSOP, re-solved with more or less weight on harm", "best tuned rule at the main prices",
-                         "documented tool defaults",
-                         "harm from silent bugs alone; below it, harm falls only\nthrough blind rollbacks",
-                         "SARSOP plus a blind coin-flip rollback at the start"],
+    labels = ["one rule setting (8 families, whole tuning grid)", "best rules: nothing faster with less harm",
+              "SARSOP, re-solved with more or less weight on harm", "best tuned rule at the main prices",
+              "documented tool defaults",
+              "harm from silent bugs alone; below it, harm falls only\nthrough blind rollbacks",
+              "SARSOP plus a blind coin-flip rollback at the start"]
+    if not coin_drawn:  # no "roll back at once" point in this run: the line is not drawn
+        handles, labels = handles[:-1], labels[:-1]
+    fig.legend(handles, labels,
                loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, fontsize=6.5)
     fig.subplots_adjust(bottom=0.36, wspace=0.08)
     save(fig, "pareto")
@@ -583,7 +588,8 @@ def scorecard_rows(drift: float, default_name: str | None = None) -> list[tuple[
             ("SPRT, tuned (best rule)", pick("B6 SPRT")),
             ("CUSUM, tuned", c),
             ("belief threshold B7, tuned", pick("B7 belief")),
-            (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '')}", best_default)]
+            (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '').replace('flagger', 'Flagger')}",
+             best_default)]
     out = []
     for label, r in rows:
         out.append((label, {
@@ -645,7 +651,8 @@ def value_ceiling() -> None:
             ("best tool default", "default")]
     m0 = vc[np.isclose(vc.main_drift, MEASURED) & (vc.kind == "policy") & vc.row.str.contains("default")]
     best_default = m0.loc[m0["return"].idxmax()].row
-    rows[-1] = (f"best tool default ({best_default.split(' (')[0].replace(' default', '')})", "default")
+    rows[-1] = (f"best tool default ({best_default.split(' (')[0].replace(' default', '').replace('flagger', 'Flagger')})",
+                "default")
     fig, ax = plt.subplots(figsize=(3.4, 2.3))
     y = np.arange(len(rows))[::-1]
     for k, d in enumerate(MAINS):
@@ -682,7 +689,7 @@ def value_ceiling() -> None:
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xlabel("share of the attainable gain over ignoring telemetry (%)")
     ax.grid(axis="y", visible=False)
-    ax.legend(loc="lower right", fontsize=6, bbox_to_anchor=(1.0, -0.02))
+    ax.legend(loc="upper center", fontsize=6, bbox_to_anchor=(0.5, -0.22), ncol=2)
     save(fig, "value_ceiling")
 
 
@@ -717,14 +724,18 @@ def margins_forest() -> None:
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("SARSOP minus the best tuned rule\n(outage-minutes per 100 releases, 95% interval)")
     n, wins = len(m), int((m.verdict_95 == "win").sum())
+    n_post = int(m.post_hoc.sum())
     ax.set_title(f"{wins} of {n} margins favour SARSOP, {n - wins} ties, no losses\n"
-                 f"({int(m.win_after_holm.sum())} wins survive a Holm correction)", loc="left", fontsize=7.2)
+                 f"({int(m.win_after_holm.sum())} wins survive a Holm correction; {n_post} worlds post hoc)",
+                 loc="left", fontsize=7.2)
     handles = [plt.Line2D([], [], marker="o", color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS] + \
               [plt.Line2D([], [], marker="o", color=MUTED, ls="", ms=3.5),
-               plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
-    ax.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS] + ["drift sweep point (both mains)",
-                                                              "tie (interval includes 0)"], loc="upper right",
-              fontsize=5.8)
+               plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5),
+               plt.Line2D([], [], marker="s", color=MUTED, ls="", ms=3.5)]
+    fig.legend(handles, [DRIFT_STYLE[d][2] for d in MAINS] + ["drift sweep point (both mains)",
+                                                               "tie (interval includes 0)", "post-hoc world (square)"],
+               loc="upper center", ncol=2, fontsize=5.8, bbox_to_anchor=(0.55, -0.02))
+    fig.subplots_adjust(bottom=0.2)
     save(fig, "margins_forest")
 
 
@@ -768,11 +779,11 @@ def model_diagram() -> None:
         ax.plot([x + w / 2, x + w / 2], [top, top - 0.06], color=ORANGE, lw=0.8)
     rail = top - 0.06
     ax.plot([xs[0] + w / 2, 0.75], [rail, rail], color=ORANGE, lw=0.8)
-    _box(ax, 0.75, top + 0.02, 0.11, 0.08, "100%: shipped", fc="#e8f7f1", ec=AQUA, fs=6.3)
-    _box(ax, 0.75, rail - 0.04, 0.11, 0.08, "rolled back", fc="#fdeee7", ec=ORANGE, fs=6.3)
+    _box(ax, 0.75, top + 0.02, 0.13, 0.08, "100%: shipped", fc="#e8f7f1", ec=AQUA, fs=6.3)
+    _box(ax, 0.75, rail - 0.04, 0.13, 0.08, "rolled back", fc="#fdeee7", ec=ORANGE, fs=6.3)
     _arrow(ax, (xs[-1] + w, top + h / 2), (0.75, top + 0.06), color=BLUE)
-    ax.text(0.875, top + 0.06, "+ value of shipping", fontsize=5.8, color=MUTED, va="center")
-    ax.text(0.875, rail, "− cost if it was healthy", fontsize=5.8, color=MUTED, va="center")
+    ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=5.8, color=MUTED, va="center")
+    ax.text(0.89, rail, "− cost if it was healthy", fontsize=5.8, color=MUTED, va="center")
     ax.text(0.0, 0.9, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
             "roll back from any stage (orange). Harm to users grows with the share exposed to a bug; "
             "waiting costs time.", fontsize=5.8, color=MUTED, ha="left", va="top")
@@ -850,7 +861,8 @@ def pareto_simple() -> None:
     for _, r in in_view.iterrows():
         ax.annotate(f"{r.family.replace('B6 ', '')} default: rolls back\n{100 * r.false_rollback_rate:.0f}% of healthy "
                     f"releases", (r.minutes_to_ship_healthy, r.harm_minutes_per_100),
-                    xytext=(5, -14), textcoords="offset points", fontsize=5.6, color=ORANGE, bbox=LABEL_BOX)
+                    xytext=(9, -18), textcoords="offset points", fontsize=5.6, color=ORANGE, bbox=LABEL_BOX,
+                    arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.5))
     mx, my = coin_flip_mix(sarsop)
     keep = mx <= xmax
     ax.plot(mx[keep], my[keep], color=BLUE, lw=1.0, ls=":", zorder=4)
@@ -858,8 +870,8 @@ def pareto_simple() -> None:
         j = np.flatnonzero(keep)[-1]
         ax.annotate("SARSOP + a blind coin-flip\nrollback at the start", (mx[j], my[j]), xytext=(-4, -16),
                     textcoords="offset points", ha="right", fontsize=5.6, color=BLUE, bbox=LABEL_BOX)
-    ax.text(xmax - 0.5, floor + 0.08, "harm from silent bugs alone (no monitor sees them)", ha="right", va="bottom",
-            fontsize=5.6, color=MUTED)
+    ax.text(xmax - 0.5, floor + 0.08, "silent bugs alone (no monitor sees them)", ha="right", va="bottom",
+            fontsize=5.6, color=MUTED, bbox=LABEL_BOX)
     ax.annotate("better:\nfaster, less harm", xy=(20.6, 6.2), xytext=(22.2, 7.7), fontsize=5.8, color=INK,
                 ha="left", arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.8))
     hidden = len(rules) - len(shown)
@@ -933,8 +945,8 @@ def belief_traces_vs_sprt(sols: dict, n: int = 20) -> None:
             p_end.append(ep2.steps * params.step_minutes)
         ax.scatter(s_end, np.full(n, -0.04), marker="|", s=40, color=BLUE, zorder=4)
         ax.scatter(p_end, np.full(n, -0.1), marker="|", s=40, color=ORANGE, zorder=4)
-        ax.set_title(f"{n} {title}; median decision after\n{np.median(s_end):.0f} min (SARSOP), "
-                     f"{np.median(p_end):.0f} min (tuned SPRT)", loc="left")
+        ax.set_title(f"{n} {title} (drift {MEASURED:g}); median of these {n}:\ndecision after "
+                     f"{np.median(s_end):.0f} min (SARSOP), {np.median(p_end):.0f} min (tuned SPRT)", loc="left")
         ax.set_xlabel("minutes since the rollout started")
     axes[0].set_ylabel("SARSOP's estimate:\nP(release is bad)")
     axes[0].set_ylim(-0.14, 1.03)
