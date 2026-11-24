@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import experiment as ex
 from canary import simulate as sim
@@ -29,7 +29,7 @@ from canary.models import canary as cm
 from canary.policies import AlphaVectorPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "iter5"
+OUT = CAL_RESULTS  # results/iter5 or results/iter5r (D58)
 SEEDS = (ex.SEED_TUNE, 3101, 4201, 5301)
 N_TUNE, N_EVAL = 200, 1500
 UNIT = 0.049 * 60 * 100  # score unit -> outage-equivalent minutes per 100 releases (D9)
@@ -61,8 +61,8 @@ def one(drift: float, seed: int) -> list[dict]:
 
 
 def main() -> None:
-    if CALIBRATION != "iter5":
-        raise SystemExit("set CANARY_CALIBRATION=iter5")
+    if not ITER5_FAMILY:
+        raise SystemExit("set CANARY_CALIBRATION=iter5 or iter5r")
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()

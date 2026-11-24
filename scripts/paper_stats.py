@@ -28,6 +28,7 @@ Usage: uv run python scripts/paper_stats.py
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +36,7 @@ import pandas as pd
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "results" / "iter5"
+RES = ROOT / "results" / os.environ.get("CANARY_CALIBRATION", "iter5")  # iter5 or iter5r (D58)
 UNIT = 0.049 * 60 * 100  # one score unit in outage-equivalent minutes per 100 releases (D9)
 EQUIV = 0.5 / UNIT  # +/-0.5 outage-min per 100 releases, in score units
 N_EVAL = 1500  # evaluation releases per health state (run_iter2.py)

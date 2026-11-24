@@ -1,5 +1,6 @@
 {
   "preregistration": "docs/plans/iteration-5-preregistration.md",
+  "tau_estimator": "all consecutive remaining windows (pre-registered)",
   "p_bad": 0.05,
   "tau_main": 0.0373,
   "tau_noisy": 0.0746,

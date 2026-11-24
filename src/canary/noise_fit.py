@@ -21,30 +21,45 @@ import math
 import numpy as np
 
 
-def detrended_sd(x) -> float:
+def detrended_sd(x, times=None, step: float | None = None) -> float:
     """SD of first differences / sqrt(2): window-to-window wobble with slow trends removed.
 
     For independent windows with SD sigma, differences have SD sigma * sqrt(2), so this
     recovers sigma; a slow trend (e.g. daily load) barely changes adjacent windows.
+
+    With ``times`` and ``step`` (decision D58), only differences between windows exactly
+    ``step`` apart count: after incident windows are removed, a difference across the gap
+    compares windows far apart in time and inflates the estimate (the D56 code review).
+    Without them, every consecutive pair counts (the pre-registered estimator, D54).
     """
     x = np.asarray(x, float)
-    x = x[np.isfinite(x)]
-    if len(x) < 3:
+    ok = np.isfinite(x)
+    if times is None:
+        x = x[ok]
+        if len(x) < 3:
+            return float("nan")
+        return float(np.std(np.diff(x), ddof=1) / math.sqrt(2))
+    t = np.asarray(times, float)[ok]
+    x = x[ok]
+    d = np.diff(x)[np.isclose(np.diff(t), step)]
+    if len(d) < 2:
         return float("nan")
-    return float(np.std(np.diff(x), ddof=1) / math.sqrt(2))
+    return float(np.std(d, ddof=1) / math.sqrt(2))
 
 
-def latency_drift(diff, n_canary, n_control=None, sigma_log: float = 1.0) -> float:
+def latency_drift(diff, n_canary, n_control=None, sigma_log: float = 1.0, times=None,
+                  step: float | None = None) -> float:
     """tau from per-window log-latency differences (canary minus control), sampling noise removed.
 
     tau^2 = max(0, detrended SD^2 - median(sigma_log^2 / n_canary + sigma_log^2 / n_control)).
     ``n_control=None`` means no control series (only the canary's own sampling noise).
+    ``times`` and ``step``: count only adjacent windows (:func:`detrended_sd`, D58).
     """
     n_c = np.asarray(n_canary, float)
     sampling = sigma_log**2 / n_c
     if n_control is not None:
         sampling = sampling + sigma_log**2 / np.asarray(n_control, float)
-    sd = detrended_sd(diff)
+    sd = detrended_sd(diff, times, step)
     if not math.isfinite(sd):  # fewer than 3 windows: no estimate (max(0, nan) would give 0)
         return float("nan")
     return float(math.sqrt(max(0.0, sd**2 - float(np.median(sampling)))))

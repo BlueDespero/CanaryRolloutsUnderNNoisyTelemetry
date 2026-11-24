@@ -61,3 +61,24 @@ def test_error_wobble_is_zero_when_counts_vary_less_than_chance():
 
 def test_latency_drift_is_nan_with_too_few_windows():
     assert math.isnan(nf.latency_drift([0.1, 0.2], [100, 100]))
+
+
+def test_detrended_sd_adjacent_only_skips_gaps():
+    from canary.noise_fit import detrended_sd
+    rng = np.random.default_rng(3)
+    x = rng.normal(0, 0.05, 400)
+    x[200:] += 1.0  # a level jump that sits across a removed stretch
+    t = np.r_[np.arange(200), np.arange(300, 500)] * 300.0
+    all_pairs = detrended_sd(x)
+    adjacent = detrended_sd(x, t, 300.0)
+    assert all_pairs > 0.06  # the jump across the gap inflates the plain estimator
+    assert abs(adjacent - 0.05) < 0.01  # adjacent windows only recover the wobble
+
+
+def test_latency_drift_without_times_is_unchanged():
+    from canary.noise_fit import latency_drift
+    rng = np.random.default_rng(4)
+    d = rng.normal(0, 0.05, 300)
+    n = np.full(300, 1e6)
+    t = np.arange(300) * 300.0
+    assert latency_drift(d, n) == latency_drift(d, n, times=t, step=300.0)

@@ -59,7 +59,7 @@ from canary.experiment import default_workers, priced_like, run_misspecified, so
 from canary.models import canary as cm
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results" / ("iter5" if CALIBRATION == "iter5" else "iter3")
+RESULTS = CAL_RESULTS if ITER5_FAMILY else ROOT / "results" / "iter3"
 # MAIN_DRIFTS: the two co-equal main scenarios (D34; D54 for the iter5 calibration), from run_iter2.
 HEALTHY, REGRESSION, CRITICAL, SILENT = range(4)
 

@@ -46,14 +46,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 # CANARY_CALIBRATION=iter5 (D54): every figure from results/iter5 (headline after the refit);
 # the default draws the iteration 3-4 figures from results/iter3 and results/iter4.
 # The calibration and its main drifts come from run_iter2, the single source of truth.
-from run_iter2 import CALIBRATION, MAIN_DRIFTS  # noqa: E402
+from run_iter2 import CAL_RESULTS, CALIBRATION, ITER5_FAMILY, MAIN_DRIFTS  # noqa: E402
 
-if CALIBRATION == "iter5":
-    R3 = R4 = ROOT / "results" / "iter5"
+if ITER5_FAMILY:  # iter5 or iter5r (D58): every figure from that calibration's results
+    R3 = R4 = CAL_RESULTS
 else:
     R3, R4 = ROOT / "results" / "iter3", ROOT / "results" / "iter4"
 MEASURED, NOISY = MAINS = tuple(MAIN_DRIFTS)
-OUT = ROOT / "figures" / "paper" / ("iter5" if CALIBRATION == "iter5" else "")  # D54: kept apart until the headline is chosen
+OUT = ROOT / "figures" / "paper" / (CALIBRATION if ITER5_FAMILY else "")  # D54: kept apart until the headline is chosen
 MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
 INK, MUTED, GRID, CONTEXT = "#0b0b0b", "#52514e", "#e4e3df", "#b8b7b1"
@@ -544,7 +544,7 @@ def policy_pictures() -> None:
 #
 # Added for the paper-improvement plan (decision D57). They read results/iter5 only.
 
-D57 = ROOT / "results" / "iter5"
+D57 = CAL_RESULTS
 
 
 def _wilson(rate: float, n: int = 1500, z: float = 1.96) -> tuple[float, float]:
@@ -958,7 +958,7 @@ def d57_policy_pictures() -> None:
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
-if CALIBRATION == "iter5":  # D57 figures read results/iter5 only
+if ITER5_FAMILY:  # D57 figures read that calibration's results only
     FIGURES.update({"scorecard": scorecard, "value_ceiling": value_ceiling, "margins_forest": margins_forest,
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
                     "d57_policy_pictures": d57_policy_pictures})

@@ -42,10 +42,13 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 
 # Calibration (D54): "iter3" (default) = the values behind iterations 2-4; "iter5" = the
-# pre-registered refit in results/iter5/noise_fit.json (docs/plans/iteration-5-preregistration.md).
+# pre-registered refit in results/iter5/noise_fit.json (docs/plans/iteration-5-preregistration.md);
+# "iter5r" = the same refit with tau from adjacent windows only (D58), results/iter5r.
 CALIBRATION = os.environ.get("CANARY_CALIBRATION", "iter3")
-if CALIBRATION == "iter5":
-    _FIT = json.loads((ROOT / "results" / "iter5" / "noise_fit.json").read_text())
+ITER5_FAMILY = CALIBRATION in ("iter5", "iter5r")  # both use the iteration 5 protocol and scripts
+CAL_RESULTS = ROOT / "results" / CALIBRATION  # where iteration 5-style scripts write (iter5 or iter5r)
+if ITER5_FAMILY:
+    _FIT = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
     MAIN = {"drift": _FIT["tau_main"], "error_cv": _FIT["s_main"], "silent_share": 0.3, "inflight": 0.005,
             "requests": 3e4, "p_bad": _FIT["p_bad"]}
     SWEEPS = {k: tuple(v) for k, v in _FIT["sweep"].items()}
@@ -63,7 +66,7 @@ elif CALIBRATION == "iter3":
     MAIN_DRIFTS = (0.05, 0.10)  # D34
     WORLDS = {"p_bad": (0.05, 0.30), "drift": (0.0, 0.18), "error_cv": (0.0, 1.0)}  # run_iter3's test worlds
 else:
-    raise SystemExit(f"unknown CANARY_CALIBRATION {CALIBRATION!r} (iter3 or iter5)")
+    raise SystemExit(f"unknown CANARY_CALIBRATION {CALIBRATION!r} (iter3, iter5 or iter5r)")
 KNOB_DEFAULTS = {"p_bad": 0.15}  # knobs missing from older results files
 
 
@@ -123,7 +126,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=None,
                         help="scenarios run in parallel (default: one per CPU, at most one per scenario)")
     parser.add_argument("--main-drifts",
-                        default=",".join(map(str, MAIN_DRIFTS)) if CALIBRATION == "iter5" else str(MAIN["drift"]),
+                        default=",".join(map(str, MAIN_DRIFTS)) if ITER5_FAMILY else str(MAIN["drift"]),
                         help="comma-separated latency drifts of the main scenarios (D34: 0.05,0.10)")
     parser.add_argument("--fixed-alphabet", action="store_true",
                         help="SARSOP on the default 9 symbols only (iteration 2 behaviour; no D35 tuning)")

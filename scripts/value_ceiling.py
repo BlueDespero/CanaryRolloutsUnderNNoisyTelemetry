@@ -36,7 +36,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params
 from scipy import stats
 
 from canary import experiment as ex
@@ -44,7 +44,7 @@ from canary.models import canary as cm
 from canary.models import observation as obs
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "results" / "iter5"
+RES = CAL_RESULTS  # results/iter5 or results/iter5r (D58)
 OUTAGE_MIN_PER_100 = 0.049 * 60 * 100  # one score unit in outage-equivalent minutes per 100 releases (D9)
 REG = cm.HEALTH.index("regression")
 N_MC = 40_000  # raw-telemetry windows per stage for the evidence table
@@ -129,8 +129,8 @@ def evidence(sol, drift: float) -> list[dict]:
 
 
 def main() -> None:
-    if CALIBRATION != "iter5" or not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("set CANARY_CALIBRATION=iter5 and CANARY_SOLUTION_CACHE (reuses the iteration 5 solutions)")
+    if not ITER5_FAMILY or not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("set CANARY_CALIBRATION=iter5 or iter5r and CANARY_SOLUTION_CACHE (reuses the iteration 5 solutions)")
     out, ev = [], []
     for drift in MAIN_DRIFTS:
         sol = ex.solve_scenario(realistic_params(**dict(MAIN, drift=drift)), n_tune=200)

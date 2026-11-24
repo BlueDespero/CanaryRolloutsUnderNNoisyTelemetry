@@ -12,11 +12,17 @@ Then builds the scenario values of section 4 (mains, sweep, wrong-model worlds) 
 results/iter5/noise_fit.json. Test data (Wikimedia weeks C+D, IBM incidents, Firefox,
 GitLab) is never read here.
 
-Usage: uv run python scripts/fit_noise.py   (needs data/wikimedia, data/ibm, data/ipfs)
+``--adjacent-only`` (decision D58, after the D56 code review; not pre-registered): tau
+counts only differences between windows 5 minutes apart, so a difference across a removed
+incident window no longer inflates it. Everything else is unchanged; writes
+results/iter5r/noise_fit.json (calibration "iter5r").
+
+Usage: uv run python scripts/fit_noise.py [--adjacent-only]   (needs data/wikimedia, data/ibm, data/ipfs)
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -30,9 +36,15 @@ from canary import real_windows as rw
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
 OUT = ROOT / "results" / "iter5"
+ADJACENT = False  # set by --adjacent-only (D58)
 FIT_WEEKS = ("week_a", "week_b")
 IBM_QUIET_DAYS = ("2024-01-24", "2024-01-28")
 STEP = 300  # seconds per window
+
+
+def _adjacent(index) -> dict:
+    """Keyword arguments for ``latency_drift``: adjacent windows only under --adjacent-only."""
+    return {"times": np.asarray(index, float), "step": STEP} if ADJACENT else {}
 
 
 def wikimedia(week: str) -> dict:
@@ -44,7 +56,7 @@ def wikimedia(week: str) -> dict:
     diff = np.log(f.lat_sum_canary / f.lat_cnt_canary) - np.log(f.lat_sum_main / f.lat_cnt_main)
     k = f.err5_canary.round()
     return {"source": f"wikimedia_{week}", "windows": int(len(f)),
-            "tau": nf.latency_drift(diff, f.lat_cnt_canary, f.lat_cnt_main),
+            "tau": nf.latency_drift(diff, f.lat_cnt_canary, f.lat_cnt_main, **_adjacent(f.index)),
             "s": nf.error_wobble(k, f.req_canary.round(), f.err5_main / f.req_main, floor=rw.RATE_FLOOR),
             "mean_expected_errors": float((f.req_canary * np.maximum(main_rate.loc[f.index], rw.RATE_FLOOR)).mean())}
 
@@ -68,7 +80,7 @@ def ibm() -> list[dict]:
         j = j[np.diff(np.r_[j.index[0] - STEP, j.index]) > 0]  # one row per window
         diff = np.log(j.lat_sum / j["count"]) - np.log(j.lat_sum_ctl / j.count_ctl)
         out.append({"source": f"ibm_{dc}", "windows": int(len(j)),
-                    "tau": nf.latency_drift(diff, j["count"], j.count_ctl),
+                    "tau": nf.latency_drift(diff, j["count"], j.count_ctl, **_adjacent(j.index)),
                     "s": nf.error_wobble(j.err, j["count"], j.err_ctl / j.count_ctl, floor=rw.RATE_FLOOR),
                     "mean_expected_errors": float((j["count"] * np.maximum(j.err_ctl / j.count_ctl, rw.RATE_FLOOR)).mean())})
     return out
@@ -90,7 +102,7 @@ def ipfs() -> dict | None:
     # hit_logsum sums log seconds over HITs with a positive time; its mean is the window's mean log latency
     mean_log = w.hit_logsum / w.hit_n
     return {"source": "ipfs", "windows": int(len(w)),
-            "tau_upper_bound": nf.latency_drift(mean_log, w.hit_n),
+            "tau_upper_bound": nf.latency_drift(mean_log, w.hit_n, **_adjacent(w.index)),
             "s": nf.error_wobble(w.n5xx, w.n, hour_rate, floor=rw.RATE_FLOOR),
             "mean_expected_errors": float((w.n * hour_rate).mean())}
 
@@ -108,6 +120,13 @@ def sweep_values(main: float, candidates: list[float]) -> list[float]:
 
 
 def main() -> None:
+    global ADJACENT, OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--adjacent-only", action="store_true",
+                        help="tau from adjacent windows only (D58); writes results/iter5r")
+    ADJACENT = parser.parse_args().adjacent_only
+    if ADJACENT:
+        OUT = ROOT / "results" / "iter5r"
     OUT.mkdir(parents=True, exist_ok=True)
     wiki = [wikimedia(w) for w in FIT_WEEKS]
     ibm_rows = ibm()
@@ -120,6 +139,8 @@ def main() -> None:
     s_sources = [ibm_s] + ([ipfs_row["s"]] if ipfs_row else [])
     result = {
         "preregistration": "docs/plans/iteration-5-preregistration.md",
+        "tau_estimator": ("adjacent 5-minute windows only (D58, after the D56 code review; not pre-registered)"
+                          if ADJACENT else "all consecutive remaining windows (pre-registered)"),
         "p_bad": 0.05,
         "tau_main": round(tau_main, 4), "tau_noisy": round(2 * tau_main, 4), "s_main": round(s_main, 4),
         "sweep": {"drift": sweep_values(tau_main, tau_sources), "error_cv": sweep_values(s_main, s_sources),

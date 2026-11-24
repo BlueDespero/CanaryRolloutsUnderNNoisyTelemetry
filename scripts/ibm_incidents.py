@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, CALIBRATION, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import experiment as ex
 from canary import real_windows as rw
@@ -41,7 +41,7 @@ from canary.policies import AlphaVectorPolicy, CusumPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
-OUT = ROOT / "results" / ("iter5" if CALIBRATION == "iter5" else "quick/iter5")
+OUT = CAL_RESULTS if ITER5_FAMILY else ROOT / "results" / "quick" / "iter5"
 STAGE = 2  # 10%: each data centre carries about 1/7 of the traffic
 WARMUP, AFTER = 90 * 60, 30 * 60
 STEP = 300

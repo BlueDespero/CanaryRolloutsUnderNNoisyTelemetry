@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 
 import realism_check as rc
-from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, CALIBRATION, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import real_windows as rw
 
@@ -46,11 +46,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
 # Output folder; CANARY_RESULTS_DIR=results/iter4 for the iteration 4 rerun.
 # iter5 calibration (D54, test T1): results and alphabets in results/iter5, test weeks C+D only.
-ITER5 = CALIBRATION == "iter5"
-OUT = Path(os.environ.get("CANARY_RESULTS_DIR", ROOT / "results" / ("iter5" if ITER5 else "iter3")))
+ITER5 = ITER5_FAMILY
+OUT = Path(os.environ.get("CANARY_RESULTS_DIR", (CAL_RESULTS if ITER5 else ROOT / "results" / "iter3")))
 # Sweep whose tuned SARSOP alphabets are checked: the headline's (D47) unless
 # CANARY_ALPHABETS_DIR names another, e.g. results/iter4 for the D43 alphabets.
-ALPHABETS_FROM = Path(os.environ.get("CANARY_ALPHABETS_DIR", ROOT / "results" / ("iter5" if ITER5 else "iter3")))
+ALPHABETS_FROM = Path(os.environ.get("CANARY_ALPHABETS_DIR", (CAL_RESULTS if ITER5 else ROOT / "results" / "iter3")))
 SEED = 3003
 DRIFTS = MAIN_DRIFTS  # both main scenarios (decisions D34, D54)
 DRAWS = 20  # simulated healthy windows per real window ...

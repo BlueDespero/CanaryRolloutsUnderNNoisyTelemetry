@@ -42,7 +42,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D28 | 2026-11-13 | Misspecification test: both sides prepared in the assumed world; test worlds committed before running | Accepted | Active (iteration 3) |
 | D29 | 2026-11-13 | Report documented defaults *and* tuned rules in every headline | User | Active |
 | D30 | 2026-11-14 | Silent bugs harm users every window they are deployed, like regressions | User | Active (implemented) |
-| D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | Open | Not planned |
+| D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | User, 24 Nov (D59) | Closed: future work |
 | D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
 | D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
@@ -66,8 +66,11 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
 | D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active |
 | D55 | 2026-11-17 | IBM replay: add a post-hoc variant that starts at each incident's start, beside the pre-registered 90-minute warm-up | Claude (post hoc, user to review) | Active |
-| D56 | 2026-11-18 | Code review: keep the pre-registered drift fit (0.0373) although differences across removed windows inflate it; report the adjacent-only value (0.034) as a sensitivity; fix and rerun T2/T3 alarm dating | Claude (user to review) | Active |
+| D56 | 2026-11-18 | Code review: keep the pre-registered drift fit (0.0373) although differences across removed windows inflate it; report the adjacent-only value (0.034) as a sensitivity; fix and rerun T2/T3 alarm dating | Claude; superseded by D58 (user, 24 Nov) | Superseded by D58 |
 | D57 | 2026-11-18 | Paper-improvement plan: analyses from committed results, plus three new experiments (CUSUM baseline, distilled per-stage table, extra tuning seeds); no new experiments after Fri 27 Nov, freeze by Sun 29 Nov | User | Active |
+| D58 | 2026-11-24 | Refit the latency drift from adjacent windows only (0.0344, noisy main 0.0688) as the paper's headline; the pre-registered 0.0373 results become robustness; rerun everything, most important first, until Sat 28 Nov noon | User | Active |
+| D59 | 2026-11-24 | Paper and freeze: IEEE two-column; figures keep their text, disclosed; disclosure names Opus 5.5 and Fable 5.2; repo private; no Ed post (6 pages incl. references assumed); keep the IBM from-start variant; D31 closed as future work; merge and push at the freeze | User | Active |
+| D60 | 2026-11-24 | MongoDB CI performance data (Zenodo 5138516, 3.07 GB) approved; test T5 = share of automated change-point alerts triaged as noise, pre-registered before the labels are read | User | Active |
 | D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
 
 ## Entries
@@ -454,4 +457,29 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **Dates:** no new experiments after Fri 27 Nov; final review, `paper-freeze` tag and figure rerun by Sun 29 Nov (supersedes D54's 30 Nov). Merging into `master` still needs the user's OK (D52).
 - **How:** new code goes into separate scripts that reuse the cached iteration 5 solutions, so the existing results and the solution cache stay valid.
 - **Revisit if:** CUSUM matches SARSOP in simulation (then the "why a POMDP" argument needs rethinking), or the experiments are not done by 27 Nov (report the finished parts only).
+
+### D58. Refit the drift from adjacent windows and make it the headline (2026-11-24, User; supersedes D56)
+- **Question (from the D56 code review):** the pre-registered estimator took differences between consecutive *remaining* windows, so differences across removed incident windows inflated the drift. Keep the pre-registered 0.0373 (D56, Claude's recommendation) or refit?
+- **Decision (user):** refit with differences between windows exactly 5 minutes apart only (`noise_fit.detrended_sd(times, step)`, `scripts/fit_noise.py --adjacent-only`), in every fit source (Wikimedia A+B, IBM quiet days, IPFS). Result: tau 0.0344 (was 0.0373); noisy main 0.0688 (twice the fit, as D54's rule); error wobble 0.4628 and every other value unchanged; sweep drift values 0, 0.0688, 0.3359; wrong-model drift 0 and 0.3626.
+- **New calibration** `CANARY_CALIBRATION=iter5r` writing to `results/iter5r/` and `figures/paper/iter5r/`; `iter5` stays as committed.
+- **Headline:** iter5r. The pre-registered iter5 results are reported as robustness. The paper states that the estimator was changed after a code review found the gap bug, i.e. after results were seen (not pre-registered).
+- **Rerun scope:** everything, most important first: mains and sweep, wrong-model worlds, CUSUM, T1-T4, the D57 analyses (value ceiling, points table, policy structure, statistics, tuning seeds), prices, Pareto. Anything unfinished by **Sat 28 Nov noon** keeps its iter5 result, labelled (this extends D57's Fri 27 Nov cut-off by half a day).
+- **Revisit if:** the rerun changes a qualitative conclusion (then the paper reports both and explains).
+
+### D59. Paper format and freeze process (2026-11-24, User)
+- **Template:** IEEE two-column conference (`IEEEtran`); the proposal's jmlr2e style and its running head are dropped.
+- **Figure text:** titles and in-plot notes written by Claude stay; the AI disclosure says so.
+- **AI disclosure** names Claude Opus 5.5 and Claude Fable 5.2, each with its uses.
+- **Repository:** stays private; the paper gives no code link, so it must be reproducible from its text.
+- **Ed:** no post; defaults: 6 pages include the references, a short disclosure table at the end, captions in the student's words.
+- **Main-text figures:** model diagram, scorecard, zoomed Pareto, forest plot of margins; policy-map row only if it fits; tables: model and parameters, ablation ladder, real-data tests; the rest to an appendix.
+- **D55:** the IBM from-start variant stays, labelled post hoc.
+- **D31:** closed; human reports of silent bugs are future work.
+- **Freeze:** "regenerate on the tag" means rerunning the analysis steps from saved solver outputs (SARSOP re-solves are not byte-identical), through one driver command. After the code review passes and the regeneration check is clean, Claude may merge `iter-4` into `master` and push `master` and the `paper-freeze` tag (by Sun 29 Nov). Stale 13 Nov agent worktrees are removed after checking their commits.
+
+### D60. MongoDB alert-noise test T5 (2026-11-24, User)
+- **Data:** MongoDB Performance Test Result Dataset (ICPE 2022 data challenge, Zenodo 5138516, CC BY 4.0, 3.07 GB): CI performance results with automatically detected change points and engineers' triage decisions. Download approved over the 100 MB limit.
+- **Test:** the share of automated change-point alerts that engineers triaged as not a real regression, beside GitLab's 27-67% (T4) and the simulated wrong-rollback rates. The definitions are written into `docs/plans/t5-mongodb-preregistration.md` and committed before the triage labels are read.
+- **Not done:** replaying our policies on the CI series (benchmarks are not canary traffic).
+- **Revisit if:** the data lacks usable triage labels (then T5 is reported as not possible).
 

@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import experiment as ex
 from canary import simulate as sim
@@ -39,7 +39,7 @@ from canary.models import observation as obs
 from canary.policies import AlphaVectorPolicy, DistilledTable, points_table, terminal_index
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "iter5"
+OUT = CAL_RESULTS  # results/iter5 or results/iter5r (D58)
 N_FIT, N_EVAL = 1000, 1500
 UNIT = 0.049 * 60 * 100  # score unit -> outage-equivalent minutes per 100 releases (D9)
 VARIANTS = {  # name -> (rounding step in nats, additive)
@@ -158,8 +158,8 @@ def one_main(drift: float) -> tuple[list[dict], list[dict], str]:
 
 
 def main() -> None:
-    if CALIBRATION != "iter5" or not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("set CANARY_CALIBRATION=iter5 and CANARY_SOLUTION_CACHE (reuses the iteration 5 solutions)")
+    if not ITER5_FAMILY or not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("set CANARY_CALIBRATION=iter5 or iter5r and CANARY_SOLUTION_CACHE (reuses the iteration 5 solutions)")
     sys.stdout.reconfigure(line_buffering=True)
     with ProcessPoolExecutor(len(MAIN_DRIFTS)) as pool:
         results = list(pool.map(one_main, MAIN_DRIFTS))

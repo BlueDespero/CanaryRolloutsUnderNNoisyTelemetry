@@ -26,14 +26,14 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
-from run_iter2 import CALIBRATION, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, ITER5_FAMILY, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import experiment as ex
 from canary import simulate as sim
 from canary.policies import AlphaVectorPolicy, CusumPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "iter5"
+OUT = CAL_RESULTS  # results/iter5 or results/iter5r (D58)
 N_TUNE, N_EVAL = 200, 1500  # as run_iter2.py
 GRID = {
     "h": (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 13.0, 16.0),
@@ -86,8 +86,8 @@ def one_main(drift: float) -> tuple[dict, list[dict], list[str], list[dict]]:
 
 
 def main() -> None:
-    if CALIBRATION != "iter5" or not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("set CANARY_CALIBRATION=iter5 and CANARY_SOLUTION_CACHE (reuses the iteration 5 solutions)")
+    if not ITER5_FAMILY or not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("set CANARY_CALIBRATION=iter5 or iter5r and CANARY_SOLUTION_CACHE (reuses the iteration 5 solutions)")
     sys.stdout.reconfigure(line_buffering=True)
     OUT.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(len(MAIN_DRIFTS)) as pool:
