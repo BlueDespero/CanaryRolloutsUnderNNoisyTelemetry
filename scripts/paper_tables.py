@@ -8,7 +8,7 @@ headline per D58, or iter5). Captions are left to the student (``\\note`` placeh
 * ``model.tex``: the POMDP's elements and parameter values, read from the model code and
   ``results/<cal>/noise_fit.json``, with the decision behind each value.
 * ``ladder.tex``: the ablation ladder (``results/<cal>/stats_ladder.csv``) at both mains.
-* ``realdata.tex``: one row per real-data test with its headline numbers.
+* ``realdata.tex``: one row per real-data test (T1-T5) with its headline numbers.
 
 Usage: CANARY_CALIBRATION=iter5r uv run python scripts/paper_tables.py
 """
@@ -124,6 +124,14 @@ def realdata_table() -> str:
     a = gl[gl.policy.isna() & (gl.year.astype(str) == "all")].iloc[0]  # the all-years row
     tot, lo, hi = a.alerts, a.false_alarm_share_low, a.false_alarm_share_high
     rows.append(("T4 GitLab canary alerts", f"share not change-caused ({tot:.0f} alerts)", f"{pct(lo, 0)}--{pct(hi, 0)}"))
+    t5 = ROOT / "results" / "t5_mongodb" / "alert_noise.csv"  # D60; calibration-independent
+    if t5.exists():
+        m = pd.read_csv(t5).set_index("measure")
+        a, c = m.loc["primary (per alert)"], m.loc["secondary (per commit)"]
+        a = a[a.slice == "all"].iloc[0] if isinstance(a, pd.DataFrame) else a
+        rows.append(("T5 MongoDB CI change-point alerts",
+                     f"share triaged noise ({a.false_positive + a.true_positive:,.0f} alerts with a verdict)",
+                     f"{pct(a.share, 0)} ({pct(a.boot_lo, 0)}--{pct(a.boot_hi, 0)}); per commit {pct(c.share, 0)}"))
     body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
     return ("\\begin{tabular}{@{}p{0.27\\linewidth}p{0.3\\linewidth}p{0.35\\linewidth}@{}}\n\\toprule\n"
             "Test & Measure & Result \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
