@@ -291,3 +291,15 @@ Every public data source checked for this project, so no search revisits one. Ad
 | Umbilical Choir (arXiv 2503.05495) | arxiv.org/abs/2503.05495 | 2026-11-24 | 1 (indirect) | arXiv PDF read | Canary traffic share only: 5% first stage, 1-5% typical; no offset |
 | Coursera preproduction deploys (arXiv 2110.08588) | arxiv.org/abs/2110.08588 | 2026-11-24 | 1 (indirect) | arXiv PDF read | Canary share 1% or 10%; no offset or false-alarm numbers |
 | arXiv canary queries (canary analysis/deployment/release, automated canary, progressive delivery, deployment safety, A/A test latency, baseline canary comparison, safe deployment cloud, and 4 more) | arxiv.org/search | 2026-11-24 | 1, 2 | Public; 13 queries, hit counts in `reports/data-search-2026-11-24-arxiv-canary.md` | Dead end: no healthy canary-baseline offset or field canary false-positive rate; most hits are unrelated "canary" uses; 2508.11867, 2611.02251 not useful |
+
+**2026-11-24 stage-schedule search**: details in `reports/data-search-2026-11-24-stage-schedules.md`.
+
+| Flagger deployment-strategies doc (stepWeight, maxWeight, interval) | github.com/fluxcd/flagger (docs/gitbook/usage/deployment-strategies.md) | 2026-11-24 | 1 (schedule evidence only) | Public; read | Default: 1 m interval; examples 2 % steps to 50 %, stepWeights [1,2,10,80] |
+| Argo Rollouts analysis doc and examples/rollout-canary.yaml | github.com/argoproj/argo-rollouts | 2026-11-24 | 1 (schedule evidence only) | Public; read | Examples: 20/40/60/80 %, 5-10 m pauses |
+| AWS CodeDeploy deployment configurations (docs source) | github.com/awsdocs/aws-codedeploy-user-guide | 2026-11-24 | 1 (schedule evidence only) | Public; read | Defaults: canary 10 % then 100 % after 5-30 m; linear 10 % every 1-10 m |
+| Apple App Store phased release | developer.apple.com/help/app-store-connect | 2026-11-24 | 1 (schedule evidence only) | Public; read | Fixed 1, 2, 5, 10, 20, 50, 100 % over 7 days |
+| Mozilla Release Process wiki | wiki.mozilla.org/Release_Management/Release_Process | 2026-11-24 | 1 (schedule evidence only) | Public; read (Staged_Rollouts page 404) | Android RC 5 % then 25 % on release day; no windows |
+| GitLab handbook, canary stage | gitlab.com/gitlab-com/content-sites/handbook (canary-stage.md) | 2026-11-24 | 1 (schedule evidence only) | Public; handbook.gitlab.com host refused | 5 % of traffic to canary (4.7 % measured); no window length |
+| Wikitech Deployments/Train | wikitech.wikimedia.org/wiki/Deployments/Train | 2026-11-24 | 1 (schedule evidence only) | Public; read | group0/1/2 on Tue/Wed/Thu; day-scale stages |
+| Kayenta canary-config doc | github.com/spinnaker/kayenta (docs/canary-config.md) | 2026-11-24 | 1 (schedule evidence only) | Public; read | Scoring thresholds only; no schedule or window length |
+| Google Play staged rollout; Ubuntu phased updates doc; Spinnaker docs paths | support.google.com, documentation.ubuntu.com, spinnaker.io | 2026-11-24 | 1 (schedule evidence only) | Play unreachable; Ubuntu 404; Spinnaker paths 404 | Not obtained; see data-search-2026-11-24-stage-schedules.md |
