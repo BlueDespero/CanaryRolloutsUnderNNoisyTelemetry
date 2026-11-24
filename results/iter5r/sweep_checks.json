@@ -3480,5 +3480,188 @@
     ],
     "warnings": [],
     "seconds": 479.4744071230002
+  },
+  {
+    "drift": 0.0688,
+    "error_cv": 0.4628,
+    "silent_share": 0.3,
+    "inflight": 0.005,
+    "requests": 10000.0,
+    "p_bad": 0.05,
+    "varied": "requests",
+    "sarsop_alphabet": [
+      0.4,
+      0.0228
+    ],
+    "sarsop_n_symbols": 16,
+    "alphabet_candidates": [
+      {
+        "shape": "default",
+        "flag_alphas": null,
+        "information_bits": 0.097487244299386,
+        "n_symbols": 9,
+        "sarsop_lower": 0.206303,
+        "sarsop_upper": 0.206388,
+        "sarsop_relative_gap": 0.0004118456499408965,
+        "sarsop_converged": true,
+        "sarsop_seconds": 2.8497003120000954,
+        "tuning_return": 0.20689551482372995,
+        "tuning_return_se": 0.0006410087647109916,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.3,
+          0.0228
+        ],
+        "information_bits": 0.10801483263642579,
+        "n_symbols": 16,
+        "sarsop_lower": 0.209631,
+        "sarsop_upper": 0.209728,
+        "sarsop_relative_gap": 0.0004625038144643824,
+        "sarsop_converged": true,
+        "sarsop_seconds": 32.04656258700015,
+        "tuning_return": 0.21006307332602356,
+        "tuning_return_se": 0.00031059837933515854,
+        "chosen": false
+      },
+      {
+        "shape": "slight level",
+        "flag_alphas": [
+          0.4,
+          0.0228
+        ],
+        "information_bits": 0.10799219054169584,
+        "n_symbols": 16,
+        "sarsop_lower": 0.209656,
+        "sarsop_upper": 0.209754,
+        "sarsop_relative_gap": 0.00046721397446526403,
+        "sarsop_converged": true,
+        "sarsop_seconds": 22.159480118000374,
+        "tuning_return": 0.21015155243193284,
+        "tuning_return_se": 0.00030272569809105035,
+        "chosen": true
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.1
+        ],
+        "information_bits": 0.10140567275197446,
+        "n_symbols": 9,
+        "sarsop_lower": 0.208588,
+        "sarsop_upper": 0.20868,
+        "sarsop_relative_gap": 0.0004408663983132487,
+        "sarsop_converged": true,
+        "sarsop_seconds": 2.9915525100000195,
+        "tuning_return": 0.2088598245639835,
+        "tuning_return_se": 0.00043069939934492344,
+        "chosen": false
+      },
+      {
+        "shape": "moved line",
+        "flag_alphas": [
+          0.2
+        ],
+        "information_bits": 0.10047512343482135,
+        "n_symbols": 9,
+        "sarsop_lower": 0.208745,
+        "sarsop_upper": 0.208844,
+        "sarsop_relative_gap": 0.00047403803796129164,
+        "sarsop_converged": true,
+        "sarsop_seconds": 6.535461816999941,
+        "tuning_return": 0.20921208809019226,
+        "tuning_return_se": 0.00036271330040244654,
+        "chosen": false
+      }
+    ],
+    "fixed_sarsop_lower": 0.206303,
+    "fixed_sarsop_upper": 0.206388,
+    "fixed_sarsop_relative_gap": 0.0004118456499408965,
+    "fixed_sarsop_converged": true,
+    "sarsop_lower": 0.209656,
+    "sarsop_upper": 0.209754,
+    "sarsop_relative_gap": 0.00046721397446526403,
+    "sarsop_converged": true,
+    "sarsop_seconds": 22.159480118000374,
+    "fib": 0.2276913885392129,
+    "qmdp": 0.2276913885392128,
+    "baws": -8.333333333333325,
+    "observation_information_bits": {
+      "1%": 0.08103451588966352,
+      "5%": 0.09657897698997303,
+      "10%": 0.10666460390633056,
+      "25%": 0.12298243110507784,
+      "50%": 0.1327004248174342
+    },
+    "fixed_observation_information_bits": {
+      "1%": 0.0761647035521066,
+      "5%": 0.08843694490731499,
+      "10%": 0.0937082682383023,
+      "25%": 0.1097407073974466,
+      "50%": 0.11938559740175946
+    },
+    "bounds_ordered": true,
+    "sarsop_mc_return_model": 0.20898157218141156,
+    "sarsop_mc_se_model": 0.00033412526574296594,
+    "mc_matches_bound": true,
+    "tuned_at_grid_edge": {
+      "CodeDeploy alarm": [
+        "max_error_rate=0.01 (highest offered)"
+      ],
+      "SLO burn rate": [
+        "slo=0.995 (lowest offered)",
+        "burn=(2.0, 1.0) (highest offered)"
+      ]
+    },
+    "tuned_minus_fixed_sarsop": 0.003327280335247064,
+    "tuned_minus_fixed_sarsop_se": 0.0003308435326606017,
+    "sarsop_telemetry_return": 0.2093818523785487,
+    "sarsop_telemetry_se": 0.00022613204295295972,
+    "vertex_failures": [],
+    "max_action_switches_on_rays": 3,
+    "max_action_switches_incl_near_ties": 3,
+    "sarsop_vs_b7_disagreement": {
+      "1%": 0.625,
+      "5%": 0.717741935483871,
+      "10%": 0.7560483870967742,
+      "25%": 0.5403225806451613,
+      "50%": 0.5020161290322581
+    },
+    "sarsop_holds": {
+      "healthy_mean_holds": 0.47333333333333333,
+      "regression_mean_holds": 2.1393333333333335,
+      "critical_mean_holds": 0.9906666666666667,
+      "silent_mean_holds": 0.4533333333333333
+    },
+    "bound_policies_truncated": {
+      "QMDP": 1.0,
+      "FIB": 1.0
+    },
+    "truncated_rate_max": 0.0,
+    "tuned_baselines": {
+      "B0 fixed-schedule": "B0 fixed-schedule (bake 1)",
+      "B1 flagger": "B1 flagger (k=1, N=2)",
+      "B6 SPRT": "B6 SPRT (alpha=0.001, beta=0.95)",
+      "B7 belief-threshold": "B7 belief-threshold (theta=0.3)",
+      "Flagger static": "Flagger static (success>=0.999, latency<=1.5x, threshold 10)",
+      "Argo static": "Argo static (success>=0.999, failureLimit 10)",
+      "CodeDeploy alarm": "CodeDeploy alarm (bake 1, errors>0.01, latency>1.5x)",
+      "SLO burn rate": "SLO burn rate (SLO 0.995, rollback 2.0x, hold 1.0x)",
+      "Kayenta score": "Kayenta score (fail<25.0, pass>=95.0)"
+    },
+    "best_baseline": "B6 SPRT (alpha=0.001, beta=0.95)",
+    "sarsop_minus_best_baseline": 0.007939189428434634,
+    "sarsop_minus_best_baseline_se": 0.0004934256508660592,
+    "failed_checks": [
+      "non-monotone policy: 3 switches on a ray"
+    ],
+    "warnings": [
+      "SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)",
+      "CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)",
+      "SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)"
+    ],
+    "seconds": 536.143935179
   }
 ]
