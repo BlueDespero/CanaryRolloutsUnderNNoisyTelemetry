@@ -109,3 +109,11 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - **Paper package** in `paper/` (D59): skeleton, `refs.bib` (unverified fields marked), generated tables and figures. The student writes every sentence.
 - **Freeze by Sun 29 Nov:** `/code-review` of everything since `be26a38`; `run_all.py --analysis-only` on a clean tree must leave `git status` clean; tag `paper-freeze`; merge `iter-4` into `master` and push both (allowed by D59); the student runs `/export`.
 
+
+## 24 Nov evening: status
+
+- **iter5r rerun: done.** All 18 steps finished 18:12 UTC; findings in `results/iter5r_findings.md`; `paper/tables` and `paper/figures` are rebuilt from iter5r. The headline holds (+1.42 and +1.71 outage-min/100). One post-hoc world (canary 5.3% slower for every release) is now a loss at the fitted drift.
+- **Container restarts:** the container was reclaimed four times when the session sat idle (10:44, 11:31, 14:40, 17:00 UTC). A harness-tracked watcher (`while pgrep -f scripts/run_all.py ...` with `run_in_background`, at most 2 h) plus check-ins every 12-15 min kept it alive. Recovery: rerun the same `run_all.py` command; the solution cache and step markers survive.
+- **T5 MongoDB: done** (pre-registered, 228e918): 55.3% of triaged alerts were noise (`results/t5_mongodb/findings.md`).
+- **Data search:** 24 Nov results are collected in `reports/data-search-2026-11-24-summary.md`. Blocked hosts and large downloads await one user approval (`reports/data-search-blocked-hosts.md`). Search agents must be told not to clone repositories or call session tools; Haiku agents ignored the second rule, so use Sonnet.
+- **Open user decisions:** T3 post-hoc relabel (4 held Firefox releases); .NET noise share as T6; Flagger baseline at threshold 5; Kubernetes or CPython regression as an illustration; Rust triage share in the real-data table; a 1% P(bad) case; the blocked-host approval.
