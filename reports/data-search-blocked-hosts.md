@@ -18,3 +18,10 @@ CONNECT) and would unlock the leads below. Ask once, in one request.
 | Source | Size | Lead | Found in |
 |---|---|---|---|
 | Zenodo 18889836 (replication package of arXiv 2610.09023, CC BY 4.0) | 2,286.5 MB | about 1,500 labelled performance series (GraalVM, MongoDB, SAP HANA): false-alarm rate of change-point methods on stable series | data-search-2026-11-24-ab-experiments.md |
+
+## More blocked hosts (CI and release gates, 24 Nov)
+
+| Host | Lead it unlocks | Found in |
+|---|---|---|
+| treeherder.mozilla.org | Mozilla test failures classified intermittent vs fixed by commit; backouts (reachable on 13 Nov, refused on 24 Nov) | data-search-2026-11-24-ci-gates.md |
+| sippy.dptools.openshift.org, amd64.ocp.releases.ci.openshift.org | OpenShift payloads accepted or rejected per stage; regression triage | data-search-2026-11-24-ci-gates.md |
