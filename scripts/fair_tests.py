@@ -15,8 +15,15 @@ Subcommands, run in this order (each resumable; solutions and replays are cached
 * ``summary``: detection share and false alarms per 100 calm windows per variant and policy,
   cluster-bootstrap intervals over incidents (2,000 resamples, seed 68), and the decision
   rule of the plan -> results/iter5r/fair_tests_summary.csv, fair_tests_decisions.csv.
+* Optional step 3 of the plan, operating curves under the IBM calibration:
+  ``curves-solve`` (SARSOP at false-rollback costs 0.01, 0.1 and 0.3; 0.03 is V2's),
+  ``curves`` (replays those and every SPRT and CUSUM grid setting ->
+  fair_tests_curves_runs.csv) and ``curves-summary`` (each family's best setting at
+  0.5, 1 and 2 false alarms per 100 calm windows, same bootstrap and rule ->
+  fair_tests_curves_points.csv, fair_tests_curves.csv).
 
-Usage: CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/fair_tests.py solve|ibm|wiki|summary
+Usage: CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/fair_tests.py
+       solve|ibm|wiki|summary|curves-solve|curves|curves-summary
 """
 
 from __future__ import annotations
@@ -147,12 +154,17 @@ def variant_policies(variant: str, drift: float | None):
 
 def _replay_incident(args) -> list[dict]:
     variant, drift, number = args
+    return _replay_policies(variant_policies(variant, drift), number, variant, drift)
+
+
+def _replay_policies(policies, number, variant, drift) -> list[dict]:
+    """Replay (name, kind, policy, replayer) over one incident's segments in every data centre."""
     dcs = frames()
     anom = pd.read_csv(DATA / "ibm" / "anomaly_windows.csv")
     a = anom[anom.number == number].iloc[0]
     start, end = utc(a.anomaly_start), utc(a.anomaly_end)
     rows = []
-    for name, kind, pol, rep in variant_policies(variant, drift):
+    for name, kind, pol, rep in policies:
         for dc, f in dcs.items():
             for seg_name, t0 in (("preregistered", start - WARMUP), ("post hoc: from start", start)):
                 seg = f[(f.time >= t0) & (f.time < end + AFTER)].reset_index(drop=True)
@@ -295,13 +307,125 @@ def cmd_summary() -> None:
               f"no clear difference {c.get('no clear difference', 0)} (of {len(g)} tuned rules)")
 
 
+# ----------------------------------------------------------------------------- step 3: operating curves
+
+CURVE_COSTS = (0.01, 0.03, 0.1, 0.3)  # SARSOP's false-rollback cost; 0.03 is the main value (V2's SARSOP)
+BUDGETS = (0.5, 1.0, 2.0)  # false alarms per 100 calm windows
+
+
+def curve_solution(cost: float) -> ex.Solution:
+    """SARSOP (tuned alphabet, no baselines) for the IBM calibration at false-rollback cost ``cost``."""
+    if cost == 0.03:
+        return ibm_solution()
+    return ex.solve_scenario(replace(realistic_params(**IBM_KNOBS), false_rollback=cost), n_tune=200,
+                             tune_baselines=False)
+
+
+def curve_policies():
+    """SARSOP at the costs other than 0.03 (V2 already replayed it) and every SPRT and CUSUM setting."""
+    out = []
+    for cost in CURVE_COSTS:
+        if cost != 0.03:
+            sol = curve_solution(cost)
+            out.append((f"SARSOP (false rollback {cost:g})", "SARSOP", AlphaVectorPolicy(sol.sarsop.policy),
+                        replay.Replayer(sol.sarsop_params, STAGE)))
+    base = replay.Replayer(ibm_solution().params, STAGE)
+    out += [(p.name, "SPRT", p, base) for _, p in ex.configurations(ex.GRID["B6 SPRT"])]
+    out += [(cusum_label(h, b, c), "CUSUM", CusumPolicy(h=h, bake=b, clear=c, name=cusum_label(h, b, c)), base)
+            for h, b, c in itertools.product(*CUSUM_GRID.values())]
+    return out
+
+
+def cmd_curves_solve() -> None:
+    with ProcessPoolExecutor(3) as pool:
+        for cost, sol in zip(CURVE_COSTS, pool.map(curve_solution, CURVE_COSTS)):
+            print(f"false rollback {cost:g}: SARSOP [{sol.sarsop.lower:.5f}, {sol.sarsop.upper:.5f}], "
+                  f"alphabet {sol.sarsop_params.telemetry.flag_alphas}", flush=True)
+
+
+def _replay_curves(number) -> list[dict]:
+    return _replay_policies(curve_policies(), number, "curves", None)
+
+
+def cmd_curves() -> None:
+    numbers = pd.read_csv(DATA / "ibm" / "anomaly_windows.csv").number.tolist()
+    out = CAL_RESULTS / "fair_tests_curves_runs.csv"
+    done = pd.read_csv(out) if out.exists() else pd.DataFrame()
+    if len(done):
+        numbers = [n for n in numbers if n not in set(done.incident)]
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        for n, rows in zip(numbers, pool.map(_replay_curves, numbers)):
+            done = pd.concat([done, pd.DataFrame(rows)], ignore_index=True)
+            done.to_csv(out, index=False, float_format="%.6g")  # checkpoint after each incident
+            print(f"curves incident {n}: {len(rows)} runs", flush=True)
+
+
+def _verdict(d_lo, d_hi, f_lo, f_hi, ddet, dfa) -> str:
+    """The D68 decision rule (SARSOP minus the rule; detection up and false alarms down are good)."""
+    if (d_lo > 0 and dfa <= 0) or (f_hi < 0 and ddet >= 0):
+        return "SARSOP better"
+    if (d_hi < 0 and dfa >= 0) or (f_lo > 0 and ddet <= 0):
+        return "rule better"
+    return "no clear difference"
+
+
+def cmd_curves_summary() -> None:
+    """Each family's best setting (highest detection) at each false-alarm budget; SARSOP against SPRT and CUSUM."""
+    curves = pd.read_csv(CAL_RESULTS / "fair_tests_curves_runs.csv")
+    fair = pd.read_csv(CAL_RESULTS / "fair_tests_ibm_runs.csv")
+    sar03 = fair[(fair.fair_variant == "V2") & (fair.policy == "SARSOP")].assign(
+        policy="SARSOP (false rollback 0.03)", kind="SARSOP")
+    g = pd.concat([curves, sar03])
+    g = g[g.variant == "preregistered"]
+    points = pd.DataFrame([{"family": p_kind, "policy": p, **dict(zip(("detected_share", "false_alarms_per_100_calm"),
+                                                                       _rates(gp)))}
+                           for (p_kind, p), gp in g.groupby(["kind", "policy"])])
+    points.to_csv(CAL_RESULTS / "fair_tests_curves_points.csv", index=False, float_format="%.4g")
+    rng = np.random.default_rng(SEED)
+    incidents = g.incident.unique()
+    draws = [rng.choice(incidents, len(incidents)) for _ in range(REPS)]
+    by_inc = {p: dict(tuple(gp.groupby("incident"))) for p, gp in g.groupby("policy")}
+
+    def boot(p):
+        return np.array([_rates(pd.concat([by_inc[p][i] for i in d if i in by_inc[p]])) for d in draws])
+
+    rows = []
+    for budget in BUDGETS:
+        ok = points[points.false_alarms_per_100_calm <= budget]
+        best = {fam: (ok[ok.family == fam].sort_values(["detected_share", "false_alarms_per_100_calm"],
+                                                        ascending=[False, True]).iloc[0]
+                      if (ok.family == fam).any() else None) for fam in ("SARSOP", "SPRT", "CUSUM")}
+        for fam in ("SPRT", "CUSUM"):
+            s, r = best["SARSOP"], best[fam]
+            row = {"budget": budget, "rule_family": fam,
+                   "sarsop": None if s is None else s.policy, "rule": None if r is None else r.policy}
+            for who, x in (("sarsop", s), ("rule", r)):
+                row[f"{who}_detected"] = np.nan if x is None else x.detected_share
+                row[f"{who}_fa"] = np.nan if x is None else x.false_alarms_per_100_calm
+            if s is None or r is None:
+                row["verdict"] = "no setting within the budget"
+            else:
+                bs, br = boot(s.policy), boot(r.policy)
+                d_lo, d_hi = np.nanquantile(bs[:, 0] - br[:, 0], [0.025, 0.975])
+                f_lo, f_hi = np.nanquantile(bs[:, 1] - br[:, 1], [0.025, 0.975])
+                row.update(detected_diff_lo=d_lo, detected_diff_hi=d_hi, fa_diff_lo=f_lo, fa_diff_hi=f_hi,
+                           verdict=_verdict(d_lo, d_hi, f_lo, f_hi, s.detected_share - r.detected_share,
+                                            s.false_alarms_per_100_calm - r.false_alarms_per_100_calm))
+            rows.append(row)
+            print(f"budget {budget:g}: {row['sarsop']} {row['sarsop_detected']:.3f}/{row['sarsop_fa']:.2f} vs "
+                  f"{row['rule']} {row['rule_detected']:.3f}/{row['rule_fa']:.2f}: {row['verdict']}", flush=True)
+    pd.DataFrame(rows).to_csv(CAL_RESULTS / "fair_tests_curves.csv", index=False, float_format="%.4g")
+
+
 def main() -> None:
     if not os.environ.get("CANARY_SOLUTION_CACHE"):
         raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
     sys.stdout.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["solve", "ibm", "wiki", "summary"])
-    {"solve": cmd_solve, "ibm": cmd_ibm, "wiki": cmd_wiki, "summary": cmd_summary}[parser.parse_args().command]()
+    commands = {"solve": cmd_solve, "ibm": cmd_ibm, "wiki": cmd_wiki, "summary": cmd_summary,
+                "curves-solve": cmd_curves_solve, "curves": cmd_curves, "curves-summary": cmd_curves_summary}
+    parser.add_argument("command", choices=list(commands))
+    commands[parser.parse_args().command]()
 
 
 if __name__ == "__main__":
