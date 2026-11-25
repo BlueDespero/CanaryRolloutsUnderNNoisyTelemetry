@@ -81,6 +81,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D67 | 2026-11-24 | Blocked hosts and the 200 MB canary benchmark: approve all, but only when the user signals they are at a computer; the background data search stays continuous until Sat 28 Nov noon; order of work: D61, D62, D63, D64, D65, D66 | User | Active |
 | D68 | 2026-11-25 | Fair real-data tests after T2 (post hoc, written first): offset model on IBM (V1); calibrate everyone to IBM's quiet days and re-tune the rules (V2); both (V3); optional operating curves; Wikimedia consistency check | User | Active |
 | D69 | 2026-11-25 | Reviewer batch: five tables from existing results; onset model (E1), independent Kayenta-benchmark simulator (E2), IBM at 5% and 25% stages (E3), pre-registered in docs/plans/reviewer-batch-preregistration.md; blocked hosts allowed | User | Active |
+| D70 | 2026-11-25 | T6: Mozilla Perfherder alerts (backed out / fixed vs invalid) as a real labelled before/after test, pre-registered in docs/plans/t6-perfherder-preregistration.md | User | Active |
 
 ## Entries
 
@@ -538,3 +539,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Also:** the user, now at a computer, approved the 29 blocked hosts (two requests, because the server takes at most 20 hosts per call) and the 200 MB Zenodo 24021904 download, closing the D67 approval.
 - **Rejected:** fitting the onset hazard on the IBM incidents (that would train on the test set); calling E2 real data.
 - **Would reopen:** nothing before the freeze; the outcome is added here.
+
+### D70. T6: Mozilla Perfherder as a real labelled test (2026-11-25, User)
+- **Why:** the D69 searches found no public canary-vs-baseline data with labels. The best real labelled lead is Mozilla's performance alerts: real series around real code changes. Sheriffs triage them as backed out or fixed (a real regression) or invalid (noise). Regression shifts are +1-9%, close to our +5% mild bug.
+- **Decision:** the user chose to add T6, after being told the limits:
+  - before/after data, no canary arm or staged exposure;
+  - the latency channel only;
+  - about 84 positives;
+  - negatives conditional on an alert having fired.
+- **Fixed before the full pull:** `docs/plans/t6-perfherder-preregistration.md`. An agent had looked at 12 example series during the feasibility check; nothing is tuned on them.
+- **Rejected:** a report-only use (it would not test the method); waiting for canary data (none found).
+- **Would reopen:** nothing before the freeze.
