@@ -60,14 +60,12 @@ def segment(s: dict, points: list, n: int, rate: float) -> tuple[pd.DataFrame, i
     return w, int((seg.t < t0).sum())
 
 
-def main() -> None:
-    if not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
-    sys.stdout.reconfigure(line_buffering=True)
+def replay_all(policy_fn=policies) -> tuple[pd.DataFrame, dict]:
+    """Every policy of ``policy_fn(drift)`` over every usable summary, at both drifts."""
     index = json.loads((DATA / "summaries.json").read_text())
     rows, dropped = [], {}
     for drift in MAIN_DRIFTS:
-        sol, pols = policies(drift)
+        sol, pols = policy_fn(drift)
         n = int(sol.params.telemetry.n_requests(sol.params.stages[STAGE]))
         rate = sol.params.telemetry.error_rate[0]
         segs = []
@@ -89,10 +87,11 @@ def main() -> None:
                              "pre_windows_observed": observed_pre, "false_alarm": t_alarm is not None and not after,
                              "flagged_after": after,
                              "delay_h": (t_alarm - s["push_timestamp"]) / H if after else np.nan})
-    runs = pd.DataFrame(rows)
-    runs.to_csv(CAL_RESULTS / "perfherder_runs.csv", index=False, float_format="%.6g")
-    print(f"summaries used: {runs.drop_duplicates('summary_id').label.value_counts().to_dict()}; "
-          f"dropped (too few baseline values or pushes after): {dropped}")
+    return pd.DataFrame(rows), dropped
+
+
+def summarise(runs: pd.DataFrame, prefix: str) -> None:
+    """Rates, bootstrap and the D68 rule; writes results/<cal>/<prefix>_summary.csv and _decisions.csv."""
 
     def rates(g):
         bad, noise = g[g.label == "bad"], g[g.label == "noise"]
@@ -129,9 +128,9 @@ def main() -> None:
                               "wrong_flag_diff_hi": f_hi,
                               "verdict": _verdict(d_lo, d_hi, f_lo, f_hi, det_s - det, wrong_s - wrong)})
     s = pd.DataFrame(summary)
-    s.to_csv(CAL_RESULTS / "perfherder_summary.csv", index=False, float_format="%.4g")
+    s.to_csv(CAL_RESULTS / f"{prefix}_summary.csv", index=False, float_format="%.4g")
     dec = pd.DataFrame(decisions)
-    dec.to_csv(CAL_RESULTS / "perfherder_decisions.csv", index=False, float_format="%.4g")
+    dec.to_csv(CAL_RESULTS / f"{prefix}_decisions.csv", index=False, float_format="%.4g")
     for drift in MAIN_DRIFTS:
         print(f"\ndrift {drift:g}")
         for _, r in s[s.main_drift == drift].sort_values("detected_share", ascending=False).iterrows():
@@ -141,6 +140,17 @@ def main() -> None:
         c = dec[dec.main_drift == drift].verdict.value_counts()
         print(f"  SARSOP better than {c.get('SARSOP better', 0)}, rule better {c.get('rule better', 0)}, "
               f"no clear difference {c.get('no clear difference', 0)} (of {len(dec[dec.main_drift == drift])} tuned rules)")
+
+
+def main() -> None:
+    if not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
+    sys.stdout.reconfigure(line_buffering=True)
+    runs, dropped = replay_all()
+    runs.to_csv(CAL_RESULTS / "perfherder_runs.csv", index=False, float_format="%.6g")
+    print(f"summaries used: {runs.drop_duplicates('summary_id').label.value_counts().to_dict()}; "
+          f"dropped (too few baseline values or pushes after): {dropped}")
+    summarise(runs, "perfherder")
 
 
 if __name__ == "__main__":

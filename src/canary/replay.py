@@ -50,6 +50,10 @@ class Replayer:
         """The POMDP a belief policy filters with; subclasses swap in another model (e.g. D61's offset model)."""
         return cm.canary_pomdp(params)
 
+    def symbol(self, params: cm.CanaryParams, errors: int, latency_shift: float) -> int:
+        """The observation symbol of one window; subclasses may map it (e.g. D71's latency-only view)."""
+        return obs.classify(params.telemetry, self.share, errors, latency_shift)
+
     def start_belief(self, params: cm.CanaryParams) -> np.ndarray:
         """A belief policy's belief before the first window: the prior at the fixed stage."""
         return cm.belief(params, self.stage, params.prior)
@@ -74,7 +78,7 @@ class Replayer:
             params, model = self.calibrated(int(n_bin[i]), float(r_bin[i]))
             if isinstance(policy, (_BeliefTracking, SprtPolicy)):
                 policy.model = model
-            o = obs.classify(params.telemetry, self.share, int(w.errors), float(w.latency_shift))
+            o = self.symbol(params, int(w.errors), float(w.latency_shift))
             policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))
             # The stage stays fixed. A belief policy is told it held (its health belief stays
             # at this stage). SPRT's "progress" starts a new test (sum back to 0) without the

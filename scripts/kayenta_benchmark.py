@@ -192,16 +192,17 @@ def rates(g: pd.DataFrame) -> tuple[float, float]:
     return f.rolled_back.mean(), p.rolled_back.mean()
 
 
-def main() -> None:
-    if not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
-    sys.stdout.reconfigure(line_buffering=True)
+def used_scenarios() -> list[dict]:
     scs = scenarios()
     check_against_manifest(scs)
-    used = [s for s in scs if s["family"] not in EXCLUDED]
+    return [s for s in scs if s["family"] not in EXCLUDED]
+
+
+def replay_all(used: list[dict], policy_fn=policies) -> pd.DataFrame:
+    """Every policy of ``policy_fn(drift)`` over the used scenarios at both drifts (no reference rows)."""
     rows = []
     for drift in MAIN_DRIFTS:
-        sol, pols = policies(drift)
+        sol, pols = policy_fn(drift)
         n = sol.params.telemetry.n_requests(sol.params.stages[STAGE])
         rate = sol.params.telemetry.error_rate[0]
         for name, kind, pol, rep in pols:
@@ -210,6 +211,12 @@ def main() -> None:
                 rows.append({"main_drift": drift, "policy": name, "kind": kind, "scenario": s["id"],
                              "family": s["family"], "truth": s["truth"], "rolled_back": idx is not None,
                              "alarm_window": np.nan if idx is None else idx})
+    return pd.DataFrame(rows)
+
+
+def reference_rows() -> pd.DataFrame:
+    """Kayenta's own statistical judge (deposit), repeated for each drift."""
+    rows = []
     raw = pd.read_csv(DEPOSIT / "results" / "corrected" / "results_raw.csv")
     stat = raw[raw.judge == "statistical"]
     for drift in MAIN_DRIFTS:
@@ -217,9 +224,11 @@ def main() -> None:
             rows.append({"main_drift": drift, "policy": "Kayenta statistical judge (deposit)", "kind": "reference",
                          "scenario": r.scenario, "family": r.family, "truth": r.truth,
                          "rolled_back": r.verdict == "FAIL", "alarm_window": np.nan})
-    runs = pd.DataFrame(rows)
-    runs.to_csv(CAL_RESULTS / "kayenta_benchmark_runs.csv", index=False, float_format="%.6g")
+    return pd.DataFrame(rows)
 
+
+def summarise(runs: pd.DataFrame, used: list[dict], prefix: str) -> None:
+    """Rates, stratified bootstrap and the D68 rule; writes results/<cal>/<prefix>_summary.csv and _decisions.csv."""
     summary, decisions = [], []
     rng = np.random.default_rng(SEED)
     fam_ids = {f: [s["id"] for s in used if s["family"] == f] for f in dict.fromkeys(s["family"] for s in used)}
@@ -255,9 +264,9 @@ def main() -> None:
                               "detected_diff_hi": d_hi, "wrong_rollback_diff": wrong_s - wrong,
                               "wrong_rollback_diff_lo": f_lo, "wrong_rollback_diff_hi": f_hi,
                               "verdict": _verdict(d_lo, d_hi, f_lo, f_hi, det_s - det, wrong_s - wrong)})
-    pd.DataFrame(summary).to_csv(CAL_RESULTS / "kayenta_benchmark_summary.csv", index=False, float_format="%.4g")
+    pd.DataFrame(summary).to_csv(CAL_RESULTS / f"{prefix}_summary.csv", index=False, float_format="%.4g")
     dec = pd.DataFrame(decisions)
-    dec.to_csv(CAL_RESULTS / "kayenta_benchmark_decisions.csv", index=False, float_format="%.4g")
+    dec.to_csv(CAL_RESULTS / f"{prefix}_decisions.csv", index=False, float_format="%.4g")
     s = pd.DataFrame(summary)
     for drift in MAIN_DRIFTS:
         print(f"\ndrift {drift:g}")
@@ -268,6 +277,16 @@ def main() -> None:
         k = dec[(dec.main_drift == drift) & (dec.rule == "Kayenta statistical judge (deposit)")].verdict.iloc[0]
         print(f"  SARSOP better than {c.get('SARSOP better', 0)}, rule better {c.get('rule better', 0)}, "
               f"no clear difference {c.get('no clear difference', 0)}; against Kayenta's judge: {k}")
+
+
+def main() -> None:
+    if not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
+    sys.stdout.reconfigure(line_buffering=True)
+    used = used_scenarios()
+    runs = pd.concat([replay_all(used), reference_rows()], ignore_index=True)
+    runs.to_csv(CAL_RESULTS / "kayenta_benchmark_runs.csv", index=False, float_format="%.6g")
+    summarise(runs, used, "kayenta_benchmark")
 
 
 if __name__ == "__main__":
