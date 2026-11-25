@@ -10,3 +10,4 @@ curves incident a9: 3836 runs
 curves incident a10: 3836 runs
 curves incident a11: 3836 runs
 curves incident a12: 3836 runs
+curves incident a13: 3836 runs
