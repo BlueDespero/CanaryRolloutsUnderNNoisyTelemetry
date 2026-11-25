@@ -18,8 +18,8 @@ Status values:
 | Headline margins, scorecard, ablation ladder, value ceiling, distilled table, tuning seeds | Planned | D57 plan (18 Nov) | D57 | `results/iter5r/stats*.csv`, `value_ceiling.csv` |
 | CUSUM baseline (B8) | Planned (added after the review of iteration 4, before its run) | D57 plan | D57 | `cusum_*` |
 | One-knob sweep (24 scenarios) | Pre-specified in code before iteration 5 | `scripts/run_iter2.py` sweeps | D34, D54 | `sweep_table.csv` |
-| Wrong-model worlds: 26 of 28 | Pre-registered | `docs/plans/iteration-3.md`, d24f43d (13 Nov 08:13), before the first results f0b2f9e (14 Nov) | D28, D36 | `misspec_table.csv` |
-| Wrong-model worlds: canary 5.3% slower, wrong healthy baseline | Post hoc | — | D37, D38 | same |
+| Wrong-model worlds: 13 of 14 (26 of the 28 margins, each world at both drifts) | Pre-registered | `docs/plans/iteration-3.md`, d24f43d (13 Nov 08:13), before the first results f0b2f9e (14 Nov) | D28, D36 | `misspec_table.csv` |
+| Wrong-model world: canary 5.3% slower for every release (2 margins) | Post hoc | — | D37 | same |
 | Price sweep (18), speed vs harm (Pareto) | Planned | `docs/plans/iteration-4.md` | D48-D50 | `costs_table.csv`, `pareto_points.csv` |
 | T1 Wikimedia real/simulated flag rates | Pre-registered | iteration 5 pre-registration | D54 | `real_false_alarms.csv` |
 | T2 IBM incidents, 90-minute warm-up segments | Pre-registered | iteration 5 pre-registration | D54 | `ibm_incidents_*` |
