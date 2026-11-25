@@ -106,6 +106,19 @@ def realdata_table() -> str:
     rows.append(("T2 IBM incidents (25 $\\times$ 7 runs)", "detected; false alarms / 100 calm windows",
                  f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_pre_windows:.2f}; best rule "
                  f"{pct(best.detected_share)}, {best.false_alarms_per_100_pre_windows:.2f}"))
+    fair = CAL_RESULTS / "fair_tests_summary.csv"  # D68, post hoc; same measures and best-rule rule as T2
+    if fair.exists():
+        fs = pd.read_csv(fair)
+        fs = fs[fs.segments == "preregistered"]
+        for group, label in ((f"V1 drift {d0:g}", "offset-aware SARSOP"),
+                             ("V2 IBM calibration", "all calibrated to IBM quiet days")):
+            g = fs[fs.group == group]
+            s = g[g.kind == "SARSOP"].iloc[0]
+            rules = g[(g.kind != "SARSOP") & (g.false_alarms_per_100_calm <= s.false_alarms_per_100_calm)]
+            best = rules.loc[rules.detected_share.idxmax()]
+            rows.append((f"T2 post hoc: {label}", "detected; false alarms / 100 calm windows",
+                         f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_calm:.2f}; best rule "
+                         f"{pct(best.detected_share)}, {best.false_alarms_per_100_calm:.2f}"))
     ff = pd.read_csv(CAL_RESULTS / "firefox_replay.csv")
     f0 = ff[np.isclose(ff.main_drift, d0)]
     n_good = f0[~f0.bad].version.nunique()

@@ -6,6 +6,8 @@ Test & Measure & Result \\
 T1 Wikimedia (held-out weeks C, D) & real/simulated flag rate, errors & 1.13 (1.01--1.25); 0.98 (0.86--1.11) \\
 T1 Wikimedia (held-out weeks C, D) & real/simulated flag rate, latency & 2.95 (2.69--3.19); 4.76 (4.65--4.86) \\
 T2 IBM incidents (25 $\times$ 7 runs) & detected; false alarms / 100 calm windows & SARSOP 8.0\%, 1.35; best rule 7.4\%, 0.46 \\
+T2 post hoc: offset-aware SARSOP & detected; false alarms / 100 calm windows & SARSOP 5.1\%, 0.50; best rule 7.4\%, 0.46 \\
+T2 post hoc: all calibrated to IBM quiet days & detected; false alarms / 100 calm windows & SARSOP 4.6\%, 0.81; best rule 11.4\%, 0.13 \\
 T3 Firefox 151.0 (exploratory) & when the bad release is flagged; good releases flagged & SARSOP: 151.0 not flagged, 1 of 8 good flagged; SPRT: 151.0 hour 6, 2 of 8 good flagged \\
 T4 GitLab canary alerts & share not change-caused (355 alerts) & 27\%--67\% \\
 T5 MongoDB CI change-point alerts & share triaged noise (15,796 alerts with a verdict) & 55\% (47\%--66\%); per commit 85\% \\
