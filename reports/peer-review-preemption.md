@@ -67,7 +67,10 @@ What it shows:
 - **Under the IBM calibration:** the two belief-tracking policies (SARSOP and B7) lose about two thirds of their detections to the warm-up, while SPRT and CUSUM lose about a quarter. That fits the built-up-confidence explanation.
 - **Under the headline calibration:** every policy loses most of its detections. This is partly because false alarms in the warm-up end runs early.
 - **Even from the incident start:** under the headline calibration SARSOP detects less than the evidence-sum rules (23% against 34-35%). So onset is not the whole story.
-- **Median delay** from the incident start to a detection (headline calibration): SARSOP 54 minutes, SPRT 96, CUSUM 94. When SARSOP does catch an incident, it catches it sooner.
+- **Median delay** from the incident start to a detection:
+  - Headline calibration: SARSOP 55 minutes, SPRT 96, CUSUM 94.
+  - IBM calibration: SARSOP 58, SPRT 45, CUSUM 48.
+  - So "SARSOP catches it sooner" holds only under the headline calibration (`results/iter5r/reviewer_tables.md`).
 
 ## Next batch (ordered by value per hour; estimates calibrated on 24-25 Nov)
 
