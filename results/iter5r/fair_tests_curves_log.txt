@@ -1,1 +1,12 @@
 curves incident a1: 3836 runs
+curves incident a2: 3836 runs
+curves incident a3: 3836 runs
+curves incident a4: 3836 runs
+curves incident a5: 3836 runs
+curves incident a6: 3836 runs
+curves incident a7: 3836 runs
+curves incident a8: 3836 runs
+curves incident a9: 3836 runs
+curves incident a10: 3836 runs
+curves incident a11: 3836 runs
+curves incident a12: 3836 runs
