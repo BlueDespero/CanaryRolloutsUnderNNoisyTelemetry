@@ -83,6 +83,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D69 | 2026-11-25 | Reviewer batch: five tables from existing results; onset model (E1), independent Kayenta-benchmark simulator (E2), IBM at 5% and 25% stages (E3), pre-registered in docs/plans/reviewer-batch-preregistration.md; blocked hosts allowed | User | Active |
 | D70 | 2026-11-25 | T6: Mozilla Perfherder alerts (backed out / fixed vs invalid) as a real labelled before/after test, pre-registered in docs/plans/t6-perfherder-preregistration.md | User | Active |
 | D71 | 2026-11-25 | Correct T6 and E2 for latency-only data: drop the error channel (it was fed as healthy, which reads as evidence against a bug); re-solve SARSOP; report original and corrected (deviation after seeing results) | User | Active |
+| D72 | 2026-11-26 | T6b: four more Perfherder suites (build_metrics, awsy, devtools, mozperftest) with the latency-only mapping; and T7: Nightly crash regressions (bug-to-build mapping, raw crash counts), both post hoc, plans written first | User | Active |
 
 ## Entries
 
@@ -561,3 +562,11 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - Written first in `docs/plans/latency-only-correction.md`; the original results stay and are reported first.
 - **Rejected:** reporting only the flawed numbers (they would mislead); dropping T6 (it is the only real labelled test besides IBM).
 - **Would reopen:** nothing before the freeze.
+
+### D72. More real labelled data: T6b and T7 (2026-11-26, User)
+- **Why:** the user wants more real data points. A search found about 41 more labelled real regressions in four more Perfherder suites. It also found about 50-70 Nightly crash regressions: Bugzilla bugs marked topcrash and regression with a regressed_by link and a crash signature.
+- **Decision:** the user chose both.
+  - T6b runs the T6 pipeline on the four suites with the latency-only mapping (`docs/plans/t6b-perfherder-more-frameworks.md`).
+  - T7 tries the Nightly crash regressions; its plan is written before its data is assembled. The user was told it is the riskiest to finish and defend: each bug needs mapping to its first bad build, and there are raw crash counts but no user counts.
+- **Rejected for T6b:** pooling it with T6 (it is reported separately so T6 stays as registered).
+- **Would reopen:** T7 is dropped if its data cannot be assembled by Fri 27 Nov 18:00 UTC.
