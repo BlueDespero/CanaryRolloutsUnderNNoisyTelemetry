@@ -37,3 +37,17 @@ E1 headline q 0.002 drift 0.0688 incident a11: 14 runs
 E1 headline q 0.002 drift 0.0688 incident a12: 14 runs
 E1 headline q 0.002 drift 0.0688 incident a16: 14 runs
 E1 headline q 0.002 drift 0.0688 incident a13: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a15: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a18: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a17: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a21: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a20: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a14: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a23: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a22: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a25: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a19: 14 runs
+E1 ibm q 0.002 drift None incident a1: 14 runs
+E1 ibm q 0.002 drift None incident a3: 14 runs
+E1 ibm q 0.002 drift None incident a5: 14 runs
+E1 headline q 0.002 drift 0.0688 incident a24: 14 runs
