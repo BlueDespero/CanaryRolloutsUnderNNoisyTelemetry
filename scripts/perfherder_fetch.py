@@ -12,12 +12,13 @@ Follows docs/plans/t6-perfherder-preregistration.md exactly:
 Only the fields the test needs are kept; no author, assignee, classifier or email field is
 stored. Polite: at most one request per second, a descriptive User-Agent, resumable.
 Writes data/perfherder/t6/ (gitignored): summaries.json and series/<summary_id>.json.
-Usage: uv run python scripts/perfherder_fetch.py
+Usage: [PERFHERDER_SET=t6b] uv run python scripts/perfherder_fetch.py  (t6 by default; t6b = D72's four more suites)
 """
 
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -25,10 +26,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "perfherder" / "t6"
+SETS = {"t6": {1: "talos", 13: "browsertime"},  # D70
+        "t6b": {2: "build_metrics", 4: "awsy", 12: "devtools", 15: "mozperftest"}}  # D72
+SET = os.environ.get("PERFHERDER_SET", "t6")
+OUT = ROOT / "data" / "perfherder" / SET
 API = "https://treeherder.mozilla.org/api"
 REPO_ID, REPO = 77, "autoland"
-FRAMEWORKS = {1: "talos", 13: "browsertime"}
+FRAMEWORKS = SETS[SET]
 POSITIVE, NEGATIVE = (8, 7), 3  # backed out, fixed; invalid
 NEG_FROM = datetime(2025, 11, 25, tzinfo=UTC).timestamp()
 NEG_TO = datetime(2026, 11, 25, 23, 59, 59, tzinfo=UTC).timestamp()

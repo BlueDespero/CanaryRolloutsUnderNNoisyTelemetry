@@ -39,7 +39,7 @@ from kayenta_benchmark import policies
 from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data")) / "perfherder" / "t6"
+DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data")) / "perfherder" / os.environ.get("PERFHERDER_SET", "t6")
 H = 3600
 
 
