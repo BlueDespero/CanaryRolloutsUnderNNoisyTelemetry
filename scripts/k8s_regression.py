@@ -131,7 +131,7 @@ def figure(df: pd.DataFrame) -> None:
     if first_alarm is not None:
         ax.axvline(first_alarm, color=MUTED, lw=0.8, ls=":")
         ax.annotate("first CUSUM alarm", (first_alarm, 0.42), xytext=(-4, 0), textcoords="offset points",
-                    ha="right", va="bottom", fontsize=6, color=MUTED)
+                    ha="right", va="bottom", fontsize=6.5, color=MUTED)
     ax.set_yscale("log")
     ticks = [0.5, 1, 2, 4]
     ax.set_yticks(ticks, [f"{t:g}" for t in ticks])
@@ -141,7 +141,7 @@ def figure(df: pd.DataFrame) -> None:
     ax.set_title("Kubernetes 5000-node scale test, one run per point (issue #144231)", fontsize=7, loc="left")
     ax.xaxis.set_major_locator(matplotlib.dates.DayLocator(bymonthday=(1, 15)))
     ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%d %b"))
-    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
+    ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "k8s_regression.pdf", dpi=300, metadata={"CreationDate": None})
     fig.savefig(FIG / "k8s_regression.png", dpi=300)

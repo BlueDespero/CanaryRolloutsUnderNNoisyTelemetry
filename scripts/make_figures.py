@@ -313,7 +313,7 @@ def pareto() -> None:
         hidden = len(rules) - len(shown)
         ax.text(0.98, 0.98, f"{len(rules)} rule settings; {hidden} slower ones\n"
                 f"(they roll back most healthy releases) are off the plot",
-                transform=ax.transAxes, ha="right", va="top", fontsize=6, color=MUTED, bbox=LABEL_BOX)
+                transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color=MUTED, bbox=LABEL_BOX)
         ax.set_xlim(20, PARETO_MAX_MINUTES)
         ax.set_ylim(0, ymax)
         ax.set_title(f"latency drift {d:g} ({'as measured' if d == MEASURED else 'noisier'})", loc="left")
@@ -460,9 +460,9 @@ def policy_maps(sols: dict) -> None:
             ax.grid(False)
             for axis in (ax.taxis, ax.laxis, ax.raxis):
                 axis.set_ticks([])
-            ax.set_tlabel("healthy", fontsize=6, labelpad=1)
-            ax.set_llabel("mild", fontsize=6, labelpad=1)
-            ax.set_rlabel("critical", fontsize=6, labelpad=1)
+            ax.set_tlabel("healthy", fontsize=6.5, labelpad=1)
+            ax.set_llabel("mild", fontsize=6.5, labelpad=1)
+            ax.set_rlabel("critical", fontsize=6.5, labelpad=1)
             if row == 0:
                 ax.set_title(f"stage {share:.0%}", pad=12)
             if c == 0:
@@ -653,7 +653,7 @@ def value_ceiling() -> None:
     best_default = m0.loc[m0["return"].idxmax()].row
     rows[-1] = (f"best tool default ({best_default.split(' (')[0].replace(' default', '').replace('flagger', 'Flagger')})",
                 "default")
-    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    fig, ax = plt.subplots(figsize=(2.4, 2.7))
     y = np.arange(len(rows))[::-1]
     for k, d in enumerate(MAINS):
         color, marker, label = DRIFT_STYLE[d]
@@ -679,18 +679,18 @@ def value_ceiling() -> None:
         ax.barh(y + off, shares, height=0.28, color=color, alpha=0.9, label=label, zorder=3)
         ax.errorbar(shares, y + off, xerr=errs, fmt="none", ecolor=INK, lw=0.7, zorder=4)
         for yy, s, e in zip(y + off, shares, errs):
-            # inside the bar, left of the error bar, so the 100% oracle line never crosses a label
-            ax.text(s - e - 1.0, yy, f"{s:.0f}%", va="center", ha="right", fontsize=5.6, color="white")
+            # in a column right of the 100% oracle line, so no label meets a bar end or an error bar
+            ax.text(103, yy, f"{s:.0f}%", va="center", ha="left", fontsize=6.5, color=INK)
     ax.axvline(100, color=MUTED, lw=0.8, ls="--")
     ax.text(100, len(rows) - 0.45, "100% = an oracle told about\nevery visible bug", ha="right", va="bottom",
-            fontsize=5.8, color=MUTED)
+            fontsize=6.5, color=MUTED)
     ax.set_ylim(-0.6, len(rows) + 0.2)
     ax.set_yticks(y, [r[0] for r in rows], fontsize=6.8)
-    ax.set_xlim(0, 112)
+    ax.set_xlim(0, 115)
     ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("share of the attainable gain over ignoring telemetry (%)")
+    ax.set_xlabel("share of the attainable gain\nover ignoring telemetry (%)")
     ax.grid(axis="y", visible=False)
-    ax.legend(loc="upper center", fontsize=6, bbox_to_anchor=(0.5, -0.22), ncol=2)
+    ax.legend(loc="upper center", fontsize=6.5, bbox_to_anchor=(0.4, -0.34), ncol=2)
     save(fig, "value_ceiling")
 
 
@@ -701,7 +701,7 @@ FOREST_FAMILY = {"sweep": "one knob changed\n(24 scenarios)", "wrong-model world
 def margins_forest() -> None:
     """Every SARSOP-minus-best-rule margin the paper reports, with 95% intervals (results/iter5/stats_margins.csv)."""
     m = pd.read_csv(D57 / "stats_margins.csv")
-    fig, ax = plt.subplots(figsize=(3.4, 3.6))
+    fig, ax = plt.subplots(figsize=(2.9, 3.6))
     y, ticks, row = [], [], 0
     for fam, label in FOREST_FAMILY.items():
         g = m[m.family == fam].sort_values("margin_min_per_100")
@@ -740,7 +740,7 @@ def margins_forest() -> None:
         labels.append("loss (interval below 0)")
     handles.append(plt.Line2D([], [], marker="s", color=MUTED, ls="", ms=3.5))
     labels.append("post-hoc world (square)")
-    fig.legend(handles, labels, loc="upper center", ncol=2, fontsize=5.8, bbox_to_anchor=(0.55, -0.02))
+    fig.legend(handles, labels, loc="upper center", ncol=1, fontsize=6.5, bbox_to_anchor=(0.55, -0.02))
     fig.subplots_adjust(bottom=0.2)
     save(fig, "margins_forest")
 
@@ -752,7 +752,7 @@ def _box(ax, x, y, w, h, text, fc="white", ec=None, fs=6.5, color=None, weight="
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=color or INK, weight=weight)
 
 
-def _arrow(ax, a, b, color=None, text=None, fs=5.8, rad=0.0, ls="-"):
+def _arrow(ax, a, b, color=None, text=None, fs=6.5, rad=0.0, ls="-"):
     ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color=color or MUTED, lw=0.8,
                                                     shrinkA=1, shrinkB=1, ls=ls,
                                                     connectionstyle=f"arc3,rad={rad}"))
@@ -764,11 +764,11 @@ def _arrow(ax, a, b, color=None, text=None, fs=5.8, rad=0.0, ls="-"):
 def model_diagram() -> None:
     """The rollout POMDP at a glance: stages and actions (top), the monitoring loop (bottom),
     and where each family of baselines reads the evidence."""
-    fig, ax = plt.subplots(figsize=(7.0, 3.1))
+    fig, ax = plt.subplots(figsize=(7.0, 3.4))
     ax.set_xlim(-0.01, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
-    ax.text(0.0, 0.97, "State: stage (observed) × release health (hidden, fixed for the rollout): healthy, mild bug, "
+    ax.text(0.0, 1.075, "State: stage (observed) × release health (hidden, fixed for the rollout):\nhealthy, mild bug, "
             "critical bug, or silent bug (a bug with healthy-looking telemetry)", fontsize=6.8, color=INK, ha="left",
             va="top")
     # Top row: stages, with hold loops, progress arrows and a rollback rail under them
@@ -788,11 +788,11 @@ def model_diagram() -> None:
     _box(ax, 0.75, top + 0.02, 0.13, 0.08, "100%: shipped", fc="#e8f7f1", ec=AQUA, fs=6.3)
     _box(ax, 0.75, rail - 0.04, 0.13, 0.08, "rolled back", fc="#fdeee7", ec=ORANGE, fs=6.3)
     _arrow(ax, (xs[-1] + w, top + h / 2), (0.75, top + 0.06), color=BLUE)
-    ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=5.8, color=MUTED, va="center")
-    ax.text(0.89, rail, "− cost if it was healthy", fontsize=5.8, color=MUTED, va="center")
-    ax.text(0.0, 0.9, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
-            "roll back from any stage (orange). Harm to users grows with the share exposed to a bug; "
-            "waiting costs time.", fontsize=5.8, color=MUTED, ha="left", va="top")
+    ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=6.5, color=MUTED, va="center")
+    ax.text(0.89, rail, "− cost if it was healthy", fontsize=6.5, color=MUTED, va="center")
+    ax.text(0.0, 0.965, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
+            "roll back from any stage (orange).\nHarm to users grows with the share exposed to a bug; "
+            "waiting costs time.", fontsize=6.5, color=MUTED, ha="left", va="top")
     # Bottom row: the monitoring loop
     yb, hb, wb = 0.2, 0.2, 0.215
     boxes = [(0.005, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
@@ -804,16 +804,16 @@ def model_diagram() -> None:
     for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
         _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
     _arrow(ax, (0.765 + wb / 2, yb + hb), (xs[-1] + w / 2, top - 0.005), color=INK, rad=-0.3)
-    ax.text(0.585, 0.48, "action", fontsize=6, color=INK, ha="left")
+    ax.text(0.585, 0.48, "action", fontsize=6.5, color=INK, ha="left")
     _arrow(ax, (0.1, rail - 0.005), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
-    ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=5.8, color=MUTED, ha="left", va="center")
+    ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=6.5, color=MUTED, ha="left", va="center")
     # Where baselines read the evidence
     readers = ["read here: Flagger, Argo,\nCodeDeploy and SLO burn-\nrate gates (raw metrics)",
                "read here: Flagger's\nfailure counter (B1),\nKayenta-style score",
                "read here: SPRT and CUSUM\n(sum the evidence), belief\nthreshold B7",
                "distilled for engineers:\na points table with two\nthresholds per stage"]
     for (x, _), text in zip(boxes, readers):
-        ax.text(x + wb / 2, 0.09, text, fontsize=5.6, color=MUTED, ha="center", va="center")
+        ax.text(x + wb / 2, 0.09, text, fontsize=6.5, color=MUTED, ha="center", va="center")
     save(fig, "model_diagram")
 
 
@@ -852,7 +852,7 @@ def pareto_simple() -> None:
     if len(above):
         ax.text(0.98, 0.98, f"{len(above)} other tool defaults: {above.harm_minutes_per_100.min():.0f}–"
                 f"{above.harm_minutes_per_100.max():.0f} outage-min,\nabove the plot (they ship almost every mild bug)",
-                transform=ax.transAxes, ha="right", va="top", fontsize=5.6, color=ORANGE, bbox=LABEL_BOX)
+                transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color=ORANGE, bbox=LABEL_BOX)
     ax.set_xlim(20, xmax)
     ax.set_ylim(floor - 1.2, top)
     xs = s.minutes_to_ship_healthy.to_numpy()[sf]
@@ -862,12 +862,12 @@ def pareto_simple() -> None:
     fx, fy = fin.minutes_to_ship_healthy.to_numpy()[f], fin.harm_minutes_per_100.to_numpy()[f]
     k = np.argmin(np.abs(fx - 33))
     ax.annotate(f"best of {len(rules)} rule settings\n(nothing faster with less harm)", (fx[k], fy[k]), xytext=(8, 14),
-                textcoords="offset points", fontsize=6, color=MUTED, bbox=LABEL_BOX,
+                textcoords="offset points", fontsize=6.5, color=MUTED, bbox=LABEL_BOX,
                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
     for _, r in in_view.iterrows():
         ax.annotate(f"{r.family.replace('B6 ', '')} default: rolls back\n{100 * r.false_rollback_rate:.0f}% of healthy "
                     f"releases", (r.minutes_to_ship_healthy, r.harm_minutes_per_100),
-                    xytext=(9, -18), textcoords="offset points", fontsize=5.6, color=ORANGE, bbox=LABEL_BOX,
+                    xytext=(9, -18), textcoords="offset points", fontsize=6.5, color=ORANGE, bbox=LABEL_BOX,
                     arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.5))
     mx, my = coin_flip_mix(sarsop)
     keep = mx <= xmax
@@ -875,10 +875,10 @@ def pareto_simple() -> None:
     if keep.any():
         j = np.flatnonzero(keep)[-1]
         ax.annotate("SARSOP + a blind coin-flip\nrollback at the start", (mx[j], my[j]), xytext=(-4, -16),
-                    textcoords="offset points", ha="right", fontsize=5.6, color=BLUE, bbox=LABEL_BOX)
+                    textcoords="offset points", ha="right", fontsize=6.5, color=BLUE, bbox=LABEL_BOX)
     ax.text(xmax - 0.5, floor + 0.08, "silent bugs alone (no monitor sees them)", ha="right", va="bottom",
-            fontsize=5.6, color=MUTED, bbox=LABEL_BOX)
-    ax.annotate("better:\nfaster, less harm", xy=(20.6, 6.2), xytext=(22.2, 7.7), fontsize=5.8, color=INK,
+            fontsize=6.5, color=MUTED, bbox=LABEL_BOX)
+    ax.annotate("better:\nfaster, less harm", xy=(20.6, 6.2), xytext=(22.2, 7.7), fontsize=6.5, color=INK,
                 ha="left", arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.8))
     hidden = len(rules) - len(shown)
     ax.set_title(f"latency drift {d:g}: {len(rules)} rule settings, {hidden} off the plot", loc="left", fontsize=7.2)
@@ -898,7 +898,7 @@ def policy_map_row(sols: dict) -> None:
     sol = sols[MEASURED]
     params, alphas = sol.sarsop_params, sol.sarsop.policy
     stages = params.stages
-    fig = plt.figure(figsize=(7.0, 1.75))
+    fig = plt.figure(figsize=(7.0, 1.9))
     for c, share in enumerate(stages):
         ax = fig.add_subplot(1, len(stages), c + 1, projection="ternary")
         actions = np.array([alphas.action(ex.reachable_belief(params, c, v)) for v in grid])
@@ -910,15 +910,15 @@ def policy_map_row(sols: dict) -> None:
         ax.grid(False)
         for axis in (ax.taxis, ax.laxis, ax.raxis):
             axis.set_ticks([])
-        ax.set_tlabel("healthy", fontsize=6, labelpad=1)
-        ax.set_llabel("mild", fontsize=6, labelpad=1)
-        ax.set_rlabel("critical", fontsize=6, labelpad=1)
+        ax.set_tlabel("healthy", fontsize=6.5, labelpad=1)
+        ax.set_llabel("mild", fontsize=6.5, labelpad=1)
+        ax.set_rlabel("critical", fontsize=6.5, labelpad=1)
         ax.set_title(f"stage {share:.0%}", pad=12)
     handles = [plt.Line2D([], [], marker=mk, ls="", color=col, ms=5) for col, mk in ACTION_STYLE.values()]
     fig.legend(handles, list(ACTION_STYLE), loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.08))
     fig.text(0.01, 0.99, f"latency drift {MEASURED:g} (measured). Corners: certain the release is healthy, has a mild "
-             "bug, or a critical bug; silent bugs look healthy, so they are kept at their prior share of the "
-             "healthy-looking mass.", fontsize=6, color=MUTED, ha="left", va="top")
+             "bug, or a critical bug;\nsilent bugs look healthy, so they are kept at their prior share of the "
+             "healthy-looking mass.", fontsize=6.5, color=MUTED, ha="left", va="top")
     fig.subplots_adjust(left=0.03, right=0.99, top=0.8, bottom=0.12, wspace=0.45)
     save(fig, "policy_map_row")
 
