@@ -2,3 +2,24 @@ talos status 8: kept 5
 talos status 7: kept 20
 talos status 3: kept 148
 browsertime status 8: kept 17
+browsertime status 7: kept 38
+browsertime status 3: kept 213
+series 1 of 441
+series 26 of 441
+series 51 of 441
+series 76 of 441
+series 101 of 441
+series 126 of 441
+series 151 of 441
+series 176 of 441
+series 201 of 441
+series 226 of 441
+series 251 of 441
+series 276 of 441
+series 301 of 441
+series 326 of 441
+series 351 of 441
+series 376 of 441
+series 401 of 441
+series 426 of 441
+done: 441 summaries kept, 271 without a usable alert

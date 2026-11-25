@@ -6,3 +6,7 @@ E3 stage 5% incident a5: 252 runs
 E3 stage 5% incident a7: 252 runs
 E3 stage 5% incident a2: 252 runs
 E3 stage 5% incident a8: 252 runs
+E3 stage 5% incident a9: 252 runs
+E3 stage 5% incident a11: 252 runs
+E3 stage 5% incident a12: 252 runs
+E3 stage 5% incident a10: 252 runs
