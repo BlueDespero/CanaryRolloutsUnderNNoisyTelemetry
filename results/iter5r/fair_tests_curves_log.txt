@@ -16,3 +16,8 @@ curves incident a15: 3836 runs
 curves incident a16: 3836 runs
 curves incident a17: 3836 runs
 curves incident a18: 3836 runs
+curves incident a21: 3836 runs
+curves incident a22: 3836 runs
+curves incident a23: 3836 runs
+curves incident a25: 3836 runs
+curves incident a20: 3836 runs
