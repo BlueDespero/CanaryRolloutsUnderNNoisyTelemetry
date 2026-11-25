@@ -522,3 +522,6 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Fairness rules:** written first; the fit data is separate from the test data; the rules get the same calibration; every variant is reported; the pre-registered T2 stays primary; nothing is added after the plan.
 - **Rejected:** tuning SARSOP on the incidents; changing T2 or T3; modelling onset mid-rollout (no time; future work, D31).
 
+- **Outcome (25 Nov):** V1-V3 and the Wikimedia check ran once each (`results/iter5r_findings.md` section 6). No variant makes SARSOP better than most tuned rules on IBM: the usual result is a trade-off (fewer false alarms, fewer detections). Under V2 three re-tuned rules (CUSUM, CodeDeploy, SLO burn rate) are better than SARSOP. The offset model removes most Wikimedia false rollbacks (74% to 20% of healthy 2-hour segments, fitted drift). Step 3 (operating curves) started the same day, since V2 and V3 had finished.
+- **Analysis detail fixed before the summary ran:** the post-hoc from-start segments have no calm windows, so their verdict uses the detection interval only.
+- **Would reopen:** nothing within the freeze; onset mid-rollout and offset fitting per deployment stay future work.
