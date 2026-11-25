@@ -35,7 +35,7 @@ import json
 import os
 import pickle
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
 
@@ -354,7 +354,9 @@ def cmd_curves() -> None:
     if len(done):
         numbers = [n for n in numbers if n not in set(done.incident)]
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
-        for n, rows in zip(numbers, pool.map(_replay_curves, numbers)):
+        futures = {pool.submit(_replay_curves, n): n for n in numbers}
+        for fut in as_completed(futures):  # save each incident as soon as it is done (long ones do not block)
+            n, rows = futures[fut], fut.result()
             done = pd.concat([done, pd.DataFrame(rows)], ignore_index=True)
             done.to_csv(out, index=False, float_format="%.6g")  # checkpoint after each incident
             print(f"curves incident {n}: {len(rows)} runs", flush=True)
