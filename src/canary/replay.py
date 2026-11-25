@@ -43,8 +43,16 @@ class Replayer:
         if key not in self._cache:
             tel = rw.calibrated_telemetry(self.params.telemetry, self.share, n, rate)
             params = replace(self.params, telemetry=tel)
-            self._cache[key] = (params, cm.canary_pomdp(params))
+            self._cache[key] = (params, self.build_model(params))
         return self._cache[key]
+
+    def build_model(self, params: cm.CanaryParams):
+        """The POMDP a belief policy filters with; subclasses swap in another model (e.g. D61's offset model)."""
+        return cm.canary_pomdp(params)
+
+    def start_belief(self, params: cm.CanaryParams) -> np.ndarray:
+        """A belief policy's belief before the first window: the prior at the fixed stage."""
+        return cm.belief(params, self.stage, params.prior)
 
     def run(self, policy: Policy, windows: pd.DataFrame) -> int | None:
         """Index of the window after which the policy first rolls back, or None.
@@ -58,7 +66,7 @@ class Replayer:
         params0, model0 = self.calibrated(int(n_bin[0]), float(r_bin[0]))
         policy.reset(model0)
         if isinstance(policy, _BeliefTracking):
-            policy.b = cm.belief(params0, self.stage, params0.prior)
+            policy.b = self.start_belief(params0)
         for i, w in enumerate(windows.itertuples(index=False)):
             a = policy.act(self.stage)
             if a == cm.ROLLBACK:
