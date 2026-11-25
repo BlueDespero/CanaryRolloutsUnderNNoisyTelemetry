@@ -82,6 +82,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D68 | 2026-11-25 | Fair real-data tests after T2 (post hoc, written first): offset model on IBM (V1); calibrate everyone to IBM's quiet days and re-tune the rules (V2); both (V3); optional operating curves; Wikimedia consistency check | User | Active |
 | D69 | 2026-11-25 | Reviewer batch: five tables from existing results; onset model (E1), independent Kayenta-benchmark simulator (E2), IBM at 5% and 25% stages (E3), pre-registered in docs/plans/reviewer-batch-preregistration.md; blocked hosts allowed | User | Active |
 | D70 | 2026-11-25 | T6: Mozilla Perfherder alerts (backed out / fixed vs invalid) as a real labelled before/after test, pre-registered in docs/plans/t6-perfherder-preregistration.md | User | Active |
+| D71 | 2026-11-25 | Correct T6 and E2 for latency-only data: drop the error channel (it was fed as healthy, which reads as evidence against a bug); re-solve SARSOP; report original and corrected (deviation after seeing results) | User | Active |
 
 ## Entries
 
@@ -549,4 +550,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - negatives conditional on an alert having fired.
 - **Fixed before the full pull:** `docs/plans/t6-perfherder-preregistration.md`. An agent had looked at 12 example series during the feasibility check; nothing is tuned on them.
 - **Rejected:** a report-only use (it would not test the method); waiting for canary data (none found).
+- **Would reopen:** nothing before the freeze.
+
+### D71. Latency-only correction to T6 and E2 (2026-11-25, User)
+- **Why:** T6 and E2 have no error counts, and their plans fed every window the healthy error count. Our mild bug also raises errors, so this reads as evidence against a bug. SARSOP's belief in a regression collapsed even though 82% of the windows after a real regression were latency-flagged. The flaw is in Claude's plan, not in the data.
+- **Decision:** the user chose to rerun both with latency-only evidence.
+  - The error channel is summed out of the model.
+  - SARSOP is re-solved; B7, SPRT and CUSUM keep their settings.
+  - Policies that read raw latency are reused unchanged.
+  - Written first in `docs/plans/latency-only-correction.md`; the original results stay and are reported first.
+- **Rejected:** reporting only the flawed numbers (they would mislead); dropping T6 (it is the only real labelled test besides IBM).
 - **Would reopen:** nothing before the freeze.
