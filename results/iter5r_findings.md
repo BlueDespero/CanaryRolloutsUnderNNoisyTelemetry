@@ -208,6 +208,35 @@ The offset model removes most false rollbacks on the data it was built for (as e
 is the T1 symptom it targets). At the fitted drift every model without the offset rolls back
 most healthy Wikimedia canaries within two hours.
 
+### Step 3: operating curves under the IBM calibration (optional step of the plan)
+
+Run 25 Nov, since V2 and V3 had finished. SARSOP at four false-rollback costs, every SPRT
+(31) and CUSUM (240) setting, pre-registered segments. Files: `fair_tests_curves_runs.csv`,
+`fair_tests_curves_points.csv`, `fair_tests_curves.csv`, `fair_tests_curves_*log.txt`.
+
+| SARSOP false-rollback cost | 0.01 | 0.03 (main) | 0.1 | 0.3 |
+|---|---|---|---|---|
+| Detected; false alarms / 100 calm windows | 4.6%; 0.82 | 4.6%; 0.81 | 4.6%; 0.78 | 5.1%; 0.70 |
+
+| False-alarm budget | best SARSOP | best SPRT | best CUSUM | verdict (SPRT; CUSUM) |
+|---|---|---|---|---|
+| 0.5 | none within budget | 8.6%; 0.50 | 8.0%; 0.26 | no SARSOP setting |
+| 1 | 5.1%; 0.70 | 12.0%; 0.71 | 10.9%; 0.96 | no clear difference; no clear difference |
+| 2 | 5.1%; 0.70 | 12.0%; 0.71 | 10.9%; 0.96 | same as at 1 |
+
+- **SARSOP's curve is almost a point.** Raising the false-rollback cost thirtyfold moves it
+  from 4.6% / 0.82 to 5.1% / 0.70. SPRT spans 0.10 to above 2 false alarms, CUSUM 0.06
+  upwards, so only they reach the 0.5 budget.
+- **At budget 1 against SPRT:** SPRT detects 6.9 points more (95% interval of SARSOP minus
+  SPRT: −12.0 to −1.7 points) at the same false-alarm rate (0.70 against 0.71; interval
+  −0.35 to +0.31). The plan's rule calls this "no clear difference" only because SPRT's
+  false-alarm point estimate is 0.005 higher. In plain terms SPRT is better here.
+- **Against CUSUM:** detection interval −12.0 to 0.0 points, false alarms −0.56 to +0.03:
+  a trade-off by the rule.
+- **Selection caveat:** each family's best setting is picked on the same incidents it is
+  judged on, which favours the families with more settings (CUSUM 240, SPRT 31, SARSOP 4).
+  Here that caveat does not change the reading: SARSOP's four settings barely differ.
+
 ### What this says
 
 - On the IBM incidents no variant makes SARSOP better than most tuned rules. The common
@@ -215,3 +244,5 @@ most healthy Wikimedia canaries within two hours.
 - Calibrating everyone to the deployment's own quiet data (V2) helps the rules more than
   SARSOP, because the rules' main problem in V0 was false alarms, which the calibration fixes.
 - The offset model fixes the Wikimedia false rollbacks but does not change the IBM result.
+- At equal false alarms on IBM, the best SPRT setting catches more incidents than any SARSOP
+  setting, and SARSOP's false-rollback cost barely moves its operating point.
