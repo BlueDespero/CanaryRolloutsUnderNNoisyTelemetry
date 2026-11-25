@@ -79,6 +79,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D65 | 2026-11-24 | Real-data table gains post-hoc rows: Rust perf triage (2025) and .NET auto-filed perf issues (closed, 2023-25; definitions committed before extraction) | User | Active |
 | D66 | 2026-11-24 | Kubernetes #144231 before/after figure: built, optional in main.tex, second to cut | User | Active |
 | D67 | 2026-11-24 | Blocked hosts and the 200 MB canary benchmark: approve all, but only when the user signals they are at a computer; the background data search stays continuous until Sat 28 Nov noon; order of work: D61, D62, D63, D64, D65, D66 | User | Active |
+| D68 | 2026-11-25 | Fair real-data tests after T2 (post hoc, written first): offset model on IBM (V1); calibrate everyone to IBM's quiet days and re-tune the rules (V2); both (V3); optional operating curves; Wikimedia consistency check | User | Active |
 
 ## Entries
 
@@ -509,4 +510,15 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Approvals:** every host in `reports/data-search-blocked-hosts.md` plus the 200 MB canary benchmark (Zenodo 24021904); not the 2.3 GB package. The request is sent only after the user says they are at a computer, because the prompt cannot be answered from the phone app.
 - **Search:** continuous background rounds until Sat 28 Nov noon. New data after that is future work only (D58).
 - **Order:** D61, D62, D63, D64, D65, D66. Whatever is unfinished by Sat noon becomes future work.
+
+### D68. Fair real-data tests after T2 (2026-11-25, User)
+- **Why:** SARSOP wins clearly in simulation, but not on the IBM incidents (T2). The user asked how to win fairly.
+- **Decision:** run the variants written in `docs/plans/real-data-fair-tests.md`, committed before any run.
+  - V1: the D61 offset model on IBM, which is held out.
+  - V2: SARSOP and every rule calibrated to IBM's quiet days (tau 0.3359, s 0.6372, the 22 Nov pre-registered fit, disjoint from the incidents), with the rules re-tuned the same way.
+  - V3: both together.
+  - Optional operating curves.
+  - A Wikimedia consistency check, labelled as not independent.
+- **Fairness rules:** written first; the fit data is separate from the test data; the rules get the same calibration; every variant is reported; the pre-registered T2 stays primary; nothing is added after the plan.
+- **Rejected:** tuning SARSOP on the incidents; changing T2 or T3; modelling onset mid-rollout (no time; future work, D31).
 
