@@ -274,7 +274,10 @@ def cmd_summary() -> None:
                 d_lo, d_hi = np.nanquantile(dd, [0.025, 0.975])
                 f_lo, f_hi = np.nanquantile(dfa, [0.025, 0.975])
                 ddet, dfap = det_s - det, fa_s - fa
-                if (d_lo > 0 and dfap <= 0) or (f_hi < 0 and ddet >= 0):
+                if np.isnan(dfap):  # segments from the incident start have no calm windows: detection only
+                    verdict = ("SARSOP better" if d_lo > 0 else "rule better" if d_hi < 0
+                               else "no clear difference")
+                elif (d_lo > 0 and dfap <= 0) or (f_hi < 0 and ddet >= 0):
                     verdict = "SARSOP better"
                 elif (d_hi < 0 and dfap >= 0) or (f_lo > 0 and ddet <= 0):
                     verdict = "rule better"
