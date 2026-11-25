@@ -80,6 +80,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D66 | 2026-11-24 | Kubernetes #144231 before/after figure: built, optional in main.tex, second to cut | User | Active |
 | D67 | 2026-11-24 | Blocked hosts and the 200 MB canary benchmark: approve all, but only when the user signals they are at a computer; the background data search stays continuous until Sat 28 Nov noon; order of work: D61, D62, D63, D64, D65, D66 | User | Active |
 | D68 | 2026-11-25 | Fair real-data tests after T2 (post hoc, written first): offset model on IBM (V1); calibrate everyone to IBM's quiet days and re-tune the rules (V2); both (V3); optional operating curves; Wikimedia consistency check | User | Active |
+| D69 | 2026-11-25 | Reviewer batch: five tables from existing results; onset model (E1), independent Kayenta-benchmark simulator (E2), IBM at 5% and 25% stages (E3), pre-registered in docs/plans/reviewer-batch-preregistration.md; blocked hosts allowed | User | Active |
 
 ## Entries
 
@@ -525,3 +526,15 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Outcome (25 Nov):** V1-V3 and the Wikimedia check ran once each (`results/iter5r_findings.md` section 6). No variant makes SARSOP better than most tuned rules on IBM: the usual result is a trade-off (fewer false alarms, fewer detections). Under V2 three re-tuned rules (CUSUM, CodeDeploy, SLO burn rate) are better than SARSOP. The offset model removes most Wikimedia false rollbacks (74% to 20% of healthy 2-hour segments, fitted drift). Step 3 (operating curves, run the same day since V2 and V3 had finished): SARSOP's operating point barely moves with its false-rollback cost (4.6-5.1% detected, 0.70-0.82 false alarms per 100 calm windows); at the same false-alarm rate the best SPRT setting detects 12.0% against 5.1% (interval of the difference -12.0 to -1.7 points), a "no clear difference" under the rule only because its false-alarm point is 0.005 higher.
 - **Analysis detail fixed before the summary ran:** the post-hoc from-start segments have no calm windows, so their verdict uses the detection interval only.
 - **Would reopen:** nothing within the freeze; onset mid-rollout and offset fitting per deployment stay future work.
+
+### D69. Reviewer batch (2026-11-25, User)
+- **Why:** the review analysis (`reports/peer-review-preemption.md`) found that the main weakness reviewers will raise is the IBM result. Other gaps: practical units, a list of what was pre-registered, compute and reproducibility, figure legibility.
+- **Decision:** the user chose all of it.
+  - Five tables from existing results.
+  - E1, an onset model: hazard 0.2% per window as the main value, 0.02% as a check, neither fitted on IBM. Tested on IBM (both calibrations) and in simulation with and without onset.
+  - E2, the published Kayenta-judge generator as an independent synthetic simulator. The user chose it after being told it is synthetic, not real.
+  - E3, IBM at 5% and 25% stages.
+  - Settings are fixed in `docs/plans/reviewer-batch-preregistration.md` before any run.
+- **Also:** the user, now at a computer, approved the 29 blocked hosts (two requests, because the server takes at most 20 hosts per call) and the 200 MB Zenodo 24021904 download, closing the D67 approval.
+- **Rejected:** fitting the onset hazard on the IBM incidents (that would train on the test set); calling E2 real data.
+- **Would reopen:** nothing before the freeze; the outcome is added here.
