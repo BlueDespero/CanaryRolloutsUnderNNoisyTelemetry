@@ -21,3 +21,4 @@ curves incident a22: 3836 runs
 curves incident a23: 3836 runs
 curves incident a25: 3836 runs
 curves incident a20: 3836 runs
+curves incident a24: 3836 runs
