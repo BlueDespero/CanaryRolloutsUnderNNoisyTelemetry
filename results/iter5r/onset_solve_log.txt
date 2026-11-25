@@ -1,0 +1,1 @@
+onset model, headline drift 0.0344, q 0.0002: [0.21086, 0.21096], converged True, relative gap 4.69e-04
