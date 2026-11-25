@@ -150,3 +150,68 @@ never trips on +5%.
 Pod DELETE p99 median 739 → 3,049 ms (25 runs before, 7 after; load phase). A one-sided CUSUM
 on log p99 (k 0.5, h 4 SDs of the runs before the change) never alarms before the change and
 first alarms on the 3rd run after it.
+
+## 6. Fair real-data tests after T2 (D68, post hoc; plan `docs/plans/real-data-fair-tests.md`)
+
+Run 25 Nov 2026, once each, as committed in the plan before any run. Files:
+`results/iter5r/fair_tests_ibm_runs.csv`, `fair_tests_summary.csv`, `fair_tests_decisions.csv`,
+`fair_tests_wiki.csv`, and the `fair_tests_*_log.txt` logs. The pre-registered T2 (section 3)
+is unchanged and stays the primary real-data result.
+
+### IBM incidents, pre-registered segments (25 incidents x 7 data centres, fixed 10% stage)
+
+| Variant | SARSOP detected; false alarms / 100 calm windows | SARSOP better than / rule better / no clear difference (tuned rules) |
+|---|---|---|
+| V0 headline, fitted drift (existing T2) | 8.0%; 1.35 | 2 / 0 / 7 |
+| V0 headline, 2× drift | 7.4%; 0.71 | 1 / 0 / 8 |
+| V1 offset-aware, fitted drift | 5.1%; 0.50 | 0 / 0 / 9 |
+| V1 offset-aware, 2× drift | 2.9%; 0.64 | 0 / 1 / 8 |
+| V2 IBM quiet-day calibration, everything re-tuned | 4.6%; 0.81 | 0 / 3 / 7 |
+| V3 = V2 with the offset-aware model | 4.6%; 0.81 | 0 / 3 / 7 |
+
+- **Decision rule (from the plan):** "SARSOP better" needs a 95% interval (cluster bootstrap
+  over incidents, 2,000 resamples, seed 68) for one measure on SARSOP's side with the other
+  measure no worse at the point estimate; "rule better" is the mirror image.
+- **V0:** SARSOP is better than the tuned belief threshold (B7) and Kayenta at the fitted
+  drift, and than B7 at 2×. Every other comparison is a trade-off: SARSOP raises fewer false
+  alarms (the interval is below 0 against seven rules) but also detects fewer runs.
+- **V1:** the offset-aware model cuts SARSOP's false alarms by about two thirds (1.35 to 0.50
+  per 100 calm windows) but detects fewer runs (8.0% to 5.1%), so every comparison becomes a
+  trade-off. At 2× drift the tuned SLO burn rate is better (detection 6.3% against 2.9%, false
+  alarms 0.26 against 0.64).
+- **V2:** with every rule re-tuned for the IBM noise, the rules' false alarms fall too: tuned
+  SPRT 2.28 to 0.57, tuned CUSUM 2.35 to 0.60, CodeDeploy 5.63 to 0.61, SLO burn rate 0.26
+  to 0.06. SARSOP loses the false-alarm advantage it had in V0. The tuned CUSUM (9.7%; 0.60),
+  CodeDeploy (11.4%; 0.61) and SLO burn rate (6.3%; 0.06) are better than SARSOP; the other
+  seven comparisons are trade-offs.
+- **V3 equals V2:** the two policies' alarm times differ in 3 of 350 runs and the rates are
+  identical. Under the IBM calibration the latency drift (tau 0.336) is about six times the
+  5.3% offset, so a steady offset carries almost no weight in the belief.
+- **Segments from the incident start (post hoc, detection only):** SARSOP detects 23.4% (V0,
+  fitted), 12.0% (V0, 2×), 11.4% (V1, both drifts) and 12.6% (V2, V3). The tuned rules' median
+  is 34.3%, 24.3% and 12.0%. Rules better: 5 (V0 fitted), 7 (V0 2×, V1), 3 (V2, V3); SARSOP
+  better than 2, 1, 1 and 2.
+
+### Wikimedia consistency check (not an independent test)
+
+89 healthy 2-hour segments (24 windows) from weeks C and D, fixed 10% stage, headline
+calibration. Share of segments in which each policy rolls back a healthy canary:
+
+| Policy | fitted drift 0.0344 | 2× drift 0.0688 |
+|---|---|---|
+| SARSOP (28 states) | 66 of 89 (74%) | 21 of 89 (24%) |
+| SARSOP-offset (56 states) | 18 of 89 (20%) | 2 of 89 (2%) |
+| tuned SPRT | 63 of 89 (71%) | 14 of 89 (16%) |
+| tuned CUSUM | 64 of 89 (72%) | 15 of 89 (17%) |
+
+The offset model removes most false rollbacks on the data it was built for (as expected; this
+is the T1 symptom it targets). At the fitted drift every model without the offset rolls back
+most healthy Wikimedia canaries within two hours.
+
+### What this says
+
+- On the IBM incidents no variant makes SARSOP better than most tuned rules. The common
+  pattern is a trade-off: SARSOP alarms less and detects less.
+- Calibrating everyone to the deployment's own quiet data (V2) helps the rules more than
+  SARSOP, because the rules' main problem in V0 was false alarms, which the calibration fixes.
+- The offset model fixes the Wikimedia false rollbacks but does not change the IBM result.
