@@ -138,12 +138,13 @@
   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
 \end{table}
 
-\begin{figure}[t]
+% Full width: drawn at 7 in, it would print at 3 pt in one column (figure audit, D75 P7).
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\columnwidth]{realdata_forest.pdf}
-  \caption{\note{caption: real-data forest, SARSOP minus tuned SPRT; post hoc}}
+  \includegraphics[width=\textwidth]{realdata_forest.pdf}
+  \caption{\note{caption: real-data forest, SARSOP minus tuned SPRT; T6--T8 and pooled post hoc, T6h pre-registered}}
   \label{fig:realforest}
-\end{figure}
+\end{figure*}
 
 % D75 #4: one real regression and one noise alert, cases chosen by a fixed rule (post hoc).
 % Candidate for section 6 or 7; replaces the Pareto figure's space.

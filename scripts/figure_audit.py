@@ -9,7 +9,7 @@ import re
 import sys
 import zlib
 
-TARGET = {"model_diagram": 7.16, "scorecard": 7.16, "policy_map_row": 7.16, "belief_traces_vs_sprt": 7.16}  # figure*; others one column
+TARGET = {"model_diagram": 7.16, "scorecard": 7.16, "policy_map_row": 7.16, "belief_traces_vs_sprt": 7.16, "realdata_forest": 7.16}  # figure*; others one column
 for p in sorted(pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "paper/figures").glob("*.pdf")):
     b = p.read_bytes()
     mb = re.search(rb"/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", b)

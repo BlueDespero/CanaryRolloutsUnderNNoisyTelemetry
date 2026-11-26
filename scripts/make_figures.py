@@ -1081,7 +1081,7 @@ def worked_example() -> None:
                 ax.axhline(m["cusum_h"], color=MUTED, lw=0.6, ls=":")
         for ax in axes[:, j]:
             ax.axvline(-0.5, color=INK, lw=0.7, zorder=1)
-            ax.tick_params(labelsize=6)
+            ax.tick_params(labelsize=6.5)
             ax.grid(axis="x", visible=False)
         axes[2, j].set_xlabel("Pushes relative to the alert", fontsize=6.5)
     axes[0, 0].set_ylabel("latency\nshift (z)", fontsize=6.5)
@@ -1089,7 +1089,7 @@ def worked_example() -> None:
     axes[2, 0].set_ylabel("evidence\nsum", fontsize=6.5)
     handles = [plt.Line2D([], [], color=c, ls=ls, lw=1.0) for c, ls, _ in style.values()]
     handles.append(plt.Line2D([], [], color=INK, marker="x", ls="none", ms=4))
-    fig.legend(handles, [lab for *_, lab in style.values()] + ["rollback"], loc="lower center", ncol=3, fontsize=6,
+    fig.legend(handles, [lab for *_, lab in style.values()] + ["rollback"], loc="lower center", ncol=3, fontsize=6.5,
                bbox_to_anchor=(0.5, -0.01), frameon=False)
     fig.subplots_adjust(left=0.15, right=0.98, top=0.9, bottom=0.2, hspace=0.25, wspace=0.25)
     save(fig, "worked_example")
@@ -1111,14 +1111,14 @@ def curves_mozilla() -> None:
         ax.step(100 * g.wrong, 100 * best, where="post", color=color, lw=0.8, alpha=0.9, zorder=2)
     for b in (5, 10, 15):
         ax.axvline(b, color=GRID, lw=0.8, ls="--", zorder=1)
-        ax.text(b, 2, f" {b}%", fontsize=6, color=MUTED, va="bottom")
+        ax.text(b, 2, f" {b}%", fontsize=6.5, color=MUTED, va="bottom")
     ax.scatter([0], [0], marker="x", color=INK, s=14, zorder=5)
-    ax.annotate("never flag", (0, 0), xytext=(1.5, 6), fontsize=6, color=MUTED)
+    ax.annotate("never flag", (0, 0), xytext=(1.5, 6), fontsize=6.5, color=MUTED)
     ax.set_xlim(-1, 40)
     ax.set_ylim(0, 80)
     ax.set_xlabel("Noise alerts flagged (%)")
     ax.set_ylabel("Real regressions flagged (%)")
-    ax.legend(fontsize=6, loc="lower right", frameon=False)
+    ax.legend(fontsize=6.5, loc="lower right", frameon=False)
     ax.set_title("Mozilla perf alerts (T6 + T6b), every setting; always flag = (100, 100)", fontsize=6.5, loc="left")
     fig.tight_layout()
     save(fig, "curves_mozilla")
