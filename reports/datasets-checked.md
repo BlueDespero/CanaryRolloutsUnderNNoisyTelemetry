@@ -87,6 +87,17 @@ bad versus good changes.
   - GH Archive
   - OpenDev Zuul and openSUSE openQA
 
+## Checked after the list went to Gemini (26 Nov)
+
+- **Gemini's 22 leads:** `reports/data-search-2026-11-26-gemini-leads.md`.
+- **Skia Perf (androidx, angle, webrtc, emscripten) and Bencher:**
+  `reports/data-search-2026-11-26-skiaperf-bencher.md`. Not usable as a labelled test.
+  - Skia Perf: only androidx has alerts (about 620 regressions in a year), and every one
+    readable without login is "untriaged"; the triage labels need a Google login. ANGLE
+    needs a login for everything.
+  - Bencher: one public project (633 alerts); its statuses (active, dismissed, silenced)
+    say nothing about real vs noise.
+
 ## Ideas not yet tried
 
 - **Other projects whose public performance dashboards carry human regression triage**
