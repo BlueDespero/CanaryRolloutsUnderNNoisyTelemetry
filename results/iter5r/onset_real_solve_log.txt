@@ -1,0 +1,4 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+('scenario', (0.01,)): scenario cost 0.01: alphabet (0.2, 0.0228)
+('scenario', (0.1,)): scenario cost 0.1: alphabet (0.2, 0.0228)
+('scenario', (0.3,)): scenario cost 0.3: alphabet (0.2, 0.0228)
