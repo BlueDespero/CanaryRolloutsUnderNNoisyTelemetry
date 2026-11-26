@@ -1,0 +1,265 @@
+variant,main_drift,test,policy,detected_share,wrong_flag_share,n_bad,n_noise
+static,0.0344,T6,SARSOP,0.4156,0.1145,77,358
+static,0.0344,T6,"Argo static (success>=0.999, failureLimit 10)",0,0,77,358
+static,0.0344,T6,B0 fixed-schedule (bake 1),0,0,77,358
+static,0.0344,T6,"B1 flagger (k=1, N=3)",0.4416,0.1592,77,358
+static,0.0344,T6,"B6 SPRT (alpha=0.001, beta=0.8)",0.3896,0.1229,77,358
+static,0.0344,T6,B7 belief-threshold (theta=0.7),0.3377,0.09777,77,358
+static,0.0344,T6,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.3896,0.1229,77,358
+static,0.0344,T6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2597,0.05307,77,358
+static,0.0344,T6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5325,0.2151,77,358
+static,0.0344,T6,"Kayenta score (fail<25.0, pass>=95.0)",0,0,77,358
+static,0.0344,T6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,77,358
+static,0.0344,T6b,SARSOP,0.4474,0.1196,38,92
+static,0.0344,T6b,"Argo static (success>=0.999, failureLimit 10)",0,0,38,92
+static,0.0344,T6b,B0 fixed-schedule (bake 1),0,0,38,92
+static,0.0344,T6b,"B1 flagger (k=1, N=3)",0.4211,0.09783,38,92
+static,0.0344,T6b,"B6 SPRT (alpha=0.001, beta=0.8)",0.3947,0.04348,38,92
+static,0.0344,T6b,B7 belief-threshold (theta=0.7),0.3947,0.06522,38,92
+static,0.0344,T6b,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.3947,0.04348,38,92
+static,0.0344,T6b,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2105,0.05435,38,92
+static,0.0344,T6b,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5526,0.1413,38,92
+static,0.0344,T6b,"Kayenta score (fail<25.0, pass>=95.0)",0,0,38,92
+static,0.0344,T6b,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,38,92
+static,0.0344,T7,SARSOP,0.6154,0.2308,13,13
+static,0.0344,T7,"Argo static (success>=0.999, failureLimit 10)",0.3077,0.4615,13,13
+static,0.0344,T7,B0 fixed-schedule (bake 1),0,0,13,13
+static,0.0344,T7,"B1 flagger (k=1, N=3)",0.6923,0.2308,13,13
+static,0.0344,T7,"B6 SPRT (alpha=0.001, beta=0.8)",0.6923,0.3077,13,13
+static,0.0344,T7,B7 belief-threshold (theta=0.7),0.6923,0.3077,13,13
+static,0.0344,T7,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.6923,0.3077,13,13
+static,0.0344,T7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.3846,0.1538,13,13
+static,0.0344,T7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.6923,0.3077,13,13
+static,0.0344,T7,"Kayenta score (fail<25.0, pass>=95.0)",0,0,13,13
+static,0.0344,T7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.4615,0.1538,13,13
+static,0.0344,T8,SARSOP,0.1625,0.06061,80,33
+static,0.0344,T8,"Argo static (success>=0.999, failureLimit 10)",0,0,80,33
+static,0.0344,T8,B0 fixed-schedule (bake 1),0,0,80,33
+static,0.0344,T8,"B1 flagger (k=1, N=3)",0.15,0.0303,80,33
+static,0.0344,T8,"B6 SPRT (alpha=0.001, beta=0.8)",0.1125,0.0303,80,33
+static,0.0344,T8,B7 belief-threshold (theta=0.7),0.1375,0,80,33
+static,0.0344,T8,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.125,0.0303,80,33
+static,0.0344,T8,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.0625,0.0303,80,33
+static,0.0344,T8,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.225,0.1212,80,33
+static,0.0344,T8,"Kayenta score (fail<25.0, pass>=95.0)",0,0,80,33
+static,0.0344,T8,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,80,33
+static,0.0344,pooled (cases),SARSOP,0.3365,0.1149,208,496
+static,0.0344,pooled (cases),"Argo static (success>=0.999, failureLimit 10)",0.01923,0.0121,208,496
+static,0.0344,pooled (cases),B0 fixed-schedule (bake 1),0,0,208,496
+static,0.0344,pooled (cases),"B1 flagger (k=1, N=3)",0.3413,0.1411,208,496
+static,0.0344,pooled (cases),"B6 SPRT (alpha=0.001, beta=0.8)",0.3029,0.1069,208,496
+static,0.0344,pooled (cases),B7 belief-threshold (theta=0.7),0.2933,0.09073,208,496
+static,0.0344,pooled (cases),"B8 CUSUM (h=5, bake 1, clear 0.25)",0.3077,0.1069,208,496
+static,0.0344,pooled (cases),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.1827,0.05444,208,496
+static,0.0344,pooled (cases),"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.4279,0.1976,208,496
+static,0.0344,pooled (cases),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+static,0.0344,pooled (cases),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02885,0.004032,208,496
+static,0.0344,pooled (tests),SARSOP,0.4102,0.1314,208,496
+static,0.0344,pooled (tests),"Argo static (success>=0.999, failureLimit 10)",0.07692,0.1154,208,496
+static,0.0344,pooled (tests),B0 fixed-schedule (bake 1),0,0,208,496
+static,0.0344,pooled (tests),"B1 flagger (k=1, N=3)",0.4262,0.1295,208,496
+static,0.0344,pooled (tests),"B6 SPRT (alpha=0.001, beta=0.8)",0.3973,0.1261,208,496
+static,0.0344,pooled (tests),B7 belief-threshold (theta=0.7),0.3906,0.1177,208,496
+static,0.0344,pooled (tests),"B8 CUSUM (h=5, bake 1, clear 0.25)",0.4004,0.1261,208,496
+static,0.0344,pooled (tests),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2293,0.07289,208,496
+static,0.0344,pooled (tests),"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5006,0.1963,208,496
+static,0.0344,pooled (tests),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+static,0.0344,pooled (tests),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1154,0.03846,208,496
+static,0.0688,T6,SARSOP,0.3766,0.1173,77,358
+static,0.0688,T6,"Argo static (success>=0.999, failureLimit 10)",0,0,77,358
+static,0.0688,T6,B0 fixed-schedule (bake 1),0,0,77,358
+static,0.0688,T6,"B1 flagger (k=1, N=2)",0.2987,0.07263,77,358
+static,0.0688,T6,"B6 SPRT (alpha=0.001, beta=0.8)",0.2338,0.06704,77,358
+static,0.0688,T6,B7 belief-threshold (theta=0.5),0.2208,0.06983,77,358
+static,0.0688,T6,"B8 CUSUM (h=5, bake 1, clear 0)",0.2338,0.06704,77,358
+static,0.0688,T6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1039,0.03073,77,358
+static,0.0688,T6,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.09091,0.02514,77,358
+static,0.0688,T6,"Kayenta score (fail<25.0, pass>=95.0)",0,0,77,358
+static,0.0688,T6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,77,358
+static,0.0688,T6b,SARSOP,0.4474,0.1413,38,92
+static,0.0688,T6b,"Argo static (success>=0.999, failureLimit 10)",0,0,38,92
+static,0.0688,T6b,B0 fixed-schedule (bake 1),0,0,38,92
+static,0.0688,T6b,"B1 flagger (k=1, N=2)",0.3158,0.05435,38,92
+static,0.0688,T6b,"B6 SPRT (alpha=0.001, beta=0.8)",0.2895,0.09783,38,92
+static,0.0688,T6b,B7 belief-threshold (theta=0.5),0.2895,0.1196,38,92
+static,0.0688,T6b,"B8 CUSUM (h=5, bake 1, clear 0)",0.2895,0.09783,38,92
+static,0.0688,T6b,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1053,0.06522,38,92
+static,0.0688,T6b,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.02632,0.1196,38,92
+static,0.0688,T6b,"Kayenta score (fail<25.0, pass>=95.0)",0,0,38,92
+static,0.0688,T6b,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,38,92
+static,0.0688,T7,SARSOP,0.6154,0.2308,13,13
+static,0.0688,T7,"Argo static (success>=0.999, failureLimit 10)",0.3077,0.4615,13,13
+static,0.0688,T7,B0 fixed-schedule (bake 1),0,0,13,13
+static,0.0688,T7,"B1 flagger (k=1, N=2)",0.6923,0.1538,13,13
+static,0.0688,T7,"B6 SPRT (alpha=0.001, beta=0.8)",0.6923,0.3077,13,13
+static,0.0688,T7,B7 belief-threshold (theta=0.5),0.6923,0.2308,13,13
+static,0.0688,T7,"B8 CUSUM (h=5, bake 1, clear 0)",0.6923,0.3077,13,13
+static,0.0688,T7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.3846,0.1538,13,13
+static,0.0688,T7,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.4615,0.4615,13,13
+static,0.0688,T7,"Kayenta score (fail<25.0, pass>=95.0)",0,0,13,13
+static,0.0688,T7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.4615,0.1538,13,13
+static,0.0688,T8,SARSOP,0.1375,0.06061,80,33
+static,0.0688,T8,"Argo static (success>=0.999, failureLimit 10)",0,0,80,33
+static,0.0688,T8,B0 fixed-schedule (bake 1),0,0,80,33
+static,0.0688,T8,"B1 flagger (k=1, N=2)",0.1,0.06061,80,33
+static,0.0688,T8,"B6 SPRT (alpha=0.001, beta=0.8)",0.075,0.0303,80,33
+static,0.0688,T8,B7 belief-threshold (theta=0.5),0.0625,0,80,33
+static,0.0688,T8,"B8 CUSUM (h=5, bake 1, clear 0)",0.075,0.0303,80,33
+static,0.0688,T8,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.025,0.0303,80,33
+static,0.0688,T8,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.0125,0,80,33
+static,0.0688,T8,"Kayenta score (fail<25.0, pass>=95.0)",0,0,80,33
+static,0.0688,T8,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,80,33
+static,0.0688,pooled (cases),SARSOP,0.3125,0.121,208,496
+static,0.0688,pooled (cases),"Argo static (success>=0.999, failureLimit 10)",0.01923,0.0121,208,496
+static,0.0688,pooled (cases),B0 fixed-schedule (bake 1),0,0,208,496
+static,0.0688,pooled (cases),"B1 flagger (k=1, N=2)",0.25,0.07056,208,496
+static,0.0688,pooled (cases),"B6 SPRT (alpha=0.001, beta=0.8)",0.2115,0.07661,208,496
+static,0.0688,pooled (cases),B7 belief-threshold (theta=0.5),0.2019,0.07863,208,496
+static,0.0688,pooled (cases),"B8 CUSUM (h=5, bake 1, clear 0)",0.2115,0.07661,208,496
+static,0.0688,pooled (cases),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.09135,0.04032,208,496
+static,0.0688,pooled (cases),"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.07212,0.05242,208,496
+static,0.0688,pooled (cases),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+static,0.0688,pooled (cases),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02885,0.004032,208,496
+static,0.0688,pooled (tests),SARSOP,0.3942,0.1375,208,496
+static,0.0688,pooled (tests),"Argo static (success>=0.999, failureLimit 10)",0.07692,0.1154,208,496
+static,0.0688,pooled (tests),B0 fixed-schedule (bake 1),0,0,208,496
+static,0.0688,pooled (tests),"B1 flagger (k=1, N=2)",0.3517,0.08536,208,496
+static,0.0688,pooled (tests),"B6 SPRT (alpha=0.001, beta=0.8)",0.3226,0.1257,208,496
+static,0.0688,pooled (tests),B7 belief-threshold (theta=0.5),0.3163,0.105,208,496
+static,0.0688,pooled (tests),"B8 CUSUM (h=5, bake 1, clear 0)",0.3226,0.1257,208,496
+static,0.0688,pooled (tests),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1547,0.07002,208,496
+static,0.0688,pooled (tests),"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.1478,0.1516,208,496
+static,0.0688,pooled (tests),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+static,0.0688,pooled (tests),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1154,0.03846,208,496
+onset q 0.002,0.0344,T6,SARSOP,0.5455,0.1564,77,358
+onset q 0.002,0.0344,T6,"Argo static (success>=0.999, failureLimit 10)",0,0,77,358
+onset q 0.002,0.0344,T6,B0 fixed-schedule (bake 1),0,0,77,358
+onset q 0.002,0.0344,T6,"B1 flagger (k=1, N=3)",0.4416,0.1592,77,358
+onset q 0.002,0.0344,T6,"B6 SPRT (alpha=0.001, beta=0.8)",0.3896,0.1229,77,358
+onset q 0.002,0.0344,T6,B7 belief-threshold (theta=0.7),0.3377,0.09777,77,358
+onset q 0.002,0.0344,T6,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.3896,0.1229,77,358
+onset q 0.002,0.0344,T6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2597,0.05307,77,358
+onset q 0.002,0.0344,T6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5325,0.2151,77,358
+onset q 0.002,0.0344,T6,"Kayenta score (fail<25.0, pass>=95.0)",0,0,77,358
+onset q 0.002,0.0344,T6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,77,358
+onset q 0.002,0.0344,T6b,SARSOP,0.6579,0.08696,38,92
+onset q 0.002,0.0344,T6b,"Argo static (success>=0.999, failureLimit 10)",0,0,38,92
+onset q 0.002,0.0344,T6b,B0 fixed-schedule (bake 1),0,0,38,92
+onset q 0.002,0.0344,T6b,"B1 flagger (k=1, N=3)",0.4211,0.09783,38,92
+onset q 0.002,0.0344,T6b,"B6 SPRT (alpha=0.001, beta=0.8)",0.3947,0.04348,38,92
+onset q 0.002,0.0344,T6b,B7 belief-threshold (theta=0.7),0.3947,0.06522,38,92
+onset q 0.002,0.0344,T6b,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.3947,0.04348,38,92
+onset q 0.002,0.0344,T6b,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2105,0.05435,38,92
+onset q 0.002,0.0344,T6b,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5526,0.1413,38,92
+onset q 0.002,0.0344,T6b,"Kayenta score (fail<25.0, pass>=95.0)",0,0,38,92
+onset q 0.002,0.0344,T6b,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,38,92
+onset q 0.002,0.0344,T7,SARSOP,0.6154,0.2308,13,13
+onset q 0.002,0.0344,T7,"Argo static (success>=0.999, failureLimit 10)",0.3077,0.4615,13,13
+onset q 0.002,0.0344,T7,B0 fixed-schedule (bake 1),0,0,13,13
+onset q 0.002,0.0344,T7,"B1 flagger (k=1, N=3)",0.6923,0.2308,13,13
+onset q 0.002,0.0344,T7,"B6 SPRT (alpha=0.001, beta=0.8)",0.6923,0.3077,13,13
+onset q 0.002,0.0344,T7,B7 belief-threshold (theta=0.7),0.6923,0.3077,13,13
+onset q 0.002,0.0344,T7,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.6923,0.3077,13,13
+onset q 0.002,0.0344,T7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.3846,0.1538,13,13
+onset q 0.002,0.0344,T7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.6923,0.3077,13,13
+onset q 0.002,0.0344,T7,"Kayenta score (fail<25.0, pass>=95.0)",0,0,13,13
+onset q 0.002,0.0344,T7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.4615,0.1538,13,13
+onset q 0.002,0.0344,T8,SARSOP,0.1875,0.06061,80,33
+onset q 0.002,0.0344,T8,"Argo static (success>=0.999, failureLimit 10)",0,0,80,33
+onset q 0.002,0.0344,T8,B0 fixed-schedule (bake 1),0,0,80,33
+onset q 0.002,0.0344,T8,"B1 flagger (k=1, N=3)",0.15,0.0303,80,33
+onset q 0.002,0.0344,T8,"B6 SPRT (alpha=0.001, beta=0.8)",0.1125,0.0303,80,33
+onset q 0.002,0.0344,T8,B7 belief-threshold (theta=0.7),0.1375,0,80,33
+onset q 0.002,0.0344,T8,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.125,0.0303,80,33
+onset q 0.002,0.0344,T8,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.0625,0.0303,80,33
+onset q 0.002,0.0344,T8,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.225,0.1212,80,33
+onset q 0.002,0.0344,T8,"Kayenta score (fail<25.0, pass>=95.0)",0,0,80,33
+onset q 0.002,0.0344,T8,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,80,33
+onset q 0.002,0.0344,pooled (cases),SARSOP,0.4327,0.1391,208,496
+onset q 0.002,0.0344,pooled (cases),"Argo static (success>=0.999, failureLimit 10)",0.01923,0.0121,208,496
+onset q 0.002,0.0344,pooled (cases),B0 fixed-schedule (bake 1),0,0,208,496
+onset q 0.002,0.0344,pooled (cases),"B1 flagger (k=1, N=3)",0.3413,0.1411,208,496
+onset q 0.002,0.0344,pooled (cases),"B6 SPRT (alpha=0.001, beta=0.8)",0.3029,0.1069,208,496
+onset q 0.002,0.0344,pooled (cases),B7 belief-threshold (theta=0.7),0.2933,0.09073,208,496
+onset q 0.002,0.0344,pooled (cases),"B8 CUSUM (h=5, bake 1, clear 0.25)",0.3077,0.1069,208,496
+onset q 0.002,0.0344,pooled (cases),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.1827,0.05444,208,496
+onset q 0.002,0.0344,pooled (cases),"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.4279,0.1976,208,496
+onset q 0.002,0.0344,pooled (cases),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+onset q 0.002,0.0344,pooled (cases),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02885,0.004032,208,496
+onset q 0.002,0.0344,pooled (tests),SARSOP,0.5016,0.1337,208,496
+onset q 0.002,0.0344,pooled (tests),"Argo static (success>=0.999, failureLimit 10)",0.07692,0.1154,208,496
+onset q 0.002,0.0344,pooled (tests),B0 fixed-schedule (bake 1),0,0,208,496
+onset q 0.002,0.0344,pooled (tests),"B1 flagger (k=1, N=3)",0.4262,0.1295,208,496
+onset q 0.002,0.0344,pooled (tests),"B6 SPRT (alpha=0.001, beta=0.8)",0.3973,0.1261,208,496
+onset q 0.002,0.0344,pooled (tests),B7 belief-threshold (theta=0.7),0.3906,0.1177,208,496
+onset q 0.002,0.0344,pooled (tests),"B8 CUSUM (h=5, bake 1, clear 0.25)",0.4004,0.1261,208,496
+onset q 0.002,0.0344,pooled (tests),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2293,0.07289,208,496
+onset q 0.002,0.0344,pooled (tests),"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5006,0.1963,208,496
+onset q 0.002,0.0344,pooled (tests),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+onset q 0.002,0.0344,pooled (tests),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1154,0.03846,208,496
+onset q 0.002,0.0688,T6,SARSOP,0.5584,0.1425,77,358
+onset q 0.002,0.0688,T6,"Argo static (success>=0.999, failureLimit 10)",0,0,77,358
+onset q 0.002,0.0688,T6,B0 fixed-schedule (bake 1),0,0,77,358
+onset q 0.002,0.0688,T6,"B1 flagger (k=1, N=2)",0.2987,0.07263,77,358
+onset q 0.002,0.0688,T6,"B6 SPRT (alpha=0.001, beta=0.8)",0.2338,0.06704,77,358
+onset q 0.002,0.0688,T6,B7 belief-threshold (theta=0.5),0.2208,0.06983,77,358
+onset q 0.002,0.0688,T6,"B8 CUSUM (h=5, bake 1, clear 0)",0.2338,0.06704,77,358
+onset q 0.002,0.0688,T6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1039,0.03073,77,358
+onset q 0.002,0.0688,T6,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.09091,0.02514,77,358
+onset q 0.002,0.0688,T6,"Kayenta score (fail<25.0, pass>=95.0)",0,0,77,358
+onset q 0.002,0.0688,T6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,77,358
+onset q 0.002,0.0688,T6b,SARSOP,0.6316,0.09783,38,92
+onset q 0.002,0.0688,T6b,"Argo static (success>=0.999, failureLimit 10)",0,0,38,92
+onset q 0.002,0.0688,T6b,B0 fixed-schedule (bake 1),0,0,38,92
+onset q 0.002,0.0688,T6b,"B1 flagger (k=1, N=2)",0.3158,0.05435,38,92
+onset q 0.002,0.0688,T6b,"B6 SPRT (alpha=0.001, beta=0.8)",0.2895,0.09783,38,92
+onset q 0.002,0.0688,T6b,B7 belief-threshold (theta=0.5),0.2895,0.1196,38,92
+onset q 0.002,0.0688,T6b,"B8 CUSUM (h=5, bake 1, clear 0)",0.2895,0.09783,38,92
+onset q 0.002,0.0688,T6b,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1053,0.06522,38,92
+onset q 0.002,0.0688,T6b,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.02632,0.1196,38,92
+onset q 0.002,0.0688,T6b,"Kayenta score (fail<25.0, pass>=95.0)",0,0,38,92
+onset q 0.002,0.0688,T6b,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,38,92
+onset q 0.002,0.0688,T7,SARSOP,0.6154,0.2308,13,13
+onset q 0.002,0.0688,T7,"Argo static (success>=0.999, failureLimit 10)",0.3077,0.4615,13,13
+onset q 0.002,0.0688,T7,B0 fixed-schedule (bake 1),0,0,13,13
+onset q 0.002,0.0688,T7,"B1 flagger (k=1, N=2)",0.6923,0.1538,13,13
+onset q 0.002,0.0688,T7,"B6 SPRT (alpha=0.001, beta=0.8)",0.6923,0.3077,13,13
+onset q 0.002,0.0688,T7,B7 belief-threshold (theta=0.5),0.6923,0.2308,13,13
+onset q 0.002,0.0688,T7,"B8 CUSUM (h=5, bake 1, clear 0)",0.6923,0.3077,13,13
+onset q 0.002,0.0688,T7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.3846,0.1538,13,13
+onset q 0.002,0.0688,T7,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.4615,0.4615,13,13
+onset q 0.002,0.0688,T7,"Kayenta score (fail<25.0, pass>=95.0)",0,0,13,13
+onset q 0.002,0.0688,T7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.4615,0.1538,13,13
+onset q 0.002,0.0688,T8,SARSOP,0.1625,0.06061,80,33
+onset q 0.002,0.0688,T8,"Argo static (success>=0.999, failureLimit 10)",0,0,80,33
+onset q 0.002,0.0688,T8,B0 fixed-schedule (bake 1),0,0,80,33
+onset q 0.002,0.0688,T8,"B1 flagger (k=1, N=2)",0.1,0.06061,80,33
+onset q 0.002,0.0688,T8,"B6 SPRT (alpha=0.001, beta=0.8)",0.075,0.0303,80,33
+onset q 0.002,0.0688,T8,B7 belief-threshold (theta=0.5),0.0625,0,80,33
+onset q 0.002,0.0688,T8,"B8 CUSUM (h=5, bake 1, clear 0)",0.075,0.0303,80,33
+onset q 0.002,0.0688,T8,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.025,0.0303,80,33
+onset q 0.002,0.0688,T8,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.0125,0,80,33
+onset q 0.002,0.0688,T8,"Kayenta score (fail<25.0, pass>=95.0)",0,0,80,33
+onset q 0.002,0.0688,T8,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,80,33
+onset q 0.002,0.0688,pooled (cases),SARSOP,0.4231,0.131,208,496
+onset q 0.002,0.0688,pooled (cases),"Argo static (success>=0.999, failureLimit 10)",0.01923,0.0121,208,496
+onset q 0.002,0.0688,pooled (cases),B0 fixed-schedule (bake 1),0,0,208,496
+onset q 0.002,0.0688,pooled (cases),"B1 flagger (k=1, N=2)",0.25,0.07056,208,496
+onset q 0.002,0.0688,pooled (cases),"B6 SPRT (alpha=0.001, beta=0.8)",0.2115,0.07661,208,496
+onset q 0.002,0.0688,pooled (cases),B7 belief-threshold (theta=0.5),0.2019,0.07863,208,496
+onset q 0.002,0.0688,pooled (cases),"B8 CUSUM (h=5, bake 1, clear 0)",0.2115,0.07661,208,496
+onset q 0.002,0.0688,pooled (cases),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.09135,0.04032,208,496
+onset q 0.002,0.0688,pooled (cases),"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.07212,0.05242,208,496
+onset q 0.002,0.0688,pooled (cases),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+onset q 0.002,0.0688,pooled (cases),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02885,0.004032,208,496
+onset q 0.002,0.0688,pooled (tests),SARSOP,0.492,0.1329,208,496
+onset q 0.002,0.0688,pooled (tests),"Argo static (success>=0.999, failureLimit 10)",0.07692,0.1154,208,496
+onset q 0.002,0.0688,pooled (tests),B0 fixed-schedule (bake 1),0,0,208,496
+onset q 0.002,0.0688,pooled (tests),"B1 flagger (k=1, N=2)",0.3517,0.08536,208,496
+onset q 0.002,0.0688,pooled (tests),"B6 SPRT (alpha=0.001, beta=0.8)",0.3226,0.1257,208,496
+onset q 0.002,0.0688,pooled (tests),B7 belief-threshold (theta=0.5),0.3163,0.105,208,496
+onset q 0.002,0.0688,pooled (tests),"B8 CUSUM (h=5, bake 1, clear 0)",0.3226,0.1257,208,496
+onset q 0.002,0.0688,pooled (tests),"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1547,0.07002,208,496
+onset q 0.002,0.0688,pooled (tests),"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.1478,0.1516,208,496
+onset q 0.002,0.0688,pooled (tests),"Kayenta score (fail<25.0, pass>=95.0)",0,0,208,496
+onset q 0.002,0.0688,pooled (tests),"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1154,0.03846,208,496
