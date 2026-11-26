@@ -368,5 +368,5 @@ windows after a real regression raised a latency flag, against 21% after a noise
 - **Both drifts:** SARSOP flags 61.5% of regressions and 23.1% of controls. The tuned SPRT,
   CUSUM and B7 flag 69.2% and 30.8%, at a median 64.8 h after the first bad build against
   75-84 h.
-- **Verdict:** SARSOP is better than 1 rule (see `nightly_crash_decisions.csv`), with no
-  clear difference against the other 9. With 13 cases per class, the intervals are wide.
+- **Verdict:** SARSOP is better than the tuned Argo static gate (Argo: 30.8% and 46.2%),
+  with no clear difference against the other 9. With 13 cases per class, the intervals are wide.
