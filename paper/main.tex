@@ -7,6 +7,10 @@
 % Overleaf: upload this folder (main.tex, refs.bib, tables/, figures/). Figures are copied
 % from figures/paper/iter5r/ at the freeze. Set \finaltrue before submitting: any \note
 % left in the text then stops the build.
+%
+% Word budget (D75 audit): with about 2 pages of floats and 0.75 page of references, and if
+% references count toward the 6 pages (D59's assumption; ask on Ed, staff question 6),
+% about 3,200 words of text fit. The budget per section is given in each heading comment.
 \documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -28,15 +32,15 @@
 \maketitle
 
 \begin{abstract}
-\note{T§Abstract, 0.25 page: problem; method; headline numbers in practitioner units (min to ship, \% wrong rollbacks, \% mild bugs shipped, outage-min/100); real-data result; one limitation}
+\note{T§Abstract, about 170 words: problem; method; headline numbers in practitioner units (min to ship, \% wrong rollbacks, \% mild bugs shipped, outage-min/100); real-data result incl.\ the held-out Mozilla test (T6h); one limitation}
 \end{abstract}
 
-% ---------------------------------------------------------------- 1. Introduction (0.6 page)
+% ---------------------------------------------------------------- 1. Introduction (about 350 words)
 \section{Introduction}
-\note{T§1: concrete release example; why thresholds struggle (noise, small canary, false alarms); research question}
-\note{contribution bullets, each with its evidence section}
+\note{T§1: concrete release example (candidate: the worked-example regression, Mozilla alert 46547); why thresholds struggle (noise, small canary, false alarms); research question}
+\note{contribution bullets, each with its evidence section; novelty hedged ("to our knowledge", staff question 17 answered): closest work Pritchard et al.\ (RL), Li et al.\ (batched bandit), Zhao et al.\ and Lindon et al.\ (sequential tests)}
 
-% ---------------------------------------------------------------- 2. Formulation (1.0 page)
+% ---------------------------------------------------------------- 2. Formulation (about 550 words)
 \section{Problem Formulation}
 \note{T§2: POMDP tuple; why hidden health and observed stage; silent bugs; reward in outage-minutes; observation model; tuned symbols}
 
@@ -54,17 +58,17 @@
   \input{tables/model.tex}
 \end{table}
 
-% ---------------------------------------------------------------- 3. Solver and baselines (0.6 page)
+% ---------------------------------------------------------------- 3. Solver and baselines (about 300 words)
 \section{Solution Method and Baselines}
-\note{T§3: SARSOP and why; validation (Tiger, bounds, Monte Carlo check); QMDP/FIB failure mechanism; baseline families B0--B8 tuned on a separate seed; documented defaults}
+\note{T§3: SARSOP and why; validation (Tiger, bounds, Monte Carlo check); QMDP/FIB failure mechanism; baseline families B0--B8 tuned on a separate seed; documented defaults; GLR-CUSUM (Siegmund--Venkatraman) only in the real-data curves, not tuned in simulation}
 
-% ---------------------------------------------------------------- 4. Calibration and protocol (0.45 page)
+% ---------------------------------------------------------------- 4. Calibration and protocol (about 250 words)
 \section{Calibration and Experimental Protocol}
-\note{T§4: pre-registered fit/test split; refit after code review (D58, post hoc); seeds 1001/2002, 200 tune and 1500 eval per health; common random numbers; paired 95\% intervals; Holm, TOST}
+\note{T§4: pre-registered fit/test split; refit after code review (D58, post hoc); seeds 1001/2002, 200 tune and 1500 eval per health; common random numbers; paired 95\% intervals; Holm, TOST; reproducibility: commands, seeds, SARSOP build and hash, run times (paper/REPRODUCE or run\_all)}
 
-% ---------------------------------------------------------------- 5. Results in simulation (1.7 pages)
+% ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
 \section{Results in Simulation}
-\note{T§5: headline margins; scorecard; ablation ladder and value ceiling; Pareto; all margins (forest); robustness (tuning seeds, P(bad) 15\%, pre-registered drift)}
+\note{T§5: headline margins; per-1,000 table (replaces the scorecard, D75); ablation ladder and value ceiling; Pareto in one sentence (figure cut, D75); all margins (forest); robustness (tuning seeds, P(bad) 1\% and 15\%, pre-registered drift)}
 
 % D75: the per-1,000-releases table replaces the scorecard figure (practitioner units, smaller).
 \begin{table}[t]
@@ -89,12 +93,13 @@
   \resizebox{\columnwidth}{!}{\input{tables/ladder.tex}}
 \end{table}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{pareto_simple.pdf}
-  \caption{\note{caption: speed vs harm}}
-  \label{fig:pareto}
-\end{figure}
+% Cut to one sentence in the text (D75); kept for the appendix.
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{pareto_simple.pdf}
+%   \caption{\note{caption: speed vs harm}}
+%   \label{fig:pareto}
+% \end{figure}
 
 \begin{figure}[t]
   \centering
@@ -119,9 +124,12 @@
 %   \label{fig:k8s}
 % \end{figure}
 
-% ---------------------------------------------------------------- 6. Real-data tests (0.45 page)
+% ---------------------------------------------------------------- 6. Real-data tests (about 450 words)
 \section{Tests on Real Data}
-\note{T§6: T1--T5 as assumption checks; label post hoc parts (IBM from-start, CUSUM on IBM, MongoDB T5 if after the fit)}
+\note{T§6a: T1--T5 as assumption checks (error channel calibrated; latency needs an offset); label post hoc parts}
+\note{T§6b: labelled tests T6--T8 (Mozilla perf, Nightly crashes, Rust); the T6 latency-only correction (D71, a deviation); per test "no clear difference" against SPRT/CUSUM/B7; T9 dropped (8 of 150 alerts passed the per-class minimum); measures: detection share, wrong-flag share; never/always-flag reference rows}
+\note{T§6c: onset model (post hoc, D74): pooled 208 real / 496 noise, +13.0 detection, +3.2 wrong flags vs SPRT; leave-one-test-out +10 to +16; held-out T6h (May 2023--May 2024, pre-registered, D75): onset +19.3 detection, +9.4 wrong flags, verdict still "no clear difference"; static +12.5 / +1.0; threshold-free AUC and cross-fitted budgets: see findings section 10}
+\note{T§6d: verdicts are descriptive (own D68 rule, no multiplicity correction); all but T6h post hoc}
 
 \begin{table}[t]
   \centering\footnotesize
@@ -137,15 +145,24 @@
   \label{fig:realforest}
 \end{figure}
 
-% ---------------------------------------------------------------- 7. Discussion and limitations (0.45 page)
+% D75 #4: one real regression and one noise alert, cases chosen by a fixed rule (post hoc).
+% Candidate for section 6 or 7; replaces the Pareto figure's space.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{worked_example.pdf}
+  \caption{\note{caption: worked example; say how the cases were chosen}}
+  \label{fig:worked}
+\end{figure}
+
+% ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}
-\note{T§7: where the lead comes from; when it vanishes; static health; latency offset; synthetic evaluation; assumed prices; future work (onset hazard, offset model, human reports of silent bugs D31)}
+\note{T§7: where the simulated lead comes from (lookahead, exposure, prices) and why it shrinks on single-stage replays (Bayes with two hypotheses $\approx$ a threshold on the posterior, close to a tuned SPRT); static health builds calm-window confidence (worked example) and the onset prior (Shiryaev) removes it at a wrong-flag cost; latency offset; synthetic evaluation; assumed prices; the hazard is not fitted; future work: hazard per setting, semi-synthetic injection, human reports of silent bugs (D31)}
 
-% ---------------------------------------------------------------- 8. Related work (0.35 page)
+% ---------------------------------------------------------------- 8. Related work (about 220 words)
 \section{Related Work}
-\note{T§8: sequential testing (Wald, Page, mSPRT, Netflix); staged rollout (Uber, Li et al., Pritchard); production systems (Meta SHC, Google CAS); POMDP stopping and inspection}
+\note{T§8: sequential testing and change detection (Wald, Page, Lorden, Shiryaev, Siegmund--Venkatraman GLR, mSPRT, Netflix/Lindon); staged rollout (Zhao et al., Li et al., Pritchard et al.); production systems (Meta SHC, Google CAS); performance change-point practice (Daly et al., Hunter, TCPDBench) and the Mozilla dataset (Besbes et al.); POMDP stopping and inspection}
 
-% ---------------------------------------------------------------- 9. Conclusion (0.15 page)
+% ---------------------------------------------------------------- 9. Conclusion (about 80 words)
 \section{Conclusion}
 \note{T§9: answer; limit; next step}
 
