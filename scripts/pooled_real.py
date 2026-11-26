@@ -24,7 +24,11 @@ The bootstrap resamples cases within each test-by-class stratum (2,000 resamples
 
 Writes results/<cal>/pooled_real_rates.csv (per test and pooled) and
 pooled_real_decisions.csv (per test and pooled differences, with intervals and verdicts).
-Usage: CANARY_CALIBRATION=iter5r uv run python scripts/pooled_real.py
+D75 A3 (post hoc, docs/plans/d75-analyses.md): ``--loo`` repeats the case-weighted
+pooling with each test left out in turn. It uses the same bootstrap draws (seed 74), so
+the four-test rows match the registered ones. It writes pooled_real_loo.csv.
+
+Usage: CANARY_CALIBRATION=iter5r uv run python scripts/pooled_real.py [--loo]
 """
 
 from __future__ import annotations
@@ -49,7 +53,48 @@ def flags(runs: pd.DataFrame, drift: float) -> tuple[dict, list[str]]:
             sorted(g[g.kind == "tuned"].policy.unique()))
 
 
+def loo() -> None:
+    """D75 A3: case-weighted pooled differences with each test left out (same draws as main)."""
+    rows = []
+    for variant, files in (("static", TESTS), ("onset q 0.002", ONSET)):
+        runs = {t: pd.read_csv(CAL_RESULTS / f"{f}_runs.csv") for t, f in files.items()}
+        for drift in MAIN_DRIFTS:
+            per = {t: flags(r, drift) for t, r in runs.items()}
+            rules = sorted(set.intersection(*(set(tuned) for _, tuned in per.values())))
+            rng = np.random.default_rng(SEED_D74)
+            idx = {t: {c: rng.integers(0, len(f[c]), size=(REPS, len(f[c]))) for c in f}
+                   for t, (f, _) in per.items()}
+            for left in (None, *per):
+                keep = [t for t in per if t != left]
+                for r in rules:
+                    out = {"variant": variant, "main_drift": drift, "left_out": left or "none", "rule": r}
+                    for c, name in (("bad", "detected"), ("noise", "wrong_flag")):
+                        diff = {t: per[t][0][c]["SARSOP"].to_numpy() - per[t][0][c][r].to_numpy() for t in keep}
+                        n = sum(len(diff[t]) for t in keep)
+                        point = sum(diff[t].sum() for t in keep) / n
+                        boot = sum(diff[t][idx[t][c]].sum(axis=1) for t in keep) / n
+                        lo, hi = np.quantile(boot, [0.025, 0.975])
+                        out.update({f"{name}_diff": point, f"{name}_diff_lo": lo, f"{name}_diff_hi": hi})
+                    out["verdict"] = _verdict(out["detected_diff_lo"], out["detected_diff_hi"],
+                                              out["wrong_flag_diff_lo"], out["wrong_flag_diff_hi"],
+                                              out["detected_diff"], out["wrong_flag_diff"])
+                    out["tests_detection_positive"] = sum(
+                        per[t][0]["bad"]["SARSOP"].mean() > per[t][0]["bad"][r].mean() for t in keep)
+                    rows.append(out)
+    df = pd.DataFrame(rows)
+    df.to_csv(CAL_RESULTS / "pooled_real_loo.csv", index=False, float_format="%.4g")
+    show = df[np.isclose(df.main_drift, MAIN_DRIFTS[0]) & df.rule.str.contains("SPRT")]
+    for row in show.itertuples():
+        print(f"{row.variant:<14} without {row.left_out:<5} vs {row.rule[:30]:<30} detection {row.detected_diff:+.3f} "
+              f"[{row.detected_diff_lo:+.3f}, {row.detected_diff_hi:+.3f}]  wrong flags {row.wrong_flag_diff:+.3f} "
+              f"[{row.wrong_flag_diff_lo:+.3f}, {row.wrong_flag_diff_hi:+.3f}]  {row.verdict}; "
+              f"detection higher in {row.tests_detection_positive} of {3 if row.left_out != 'none' else 4} tests")
+
+
 def main() -> None:
+    import sys
+    if "--loo" in sys.argv:
+        return loo()
     rates, decisions = [], []
     for variant, files in (("static", TESTS), ("onset q 0.002", ONSET)):
         runs = {t: pd.read_csv(CAL_RESULTS / f"{f}_runs.csv") for t, f in files.items()}
