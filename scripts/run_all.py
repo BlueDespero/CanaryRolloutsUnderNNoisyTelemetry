@@ -11,7 +11,7 @@ is saved to ``results/<calibration>/<log name>_log.txt``.
   so its tables and figures must come out as committed.
 * ``--fresh``: ignore the markers and run every step again.
 * ``--only NAME ...`` / ``--skip NAME ...``: run a subset (names below).
-* ``--posthoc``: also run the post hoc analyses D61-D75 (``POSTHOC``, before the stats,
+* ``--posthoc``: also run the post hoc analyses D61-D76 (``POSTHOC``, before the stats,
   tables and figures). They read the solution caches (.cache/offset, .cache/onset,
   .cache/onset_real, .cache/latency_only, .cache/offset_onset, ...) and the data in data/.
   A resumable step's checkpoint file is set aside first, so the step regenerates it rather
@@ -59,7 +59,7 @@ STEPS = [
     ("figures", ["scripts/make_figures.py"], "figures", False),
     ("paper_tables", ["scripts/paper_tables.py"], "paper_tables", False),
 ]
-# Post hoc analyses (D61-D75), in dependency order. Log name None: the step's committed log is
+# Post hoc analyses (D61-D76), in dependency order. Log name None: the step's committed log is
 # left alone (the scripts write their own CSVs); checkpoints are set aside before the step.
 POSTHOC = [
     ("d64_common_practice", ["scripts/common_practice.py"], None, False),
@@ -100,6 +100,16 @@ POSTHOC = [
     ("d75_curves_analyse", ["scripts/d75_curves.py", "analyse"], None, False),
     ("d75_worked_example", ["scripts/worked_example.py"], None, False),
     ("d75_offset_onset_summary", ["scripts/offset_onset.py", "summary"], None, False),
+    ("d76_solve", ["scripts/d76_solve.py"], None, False),
+    ("d76_traces", ["scripts/d76_real.py", "traces"], None, False, {}, ["d76_case_traces.csv"]),
+    ("d76_pooled", ["scripts/d76_real.py", "pooled"], None, False),
+    ("d76_auc", ["scripts/d76_real.py", "auc"], None, False),
+    ("d76_dial", ["scripts/d76_real.py", "dial"], None, False),
+    ("d76_ibm_replay", ["scripts/d76_ibm.py", "replay"], None, False),
+    ("d76_ibm_summary", ["scripts/d76_ibm.py", "summary"], None, False),
+    ("d76_sim", ["scripts/d76_sim.py"], None, False),
+    ("d76_inject", ["scripts/d76_inject.py"], None, False),
+    ("d76_manifest_check", ["scripts/solution_manifest.py", "--check"], None, False),
 ]
 NOISE = ("UV_NATIVE_TLS", "RuntimeWarning", "np.nanmedian(")
 
@@ -112,7 +122,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--analysis-only", action="store_true", help="skip steps that re-solve outside the cache")
     parser.add_argument("--fresh", action="store_true", help="ignore the done-markers")
-    parser.add_argument("--posthoc", action="store_true", help="also run the post hoc analyses D61-D75")
+    parser.add_argument("--posthoc", action="store_true", help="also run the post hoc analyses D61-D76")
     parser.add_argument("--only", nargs="*", choices=names)
     parser.add_argument("--skip", nargs="*", choices=names, default=[])
     args = parser.parse_args()

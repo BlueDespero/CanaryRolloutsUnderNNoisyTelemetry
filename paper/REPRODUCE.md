@@ -43,7 +43,7 @@ The steps run in order:
 2. the pre-registered real-data tests T1-T4;
 3. the value ceiling, distilled table, policy structure and tuning seeds;
 4. the price sweep and Pareto points;
-5. the post hoc analyses D61-D75 (`--posthoc`);
+5. the post hoc analyses D61-D76 (`--posthoc`);
 6. the statistics, tables, figures and the paper's tables and figure copies.
 
 **Freeze check (D59):**
