@@ -607,4 +607,19 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Plan:** `docs/plans/d74-onset-real-pooled-curves.md`, committed before any solve or replay.
 - **Rejected:** more data searching (four rounds found nothing new); new simulation scenarios.
 - **Reopen if:** a part cannot finish by Sat 28 Nov noon; it is then reported as not completed.
+- **Outcome (26 Nov):** findings section 9.
+  - **A, onset SARSOP against the tuned SPRT at the fitted drift:**
+    - T6: +15.6 pts detection and +3.4 pts wrong flags.
+    - T6b: +26.3 and +4.3.
+    - T8: +7.5 and +3.0.
+    - T7: -7.7 and -7.7.
+    - Verdict: "no clear difference" against SPRT, CUSUM and B7; better than the Flagger gates on T6/T6b and Argo on T7.
+  - **B, pooled (208 real, 496 noise):**
+    - Onset: +13.0 [8.2, 17.8] detection, +3.2 [0.8, 5.8] wrong flags.
+    - Static: +3.4 and +0.8.
+    - Verdict: "no clear difference".
+  - **C, Mozilla:**
+    - No SPRT or CUSUM setting in the grid flags more than 42.6% of regressions. The onset SARSOP reaches 58.3% at 14.2% wrong flags.
+    - The pre-registered budget verdict at 15% is "no clear difference" (+15.7 detection, +3.1 wrong flags, interval -0.4 to +6.2).
+  - **D:** the related-work check is in `reports/related-work-check-2026-11-26.md`. Hedge the novelty claim.
 

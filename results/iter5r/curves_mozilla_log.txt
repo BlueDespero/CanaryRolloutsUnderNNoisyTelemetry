@@ -1,3 +1,291 @@
 curves: SARSOP static (false rollback 0.01) done
 curves: SARSOP static (false rollback 0.03) done
 curves: SARSOP static (false rollback 0.1) done
+curves: SARSOP static (false rollback 0.3) done
+curves: SARSOP onset q 0.002 (false rollback 0.01) done
+curves: SARSOP onset q 0.002 (false rollback 0.03) done
+curves: B6 SPRT (alpha=1e-05, beta=0.05) done
+curves: B6 SPRT (alpha=1e-05, beta=0.2) done
+curves: B6 SPRT (alpha=1e-05, beta=0.5) done
+curves: B6 SPRT (alpha=1e-05, beta=0.8) done
+curves: B6 SPRT (alpha=1e-05, beta=0.95) done
+curves: SARSOP onset q 0.002 (false rollback 0.1) done
+curves: B6 SPRT (alpha=0.0001, beta=0.2) done
+curves: B6 SPRT (alpha=0.0001, beta=0.05) done
+curves: B6 SPRT (alpha=0.0001, beta=0.5) done
+curves: SARSOP onset q 0.002 (false rollback 0.3) done
+curves: B6 SPRT (alpha=0.0001, beta=0.8) done
+curves: B6 SPRT (alpha=0.0001, beta=0.95) done
+curves: B6 SPRT (alpha=0.001, beta=0.05) done
+curves: B6 SPRT (alpha=0.001, beta=0.2) done
+curves: B6 SPRT (alpha=0.001, beta=0.5) done
+curves: B6 SPRT (alpha=0.001, beta=0.8) done
+curves: B6 SPRT (alpha=0.001, beta=0.95) done
+curves: B6 SPRT (alpha=0.01, beta=0.05) done
+curves: B6 SPRT (alpha=0.01, beta=0.2) done
+curves: B6 SPRT (alpha=0.01, beta=0.5) done
+curves: B6 SPRT (alpha=0.01, beta=0.8) done
+curves: B6 SPRT (alpha=0.01, beta=0.95) done
+curves: B6 SPRT (alpha=0.05, beta=0.05) done
+curves: B6 SPRT (alpha=0.05, beta=0.2) done
+curves: B6 SPRT (alpha=0.05, beta=0.5) done
+curves: B6 SPRT (alpha=0.1, beta=0.2) done
+curves: B6 SPRT (alpha=0.05, beta=0.8) done
+curves: B6 SPRT (alpha=0.1, beta=0.05) done
+curves: B6 SPRT (alpha=0.1, beta=0.5) done
+curves: B6 SPRT (alpha=0.2, beta=0.05) done
+curves: B6 SPRT (alpha=0.1, beta=0.8) done
+curves: B6 SPRT (alpha=0.2, beta=0.2) done
+curves: B6 SPRT (alpha=0.2, beta=0.5) done
+curves: B8 CUSUM (h=0.5, bake 1, clear 0) done
+curves: B8 CUSUM (h=0.5, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=0.5, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=0.5, bake 1, clear 1) done
+curves: B8 CUSUM (h=0.5, bake 2, clear 0) done
+curves: B8 CUSUM (h=0.5, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=0.5, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=0.5, bake 2, clear 1) done
+curves: B8 CUSUM (h=0.5, bake 3, clear 0) done
+curves: B8 CUSUM (h=0.5, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=0.5, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=0.5, bake 3, clear 1) done
+curves: B8 CUSUM (h=0.5, bake 5, clear 0) done
+curves: B8 CUSUM (h=0.5, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=0.5, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=0.5, bake 5, clear 1) done
+curves: B8 CUSUM (h=0.5, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=0.5, bake 8, clear 0) done
+curves: B8 CUSUM (h=0.5, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=0.5, bake 8, clear 1) done
+curves: B8 CUSUM (h=1, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=1, bake 1, clear 0) done
+curves: B8 CUSUM (h=1, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=1, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=1, bake 2, clear 0) done
+curves: B8 CUSUM (h=1, bake 1, clear 1) done
+curves: B8 CUSUM (h=1, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=1, bake 2, clear 1) done
+curves: B8 CUSUM (h=1, bake 3, clear 0) done
+curves: B8 CUSUM (h=1, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=1, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=1, bake 5, clear 0) done
+curves: B8 CUSUM (h=1, bake 3, clear 1) done
+curves: B8 CUSUM (h=1, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=1, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=1, bake 5, clear 1) done
+curves: B8 CUSUM (h=1, bake 8, clear 0) done
+curves: B8 CUSUM (h=1, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=1, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=1.5, bake 1, clear 0) done
+curves: B8 CUSUM (h=1, bake 8, clear 1) done
+curves: B8 CUSUM (h=1.5, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=1.5, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=1.5, bake 1, clear 1) done
+curves: B8 CUSUM (h=1.5, bake 2, clear 0) done
+curves: B8 CUSUM (h=1.5, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=1.5, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=1.5, bake 2, clear 1) done
+curves: B8 CUSUM (h=1.5, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=1.5, bake 3, clear 0) done
+curves: B8 CUSUM (h=1.5, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=1.5, bake 3, clear 1) done
+curves: B8 CUSUM (h=1.5, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=1.5, bake 5, clear 0) done
+curves: B8 CUSUM (h=1.5, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=1.5, bake 5, clear 1) done
+curves: B8 CUSUM (h=1.5, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=1.5, bake 8, clear 0) done
+curves: B8 CUSUM (h=1.5, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=2, bake 1, clear 0) done
+curves: B8 CUSUM (h=1.5, bake 8, clear 1) done
+curves: B8 CUSUM (h=2, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=2, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=2, bake 1, clear 1) done
+curves: B8 CUSUM (h=2, bake 2, clear 0) done
+curves: B8 CUSUM (h=2, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=2, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=2, bake 2, clear 1) done
+curves: B8 CUSUM (h=2, bake 3, clear 0) done
+curves: B8 CUSUM (h=2, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=2, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=2, bake 3, clear 1) done
+curves: B8 CUSUM (h=2, bake 5, clear 0) done
+curves: B8 CUSUM (h=2, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=2, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=2, bake 5, clear 1) done
+curves: B8 CUSUM (h=2, bake 8, clear 0) done
+curves: B8 CUSUM (h=2, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=2, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=2, bake 8, clear 1) done
+curves: B8 CUSUM (h=3, bake 1, clear 0) done
+curves: B8 CUSUM (h=3, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=3, bake 1, clear 1) done
+curves: B8 CUSUM (h=3, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=3, bake 2, clear 0) done
+curves: B8 CUSUM (h=3, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=3, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=3, bake 2, clear 1) done
+curves: B8 CUSUM (h=3, bake 3, clear 0) done
+curves: B8 CUSUM (h=3, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=3, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=3, bake 3, clear 1) done
+curves: B8 CUSUM (h=3, bake 5, clear 0) done
+curves: B8 CUSUM (h=3, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=3, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=3, bake 8, clear 0) done
+curves: B8 CUSUM (h=3, bake 5, clear 1) done
+curves: B8 CUSUM (h=3, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=3, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=3, bake 8, clear 1) done
+curves: B8 CUSUM (h=4, bake 1, clear 0) done
+curves: B8 CUSUM (h=4, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=4, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=4, bake 2, clear 0) done
+curves: B8 CUSUM (h=4, bake 1, clear 1) done
+curves: B8 CUSUM (h=4, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=4, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=4, bake 3, clear 0) done
+curves: B8 CUSUM (h=4, bake 2, clear 1) done
+curves: B8 CUSUM (h=4, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=4, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=4, bake 3, clear 1) done
+curves: B8 CUSUM (h=4, bake 5, clear 0) done
+curves: B8 CUSUM (h=4, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=4, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=4, bake 5, clear 1) done
+curves: B8 CUSUM (h=4, bake 8, clear 0) done
+curves: B8 CUSUM (h=4, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=4, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=5, bake 1, clear 0) done
+curves: B8 CUSUM (h=4, bake 8, clear 1) done
+curves: B8 CUSUM (h=5, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=5, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=5, bake 2, clear 0) done
+curves: B8 CUSUM (h=5, bake 1, clear 1) done
+curves: B8 CUSUM (h=5, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=5, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=5, bake 2, clear 1) done
+curves: B8 CUSUM (h=5, bake 3, clear 0) done
+curves: B8 CUSUM (h=5, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=5, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=5, bake 3, clear 1) done
+curves: B8 CUSUM (h=5, bake 5, clear 0) done
+curves: B8 CUSUM (h=5, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=5, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=5, bake 5, clear 1) done
+curves: B8 CUSUM (h=5, bake 8, clear 0) done
+curves: B8 CUSUM (h=5, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=5, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=5, bake 8, clear 1) done
+curves: B8 CUSUM (h=6, bake 1, clear 0) done
+curves: B8 CUSUM (h=6, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=6, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=6, bake 1, clear 1) done
+curves: B8 CUSUM (h=6, bake 2, clear 0) done
+curves: B8 CUSUM (h=6, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=6, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=6, bake 2, clear 1) done
+curves: B8 CUSUM (h=6, bake 3, clear 0) done
+curves: B8 CUSUM (h=6, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=6, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=6, bake 3, clear 1) done
+curves: B8 CUSUM (h=6, bake 5, clear 0) done
+curves: B8 CUSUM (h=6, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=6, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=6, bake 5, clear 1) done
+curves: B8 CUSUM (h=6, bake 8, clear 0) done
+curves: B8 CUSUM (h=6, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=6, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=6, bake 8, clear 1) done
+curves: B8 CUSUM (h=8, bake 1, clear 0) done
+curves: B8 CUSUM (h=8, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=8, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=8, bake 1, clear 1) done
+curves: B8 CUSUM (h=8, bake 2, clear 0) done
+curves: B8 CUSUM (h=8, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=8, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=8, bake 2, clear 1) done
+curves: B8 CUSUM (h=8, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=8, bake 3, clear 0) done
+curves: B8 CUSUM (h=8, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=8, bake 3, clear 1) done
+curves: B8 CUSUM (h=8, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=8, bake 5, clear 0) done
+curves: B8 CUSUM (h=8, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=8, bake 5, clear 1) done
+curves: B8 CUSUM (h=8, bake 8, clear 0) done
+curves: B8 CUSUM (h=8, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=8, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=8, bake 8, clear 1) done
+curves: B8 CUSUM (h=10, bake 1, clear 0) done
+curves: B8 CUSUM (h=10, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=10, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=10, bake 1, clear 1) done
+curves: B8 CUSUM (h=10, bake 2, clear 0) done
+curves: B8 CUSUM (h=10, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=10, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=10, bake 2, clear 1) done
+curves: B8 CUSUM (h=10, bake 3, clear 0) done
+curves: B8 CUSUM (h=10, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=10, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=10, bake 3, clear 1) done
+curves: B8 CUSUM (h=10, bake 5, clear 0) done
+curves: B8 CUSUM (h=10, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=10, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=10, bake 5, clear 1) done
+curves: B8 CUSUM (h=10, bake 8, clear 0) done
+curves: B8 CUSUM (h=10, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=10, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=10, bake 8, clear 1) done
+curves: B8 CUSUM (h=13, bake 1, clear 0) done
+curves: B8 CUSUM (h=13, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=13, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=13, bake 1, clear 1) done
+curves: B8 CUSUM (h=13, bake 2, clear 0) done
+curves: B8 CUSUM (h=13, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=13, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=13, bake 2, clear 1) done
+curves: B8 CUSUM (h=13, bake 3, clear 0) done
+curves: B8 CUSUM (h=13, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=13, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=13, bake 3, clear 1) done
+curves: B8 CUSUM (h=13, bake 5, clear 0) done
+curves: B8 CUSUM (h=13, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=13, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=13, bake 5, clear 1) done
+curves: B8 CUSUM (h=13, bake 8, clear 0) done
+curves: B8 CUSUM (h=13, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=13, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=13, bake 8, clear 1) done
+curves: B8 CUSUM (h=16, bake 1, clear 0) done
+curves: B8 CUSUM (h=16, bake 1, clear 0.25) done
+curves: B8 CUSUM (h=16, bake 1, clear 0.5) done
+curves: B8 CUSUM (h=16, bake 1, clear 1) done
+curves: B8 CUSUM (h=16, bake 2, clear 0.25) done
+curves: B8 CUSUM (h=16, bake 2, clear 0) done
+curves: B8 CUSUM (h=16, bake 2, clear 0.5) done
+curves: B8 CUSUM (h=16, bake 2, clear 1) done
+curves: B8 CUSUM (h=16, bake 3, clear 0) done
+curves: B8 CUSUM (h=16, bake 3, clear 0.25) done
+curves: B8 CUSUM (h=16, bake 3, clear 0.5) done
+curves: B8 CUSUM (h=16, bake 5, clear 0.25) done
+curves: B8 CUSUM (h=16, bake 3, clear 1) done
+curves: B8 CUSUM (h=16, bake 5, clear 0) done
+curves: B8 CUSUM (h=16, bake 5, clear 0.5) done
+curves: B8 CUSUM (h=16, bake 8, clear 0) done
+curves: B8 CUSUM (h=16, bake 5, clear 1) done
+curves: B8 CUSUM (h=16, bake 8, clear 0.25) done
+curves: B8 CUSUM (h=16, bake 8, clear 0.5) done
+curves: B8 CUSUM (h=16, bake 8, clear 1) done
+wrong flags <= 5%: None nan/nan vs None nan/nan: no setting within the budget
+wrong flags <= 5%: None nan/nan vs None nan/nan: no setting within the budget
+wrong flags <= 5%: None nan/nan vs None nan/nan: no setting within the budget
+wrong flags <= 5%: None nan/nan vs None nan/nan: no setting within the budget
+wrong flags <= 10%: None nan/nan vs B6 SPRT (alpha=0.05, beta=0.05) 0.383/0.100: no setting within the budget
+wrong flags <= 10%: None nan/nan vs None nan/nan: no setting within the budget
+wrong flags <= 10%: None nan/nan vs B6 SPRT (alpha=0.05, beta=0.05) 0.383/0.100: no setting within the budget
+wrong flags <= 10%: None nan/nan vs None nan/nan: no setting within the budget
+wrong flags <= 15%: SARSOP static (false rollback 0.01) 0.426/0.113 vs B6 SPRT (alpha=0.01, beta=0.8) 0.426/0.111: no clear difference
+wrong flags <= 15%: SARSOP static (false rollback 0.01) 0.426/0.113 vs B8 CUSUM (h=3, bake 1, clear 0) 0.426/0.111: no clear difference
+wrong flags <= 15%: SARSOP onset q 0.002 (false rollback 0.03) 0.583/0.142 vs B6 SPRT (alpha=0.01, beta=0.8) 0.426/0.111: no clear difference
+wrong flags <= 15%: SARSOP onset q 0.002 (false rollback 0.03) 0.583/0.142 vs B8 CUSUM (h=3, bake 1, clear 0) 0.426/0.111: no clear difference

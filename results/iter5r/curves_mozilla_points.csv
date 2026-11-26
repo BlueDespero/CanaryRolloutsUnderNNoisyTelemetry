@@ -1,0 +1,280 @@
+policy,family,detected_share,wrong_flag_share
+"B6 SPRT (alpha=0.0001, beta=0.05)",SPRT,0.3652,0.1311
+"B6 SPRT (alpha=0.0001, beta=0.2)",SPRT,0.3826,0.1356
+"B6 SPRT (alpha=0.0001, beta=0.5)",SPRT,0.3826,0.1356
+"B6 SPRT (alpha=0.0001, beta=0.8)",SPRT,0.4,0.1289
+"B6 SPRT (alpha=0.0001, beta=0.95)",SPRT,0.3739,0.1156
+"B6 SPRT (alpha=0.001, beta=0.05)",SPRT,0.3913,0.1333
+"B6 SPRT (alpha=0.001, beta=0.2)",SPRT,0.3913,0.1244
+"B6 SPRT (alpha=0.001, beta=0.5)",SPRT,0.3826,0.1133
+"B6 SPRT (alpha=0.001, beta=0.8)",SPRT,0.3913,0.1067
+"B6 SPRT (alpha=0.001, beta=0.95)",SPRT,0.4,0.1089
+"B6 SPRT (alpha=0.01, beta=0.05)",SPRT,0.3913,0.1111
+"B6 SPRT (alpha=0.01, beta=0.2)",SPRT,0.4,0.1067
+"B6 SPRT (alpha=0.01, beta=0.5)",SPRT,0.4,0.1111
+"B6 SPRT (alpha=0.01, beta=0.8)",SPRT,0.4261,0.1111
+"B6 SPRT (alpha=0.01, beta=0.95)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=0.05, beta=0.05)",SPRT,0.3826,0.1
+"B6 SPRT (alpha=0.05, beta=0.2)",SPRT,0.4261,0.1178
+"B6 SPRT (alpha=0.05, beta=0.5)",SPRT,0.4261,0.1111
+"B6 SPRT (alpha=0.05, beta=0.8)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=0.1, beta=0.05)",SPRT,0.4,0.1044
+"B6 SPRT (alpha=0.1, beta=0.2)",SPRT,0.4174,0.1133
+"B6 SPRT (alpha=0.1, beta=0.5)",SPRT,0.4087,0.1067
+"B6 SPRT (alpha=0.1, beta=0.8)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=0.2, beta=0.05)",SPRT,0.4087,0.1067
+"B6 SPRT (alpha=0.2, beta=0.2)",SPRT,0.4,0.1022
+"B6 SPRT (alpha=0.2, beta=0.5)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=1e-05, beta=0.05)",SPRT,0.3304,0.1333
+"B6 SPRT (alpha=1e-05, beta=0.2)",SPRT,0.3478,0.1422
+"B6 SPRT (alpha=1e-05, beta=0.5)",SPRT,0.3652,0.1333
+"B6 SPRT (alpha=1e-05, beta=0.8)",SPRT,0.3826,0.1378
+"B6 SPRT (alpha=1e-05, beta=0.95)",SPRT,0.3913,0.1356
+"B8 CUSUM (h=0.5, bake 1, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 1, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 1, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 1, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=10, bake 1, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 1, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 1, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 1, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=13, bake 1, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 1, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 1, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 1, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=16, bake 1, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 1, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 1, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 1, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=2, bake 1, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 1, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 1, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 1, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=3, bake 1, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 1, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 1, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 1, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=4, bake 1, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 1, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 1, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 1, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=5, bake 1, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 1, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 1, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 1, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=6, bake 1, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 1, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 1, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 1, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=8, bake 1, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 1, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 1, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 1, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 1)",CUSUM,0.4,0.1289
+SARSOP onset q 0.002 (false rollback 0.01),SARSOP onset,0.5826,0.1489
+SARSOP onset q 0.002 (false rollback 0.03),SARSOP onset,0.5826,0.1422
+SARSOP onset q 0.002 (false rollback 0.1),SARSOP onset,0.5739,0.1444
+SARSOP onset q 0.002 (false rollback 0.3),SARSOP onset,0.5739,0.1556
+SARSOP static (false rollback 0.01),SARSOP static,0.4261,0.1133
+SARSOP static (false rollback 0.03),SARSOP static,0.4261,0.1156
+SARSOP static (false rollback 0.1),SARSOP static,0.4261,0.1133
+SARSOP static (false rollback 0.3),SARSOP static,0.4174,0.1178

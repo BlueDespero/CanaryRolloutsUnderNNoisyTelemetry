@@ -436,3 +436,80 @@ windows after a real regression raised a latency flag, against 21% after a noise
   no verdict and no paper row.
 - **Descriptive only** (`chromium_*`, fitted drift): SARSOP flags 61.3% of the
   bug-filed alerts; the tuned SPRT and CUSUM flag 56.9-57.7%.
+
+## 9. D74: onset model on the real labelled tests, pooling, matched curves (post hoc; plan `docs/plans/d74-onset-real-pooled-curves.md`)
+
+All figures below are at the fitted drift unless stated otherwise. Comparisons are against
+the tuned SPRT, the closest rule. Every verdict uses the D68 rule.
+
+### Part A: onset-aware SARSOP (q 0.002) on each test (`onset_real_*`)
+
+| Test | Static SARSOP: regressions flagged, noise flagged | Onset SARSOP: regressions flagged, noise flagged | Onset minus SPRT: detection | Onset minus SPRT: wrong flags |
+|---|---|---|---|---|
+| T6 Mozilla (77 real, 358 noise) | 41.6%, 11.5% | 54.5%, 15.6% | +15.6 pts [6.5, 24.7] | +3.4 pts [0.6, 6.1] |
+| T6b Mozilla, 4 suites (38, 92) | 44.7%, 12.0% | 65.8%, 8.7% | +26.3 [13.2, 42.1] | +4.3 [-1.1, 9.8] |
+| T7 Nightly crashes (13, 13) | 61.5%, 23.1% | 61.5%, 23.1% | -7.7 [-23.1, 0] | -7.7 [-23.1, 0] |
+| T8 Rust (80, 33) | 16.2%, 6.1% | 18.8%, 6.1% | +7.5 [2.5, 13.8] | +3.0 [-6.1, 12.1] |
+
+- **Rules beaten:**
+  - The onset SARSOP is "better" than the tuned Flagger gates B1 and Flagger static on T6
+    and T6b, and than Argo on T7.
+  - Against SPRT, CUSUM and B7 the verdict is "no clear difference" everywhere. Where it
+    catches significantly more, it also flags more noise.
+- **Median delay on real regressions:** 1.2 h on T6 and 1.1 h on T6b. The static SARSOP
+  is in section 8.
+- **On T7:** the result does not change, because the onset model reads the same errors-only
+  evidence.
+- **Check hazard (q 0.0002):** similar on T6 and T8, and lower detection on T6b (52.6%).
+- **At 2× drift:** T6b 63.2%, 9.8%; T6 55.8%, 14.2%.
+- **Solver convergence:**
+  - The latency-only onset solves timed out at 900 s, with relative gaps of 1.8e-3 to
+    7.5e-3 at the fitted drift and 4.3e-2 to 5.5e-2 at 2×. The 2× rows deserve more
+    caution.
+  - The errors-only solves converged, with a gap of 4.7e-4.
+
+### Part B: pooled (`pooled_real_*`, figure `figures/paper/iter5r/realdata_forest.pdf`)
+
+The pooled set has 208 real regressions and 496 noise cases (T6, T6b, T7, T8).
+
+| SARSOP | Case-weighted: detection, wrong flags | Minus SPRT: detection | Minus SPRT: wrong flags | Equal-weight: detection, wrong flags |
+|---|---|---|---|---|
+| Static | 33.7%, 11.5% | +3.4 [-2.4, +8.7] | +0.8 [-1.6, +3.6] | +1.3, +0.5 |
+| Onset q 0.002 | 43.3%, 13.9% | +13.0 [+8.2, +17.8] | +3.2 [+0.8, +5.8] | +10.4 [4.3, 15.6], +0.8 [-4.3, 5.2] |
+
+- **Verdict:** "no clear difference" against SPRT, CUSUM and B7 for both variants. For
+  the onset variant, both differences are above 0.
+- **In practical units:** per 100 real regressions, the onset SARSOP catches about 13 that
+  the tuned SPRT misses. Per 100 noise alerts, it flags about 3 more.
+
+### Part C: matched operating curves on Mozilla, T6 and T6b together (`curves_mozilla_*`)
+
+- **What was compared:** 271 rule settings (31 SPRT, 240 CUSUM) and SARSOP at 4
+  false-rollback costs, both static and onset.
+- **The rules hit a ceiling.** No SPRT or CUSUM setting in the grid flags more than 42.6%
+  of the real regressions, at any wrong-flag rate up to 14.2%.
+- **The static SARSOP sits on that ceiling** (42.6%, 11.3%).
+- **The onset SARSOP lies above it** (57.4-58.3% at 14.2-15.6% wrong flags). The
+  false-rollback cost barely moves SARSOP's operating point, as on IBM (D68 step 3).
+- **Pre-registered budgets:**
+  - At 5% and 10% wrong flags, no SARSOP setting qualifies. The SPRT reaches 38.3% at
+    10.0%.
+  - At 15%, the onset SARSOP (58.3%, 14.2%) is compared with the best SPRT or CUSUM
+    (42.6%, 11.1%): detection +15.7 [+9.6, +22.6], wrong flags +3.1 [-0.4, +6.2].
+  - The verdict is "no clear difference", because the rule's best setting within the budget
+    has fewer wrong flags at the point estimate.
+- **Descriptive reading, not a verdict:** within the grids tried, the onset SARSOP reaches
+  an operating point that no tuned rule setting reaches. It catches about 16 more of
+  every 100 real regressions for about 3 more wrong flags per 100 noise alerts.
+- **Caveat:** the grids are finite, and a more aggressive SPRT outside the grid might
+  catch more. The SPRT grid's largest wrong-flag rate is 14.2%.
+
+### What this says
+
+- Letting a healthy release turn bad partway through matters on real data. The static
+  model's calm-window confidence holds back detection, as the IBM diagnostic suggested.
+- With the onset hazard, SARSOP catches clearly more real regressions than any tuned SPRT
+  or CUSUM setting in the grid, at the cost of a few more wrong flags.
+- Under the pre-registered D68 rule this is still "no clear difference", not a win. That
+  rule needs the other measure to be no worse at the point estimate.
+- All of this is post hoc, after the static real-data results were known.
