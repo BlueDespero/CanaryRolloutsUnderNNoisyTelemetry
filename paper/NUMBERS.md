@@ -1,0 +1,56 @@
+# Where each number in the paper comes from (D75 P5)
+
+Every number the paper quotes should trace to a file under `results/iter5r/`, unless another path is given. Before submitting, check each quoted number against its source. After the freeze, regenerate (`paper/REPRODUCE.md`) and confirm that `git status` is clean.
+
+Unless stated otherwise:
+- drift 0.0344 (the fitted, headline value);
+- "points" are percentage points;
+- intervals are 95% bootstrap intervals.
+
+## Tables
+
+| Table (`paper/tables/`) | Written by | Reads |
+|---|---|---|
+| `model.tex` | `scripts/paper_tables.py` | `noise_fit.json`, the model parameters |
+| `per1000.tex` | `scripts/reviewer_tables.py` | the headline sweep summaries (per 1,000 releases) |
+| `ladder.tex` | `scripts/paper_tables.py` | `stats_ladder.csv` |
+| `compute.tex` | `scripts/reviewer_tables.py` | solve logs and timing runs |
+| `realdata.tex` (main, 6 rows) | `scripts/paper_tables.py` | below |
+| `realdata_appendix.tex` (all rows) | `scripts/paper_tables.py` | below |
+
+## Figures
+
+| Figure (`paper/figures/`) | Drawn by `scripts/make_figures.py` from |
+|---|---|
+| `model_diagram.pdf` | model parameters |
+| `margins_forest.pdf` | `stats_margins.csv` (sweep and misspecification margins) |
+| `value_ceiling.pdf` | `value_ceiling.csv`, `distilled_eval.csv` |
+| `realdata_forest.pdf` | `pooled_real_{decisions,rates}.csv`, `heldout_t6h_{static,onset}_decisions.csv`, `fair_tests_decisions.csv` (IBM static), `onset_ibm_decisions.csv` (IBM onset) |
+| `worked_example.pdf` | `worked_example_{traces.csv,cases.json}` |
+| `curves_mozilla.pdf` | `curves2_mozilla_points.csv` (includes D74's rows) |
+
+## Real-data numbers quoted in the skeleton notes
+
+| Quantity | Value | File | Row or column |
+|---|---|---|---|
+| Pooled T6-T8 cases | 208 real, 496 noise | `pooled_real_rates.csv` | test "pooled (cases)", n_bad, n_noise |
+| Pooled onset minus SPRT, detection | +13.0 [8.2, 17.8] | `pooled_real_decisions.csv` | variant "onset q 0.002", test "pooled (cases)", rule B6 SPRT |
+| Pooled onset minus SPRT, wrong flags | +3.2 [0.8, 5.8] | same | same |
+| Pooled static minus SPRT | +3.4 [-2.4, 8.7]; +0.8 | same | variant "static" |
+| Leave-one-test-out range, onset detection | +10.0 to +16.4 | `pooled_real_loo.csv` | variant onset, rule B6 SPRT |
+| T6h cases | 88 real, 203 noise | `heldout_t6h_runs.csv` | SARSOP rows at drift 0.0344 |
+| T6h onset minus SPRT | +19.3 [11.4, 28.4]; +9.4 [5.4, 13.8] | `heldout_t6h_onset_decisions.csv` | rule B6 SPRT, drift 0.0344 |
+| T6h static minus SPRT | +12.5 [2.3, 22.7]; +1.0 [-4.4, 6.4] | `heldout_t6h_static_decisions.csv` | same |
+| T6h rates (onset, static, SPRT) | 47.7/28.6, 40.9/20.2, 28.4/19.2 | `heldout_t6h_{onset,static}_summary.csv` | detected_share, wrong_flag_share |
+| AUC pooled (onset, static, CUSUM, Wald, GLR) | 0.655, 0.613, 0.601, 0.582, 0.695 | `evidence_auc_auc.csv` | test "pooled" |
+| AUC onset minus CUSUM, pooled | +0.054 [0.027, 0.084] | `evidence_auc_contrasts.csv` | test "pooled" |
+| AUC onset minus GLR, pooled | -0.040 [-0.066, -0.013] | same | same |
+| Mozilla curves, onset at the 15% budget | 58.3% at 14.0% vs 42.6% at 11.1% | `curves2_mozilla_decisions.csv` | analysis "matched budget", budget 0.15 |
+| GLR best within 15% | 67.8% at 14.4% | `curves2_mozilla_points.csv` | family GLR |
+| Worked example alarms | onset and CUSUM 1.75 h, SPRT 6.45 h, static none | `onset_real_t6_runs.csv`, `latency_only_t6_runs.csv` | summary 46547, delay_h |
+| T9 Chromium dropped | 8 of 150 alerts passed the per-class minimum | `docs/decisions.md` D73 outcome | |
+| IBM, T2 | see `realdata.tex` row 2 | `ibm_incidents_summary.csv`, `onset_ibm_summary.csv` | preregistered segments |
+
+## Simulation numbers
+
+The headline margins, Holm and TOST results, the ladder and the value ceiling are in `results/iter5r/stats.md` (written by `scripts/paper_stats.py`) and `results/iter5r_findings.md` sections 1-5. Quote them from `stats.md`, which is the generated file.
