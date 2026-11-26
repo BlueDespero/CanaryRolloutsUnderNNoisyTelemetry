@@ -24,7 +24,7 @@ weighted by their count. The bootstrap resamples cases within each test-by-class
 
 Writes results/<cal>/evidence_auc_{scores,auc,contrasts}.csv.
 
-Usage: CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/evidence_audit.py
+Usage: CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/evidence_audit.py [--from-scores]
 """
 
 from __future__ import annotations
@@ -211,7 +211,7 @@ def auc_tables(scores: pd.DataFrame, tests: tuple[str, ...], pooled_name: str, r
             point[pooled_name, k] = sum(point[t, k] * wt for t, wt in zip(tests, w)) / w.sum()
             boot[pooled_name, k] = sum(boot[t, k] * wt for t, wt in zip(tests, w)) / w.sum()
         for t in (*tests, pooled_name):
-            gt = g if t == pooled_name else g[g.test == t]
+            gt = g[g.test.isin(tests)] if t == pooled_name else g[g.test == t]
             for k in SCORES:
                 lo, hi = np.quantile(boot[t, k], [0.025, 0.975])
                 auc_rows.append({"main_drift": drift, "test": t, "score": k, "auc": point[t, k], "auc_lo": lo,
@@ -230,10 +230,13 @@ def main() -> None:
     if not os.environ.get("CANARY_SOLUTION_CACHE"):
         raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
     sys.stdout.reconfigure(line_buffering=True)
-    jobs = [(t, d) for t in (*POOLED, "t6h") for d in MAIN_DRIFTS]
-    with ProcessPoolExecutor(min(3, os.cpu_count() or 1)) as pool:
-        scores = pd.DataFrame([r for rows in pool.map(_score_job, jobs) for r in rows])
-    scores.to_csv(CAL_RESULTS / "evidence_auc_scores.csv", index=False, float_format="%.6g")
+    if "--from-scores" in sys.argv:  # recompute the AUCs from the saved per-case scores
+        scores = pd.read_csv(CAL_RESULTS / "evidence_auc_scores.csv")
+    else:
+        jobs = [(t, d) for t in (*POOLED, "t6h") for d in MAIN_DRIFTS]
+        with ProcessPoolExecutor(min(3, os.cpu_count() or 1)) as pool:
+            scores = pd.DataFrame([r for rows in pool.map(_score_job, jobs) for r in rows])
+        scores.to_csv(CAL_RESULTS / "evidence_auc_scores.csv", index=False, float_format="%.17g")  # full precision: beliefs near 1 must not tie
     rng = np.random.default_rng(SEED_D75)
     a1, c1 = auc_tables(scores, POOLED, "pooled", rng)
     a2, c2 = auc_tables(scores, ("t6h",), "t6h (alone)", rng)
