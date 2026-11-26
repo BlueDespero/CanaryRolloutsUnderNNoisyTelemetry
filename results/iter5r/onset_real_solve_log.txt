@@ -2,3 +2,17 @@ warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be remo
 ('scenario', (0.01,)): scenario cost 0.01: alphabet (0.2, 0.0228)
 ('scenario', (0.1,)): scenario cost 0.1: alphabet (0.2, 0.0228)
 ('scenario', (0.3,)): scenario cost 0.3: alphabet (0.2, 0.0228)
+('onset', (0.0344, 0.0002, 'latency')): [0.20546, 0.20584], converged False, gap 1.82e-03
+('onset', (0.0688, 0.002, 'latency')): [0.18450, 0.19521], converged False, gap 5.49e-02
+('onset', (0.0344, 0.0002, 'error')): [0.20996, 0.21005], converged True, gap 4.71e-04
+('onset', (0.0344, 0.002, 'error')): [0.20539, 0.20549], converged True, gap 4.77e-04
+('onset', (0.0688, 0.0002, 'error')): [0.20998, 0.21008], converged True, gap 4.71e-04
+('onset', (0.0344, 0.002, 'latency')): [0.19955, 0.20099], converged False, gap 7.14e-03
+('onset', (0.0688, 0.002, 'error')): [0.20544, 0.20554], converged True, gap 4.77e-04
+('onset', (0.0688, 0.0002, 'latency')): [0.19298, 0.20164], converged False, gap 4.29e-02
+('static', (0.0344, 0.01)): [0.20617, 0.20627], converged True, gap 4.80e-04
+('static', (0.0344, 0.1)): [0.20608, 0.20618], converged True, gap 4.80e-04
+('static', (0.0344, 0.3)): [0.20597, 0.20607], converged True, gap 4.80e-04
+('onset', (0.0344, 0.002, 'latency', 0.01)): [0.19956, 0.20107], converged False, gap 7.49e-03
+('onset', (0.0344, 0.002, 'latency', 0.1)): [0.19951, 0.20056], converged False, gap 5.21e-03
+('onset', (0.0344, 0.002, 'latency', 0.3)): [0.19932, 0.20073], converged False, gap 7.03e-03
