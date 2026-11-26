@@ -1,29 +1,3 @@
+builds skipped (under 10 reports in their first two days): 905
 case accounting: {'cases': 216, 'no data (retention)': 187, 'no first bad build': 0, 'under 20 reports': 16, 'too few builds': 0}; used 13 cases and 13 controls
 errors-only SARSOP, drift 0.0344: [0.21048, 0.21058], relative gap 4.65e-04
-Traceback (most recent call last):
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/scripts/nightly_crash_test.py", line 176, in <module>
-    main()
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/scripts/nightly_crash_test.py", line 162, in main
-    idx = rep.run(pol, w)
-          ^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/src/canary/replay.py", line 70, in run
-    params0, model0 = self.calibrated(int(n_bin[0]), float(r_bin[0]))
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/src/canary/replay.py", line 46, in calibrated
-    self._cache[key] = (params, self.build_model(params))
-                                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/scripts/nightly_crash_test.py", line 61, in build_model
-    return error_only(cm.canary_pomdp(params))[0]
-                      ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/src/canary/models/canary.py", line 202, in canary_pomdp
-    symbols = [obs.symbol_probabilities(params.telemetry, share, floor=params.obs_floor)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/src/canary/models/observation.py", line 212, in symbol_probabilities
-    errors, latency = channel_probabilities(params, share)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/src/canary/models/observation.py", line 179, in channel_probabilities
-    th = thresholds(params, share)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/src/canary/models/observation.py", line 153, in thresholds
-    raise ValueError(f"stage share {share} gives no canary requests")
-ValueError: stage share 0.01 gives no canary requests

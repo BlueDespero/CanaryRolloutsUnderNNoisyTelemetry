@@ -1,0 +1,89 @@
+main_drift,framework,policy,bad,noise
+0.0344,awsy,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0344,awsy,B0 fixed-schedule (bake 1),0,0
+0.0344,awsy,"B1 flagger (k=1, N=3)",0.5,0
+0.0344,awsy,"B6 SPRT (alpha=0.001, beta=0.8)",0.25,0
+0.0344,awsy,B7 belief-threshold (theta=0.7),0.5,0
+0.0344,awsy,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.25,0
+0.0344,awsy,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0,0
+0.0344,awsy,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.5,0
+0.0344,awsy,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0344,awsy,SARSOP,0.5,0
+0.0344,awsy,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0344,build_metrics,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0344,build_metrics,B0 fixed-schedule (bake 1),0,0
+0.0344,build_metrics,"B1 flagger (k=1, N=3)",0.08333,0.03226
+0.0344,build_metrics,"B6 SPRT (alpha=0.001, beta=0.8)",0.08333,0
+0.0344,build_metrics,B7 belief-threshold (theta=0.7),0.08333,0.09677
+0.0344,build_metrics,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.08333,0
+0.0344,build_metrics,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0,0.03226
+0.0344,build_metrics,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.4167,0.03226
+0.0344,build_metrics,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0344,build_metrics,SARSOP,0.25,0.129
+0.0344,build_metrics,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0344,devtools,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0344,devtools,B0 fixed-schedule (bake 1),0,0
+0.0344,devtools,"B1 flagger (k=1, N=3)",0.5333,0.1522
+0.0344,devtools,"B6 SPRT (alpha=0.001, beta=0.8)",0.5333,0.04348
+0.0344,devtools,B7 belief-threshold (theta=0.7),0.4667,0.04348
+0.0344,devtools,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.5333,0.04348
+0.0344,devtools,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.3333,0.04348
+0.0344,devtools,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.6,0.1957
+0.0344,devtools,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0344,devtools,SARSOP,0.4667,0.1087
+0.0344,devtools,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0344,mozperftest,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0344,mozperftest,B0 fixed-schedule (bake 1),0,0
+0.0344,mozperftest,"B1 flagger (k=1, N=3)",0.7143,0.07692
+0.0344,mozperftest,"B6 SPRT (alpha=0.001, beta=0.8)",0.7143,0.1538
+0.0344,mozperftest,B7 belief-threshold (theta=0.7),0.7143,0.07692
+0.0344,mozperftest,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.7143,0.1538
+0.0344,mozperftest,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.4286,0.1538
+0.0344,mozperftest,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.7143,0.2308
+0.0344,mozperftest,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0344,mozperftest,SARSOP,0.7143,0.1538
+0.0344,mozperftest,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0688,awsy,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0688,awsy,B0 fixed-schedule (bake 1),0,0
+0.0688,awsy,"B1 flagger (k=1, N=2)",0.25,0.5
+0.0688,awsy,"B6 SPRT (alpha=0.001, beta=0.8)",0.25,0.5
+0.0688,awsy,B7 belief-threshold (theta=0.5),0.25,0.5
+0.0688,awsy,"B8 CUSUM (h=5, bake 1, clear 0)",0.25,0.5
+0.0688,awsy,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0,0
+0.0688,awsy,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0,0
+0.0688,awsy,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0688,awsy,SARSOP,0.5,0.5
+0.0688,awsy,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0688,build_metrics,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0688,build_metrics,B0 fixed-schedule (bake 1),0,0
+0.0688,build_metrics,"B1 flagger (k=1, N=2)",0.08333,0
+0.0688,build_metrics,"B6 SPRT (alpha=0.001, beta=0.8)",0.08333,0.09677
+0.0688,build_metrics,B7 belief-threshold (theta=0.5),0.08333,0.1613
+0.0688,build_metrics,"B8 CUSUM (h=5, bake 1, clear 0)",0.08333,0.09677
+0.0688,build_metrics,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0,0.129
+0.0688,build_metrics,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0,0.1935
+0.0688,build_metrics,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0688,build_metrics,SARSOP,0.25,0.1613
+0.0688,build_metrics,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0688,devtools,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0688,devtools,B0 fixed-schedule (bake 1),0,0
+0.0688,devtools,"B1 flagger (k=1, N=2)",0.3333,0.04348
+0.0688,devtools,"B6 SPRT (alpha=0.001, beta=0.8)",0.2,0.06522
+0.0688,devtools,B7 belief-threshold (theta=0.5),0.2,0.04348
+0.0688,devtools,"B8 CUSUM (h=5, bake 1, clear 0)",0.2,0.06522
+0.0688,devtools,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.2,0.02174
+0.0688,devtools,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.06667,0.02174
+0.0688,devtools,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0688,devtools,SARSOP,0.4667,0.08696
+0.0688,devtools,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
+0.0688,mozperftest,"Argo static (success>=0.999, failureLimit 10)",0,0
+0.0688,mozperftest,B0 fixed-schedule (bake 1),0,0
+0.0688,mozperftest,"B1 flagger (k=1, N=2)",0.7143,0.1538
+0.0688,mozperftest,"B6 SPRT (alpha=0.001, beta=0.8)",0.8571,0.1538
+0.0688,mozperftest,B7 belief-threshold (theta=0.5),0.8571,0.2308
+0.0688,mozperftest,"B8 CUSUM (h=5, bake 1, clear 0)",0.8571,0.1538
+0.0688,mozperftest,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.1429,0.07692
+0.0688,mozperftest,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0,0.3077
+0.0688,mozperftest,"Kayenta score (fail<25.0, pass>=95.0)",0,0
+0.0688,mozperftest,SARSOP,0.7143,0.2308
+0.0688,mozperftest,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0
