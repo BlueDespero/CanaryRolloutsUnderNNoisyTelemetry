@@ -1,4 +1,4 @@
-# Handover, updated 24 Nov 2026 (cloud session)
+# Handover, updated 26 Nov 2026 (cloud session; latest status in the last section)
 
 The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D60, with its reasons), `results/iter5r/` (the headline from 24 Nov: drift refitted from adjacent windows, D58), `results/iter5_findings.md` and `results/iter5/tables.md` (the pre-registered iteration 5 results, now robustness), and `results/iter3/`, `results/iter4/` (the P(bad) 15% results, kept as a robustness check).
 
@@ -164,3 +164,47 @@ Plan steps refer to `docs/plans/iteration-3.md`.
   - `reviewer_tables.py`, `figure_audit.py`.
 
 **Long runs:** a background job is stopped after 2 hours, but every replay script resumes from its runs CSV. `.cache/solutions`, `.cache/onset`, `.cache/latency_only` and `.cache/error_only` hold the solved policies.
+
+## 26 Nov afternoon: D74-D75 done; what is left before the freeze
+
+**New calendar (D75, amends D59):** experiments stop **Sun 29 Nov noon (UTC)**, and the freeze is on **Mon 30 Nov morning**. The student starts the prose after that.
+
+**Done and pushed:**
+- **D74:** onset SARSOP on T6-T8, pooled analysis and Mozilla curves (findings section 9).
+- **D75 plan and gap audit:** `docs/plans/final-batch-2026-11-26.md`. The analyses are in `docs/plans/d75-analyses.md`, and the held-out test in `docs/plans/d75-heldout-mozilla.md`.
+- **D75 results** (findings section 10):
+  - T6h, the held-out Mozilla 2023-24 test (pre-registered);
+  - the AUC audit;
+  - the GLR rule;
+  - leave-one-test-out pooling;
+  - the prior curve and cross-fitting;
+  - the worked example.
+- **Paper package:**
+  - `refs.bib` verified against Crossref;
+  - skeleton notes refreshed, with word budgets for about 3,200 words;
+  - per-1,000 table wired in;
+  - real-data table split into main and appendix;
+  - full-width real-data forest, worked-example and curves figures;
+  - `paper/REPRODUCE.md`, `paper/NUMBERS.md` and `paper/AI-DISCLOSURE-FACTS.md`;
+  - `run_all.py --posthoc` covers D61-D75.
+- **T9 Chromium:** dropped. Only 8 of 150 alerts passed the per-class minimum (D73).
+- **Data search:** stopped. Four rounds found nothing usable beyond T6h's Zenodo archive.
+
+**Still to do:**
+1. **D75 #3, offset+onset:** finish if its 1-hour trial solve passes the 1% gap gate.
+   - Commands: `scripts/offset_onset.py solve`, then `ibm`, then `summary`.
+   - Write the result into findings section 10 and the D75 outcome. If the gate fails, report #3 as not completed.
+2. **Record the D75 outcome** in `docs/decisions.md`.
+3. **Freeze (Mon 30 Nov morning):**
+   - `/code-review` of everything since be26a38, and fix what it finds;
+   - unit tests for the pooling arithmetic in `pooled_real.py`;
+   - `CANARY_CALIBRATION=iter5r uv run python scripts/run_all.py --fresh --analysis-only --posthoc`, after which `git status` must be clean;
+   - tag `paper-freeze`, merge `iter-4` into `master`, and push both with the tag (D59);
+   - remind the student about `/export` and `cleanupPeriodDays`.
+
+**For the student:**
+- the prose;
+- an Overleaf compile and page count by Mon 30 Nov;
+- check Ed for rubric changes and staff question 6 (do references count toward the 6 pages?).
+
+**Run hygiene:** start parallel jobs with `OMP_NUM_THREADS=1` (NumPy threads oversubscribed the 4 CPUs). Write the logs of running jobs to the scratchpad: the Stop hook requires a clean tree.
