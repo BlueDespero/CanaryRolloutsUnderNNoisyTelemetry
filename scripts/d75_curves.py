@@ -135,7 +135,7 @@ def cmd_replay() -> None:
     done = pd.read_csv(out) if out.exists() else pd.DataFrame()
     names = [p[0] for p in prior_policies()]
     todo = [i for i, n in enumerate(names) if not len(done) or n not in set(done.policy)]
-    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+    with ProcessPoolExecutor(min(3, os.cpu_count() or 1)) as pool:
         for f in as_completed([pool.submit(_replay_prior, i) for i in todo]):
             rows = f.result()
             done = pd.concat([done, pd.DataFrame(rows)], ignore_index=True)
