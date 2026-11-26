@@ -513,3 +513,113 @@ The pooled set has 208 real regressions and 496 noise cases (T6, T6b, T7, T8).
 - Under the pre-registered D68 rule this is still "no clear difference", not a win. That
   rule needs the other measure to be no worse at the point estimate.
 - All of this is post hoc, after the static real-data results were known.
+
+## 10. D75: held-out Mozilla test, threshold-free audit, GLR, curves and cross-fitting (plans `docs/plans/d75-heldout-mozilla.md`, `docs/plans/d75-analyses.md`)
+
+All figures are at the fitted drift unless stated otherwise. "Points" means percentage points. Intervals are 95% bootstrap intervals. Verdicts use the D68 rule and are descriptive, with no multiplicity correction.
+
+### Held-out test T6h (pre-registered; `heldout_t6h_*`)
+
+**Data:** Mozilla autoland alerts from 22 May 2023 to 8 May 2024 (Zenodo 14642239). The period does not overlap T6 or T6b. 88 real regressions and 203 noise alerts remain after T6's segment filters.
+
+| SARSOP | Regressions flagged | Noise flagged | Minus tuned SPRT: detection | Minus tuned SPRT: wrong flags |
+|---|---|---|---|---|
+| Static | 40.9% | 20.2% | +12.5 [+2.3, +22.7] | +1.0 [-4.4, +6.4] |
+| Onset q 0.002 | 47.7% | 28.6% | +19.3 [+11.4, +28.4] | +9.4 [+5.4, +13.8] |
+
+The tuned SPRT flags 28.4% of regressions and 19.2% of noise.
+
+- **Prediction:** onset SARSOP detects more than the tuned SPRT. **Confirmed:** the interval is above 0.
+- **D68 verdict:** "no clear difference", because onset SARSOP also flags more noise.
+- **Secondary (wrong-flag upper end at most +5 points):** not met (+13.8).
+- **Static SARSOP:** detects more, and its wrong-flag difference is about zero (+1.0). The point estimate is above 0, so the verdict is still "no clear difference".
+- **Other rules:** onset SARSOP is "better" than 1 of 10 tuned rules and ties the rest.
+- **Check hazard q 0.0002:** the same at the fitted drift.
+- **At 2× drift:** onset +34.1 [22.7, 44.3] detection, +13.3 wrong flags. Static +19.3 detection, +6.4 wrong flags.
+- **Reading:** the onset model's extra detection replicates on unseen data. Its extra wrong flags are larger than on T6 (+9.4 against +3.4).
+
+### A1. Threshold-free evidence audit (`evidence_auc_*`)
+
+The AUC is the chance that a random real regression scores higher than a random noise case from the same test. Each score is the statistic's maximum at or after the change.
+
+| Score | Pooled T6-T8 (208 real, 496 noise) | T6h held out (88, 203) |
+|---|---|---|
+| Onset P(bad) | 0.655 [0.595, 0.712] | 0.620 [0.555, 0.684] |
+| Static P(bad) | 0.613 [0.551, 0.670] | 0.612 [0.546, 0.677] |
+| CUSUM statistic | 0.601 [0.540, 0.659] | 0.585 [0.519, 0.651] |
+| Wald sum | 0.582 [0.525, 0.638] | 0.577 [0.510, 0.646] |
+| GLR on raw values | 0.695 [0.643, 0.742] | 0.609 [0.543, 0.673] |
+
+- **Pooled:**
+  - Onset P(bad) ranks better than CUSUM (+0.054 [0.027, 0.084]), the Wald sum (+0.073) and static P(bad) (+0.042).
+  - It ranks worse than the GLR (-0.040 [-0.066, -0.013]). Static P(bad) ties CUSUM.
+- **Held-out T6h:** every contrast is "no clear difference". Onset minus CUSUM is +0.035 [-0.004, +0.075].
+- **Per test:** the pooled ordering comes mainly from T6 and T6b. T7 and T8 show no clear differences.
+- **Reading:**
+  - Every AUC lies between 0.53 and 0.77, so the data separate regressions from noise only weakly for every method.
+  - The onset prior improves ranking over the static model and over the symbol-based rules.
+  - A detector on the raw values ranks best. Quantising the evidence into symbols, which SARSOP and the B6/B8 rules share, costs ranking power on these benchmark series. That cost does not show in the simulation (D43).
+- **Precision fix:** the first run saved scores at 6 significant digits, which turned beliefs near 1 into ties. Scores are now saved at full precision. The numbers above match the in-memory run. The pooled count was also fixed to exclude T6h.
+
+### A2 and A3. Reference rows and leave-one-test-out (`pooled_real_loo.csv`)
+
+- **References:** "never flag" is 0% detected and 0% wrong flags. "Always flag" is 100% and 100%.
+- **Leave-one-test-out:** onset minus SPRT detection stays between +10.0 and +16.4 points, and each interval excludes 0. The wrong-flag difference stays between +2.9 and +3.5.
+  - Detection is higher in 3 of 4 tests (all but T7). With one test left out, it is higher in 2 or 3 of the 3 remaining.
+  - The four-test rows reproduce D74 part B exactly.
+
+### #2, #5 and #7. Operating curves with a planning-prior knob, GLR and cross-fitting (`curves2_mozilla_*`, figure `curves_mozilla.pdf`)
+
+**The prior barely moves SARSOP either:**
+- Static SARSOP stays at 41-44% detected and 9-12% wrong flags for P(bad) 0.01-0.4.
+- Onset SARSOP stays at 58% and 14-18% for P(bad) 0.01-0.2. At P(bad) 0.4 it moves to 70% and 34%.
+- So SARSOP still offers no setting that trades detection against noise smoothly.
+
+**Solves:** all 10 static solves converged. The onset solves hit their 900 s limit with relative gaps of 3.6e-3 to 3.9e-2. At prior 0.4 the absolute gap is 4.5e-4; the relative gap there means little because the value is near 0.
+
+**GLR on raw values:** 40 thresholds. It reaches 62% at 11.3% wrong flags and 68% at 14.4%. No other family comes close above 45% detection, except onset SARSOP at 58%.
+
+**Matched budgets:** the best setting per family uses all cases (selection on the test data).
+
+| Budget | Comparison | Detection | Wrong flags | Verdict |
+|---|---|---|---|---|
+| 5% | any | — | — | no SARSOP setting qualifies |
+| 10% | static SARSOP (44.3%, 8.7%) vs SPRT (38.3%, 10.0%) | +6.1 [-0.9, +13.9] | -1.3 | no clear difference |
+| 10% | static SARSOP vs GLR (33.9%, 9.1%) | +10.4 [+2.6, +18.3] | -0.4 | SARSOP better |
+| 15% | onset SARSOP (58.3%, 14.0%) vs SPRT and CUSUM (42.6%, 11.1%) | +15.7 [+9.6, +22.6] | +2.9 [-0.7, +6.2] | no clear difference |
+| 15% | onset SARSOP vs GLR (67.8%, 14.4%) | -9.6 [-19.1, +0.9] | -0.4 | no clear difference |
+| 15% | static SARSOP vs GLR | -23.5 [-33.9, -12.2] | -5.8 [-9.8, -1.8] | no clear difference (a trade-off) |
+
+No CUSUM setting falls within 10%.
+
+**Cross-fitting:** settings are chosen on one half and scored on the other (split seed 75; seeds 75-84 as a check).
+- **Onset SARSOP:** it has no setting within 15% on a selection half, because its wrong-flag share sits at 14-18%. So it cannot be compared under cross-fitting.
+- **Static SARSOP at 15% (41.7%, 9.8%):** ties SPRT (38.3%, 11.1%) and CUSUM (37.4%, 11.6%).
+- **GLR (63.5%, 13.6%):** detects 21.7 points more than static SARSOP [-33.9, -2.6].
+- **Selection effect:** the matched-budget advantage of every family shrinks by 1-4 points under cross-fitting.
+
+### #4. Worked example (`worked_example_*`, figure `worked_example.pdf`)
+
+The cases were chosen by the plan's rule.
+
+**T6 regression 46547** (38 calm pushes before the alert):
+- **Onset SARSOP and CUSUM:** both roll back about 6 pushes after the change (1.75 h).
+- **Tuned SPRT:** about 10 pushes (6.45 h).
+- **Static SARSOP:** does not roll back within the 48 h window. Its P(bad) is still under 0.75 at the end.
+
+**T6 noise alert 48878:** onset SARSOP rolls back 35 pushes after the alert, and the others never do. This shows the onset model's cost.
+
+The traced alarms match the registered runs.
+
+### #3. Offset and onset in one model (`offset_onset_*`)
+
+Pending: a trial solve with a 1-hour gate. The model has 56 states; the plan's 112 was wrong, because the onset adds transitions, not states.
+
+### What this says
+
+- **The onset result replicates on unseen data in direction:**
+  - It catches 19 more regressions per 100 than the tuned SPRT on 2023-24 alerts, against 13 in the pooled post hoc set.
+  - The noise cost is larger (9 more noise flags per 100), so the pre-registered verdict stays "no clear difference".
+- **Without thresholds,** the onset belief ranks regressions above noise better than CUSUM and the static model on the post hoc tests, but not clearly on the held-out set.
+- **The strongest method on these benchmark series is a GLR change detector on the raw values,** not any symbol-based method. On real benchmark data, the shared symbol alphabet discards usable evidence. A continuous-observation model, or a finer alphabet for real data, is the obvious next step. This is a limitation of the observation model, not of the POMDP framing.
+- **SARSOP's operating point is still insensitive to its cost and prior knobs.** A practitioner cannot dial it along a curve the way a threshold can be dialled.
