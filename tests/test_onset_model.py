@@ -40,3 +40,23 @@ def test_onset_weights_follow_bad_prior():
     w = onset.onset_weights(p)
     assert w[0] == 0 and w.sum() == pytest.approx(1.0)
     assert w[3] == pytest.approx(0.3)
+
+
+def test_onset_offset_reduces_to_offset_model():
+    """D75 #3: hazard 0 gives D61's offset model; a positive hazard keeps the offset and only moves healthy mass."""
+    from canary.models import offset as om
+    from canary.models.onset import onset_offset_pomdp
+
+    params = cm.CanaryParams()
+    base = om.offset_pomdp(params)
+    assert np.allclose(onset_offset_pomdp(params, 0.0).T, base.T)
+    m = onset_offset_pomdp(params, 0.01)
+    K, C = 2, cm.n_stages(params)
+    s = om.state_index(params, 0, 1, 0, K)  # healthy, offset +5.3%, first stage
+    nxt = m.T[cm.HOLD, s]
+    assert np.isclose(nxt.sum(), 1.0)
+    assert np.isclose(nxt[om.state_index(params, 0, 1, 0, K)], 0.99)
+    # all of the onset mass keeps offset index 1
+    assert np.isclose(sum(nxt[om.state_index(params, h, 1, 0, K)] for h in range(1, 4)), 0.01)
+    bad = om.state_index(params, 1, 0, 0, K)
+    assert np.allclose(m.T[:, bad], base.T[:, bad])

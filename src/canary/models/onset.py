@@ -51,3 +51,37 @@ def onset_pomdp(params: cm.CanaryParams, hazard: float) -> TabularPOMDP:
                          actions=base.actions, observations=base.observations, terminal=base.terminal)
     model.validate()
     return model
+
+
+def onset_offset_pomdp(params: cm.CanaryParams, hazard: float, offsets: tuple[float, ...] = (0.0, 0.053),
+                       offset_prior: tuple[float, ...] = (0.5, 0.5)) -> TabularPOMDP:
+    """D61's offset model with this module's onset transition (decision D75 #3; post hoc).
+
+    A healthy release with canary latency offset k turns bad with hazard ``hazard`` per
+    window, into regression, critical or silent (weights as :func:`onset_weights`), keeping
+    its offset. The state space is D61's: 4 healths x len(offsets) x 7 stages. With
+    ``hazard`` 0 this is exactly :func:`canary.models.offset.offset_pomdp`.
+    """
+    from canary.models import offset as om
+
+    if not 0.0 <= hazard < 1.0:
+        raise ValueError(f"hazard must be in [0, 1), got {hazard}")
+    base = om.offset_pomdp(params, offsets, offset_prior)
+    T = base.T.copy()
+    C, live, K = cm.n_stages(params), len(params.stages), len(offsets)
+    w = onset_weights(params)
+    for k in range(K):
+        for c in range(live):
+            s = om.state_index(params, 0, k, c, K)
+            for a in (cm.PROGRESS, cm.HOLD):
+                nxt = int(np.argmax(base.T[a, s]))
+                if nxt % C >= live:  # completion: no onset after the release has shipped
+                    continue
+                T[a, s, :] = 0.0
+                T[a, s, nxt] = 1.0 - hazard
+                for h in range(1, len(cm.HEALTH)):
+                    T[a, s, om.state_index(params, h, k, nxt % C, K)] += hazard * w[h]
+    model = TabularPOMDP(T=T, O=base.O, R=base.R, gamma=base.gamma, b0=base.b0, states=base.states,
+                         actions=base.actions, observations=base.observations, terminal=base.terminal)
+    model.validate()
+    return model
