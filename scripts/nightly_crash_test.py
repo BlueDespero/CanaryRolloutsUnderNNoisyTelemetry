@@ -129,10 +129,8 @@ def windows(rec: dict, which: str) -> tuple[pd.DataFrame, int, int] | None:
     return w, int((w.time < tb).sum()), int(df.errors.sum())
 
 
-def main() -> None:
-    if not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
-    sys.stdout.reconfigure(line_buffering=True)
+def segments() -> list:
+    """The usable (id, label, first bad build time, windows, calm windows) segments, with the case accounting printed."""
     cases = json.loads((DATA / "cases.json").read_text())
     segs, counts = [], {"cases": len(cases), "no data (retention)": 0, "no first bad build": 0, "under 20 reports": 0,
                         "too few builds": 0}
@@ -159,22 +157,37 @@ def main() -> None:
     print(f"builds skipped (under {MIN_REPORTS} reports in their first two days): {SKIPPED_BUILDS[0]}")
     print(f"case accounting: {counts}; used {sum(1 for s in segs if s[1] == 'bad')} cases and "
           f"{sum(1 for s in segs if s[1] == 'noise')} controls")
+    return segs
+
+
+def replay(segs: list, drift: float, pols) -> list[dict]:
+    """Every policy of ``pols`` over every segment at ``drift``."""
+    rows = []
+    for name, kind, pol, rep in pols:
+        for sid, label, tb, w, pre in segs:
+            idx = rep.run(pol, w)
+            t_alarm = None if idx is None else (w.time.iloc[0] if idx < 0 else w.time.iloc[idx])
+            after = t_alarm is not None and t_alarm >= tb
+            rows.append({"main_drift": drift, "policy": name, "kind": kind, "summary_id": sid,
+                         "framework": "nightly", "label": label, "windows": len(w),
+                         "pre_windows_observed": pre if t_alarm is None or after else int((w.time < t_alarm).sum()),
+                         "false_alarm": t_alarm is not None and not after, "flagged_after": after,
+                         "delay_h": (t_alarm - tb) / 3600 if after else np.nan})
+    return rows
+
+
+def main() -> None:
+    if not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
+    sys.stdout.reconfigure(line_buffering=True)
+    segs = segments()
     rows = []
     for drift in MAIN_DRIFTS:
         r = sarsop_errors(drift)
         print(f"errors-only SARSOP, drift {drift:g}: [{r['lower']:.5f}, {r['upper']:.5f}], "
               f"relative gap {r['relative_gap']:.2e}")
         _, pols = all_policies(drift)
-        for name, kind, pol, rep in pols:
-            for sid, label, tb, w, pre in segs:
-                idx = rep.run(pol, w)
-                t_alarm = None if idx is None else (w.time.iloc[0] if idx < 0 else w.time.iloc[idx])
-                after = t_alarm is not None and t_alarm >= tb
-                rows.append({"main_drift": drift, "policy": name, "kind": kind, "summary_id": sid,
-                             "framework": "nightly", "label": label, "windows": len(w),
-                             "pre_windows_observed": pre if t_alarm is None or after else int((w.time < t_alarm).sum()),
-                             "false_alarm": t_alarm is not None and not after, "flagged_after": after,
-                             "delay_h": (t_alarm - tb) / 3600 if after else np.nan})
+        rows += replay(segs, drift, pols)
     runs = pd.DataFrame(rows)
     runs.to_csv(CAL_RESULTS / "nightly_crash_runs.csv", index=False, float_format="%.6g")
     t6.summarise(runs, "nightly_crash")

@@ -77,10 +77,14 @@ Scholar, ACM DL and IEEE Xplore were not queried directly.
 
 NOT safe as stated ("first POMDP formulation"): searches are shallow and blocked from arXiv, and
 closely related MDP/RL (item 1) and Bayesian/sequential (items 2,3,5) staged-rollout work exists.
-SAFE IF HEDGED. Suggested factual hedge: "To our knowledge, and among the staged-rollout
-decision-making work we found (MDP/Q-learning [Pritchard et al.], sequential testing
-[Lindon et al.], Bayesian phased release [Li et al.]), none formulates the
-progress/hold/rollback decision as a POMDP with a belief over hidden release health." Before
+SAFE IF HEDGED. What the hedge must cover (the wording is the student's, by course rule D7):
+- it is limited to the work found ("to our knowledge");
+- it names the three nearest families: MDP/Q-learning staged rollout [Pritchard et al.],
+  sequential testing for canaries [Lindon et al.] and Bayesian phased release [Li et al.];
+- the claimed difference: none of them models progress/hold/rollback as a POMDP with a
+  belief over hidden release health.
+
+Before
 submission, rerun a Scholar/Semantic Scholar search for "POMDP" + deployment/rollout/release and
 open items 1, 2, 3, 16 to confirm they do not model partial observability.
 

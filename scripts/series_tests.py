@@ -83,16 +83,12 @@ def cases_t9():
             (change, -10**6, -11, 10, 30, sign)
 
 
-def main() -> None:
-    which = sys.argv[1] if len(sys.argv) > 1 else ""
-    if which not in ("t8", "t9") or not os.environ.get("CANARY_SOLUTION_CACHE"):
-        raise SystemExit("usage: CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=... series_tests.py t8|t9")
-    sys.stdout.reconfigure(line_buffering=True)
-    prefix = {"t8": "rust", "t9": "chromium"}[which]
+def replay(which: str, policy_fn=all_policies) -> tuple[pd.DataFrame, dict]:
+    """Every policy of ``policy_fn(drift)`` over every usable T8 or T9 case, at both drifts."""
     cases = list(cases_t8() if which == "t8" else cases_t9())
     rows, dropped = [], {}
     for drift in MAIN_DRIFTS:
-        sol, pols = all_policies(drift)
+        sol, pols = policy_fn(drift)
         n = int(sol.params.telemetry.n_requests(sol.params.stages[STAGE]))
         rate = sol.params.telemetry.error_rate[0]
         segs = []
@@ -115,7 +111,16 @@ def main() -> None:
                              "pre_windows_observed": pre if t_alarm is None or after else int((w.time < t_alarm).sum()),
                              "false_alarm": t_alarm is not None and not after, "flagged_after": after,
                              "delay_h": (t_alarm - t0) if after else np.nan})  # in windows (commits/points), not hours
-    runs = pd.DataFrame(rows)
+    return pd.DataFrame(rows), dropped
+
+
+def main() -> None:
+    which = sys.argv[1] if len(sys.argv) > 1 else ""
+    if which not in ("t8", "t9") or not os.environ.get("CANARY_SOLUTION_CACHE"):
+        raise SystemExit("usage: CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=... series_tests.py t8|t9")
+    sys.stdout.reconfigure(line_buffering=True)
+    prefix = {"t8": "rust", "t9": "chromium"}[which]
+    runs, dropped = replay(which)
     runs.to_csv(CAL_RESULTS / f"{prefix}_runs.csv", index=False, float_format="%.6g")
     used = runs[runs.main_drift == MAIN_DRIFTS[0]].drop_duplicates("summary_id").label.value_counts().to_dict()
     print(f"{prefix}: used {used}; dropped {dropped} (delays below are in windows, not hours)")
