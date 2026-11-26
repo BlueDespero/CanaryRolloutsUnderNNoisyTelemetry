@@ -117,3 +117,50 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - **T5 MongoDB: done** (pre-registered, 228e918): 55.3% of triaged alerts were noise (`results/t5_mongodb/findings.md`).
 - **Data search:** 24 Nov results are collected in `reports/data-search-2026-11-24-summary.md`. Blocked hosts and large downloads await one user approval (`reports/data-search-blocked-hosts.md`). Search agents must be told not to clone repositories or call session tools; Haiku agents ignored the second rule, so use Sonnet.
 - **Open user decisions:** T3 post-hoc relabel (4 held Firefox releases); .NET noise share as T6; Flagger baseline at threshold 5; Kubernetes or CPython regression as an illustration; Rust triage share in the real-data table; a 1% P(bad) case; the blocked-host approval.
+
+## 26 Nov 02:35 UTC: pause for quota; how to resume
+
+**Done and pushed (branch `iter-4`):**
+- **D68 fair IBM tests:** V1-V3, operating curves and the Wikimedia check (findings section 6).
+- **D69 reviewer batch** (findings section 7):
+  - the five tables: analysis registry (`docs/analysis-registry.md`), per-1,000 table, compute table, IBM diagnostic, figure audit (every figure now prints at 6 pt or more);
+  - E1 onset model: simulation and IBM. On IBM, headline calibration, it is better than SPRT, CUSUM, B7 and Kayenta, worse than Argo at the fitted drift (4/1/5), and 5/0/5 at 2×;
+  - E2 Kayenta synthetic benchmark;
+  - E3 IBM at 5% and 25% stages: no change.
+- **D70-D73 real labelled tests** (findings section 8, paper `realdata.tex` rows), fitted drift, real regressions flagged then noise flagged:
+  - **T6, Mozilla:** registered 3.9%/3.9%; corrected latency-only (D71) 41.6%/11.5% against the SPRT's 39.0%/12.3%.
+  - **T6b:** 44.7%/12.0% against 39.5%/4.3%.
+  - **T7, Nightly crashes:** 13 cases; 61.5%/23.1% against 69.2%/30.8%.
+  - **T8, Rust:** 16.2%/6.1% against 11.2%/3.0%.
+  - **Overall:** no clear difference with the tuned SPRT or CUSUM anywhere, and SARSOP flags later.
+- **Searches:** `reports/data-search-2026-11-25*` and `-26*`; `reports/datasets-checked.md` (the list given to Gemini); `reports/data-search-2026-11-26-gemini-leads.md` (assessment of Gemini's 22 suggestions).
+- **Hosts allowed this session:** the 29 blocked ones (D67), 6 benchmark dashboards (perf.rust-lang.org and others), and 5 more for Skia Perf and Bencher.
+
+**In progress when paused (none needs the session to survive; data lands in gitignored `data/`):**
+1. **T9 Chromium (D73), data assembly** by a background search agent, using `scripts/chromium_fetch.py`.
+   - `data/chromium_t9/index.json` exists, with 260 series files so far.
+   - A `--retry-failed` pass was running at the pause.
+   - To resume: `python3 -I scripts/chromium_fetch.py --retry-failed` (or rerun without the flag, which is resumable).
+   - Then `CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/series_tests.py t9`.
+   - Then write the T9 subsection in findings section 8, with the caveat that a filed bug is not proof the regression was real.
+   - Then `uv run python scripts/paper_tables.py` (the T9 row slot already exists) and add the D73 outcome to `docs/decisions.md`.
+   - Time box: Fri 27 Nov 18:00 UTC; report "not completed" if fewer than 30 usable alerts per class.
+2. **Skia Perf (AndroidX, ANGLE, WebRTC, Emscripten) and Bencher: verification** by a background search agent.
+   - It writes `reports/data-search-2026-11-26-skiaperf-bencher.md`. If the agent died, rerun the check (the prompt is in the transcript).
+   - If triage labels and series are public: ask the user, then write a T10 plan BEFORE pulling. Same pipeline as T6b: `perfherder_t6b.all_policies` + `perfherder_test.summarise`, or `series_tests.py` style.
+
+**Open user choices:**
+- ChronoGraph (Bitdefender production 5xx and latency, 17 incidents) needs a 1.79 GB download, over the 100 MB limit: the user must approve or decline.
+- Whether to keep searching after Skia and Bencher (continuous search until Sat 28 Nov noon, D67).
+
+**Freeze (Sun 29 Nov, D59):**
+- `/code-review` of everything since be26a38;
+- `CANARY_CALIBRATION=iter5r uv run python scripts/run_all.py --analysis-only` must leave `git status` clean;
+- tag `paper-freeze`, merge `iter-4` into `master`, push both;
+- remind the user about `/export` and `cleanupPeriodDays`.
+- The new scripts are NOT yet in `run_all.py`: decide whether to add them, or list them as manual steps in the paper's reproducibility note:
+  - `fair_tests.py`, `onset_model.py`, `kayenta_benchmark.py`, `stage_robustness.py`;
+  - `perfherder_*.py`, `latency_only.py`, `nightly_crash_*.py`, `rust_perf_fetch.py`, `chromium_fetch.py`, `series_tests.py`;
+  - `reviewer_tables.py`, `figure_audit.py`.
+
+**Long runs:** a background job is stopped after 2 hours, but every replay script resumes from its runs CSV. `.cache/solutions`, `.cache/onset`, `.cache/latency_only` and `.cache/error_only` hold the solved policies.
