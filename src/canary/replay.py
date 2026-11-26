@@ -26,7 +26,15 @@ import pandas as pd
 from canary import real_windows as rw
 from canary.models import canary as cm
 from canary.models import observation as obs
-from canary.policies import CusumPolicy, Policy, SprtPolicy, _BeliefTracking
+from canary.policies import (
+    AlphaVectorPolicy,
+    CusumPolicy,
+    Policy,
+    SprtPolicy,
+    _BeliefTracking,
+    p_bad,
+)
+from canary.rawfilter import _RawMixin
 
 
 class Replayer:
@@ -78,6 +86,8 @@ class Replayer:
             params, model = self.calibrated(int(n_bin[i]), float(r_bin[i]))
             if isinstance(policy, (_BeliefTracking, SprtPolicy)):
                 policy.model = model
+            if isinstance(policy, _RawMixin):  # D76: the raw-number filter needs the window's calibration
+                policy.params = params
             o = self.symbol(params, int(w.errors), float(w.latency_shift))
             policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))
             # The stage stays fixed. A belief policy is told it held (its health belief stays
@@ -97,6 +107,38 @@ class Replayer:
                 a = cm.HOLD
             policy.observe(a, o)
         return len(windows) - 1 if policy.act(self.stage) == cm.ROLLBACK else None
+
+    def trace(self, policy: _BeliefTracking, windows: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+        """P(bad) and "the policy would roll back" before the first window and after each one (length n + 1).
+
+        The belief policy is always told it held, as in :meth:`run`, and never stops, so
+        one pass gives the alarm of every threshold on P(bad) (D76 item 3) and, for an
+        alpha-vector policy, :meth:`run`'s alarm: the first True at position j means an
+        alarm after window j - 1.
+        """
+        n_bin, r_bin = rw.bins(windows)
+        params0, model0 = self.calibrated(int(n_bin[0]), float(r_bin[0]))
+        policy.reset(model0)
+        policy.b = self.start_belief(params0)
+        alpha = isinstance(policy, AlphaVectorPolicy)
+        pb, rb = [p_bad(policy.b)], [alpha and policy.act(self.stage) == cm.ROLLBACK]
+        for i, w in enumerate(windows.itertuples(index=False)):
+            params, model = self.calibrated(int(n_bin[i]), float(r_bin[i]))
+            policy.model = model
+            if isinstance(policy, _RawMixin):
+                policy.params = params
+            o = self.symbol(params, int(w.errors), float(w.latency_shift))
+            policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))
+            policy.observe(cm.HOLD, o)
+            pb.append(p_bad(policy.b))
+            rb.append(alpha and policy.act(self.stage) == cm.ROLLBACK)
+        return np.array(pb), np.array(rb, dtype=bool)
+
+
+def first_true(flags: np.ndarray) -> int | None:
+    """:meth:`Replayer.run`'s alarm index from a trace's flags: first True at j -> j - 1; None if never."""
+    hit = np.flatnonzero(flags)
+    return int(hit[0]) - 1 if len(hit) else None
 
 
 def first_alarm_times(times: np.ndarray, index: int | None) -> float | None:
