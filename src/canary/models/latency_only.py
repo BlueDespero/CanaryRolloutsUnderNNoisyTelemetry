@@ -35,3 +35,27 @@ def latency_only(model: TabularPOMDP) -> tuple[TabularPOMDP, np.ndarray]:
                        actions=model.actions, observations=names, terminal=model.terminal)
     lat.validate()
     return lat, index
+
+
+def error_map(observations: tuple[str, ...]) -> tuple[tuple[str, ...], np.ndarray]:
+    """Error-only symbol names, and for each full symbol its error-only index (D72, T7)."""
+    names: list[str] = []
+    index = np.zeros(len(observations), dtype=int)
+    for i, name in enumerate(observations):
+        err = name.split("/", 1)[0] if "/" in name else name
+        if err not in names:
+            names.append(err)
+        index[i] = names.index(err)
+    return tuple(names), index
+
+
+def error_only(model: TabularPOMDP) -> tuple[TabularPOMDP, np.ndarray]:
+    """The model with the latency channel summed out (data with error counts but no latency)."""
+    names, index = error_map(tuple(model.observations))
+    O = np.zeros((*model.O.shape[:2], len(names)))
+    for i, j in enumerate(index):
+        O[:, :, j] += model.O[:, :, i]
+    err = TabularPOMDP(T=model.T, O=O, R=model.R, gamma=model.gamma, b0=model.b0, states=model.states,
+                       actions=model.actions, observations=names, terminal=model.terminal)
+    err.validate()
+    return err, index

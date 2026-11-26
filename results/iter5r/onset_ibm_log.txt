@@ -51,3 +51,12 @@ E1 ibm q 0.002 drift None incident a1: 14 runs
 E1 ibm q 0.002 drift None incident a3: 14 runs
 E1 ibm q 0.002 drift None incident a5: 14 runs
 E1 headline q 0.002 drift 0.0688 incident a24: 14 runs
+E1 ibm q 0.002 drift None incident a6: 14 runs
+E1 ibm q 0.002 drift None incident a4: 14 runs
+E1 ibm q 0.002 drift None incident a2: 14 runs
+E1 ibm q 0.002 drift None incident a8: 14 runs
+E1 ibm q 0.002 drift None incident a7: 14 runs
+E1 ibm q 0.002 drift None incident a9: 14 runs
+E1 ibm q 0.002 drift None incident a11: 14 runs
+E1 ibm q 0.002 drift None incident a10: 14 runs
+E1 ibm q 0.002 drift None incident a12: 14 runs

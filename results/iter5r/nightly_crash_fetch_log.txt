@@ -1,0 +1,16 @@
+219 candidate bugs, 216 with a signature and a resolved regressor
+bug 2023029: first bad build 20260706214124, 322 case reports
+bug 2048851: first bad build 20260617194022, 110 case reports
+bug 2050090: first bad build 20260622200927, 0 case reports
+bug 2052026: first bad build 20260706214124, 322 case reports
+bug 2062219: first bad build 20260808144650, 191 case reports
+bug 2063809: first bad build 20260814090231, 89 case reports
+bug 2063905: first bad build 20260813014153, 0 case reports
+bug 2065072: first bad build 20260818162428, 14 case reports
+bug 2068022: first bad build 20260826091205, 0 case reports
+bug 2069097: first bad build 20260814090231, 41 case reports
+bug 2069744: first bad build 20260905154611, 334 case reports
+bug 2072503: first bad build 20260916050621, 0 case reports
+bug 2073241: first bad build 20260826091205, 0 case reports
+bug 2073852: first bad build 20260918224451, 72 case reports
+bug 2073887: first bad build 20260918224451, 23 case reports
