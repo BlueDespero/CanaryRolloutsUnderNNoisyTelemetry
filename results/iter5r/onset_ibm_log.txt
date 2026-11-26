@@ -122,3 +122,4 @@ E1 ibm q 0.0002 drift None incident a23: 14 runs
 E1 ibm q 0.0002 drift None incident a14: 14 runs
 E1 ibm q 0.0002 drift None incident a25: 14 runs
 E1 ibm q 0.0002 drift None incident a19: 14 runs
+E1 ibm q 0.0002 drift None incident a24: 14 runs

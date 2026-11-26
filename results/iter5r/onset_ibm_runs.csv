@@ -1735,3 +1735,17 @@ E1 ibm q 0.0002,,preregistered,a19,datacenter6,SARSOP-onset,SARSOP,238,18,,False
 E1 ibm q 0.0002,,post hoc: from start,a19,datacenter6,SARSOP-onset,SARSOP,220,0,,False,False,,0.0002
 E1 ibm q 0.0002,,preregistered,a19,datacenter7,SARSOP-onset,SARSOP,238,18,,False,False,,0.0002
 E1 ibm q 0.0002,,post hoc: from start,a19,datacenter7,SARSOP-onset,SARSOP,220,0,,False,False,,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter1,SARSOP-onset,SARSOP,117,18,,False,False,,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter1,SARSOP-onset,SARSOP,99,0,,False,False,,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter2,SARSOP-onset,SARSOP,117,18,,False,False,,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter2,SARSOP-onset,SARSOP,99,0,,False,False,,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter3,SARSOP-onset,SARSOP,117,18,1717157100.0,False,True,13,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter3,SARSOP-onset,SARSOP,99,0,1717160100.0,False,True,63,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter4,SARSOP-onset,SARSOP,117,18,1717179900.0,False,True,393,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter4,SARSOP-onset,SARSOP,99,0,1717179900.0,False,True,393,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter5,SARSOP-onset,SARSOP,117,18,,False,False,,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter5,SARSOP-onset,SARSOP,99,0,,False,False,,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter6,SARSOP-onset,SARSOP,117,18,,False,False,,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter6,SARSOP-onset,SARSOP,99,0,,False,False,,0.0002
+E1 ibm q 0.0002,,preregistered,a24,datacenter7,SARSOP-onset,SARSOP,117,18,,False,False,,0.0002
+E1 ibm q 0.0002,,post hoc: from start,a24,datacenter7,SARSOP-onset,SARSOP,99,0,,False,False,,0.0002
