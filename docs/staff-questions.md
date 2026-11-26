@@ -34,8 +34,13 @@ Phrasing advice from the research: ask closed questions with a stated default ("
 | 14 | Self | Three-way health vs binary | 3 vs 2 states | — | 3 visible states (healthy, regression, critical) plus a silent state since 12 Nov (decisions D17): this is where the POMDP can beat a two-hypothesis SPRT, now implemented as B6 | 2026-11-12; updated 2026-11-13 |
 | 15 | Self | Observations independent across windows | i.i.d. vs AR(1) in evaluation | — | **Settled: i.i.d.** The earlier 0.98+ autocorrelation claim was wrong for minute-level means: Zenodo shows a lag-1 autocorrelation of about 0.12 (`results/realism_findings.md`, decisions D20) | 2026-11-12; corrected 2026-11-13 |
 | 16 | Self | Prior and cost calibration | Fixed values vs sweep grid | — | Sweep: P(bad) 0.02/0.15/0.25; cost weights per the parameter report | 2026-11-12 |
-| 17 | Self | Novelty claim ("first POMDP for canary rollout") | Claim vs hedge | Staff may know related work | Hedge, after a Google Scholar check | 2026-11-12 |
 
 ## Answered
 
-_None yet._
+| # | Channel | Decision | Answer | Source | Date |
+|---|---|---|---|---|---|
+| 17 | Self | Novelty claim ("first POMDP for canary rollout") | Hedge it ("to our knowledge"). No published work frames progress/hold/rollback as a POMDP over hidden release health; the closest are Pritchard et al. (RL, ICSE-NIER 2022), Li et al. (batched bandit, NeurIPS 2023), Zhao et al. (sequential test, ICCIA 2018) and Lindon et al. (sequential test, KDD 2022) | `reports/related-work-check-2026-11-26.md` (D74 D) | 2026-11-26 |
+
+The original row of question 17, for the record:
+
+| 17 | Self | Novelty claim ("first POMDP for canary rollout") | Claim vs hedge | Staff may know related work | Hedge, after a Google Scholar check | 2026-11-12 |
