@@ -4,3 +4,5 @@ warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be remo
 ('static', 0.1): [0.17546, 0.17556], converged True, gap 5.47e-04
 ('static', 0.2): [0.11643, 0.11653], converged True, gap 8.50e-04
 ('onset', 0.01): [0.22553, 0.22635], converged False, gap 3.60e-03
+('static', 0.4): [0.00491, 0.00492], converged False, gap 5.00e-04
+('onset', 0.02): [0.21879, 0.21976], converged False, gap 4.39e-03
