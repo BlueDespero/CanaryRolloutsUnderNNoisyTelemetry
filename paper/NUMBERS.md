@@ -50,6 +50,13 @@ Unless stated otherwise:
 | Worked example alarms | onset and CUSUM 1.75 h, SPRT 6.45 h, static none | `onset_real_t6_runs.csv`, `latency_only_t6_runs.csv` | summary 46547, delay_h |
 | T9 Chromium dropped | 8 of 150 alerts passed the per-class minimum | `docs/decisions.md` D73 outcome | |
 | Offset+onset on IBM (fitted drift) | 12.6% detected, 0.70 false alarms per 100 calm; minus onset only +1.7 [-2.3, 6.3], -0.89 [-1.21, -0.61] | `offset_onset_{summary,decisions}.csv` | segments "preregistered" |
+| D76 raw filter, simulation | mild bugs shipped 1.9% to 0.8%; −0.19 ± 0.02 outage-min/100 | `d76_sim.csv` | filter "raw", drift 0.0344 |
+| D76 raw filter, pooled T6-T8 | static raw 33.2% / 7.3%; minus symbols −0.5 [−4.8, 3.8], −4.2 [−6.7, −1.8] | `d76_pooled_{rates,decisions}.csv` | variant "static / raw", test "pooled (cases)" |
+| D76 AUC | static raw minus symbols +0.025 pooled, +0.050 [0.014, 0.089] T6h; offset+onset raw t3 0.734 | `d76_auc_{auc,contrasts}.csv` | test "pooled", "t6h" |
+| D76 dial, Mozilla 10% | static P(bad) 45.2% at 8.0% vs GLR 33.9% at 9.1%: +11.3 [3.5, 19.1] | `d76_dial_mozilla_decisions.csv` | matched budget 0.1 |
+| D76 price sweep | 41-43% detected, 11.3-12.0% wrong flags, costs 0.003-1 | `d76_price_mozilla.csv` | |
+| D76 injection, 10% false alarms | 5% slowdowns: offset+onset dial 57.2%, CUSUM 10.6%, GLR 11.4% | `d76_inject_selected.csv`, `d76_inject_contrasts.csv` | budget 0.1 |
+| D76 offset+onset, Mozilla | minus onset: wrong flags +6.2 [2.8, 9.7] | `d76_pooled_decisions.csv` | variant "offset+onset / symbols", rule "ref: onset / symbols" |
 | IBM, T2 | see `realdata.tex` row 2 | `ibm_incidents_summary.csv`, `onset_ibm_summary.csv` | preregistered segments |
 
 ## Simulation numbers
