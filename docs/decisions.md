@@ -664,4 +664,18 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
     - the per-1,000 table replaces the scorecard figure;
     - the disclosure names Claude Opus 5.5 (main sessions), the Sonnet-class Claude model (subagents) and Gemini (three data-search rounds). This amends D59, which named Opus 5.5 and Fable 5.2; Fable is dropped unless the student used it elsewhere.
 - **Reopen if:** an item cannot finish by Sun 29 Nov noon. It is then reported as not completed.
+- **Outcome (26 Nov):** `results/iter5r_findings.md` section 10. Every item finished before the stop.
+  - **Held-out T6h (pre-registered; 88 real, 203 noise):**
+    - Onset SARSOP minus tuned SPRT: +19.3 [11.4, 28.4] pts detection, +9.4 [5.4, 13.8] pts wrong flags.
+    - The predicted extra detection replicates. The D68 verdict is "no clear difference", and the +5-point non-inferiority margin is not met.
+    - Static SARSOP: +12.5 [2.3, 22.7] detection, +1.0 [-4.4, 6.4] wrong flags; also "no clear difference".
+  - **A1, AUC audit (pooled T6-T8):**
+    - Onset P(bad) 0.655 ranks better than CUSUM (+0.054 [0.027, 0.084]) and the static model.
+    - On T6h every contrast is "no clear difference".
+    - A GLR detector on the raw values ranks best (0.695): the symbol alphabet loses evidence on real benchmark series.
+  - **A2, A3:** reference rows added. Leaving out any one test keeps onset minus SPRT detection between +10.0 and +16.4, each interval above 0.
+  - **#2:** the planning prior barely moves SARSOP's operating point (static 41-44% detected at 9-12% wrong flags), so it is no smooth knob.
+  - **#5, #7:** GLR reaches 68% at 14.4% wrong flags. Under cross-fitting, static SARSOP ties SPRT and CUSUM at 15%, GLR beats it, and onset SARSOP has no qualifying setting.
+  - **#4:** worked example on T6 cases 46547 (regression) and 48878 (noise).
+  - **#3:** the model has 56 states, not the plan's 112: the onset adds transitions, not states. The 1-hour trial passed the gate (relative gap 2.2e-3). the IBM replay is running; its result follows.
 
