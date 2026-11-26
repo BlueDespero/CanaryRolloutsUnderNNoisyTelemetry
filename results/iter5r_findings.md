@@ -407,3 +407,20 @@ windows after a real regression raised a latency flag, against 21% after a noise
   75-84 h.
 - **Verdict:** SARSOP is better than the tuned Argo static gate (Argo: 30.8% and 46.2%),
   with no clear difference against the other 9. With 13 cases per class, the intervals are wide.
+
+### T8: Rust compiler perf regressions (D73, post hoc; latency-only)
+
+- **Data** (`rust_*`): 80 triage entries of 2025 judged real (fixed, reverted or accepted)
+  and 33 judged noise. Labels come from the keyword classifier, used as it stands. The
+  telemetry is the wall-time of the top-moved benchmark. One window is one commit.
+- **Fitted drift:**
+  - SARSOP flags 16.2% of real regressions and 6.1% of noise entries.
+  - The tuned SPRT flags 11.2% and 3.0%; CUSUM 12.5% and 3.0%; B7 13.8% and 0%.
+  - Flagger static (threshold 5) flags 22.5% and 12.1%.
+- **2× drift:** SARSOP 13.8% and 6.1%; SPRT and CUSUM 7.5% and 3.0%.
+- **Verdict:** all 20 comparisons are "no clear difference". SARSOP catches a little more,
+  flags a little more noise, raises no false alarms before the change, and flags later
+  (median 10 commits against 2).
+- **Low detection for everyone:** many real Rust regressions are around +1% in
+  instructions. That is below the 0.4-2.8% wall-time noise, so no policy can see them in
+  wall-time.
