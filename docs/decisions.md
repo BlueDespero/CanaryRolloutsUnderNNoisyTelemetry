@@ -84,6 +84,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D70 | 2026-11-25 | T6: Mozilla Perfherder alerts (backed out / fixed vs invalid) as a real labelled before/after test, pre-registered in docs/plans/t6-perfherder-preregistration.md | User | Active |
 | D71 | 2026-11-25 | Correct T6 and E2 for latency-only data: drop the error channel (it was fed as healthy, which reads as evidence against a bug); re-solve SARSOP; report original and corrected (deviation after seeing results) | User | Active |
 | D72 | 2026-11-26 | T6b: four more Perfherder suites (build_metrics, awsy, devtools, mozperftest) with the latency-only mapping; and T7: Nightly crash regressions (bug-to-build mapping, raw crash counts), both post hoc, plans written first | User | Active |
+| D73 | 2026-11-26 | T8 Rust compiler (triage-labelled regressions, wall-time series) and T9 Chromium (bug-filed vs ignored alerts, 2024), latency-only mapping, post hoc, plans written first | User | Active |
 
 ## Entries
 
@@ -576,3 +577,11 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **T6b:** SARSOP 44.7% and 12.0% against 39.5% and 4.3%.
   - **T7:** 13 cases; SARSOP 61.5% and 23.1% against 69.2% and 30.8%.
   - **Overall:** no clear difference against the tuned SPRT or CUSUM anywhere. SARSOP flags later.
+
+### D73. T8 Rust and T9 Chromium (2026-11-26, User)
+- **Why:** more real labelled data from projects other than Mozilla, after the newly allowed benchmark hosts (perf.rust-lang.org, chromeperf.appspot.com) turned out to be reachable.
+- **Decision:** the user chose both.
+  - T8 Rust: about 81 real (fixed or accepted) and 33 noise triage entries of 2025; wall-time series.
+  - T9 Chromium: alerts with a filed bug against ignored alerts of 2024, in spite of the warnings: a filed bug is not proof the regression was real, and the series API failed on 2 of 3 tries.
+  - Plans in `docs/plans/t8-t9-rust-chromium-preregistration.md`; T9 is time-boxed to Fri 27 Nov 18:00 UTC.
+- **Rejected:** hand-editing Rust labels (the keyword classifier is used as it stands); Chromium positives restricted to fixed bugs (the issue tracker is not reachable).
