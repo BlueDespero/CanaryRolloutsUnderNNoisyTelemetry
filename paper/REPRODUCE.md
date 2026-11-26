@@ -12,7 +12,11 @@ Every number, table and figure in the paper comes from the repository at the tag
 - **Seeds:**
   - Simulation: tuning seed 1001 and evaluation seed 2002 (`canary.experiment`). 200 tuning and 1,500 evaluation episodes per true health, with common random numbers across policies.
   - Bootstraps: seed 68 (D68-D72), 74 (D74), 75 (D75 analyses) and 76 (T6h), each with 2,000 resamples.
-- **SARSOP time limit:** wall-clock (900 s, or 3,600 s for the D75 offset+onset trial). A fresh re-solve can therefore differ slightly from the cached one. The paper uses the cached solutions; see section 3.
+- **SARSOP stopping and repeatability (D76 item 6):**
+  - SARSOP is deterministic. A solve that stops at its target gap gives the same policy on any machine; `tests/test_sarsop.py::test_a_solve_stopped_at_its_target_gap_repeats_exactly` checks this.
+  - A solve stopped by its time limit (pomdpsol counts CPU seconds: 900, or 3,600 for D75 #3 and the D76 backstop) stops at a machine-dependent iteration, so a fresh re-solve can differ slightly.
+  - `results/iter5r/solution_manifest.csv` (`scripts/solution_manifest.py`) lists every cached policy with a SHA-256 of its alpha vectors, its bounds and how it stopped: 601 of 712 stopped at their target gap, 111 at their time limit. The freeze check ends with `solution_manifest.py --check`, which fails if any cached policy differs.
+  - The paper uses the cached solutions; see section 3.
 
 ## 2. Data (needs network; about 4 GB in `data/`, 3 GB of it the MongoDB archive)
 
