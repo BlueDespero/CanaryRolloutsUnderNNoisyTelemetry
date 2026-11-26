@@ -35,7 +35,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from fair_tests import DATA, REPS, SEED, STAGE, _rates, _replay_policies, _verdict, main_solution
+from fair_tests import (
+    DATA,
+    REPS,
+    SEED,
+    STAGE,
+    _rates,
+    _replay_policies,
+    _verdict,
+    main_solution,
+)
 from offset_model import OFFSET_PRIOR, OFFSETS
 from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
 
@@ -154,7 +163,7 @@ def cmd_summary() -> None:
     dec.to_csv(CAL_RESULTS / "offset_onset_decisions.csv", index=False, float_format="%.4g")
     for (drift, seg), g in dec.groupby(["main_drift", "segments"]):
         me = s[(s.main_drift == drift) & (s.segments == seg) & (s.policy == NAME)].iloc[0]
-        c = g[g.rule.str.startswith("SARSOP") == False].verdict.value_counts()  # noqa: E712
+        c = g[g.rule.str.startswith("SARSOP") == False].verdict.value_counts()
         print(f"drift {drift:g} {seg:<22} {NAME} {me.detected_share:.1%}, {me.false_alarms_per_100_calm:.2f}/100 calm: "
               f"better than {c.get('SARSOP better', 0)}, rule better {c.get('rule better', 0)}, "
               f"no clear difference {c.get('no clear difference', 0)}")

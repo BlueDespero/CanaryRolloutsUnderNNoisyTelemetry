@@ -33,16 +33,19 @@ import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import replace
 
-import numpy as np
-import pandas as pd
-from fair_tests import STAGE, main_solution
-from latency_only import LatencyReplayer
-from onset_real import D0, Q_MAIN, VIEWS, OnsetViewReplayer, _solve, mozilla_segments, onset_view, static_latency
-from run_iter2 import CAL_RESULTS, MAIN
+from fair_tests import main_solution
+from onset_real import (
+    D0,
+    Q_MAIN,
+    VIEWS,
+    _solve,
+    onset_view,
+    static_latency,
+)
+from run_iter2 import MAIN
 
 from canary.models import canary as cm
 from canary.models import onset as on
-from canary.policies import AlphaVectorPolicy
 
 PRIORS = (0.01, 0.02, 0.05, 0.1, 0.2, 0.4)
 HEADLINE_PRIOR = 0.05
