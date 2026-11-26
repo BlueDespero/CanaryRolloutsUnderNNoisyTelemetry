@@ -1,0 +1,68 @@
+
+drift 0.0344
+  pooled: static / symbols 0.613 [0.553, 0.672], static / raw 0.638 [0.579, 0.692], static / raw t3 0.614 [0.556, 0.674], onset / symbols 0.655 [0.596, 0.712], onset / raw 0.670 [0.617, 0.722], onset / raw t3 0.705 [0.653, 0.756], offset+onset / symbols 0.700 [0.637, 0.760], offset+onset / raw 0.693 [0.640, 0.749], offset+onset / raw t3 0.734 [0.680, 0.787], fine static / symbols 0.645 [0.585, 0.700], fine onset / symbols 0.709 [0.657, 0.761], CUSUM 0.601 [0.542, 0.661], Wald sum 0.582 [0.525, 0.637], GLR 0.695 [0.646, 0.743]
+    static / raw - static / symbols                +0.025 [+0.001, +0.050] higher
+    static / raw t3 - static / symbols             +0.002 [-0.023, +0.027] no clear difference
+    onset / raw - onset / symbols                  +0.015 [-0.005, +0.036] no clear difference
+    onset / raw t3 - onset / symbols               +0.050 [+0.028, +0.073] higher
+    offset+onset / raw - offset+onset / symbols    -0.007 [-0.032, +0.018] no clear difference
+    offset+onset / raw t3 - offset+onset / symbols +0.034 [+0.012, +0.057] higher
+    static / raw - GLR                             -0.057 [-0.089, -0.027] lower
+    onset / raw - GLR                              -0.025 [-0.045, -0.005] lower
+    offset+onset / raw - GLR                       -0.002 [-0.025, +0.021] no clear difference
+    static / raw - CUSUM                           +0.038 [-0.002, +0.077] no clear difference
+    onset / raw - CUSUM                            +0.069 [+0.039, +0.103] higher
+    offset+onset / raw - CUSUM                     +0.092 [+0.059, +0.128] higher
+    fine static / symbols - static / symbols       +0.032 [+0.006, +0.059] higher
+    fine onset / symbols - onset / symbols         +0.054 [+0.034, +0.076] higher
+    offset+onset / symbols - onset / symbols       +0.045 [+0.030, +0.063] higher
+  t6h: static / symbols 0.612 [0.546, 0.677], static / raw 0.662 [0.603, 0.723], static / raw t3 0.624 [0.558, 0.687], onset / symbols 0.620 [0.556, 0.684], onset / raw 0.635 [0.573, 0.697], onset / raw t3 0.616 [0.552, 0.684], offset+onset / symbols 0.603 [0.538, 0.667], offset+onset / raw 0.615 [0.550, 0.679], offset+onset / raw t3 0.607 [0.543, 0.673], fine static / symbols 0.627 [0.562, 0.691], fine onset / symbols 0.597 [0.533, 0.662], CUSUM 0.585 [0.521, 0.649], Wald sum 0.577 [0.508, 0.641], GLR 0.609 [0.545, 0.672]
+    static / raw - static / symbols                +0.050 [+0.014, +0.089] higher
+    static / raw t3 - static / symbols             +0.012 [-0.018, +0.044] no clear difference
+    onset / raw - onset / symbols                  +0.015 [-0.005, +0.036] no clear difference
+    onset / raw t3 - onset / symbols               -0.004 [-0.032, +0.024] no clear difference
+    offset+onset / raw - offset+onset / symbols    +0.012 [-0.014, +0.037] no clear difference
+    offset+onset / raw t3 - offset+onset / symbols +0.004 [-0.021, +0.032] no clear difference
+    static / raw - GLR                             +0.052 [+0.015, +0.089] higher
+    onset / raw - GLR                              +0.026 [+0.002, +0.051] higher
+    offset+onset / raw - GLR                       +0.006 [-0.018, +0.030] no clear difference
+    static / raw - CUSUM                           +0.076 [+0.030, +0.125] higher
+    onset / raw - CUSUM                            +0.050 [+0.013, +0.087] higher
+    offset+onset / raw - CUSUM                     +0.030 [-0.005, +0.065] no clear difference
+    fine static / symbols - static / symbols       +0.015 [-0.021, +0.052] no clear difference
+    fine onset / symbols - onset / symbols         -0.024 [-0.046, -0.001] lower
+    offset+onset / symbols - onset / symbols       -0.018 [-0.044, +0.009] no clear difference
+
+drift 0.0688
+  pooled: static / symbols 0.601 [0.538, 0.662], static / raw 0.646 [0.588, 0.701], static / raw t3 0.637 [0.579, 0.694], onset / symbols 0.659 [0.598, 0.715], onset / raw 0.674 [0.618, 0.724], onset / raw t3 0.690 [0.637, 0.741], offset+onset / symbols 0.684 [0.623, 0.742], offset+onset / raw 0.692 [0.637, 0.744], offset+onset / raw t3 0.715 [0.661, 0.768], fine static / symbols 0.671 [0.613, 0.724], fine onset / symbols 0.720 [0.673, 0.765], CUSUM 0.582 [0.526, 0.636], Wald sum 0.573 [0.515, 0.630], GLR 0.695 [0.643, 0.743]
+    static / raw - static / symbols                +0.045 [+0.020, +0.074] higher
+    static / raw t3 - static / symbols             +0.036 [+0.012, +0.063] higher
+    onset / raw - onset / symbols                  +0.014 [-0.005, +0.036] no clear difference
+    onset / raw t3 - onset / symbols               +0.031 [+0.011, +0.054] higher
+    offset+onset / raw - offset+onset / symbols    +0.009 [-0.015, +0.035] no clear difference
+    offset+onset / raw t3 - offset+onset / symbols +0.031 [+0.008, +0.058] higher
+    static / raw - GLR                             -0.049 [-0.081, -0.019] lower
+    onset / raw - GLR                              -0.021 [-0.041, -0.003] lower
+    offset+onset / raw - GLR                       -0.002 [-0.026, +0.020] no clear difference
+    static / raw - CUSUM                           +0.064 [+0.019, +0.109] higher
+    onset / raw - CUSUM                            +0.092 [+0.052, +0.135] higher
+    offset+onset / raw - CUSUM                     +0.110 [+0.067, +0.154] higher
+    fine static / symbols - static / symbols       +0.070 [+0.035, +0.107] higher
+    fine onset / symbols - onset / symbols         +0.061 [+0.029, +0.095] higher
+    offset+onset / symbols - onset / symbols       +0.024 [+0.015, +0.035] higher
+  t6h: static / symbols 0.599 [0.531, 0.663], static / raw 0.646 [0.581, 0.707], static / raw t3 0.623 [0.556, 0.685], onset / symbols 0.577 [0.508, 0.643], onset / raw 0.604 [0.538, 0.668], onset / raw t3 0.599 [0.532, 0.665], offset+onset / symbols 0.575 [0.505, 0.641], offset+onset / raw 0.589 [0.522, 0.655], offset+onset / raw t3 0.588 [0.521, 0.653], fine static / symbols 0.616 [0.549, 0.679], fine onset / symbols 0.580 [0.513, 0.645], CUSUM 0.532 [0.473, 0.592], Wald sum 0.545 [0.478, 0.610], GLR 0.609 [0.546, 0.668]
+    static / raw - static / symbols                +0.048 [+0.011, +0.086] higher
+    static / raw t3 - static / symbols             +0.024 [-0.005, +0.054] no clear difference
+    onset / raw - onset / symbols                  +0.027 [+0.005, +0.051] higher
+    onset / raw t3 - onset / symbols               +0.022 [+0.002, +0.047] higher
+    offset+onset / raw - offset+onset / symbols    +0.014 [-0.012, +0.042] no clear difference
+    offset+onset / raw t3 - offset+onset / symbols +0.013 [-0.010, +0.038] no clear difference
+    static / raw - GLR                             +0.037 [-0.000, +0.074] no clear difference
+    onset / raw - GLR                              -0.006 [-0.032, +0.019] no clear difference
+    offset+onset / raw - GLR                       -0.020 [-0.053, +0.009] no clear difference
+    static / raw - CUSUM                           +0.114 [+0.061, +0.165] higher
+    onset / raw - CUSUM                            +0.071 [+0.024, +0.116] higher
+    offset+onset / raw - CUSUM                     +0.057 [+0.010, +0.103] higher
+    fine static / symbols - static / symbols       +0.018 [-0.020, +0.056] no clear difference
+    fine onset / symbols - onset / symbols         +0.003 [-0.026, +0.037] no clear difference
+    offset+onset / symbols - onset / symbols       -0.002 [-0.017, +0.012] no clear difference
