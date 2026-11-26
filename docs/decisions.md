@@ -86,6 +86,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D72 | 2026-11-26 | T6b: four more Perfherder suites (build_metrics, awsy, devtools, mozperftest) with the latency-only mapping; and T7: Nightly crash regressions (bug-to-build mapping, raw crash counts), both post hoc, plans written first | User | Active |
 | D73 | 2026-11-26 | T8 Rust compiler (triage-labelled regressions, wall-time series) and T9 Chromium (bug-filed vs ignored alerts, 2024), latency-only mapping, post hoc, plans written first | User | Active |
 | D74 | 2026-11-26 | Onset-aware SARSOP on the real labelled tests (T6, T6b, T7, T8), a pooled real-data analysis with a forest figure, matched operating curves on the Mozilla data, and a related-work check; post hoc, plan written first | User | Active |
+| D75 | 2026-11-26 | Final batch before the freeze: gap audit (G1-G12) and a ranked plan (analyses A1-A4, paper package P1-P9, freeze); awaiting the user's picks | Open | Open |
 
 ## Entries
 
@@ -622,4 +623,27 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
     - No SPRT or CUSUM setting in the grid flags more than 42.6% of regressions. The onset SARSOP reaches 58.3% at 14.2% wrong flags.
     - The pre-registered budget verdict at 15% is "no clear difference" (+15.7 detection, +3.1 wrong flags, interval -0.4 to +6.2).
   - **D:** the related-work check is in `reports/related-work-check-2026-11-26.md`. Hedge the novelty claim.
+
+### D75. Final batch before the freeze (2026-11-26, Open)
+- **Question:** what work is left that would still improve the paper, and what is missing? The user set this as the session goal after D74.
+- **Plan:** `docs/plans/final-batch-2026-11-26.md`.
+  - 12 gaps, each checked in the repository.
+  - Three groups of work:
+    - analyses with no new solves, before Sat 28 Nov noon;
+    - the paper package (no prose);
+    - the freeze.
+  - Six decisions for the user.
+- **Key gaps:**
+  - The prose budget is about 3,000-3,300 words if references count, not 4,000-4,500.
+  - 19 post hoc scripts are outside `run_all.py`.
+  - The AI-disclosure list in D59 does not match the record:
+    - Sonnet-class subagents and Gemini search rounds are not named;
+    - no commit shows Fable 5.2.
+  - Nine bibliography entries are unverified.
+  - The forest figure and the per-1,000 table are not wired into the paper.
+- **Recommended:**
+  - a threshold-free evidence audit (case-level AUC) plus reference rows and a leave-one-test-out check;
+  - the paper package P1-P9;
+  - the freeze as in D59.
+- **Reopen when:** the user picks; this entry then records the choice.
 
