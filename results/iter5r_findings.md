@@ -613,7 +613,11 @@ The traced alarms match the registered runs.
 
 ### #3. Offset and onset in one model (`offset_onset_*`)
 
-Pending: a trial solve with a 1-hour gate. The model has 56 states; the plan's 112 was wrong, because the onset adds transitions, not states.
+The model has 56 states. The plan's 112 was wrong, because the onset adds transitions, not states.
+
+**Trial at the fitted drift:** after 3,600 s, SARSOP's bounds are [0.20608, 0.20654], a relative gap of 2.2e-3. The gate (1% or less) is **passed**.
+
+The 2× drift solve and the IBM replay are running. Their results follow.
 
 ### What this says
 
