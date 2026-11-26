@@ -151,7 +151,9 @@ def _trace_job(job) -> list[dict]:
 
 def cmd_traces() -> None:
     out = CAL_RESULTS / "d76_case_traces.csv"
-    done = pd.read_csv(out) if out.exists() else pd.DataFrame()
+    ckpt = ds.CACHE / "case_traces_checkpoint.csv"  # kept out of results/ while the run is going
+    src = ckpt if ckpt.exists() else out
+    done = pd.read_csv(src) if src.exists() else pd.DataFrame()
     seen = set(zip(done.test, done.main_drift, done["filter"])) if len(done) else set()
     jobs = [j for j in itertools.product(TESTS, MAIN_DRIFTS, FILTERS) if j not in seen]
     waiting = [j for j in jobs if not solve_ready(*j)]
@@ -162,10 +164,13 @@ def cmd_traces() -> None:
         for f in as_completed([pool.submit(_trace_job, j) for j in jobs]):
             rows = f.result()
             done = pd.concat([done, pd.DataFrame(rows)], ignore_index=True)
-            done.to_csv(out, index=False, float_format="%.17g")  # checkpoint; full precision for the AUCs
+            ckpt.parent.mkdir(parents=True, exist_ok=True)
+            done.to_csv(ckpt, index=False, float_format="%.17g")  # full precision for the AUCs
             print(f"{rows[0]['test']} drift {rows[0]['main_drift']:g} {rows[0]['filter']}: {len(rows)} cases",
                   flush=True)
     if not waiting:
+        done = done.sort_values(["test", "main_drift", "filter", "case"]).reset_index(drop=True)
+        done.to_csv(out, index=False, float_format="%.17g")
         check(done)
 
 
