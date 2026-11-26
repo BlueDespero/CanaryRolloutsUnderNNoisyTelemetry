@@ -133,8 +133,7 @@ def realdata_table() -> str:
                           ("latency_only_t6", "T6 corrected: latency-only evidence (deviation, D71)"),
                           ("perfherder_t6b", "T6b four more Mozilla perf suites (post hoc)"),
                           ("nightly_crash", "T7 Firefox Nightly crash regressions (post hoc)"),
-                          ("rust", "T8 Rust compiler perf regressions (post hoc)"),
-                          ("chromium", "T9 Chromium perf alerts, bug filed vs ignored (post hoc)")):
+                          ("rust", "T8 Rust compiler perf regressions (post hoc)")):  # T9 not completed (D73)
         f = CAL_RESULTS / f"{prefix}_summary.csv"  # D70-D72
         if not f.exists():
             continue

@@ -592,3 +592,6 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **E2 (synthetic):** says little either way.
   - **E3:** the stage does not change T2.
   - **Tables and figure audit:** done.
+- **Outcome of D73 (26 Nov):**
+  - **T8 (Rust):** SARSOP 16.2% and 6.1% against the tuned SPRT's 11.2% and 3.0%; no clear difference anywhere.
+  - **T9 (Chromium):** not completed. Only 8 of 150 ignored alerts passed the drop rules (under the planned 30 per class), so it is reported descriptively and has no paper row.

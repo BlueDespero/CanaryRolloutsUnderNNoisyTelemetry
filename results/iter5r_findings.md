@@ -424,3 +424,15 @@ windows after a real regression raised a latency flag, against 21% after a noise
 - **Low detection for everyone:** many real Rust regressions are around +1% in
   instructions. That is below the 0.4-2.8% wall-time noise, so no policy can see them in
   wall-time.
+
+### T9: Chromium perf alerts (D73, post hoc): not completed
+
+- **Assembled data:** 150 alerts with a filed bug and 150 alerts marked ignored, from 2024,
+  each with a series (`data/chromium_t9`).
+- **After the pre-registered drop rules** (at least 15 baseline points and 10 after the
+  alert), 137 bug alerts but only 8 ignored alerts remain. Most ignored alerts sit on
+  sparse series.
+- **Verdict:** under 30 per class, so by the plan T9 is reported as not completed, with
+  no verdict and no paper row.
+- **Descriptive only** (`chromium_*`, fitted drift): SARSOP flags 61.3% of the
+  bug-filed alerts; the tuned SPRT and CUSUM flag 56.9-57.7%.
