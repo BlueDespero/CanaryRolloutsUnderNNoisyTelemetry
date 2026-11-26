@@ -87,7 +87,73 @@ def ladder_table() -> str:
             + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
 
 
+def _tabular(rows) -> str:
+    body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
+    return ("\\begin{tabular}{@{}p{0.27\\linewidth}p{0.3\\linewidth}p{0.35\\linewidth}@{}}\n\\toprule\n"
+            "Test & Measure & Result \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+def realdata_main_table() -> str:
+    """D75 P3: the main-text real-data table, six rows; every other row is in realdata_appendix.tex."""
+    d0 = MAIN_DRIFTS[0]
+    every = realdata_rows()
+    full = {r[0]: r for r in every}
+    rows = []
+    t1 = [r for r in every if r[0].startswith("T1 ")]  # errors, then latency (same row name)
+    rows.append(("T1 Wikimedia, held-out weeks C, D (calibration)", "real/simulated flag rate",
+                 "; ".join(f"{ch} {r[2]}" for ch, r in zip(("errors", "latency"), t1))))
+    ibm = full["T2 IBM incidents (25 $\\times$ 7 runs)"]
+    onset = full.get("T2 post hoc: onset-aware SARSOP")
+    rows.append(("T2 IBM incidents (25 $\\times$ 7 runs)", ibm[1],
+                 ibm[2] + (f"; onset model (post hoc): {onset[2].split(';')[0].replace('SARSOP ', '')}" if onset else "")))
+    pooled = CAL_RESULTS / "pooled_real_decisions.csv"
+    if pooled.exists():
+        dec = pd.read_csv(pooled)
+        rates = pd.read_csv(CAL_RESULTS / "pooled_real_rates.csv")
+        sel = lambda d: d[np.isclose(d.main_drift, d0) & (d.test == "pooled (cases)")]
+        dec, rates = sel(dec), sel(rates)
+        cells = []
+        for v, name in (("static", "static"), ("onset q 0.002", "onset")):
+            r = dec[(dec.variant == v) & dec.rule.str.startswith("B6 SPRT (")].iloc[0]
+            cells.append(f"{name} {100 * r.detected_diff:+.1f} ({100 * r.detected_diff_lo:+.1f} to "
+                         f"{100 * r.detected_diff_hi:+.1f}), {100 * r.wrong_flag_diff:+.1f}")
+        n = rates[(rates.variant == "static") & (rates.policy == "SARSOP")].iloc[0]
+        rows.append(("T6--T8 pooled: Mozilla, Nightly, Rust (post hoc)",
+                     f"SARSOP minus tuned SPRT, points: detection, wrong flags ({n.n_bad:.0f} real, {n.n_noise:.0f} noise)",
+                     "; ".join(cells)))
+    held = {v: CAL_RESULTS / f"heldout_t6h_{v}_decisions.csv" for v in ("static", "onset")}
+    if all(f.exists() for f in held.values()):
+        cells = []
+        for v, f in held.items():
+            r = pd.read_csv(f)
+            r = r[np.isclose(r.main_drift, d0) & r.rule.str.startswith("B6 SPRT (")].iloc[0]
+            cells.append(f"{v} {100 * r.detected_diff:+.1f} ({100 * r.detected_diff_lo:+.1f} to "
+                         f"{100 * r.detected_diff_hi:+.1f}), {100 * r.wrong_flag_diff:+.1f}")
+        n = pd.read_csv(CAL_RESULTS / "heldout_t6h_runs.csv")
+        n = n[np.isclose(n.main_drift, d0) & (n.policy == "SARSOP")].label.value_counts()
+        rows.append(("T6h Mozilla 2023--24, held out (pre-registered)",
+                     (f"SARSOP minus tuned SPRT, points: detection, wrong flags ({n.get('bad', 0)} real, "
+                      f"{n.get('noise', 0)} noise)"), "; ".join(cells)))
+    auc = CAL_RESULTS / "evidence_auc_auc.csv"
+    if auc.exists():
+        a = pd.read_csv(auc)
+        a = a[np.isclose(a.main_drift, d0) & (a.test == "pooled")].set_index("score")
+        rows.append(("T6--T8 pooled, no threshold (post hoc)", "AUC: chance a regression outscores a noise case",
+                     "; ".join(f"{k} {a.loc[k].auc:.2f}" for k in ("onset P(bad)", "static P(bad)", "CUSUM", "GLR",
+                                                                   "Wald sum"))))
+    noise = [r for k, r in full.items() if k.startswith(("T4 ", "T5 ", "Rust compiler perf triage", ".NET"))]
+    if noise:
+        rows.append(("Alert noise: GitLab (T4), MongoDB (T5), Rust, .NET", "share of alerts that were noise",
+                     "; ".join(r[2].split(";")[0] for r in noise)))
+    return _tabular(rows)
+
+
 def realdata_table() -> str:
+    """Every real-data row (the appendix table since D75)."""
+    return _tabular(realdata_rows())
+
+
+def realdata_rows() -> list[tuple[str, str, str]]:
     d0, d1 = MAIN_DRIFTS
     rows = []
     rfa = pd.read_csv(CAL_RESULTS / "real_false_alarms.csv")
@@ -184,9 +250,19 @@ def realdata_table() -> str:
         rows.append((".NET auto-filed perf issues, 2023--25 (post hoc)",
                      f"closed issues labelled Noise ({p.noise + p.real:,.0f} closed, Look Again excluded)",
                      f"{pct(p.noise_share, 0)}; by year {', '.join(pct(x, 0) for x in d[d.year != '2023-2025'].noise_share)}"))
-    body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
-    return ("\\begin{tabular}{@{}p{0.27\\linewidth}p{0.3\\linewidth}p{0.35\\linewidth}@{}}\n\\toprule\n"
-            "Test & Measure & Result \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+    held = CAL_RESULTS / "heldout_t6h_onset_summary.csv"  # D75, pre-registered held-out test
+    if held.exists():
+        n = pd.read_csv(CAL_RESULTS / "heldout_t6h_runs.csv")
+        n = n[np.isclose(n.main_drift, d0) & (n.policy == "SARSOP")].label.value_counts()
+        for v in ("static", "onset"):
+            g = pd.read_csv(CAL_RESULTS / f"heldout_t6h_{v}_summary.csv")
+            g = g[np.isclose(g.main_drift, d0)]
+            s, sp = g[g.policy == "SARSOP"].iloc[0], g[g.policy.str.startswith("B6 SPRT (")].iloc[0]
+            rows.append((f"T6h Mozilla 2023--24, held out: {v} SARSOP (pre-registered)",
+                         f"real regressions flagged; noise flagged ({n.get('bad', 0)} real, {n.get('noise', 0)} noise)",
+                         (f"SARSOP {pct(s.detected_share)}, {pct(s.wrong_flag_share)}; tuned SPRT "
+                          f"{pct(sp.detected_share)}, {pct(sp.wrong_flag_share)}")))
+    return rows
 
 
 FIGURES = ("model_diagram", "scorecard", "pareto_simple", "margins_forest", "policy_map_row", "value_ceiling",
@@ -208,7 +284,8 @@ def main() -> None:
     if k8s.exists():
         (ROOT / "paper" / "figures" / k8s.name).write_bytes(k8s.read_bytes())
         print(f"copied {k8s.relative_to(ROOT)}")
-    for name, fn in (("model", model_table), ("ladder", ladder_table), ("realdata", realdata_table)):
+    for name, fn in (("model", model_table), ("ladder", ladder_table), ("realdata", realdata_main_table),
+                     ("realdata_appendix", realdata_table)):
         (OUT / f"{name}.tex").write_text(f"% generated by scripts/paper_tables.py from {CAL_RESULTS.name}\n" + fn())
         print(f"wrote paper/tables/{name}.tex")
 

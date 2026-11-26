@@ -3,21 +3,10 @@
 \toprule
 Test & Measure & Result \\
 \midrule
-T1 Wikimedia (held-out weeks C, D) & real/simulated flag rate, errors & 1.13 (1.01--1.25); 0.98 (0.86--1.11) \\
-T1 Wikimedia (held-out weeks C, D) & real/simulated flag rate, latency & 2.95 (2.69--3.19); 4.76 (4.65--4.86) \\
-T2 IBM incidents (25 $\times$ 7 runs) & detected; false alarms / 100 calm windows & SARSOP 8.0\%, 1.35; best rule 7.4\%, 0.46 \\
-T2 post hoc: offset-aware SARSOP & detected; false alarms / 100 calm windows & SARSOP 5.1\%, 0.50; best rule 7.4\%, 0.46 \\
-T2 post hoc: all calibrated to IBM quiet days & detected; false alarms / 100 calm windows & SARSOP 4.6\%, 0.81; best rule 11.4\%, 0.13 \\
-T2 post hoc: onset-aware SARSOP & detected; false alarms / 100 calm windows & SARSOP 10.9\%, 1.60; best rule 22.9\%, 1.56 \\
-T6 Mozilla perf regressions, registered mapping (post hoc) & real regressions flagged; noise flagged (77 real, 358 noise) & SARSOP 3.9\%, 3.9\%; tuned SPRT 29.9\%, 13.1\% \\
-T6 corrected: latency-only evidence (deviation, D71) & real regressions flagged; noise flagged (77 real, 358 noise) & SARSOP 41.6\%, 11.5\%; tuned SPRT 39.0\%, 12.3\% \\
-T6b four more Mozilla perf suites (post hoc) & real regressions flagged; noise flagged (38 real, 92 noise) & SARSOP 44.7\%, 12.0\%; tuned SPRT 39.5\%, 4.3\% \\
-T7 Firefox Nightly crash regressions (post hoc) & real regressions flagged; noise flagged (13 real, 13 noise) & SARSOP 61.5\%, 23.1\%; tuned SPRT 69.2\%, 30.8\% \\
-T8 Rust compiler perf regressions (post hoc) & real regressions flagged; noise flagged (80 real, 33 noise) & SARSOP 16.2\%, 6.1\%; tuned SPRT 11.2\%, 3.0\% \\
-T3 Firefox 151.0 (exploratory) & when the bad release is flagged; good releases flagged & SARSOP: 151.0 not flagged, 1 of 8 good flagged; SPRT: 151.0 hour 6, 2 of 8 good flagged \\
-T4 GitLab canary alerts & share not change-caused (355 alerts) & 27\%--67\% \\
-T5 MongoDB CI change-point alerts & share triaged noise (15,796 alerts with a verdict) & 55\% (47\%--66\%); per commit 85\% \\
-Rust compiler perf triage, 2025 (post hoc) & share of flagged regressions judged noise (128 flagged) & 33\% (25\%--42\%) \\
-.NET auto-filed perf issues, 2023--25 (post hoc) & closed issues labelled Noise (7,038 closed, Look Again excluded) & 23\%; by year 28\%, 24\%, 18\% \\
+T1 Wikimedia, held-out weeks C, D (calibration) & real/simulated flag rate & errors 1.13 (1.01--1.25); 0.98 (0.86--1.11); latency 2.95 (2.69--3.19); 4.76 (4.65--4.86) \\
+T2 IBM incidents (25 $\times$ 7 runs) & detected; false alarms / 100 calm windows & SARSOP 8.0\%, 1.35; best rule 7.4\%, 0.46; onset model (post hoc): 10.9\%, 1.60 \\
+T6--T8 pooled: Mozilla, Nightly, Rust (post hoc) & SARSOP minus tuned SPRT, points: detection, wrong flags (208 real, 496 noise) & static +3.4 (-2.4 to +8.7), +0.8; onset +13.0 (+8.2 to +17.8), +3.2 \\
+T6h Mozilla 2023--24, held out (pre-registered) & SARSOP minus tuned SPRT, points: detection, wrong flags (88 real, 203 noise) & static +12.5 (+2.3 to +22.7), +1.0; onset +19.3 (+11.4 to +28.4), +9.4 \\
+Alert noise: GitLab (T4), MongoDB (T5), Rust, .NET & share of alerts that were noise & 27\%--67\%; 55\% (47\%--66\%); 33\% (25\%--42\%); 23\% \\
 \bottomrule
 \end{tabular}

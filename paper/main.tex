@@ -133,7 +133,7 @@
 
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: real-data tests}}
+  \caption{\note{caption: real-data tests, six main rows (all rows: appendix table); never-flag and always-flag references: 0\%/0\% and 100\%/100\%}}
   \label{tab:realdata}
   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
 \end{table}
@@ -170,6 +170,16 @@
 \bibliography{refs}
 
 % ---------------------------------------------------------------- After the references
+% Optional appendix (D75 P3): every real-data row; keep only if appendices are allowed (staff question 6).
+% \appendix
+% \section{All Real-Data Tests}
+% \begin{table*}[t]
+%   \centering\footnotesize
+%   \caption{\note{caption: all real-data rows}}
+%   \label{tab:realdata-all}
+%   \input{tables/realdata_appendix.tex}
+% \end{table*}
+
 \section*{AI Use Disclosure}
 \note{required at the end (syllabus): tools: Claude Opus 5.5 (main sessions), a Sonnet-class Claude model (research and search subagents), Gemini (three data-search rounds) (D75, amends D59); uses: research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique; prose and captions your own; audit trail: commit trailers, exported transcripts}
 
