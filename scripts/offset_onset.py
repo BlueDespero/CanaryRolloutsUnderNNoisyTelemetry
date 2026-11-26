@@ -102,10 +102,17 @@ class OffsetOnsetReplayer(OffsetReplayer):
 
 
 def _replay(job) -> list[dict]:
+    """One incident at one drift, checkpointed (each takes 3-5 minutes with ~36,000 alpha vectors)."""
     drift, number = job
+    done = CACHE / "ibm_runs" / f"{drift:g}_{number}.pkl"
+    if done.exists():
+        return pickle.loads(done.read_bytes())
     sp = main_solution(drift).sarsop_params
     pol = AlphaVectorPolicy(solved(drift)["policy"], name=NAME)
-    return _replay_policies([(NAME, "SARSOP", pol, OffsetOnsetReplayer(sp, STAGE))], number, "D75 offset+onset", drift)
+    rows = _replay_policies([(NAME, "SARSOP", pol, OffsetOnsetReplayer(sp, STAGE))], number, "D75 offset+onset", drift)
+    done.parent.mkdir(parents=True, exist_ok=True)
+    done.write_bytes(pickle.dumps(rows))
+    return rows
 
 
 def cmd_ibm() -> None:
@@ -117,6 +124,7 @@ def cmd_ibm() -> None:
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
         for f in as_completed([pool.submit(_replay, j) for j in jobs]):
             rows += f.result()
+            print(f"{len(rows)} rows so far", flush=True)
     pd.DataFrame(rows).to_csv(CAL_RESULTS / "offset_onset_ibm_runs.csv", index=False, float_format="%.6g")
     print(f"{len(rows)} runs written", flush=True)
 
