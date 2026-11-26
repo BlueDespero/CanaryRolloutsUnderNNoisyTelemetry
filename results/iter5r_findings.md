@@ -596,7 +596,7 @@ No CUSUM setting falls within 10%.
 - **Onset SARSOP:** it has no setting within 15% on a selection half, because its wrong-flag share sits at 14-18%. So it cannot be compared under cross-fitting.
 - **Static SARSOP at 15% (41.7%, 9.8%):** ties SPRT (38.3%, 11.1%) and CUSUM (37.4%, 11.6%).
 - **GLR (63.5%, 13.6%):** detects 21.7 points more than static SARSOP [-33.9, -2.6].
-- **Selection effect:** the matched-budget advantage of every family shrinks by 1-4 points under cross-fitting.
+- **Selection effect:** at the 15% budget, cross-fitting lowers each family's detection against its matched-budget value: static SARSOP by 2.6 points, SPRT and GLR by 4.3, and CUSUM by 5.2. Choosing settings on the test data favoured the large grids most.
 
 ### #4. Worked example (`worked_example_*`, figure `worked_example.pdf`)
 
