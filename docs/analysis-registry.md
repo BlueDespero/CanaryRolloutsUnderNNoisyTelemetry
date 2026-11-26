@@ -37,3 +37,9 @@ Status values:
 | IBM fair tests V1-V3, operating curves, Wikimedia check | Post hoc, written down first | `docs/plans/real-data-fair-tests.md`, ce490c0 (25 Nov 12:47) | D68 | `fair_tests_*` |
 | Onset model (E1), Kayenta-benchmark simulator (E2), IBM at 5% and 25% stages (E3) | Post hoc, written down first | `docs/plans/reviewer-batch-preregistration.md`, 6c8d88c (25 Nov 22:12) | D69 | `onset_*`, `kayenta_benchmark_*`, `stage_ibm_*` |
 | Per-1,000 table, compute table, IBM warm-up diagnostic, figure audit | Descriptive, from committed results | — | D69 | `reviewer_tables.md`, `figure_audit.txt` |
+| T6 Mozilla Perfherder (talos, browsertime) | Post hoc, written down first | `docs/plans/t6-perfherder-preregistration.md`, 1a6b656 (25 Nov 22:57) | D70 | `perfherder_*` |
+| T6 and E2 latency-only correction | Deviation, written down first after seeing T6 | `docs/plans/latency-only-correction.md`, 7ec3fe4 (25 Nov 23:19) | D71 | `latency_only_*` |
+| T6b Perfherder, four more suites | Post hoc, written down first | `docs/plans/t6b-perfherder-more-frameworks.md`, 5cf1213 (25 Nov 23:58) | D72 | `perfherder_t6b_*` |
+| T7 Firefox Nightly crash regressions | Post hoc, written down first (technical addendum before any result) | `docs/plans/t7-nightly-crash-preregistration.md`, 17ed947 (26 Nov 00:00) | D72 | `nightly_crash_*` |
+| T8 Rust compiler; T9 Chromium (not completed) | Post hoc, written down first | `docs/plans/t8-t9-rust-chromium-preregistration.md`, cbd3b31 (26 Nov 01:45) | D73 | `rust_*`, `chromium_*` |
+| Onset SARSOP on T6-T8, pooled real-data analysis, matched curves on Mozilla | Post hoc, written down first | `docs/plans/d74-onset-real-pooled-curves.md`, be4d21a (26 Nov 07:25) | D74 | `onset_real_*`, `pooled_real_*`, `curves_mozilla_*`, `realdata_forest` |
