@@ -7,6 +7,7 @@ T1 Wikimedia, held-out weeks C, D (calibration) & real/simulated flag rate & err
 T2 IBM incidents (25 $\times$ 7 runs) & detected; false alarms / 100 calm windows & SARSOP 8.0\%, 1.35; best rule 7.4\%, 0.46; onset model (post hoc): 10.9\%, 1.60 \\
 T6--T8 pooled: Mozilla, Nightly, Rust (post hoc) & SARSOP minus tuned SPRT, points: detection, wrong flags (208 real, 496 noise) & static +3.4 (-2.4 to +8.7), +0.8; onset +13.0 (+8.2 to +17.8), +3.2 \\
 T6h Mozilla 2023--24, held out (pre-registered) & SARSOP minus tuned SPRT, points: detection, wrong flags (88 real, 203 noise) & static +12.5 (+2.3 to +22.7), +1.0; onset +19.3 (+11.4 to +28.4), +9.4 \\
+T6--T8 pooled, no threshold (post hoc) & AUC: chance a regression outscores a noise case & onset P(bad) 0.65; static P(bad) 0.61; CUSUM 0.60; GLR 0.69; Wald sum 0.58 \\
 Alert noise: GitLab (T4), MongoDB (T5), Rust, .NET & share of alerts that were noise & 27\%--67\%; 55\% (47\%--66\%); 33\% (25\%--42\%); 23\% \\
 \bottomrule
 \end{tabular}
