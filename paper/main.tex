@@ -66,12 +66,21 @@
 \section{Results in Simulation}
 \note{T§5: headline margins; scorecard; ablation ladder and value ceiling; Pareto; all margins (forest); robustness (tuning seeds, P(bad) 15\%, pre-registered drift)}
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{scorecard.pdf}
-  \caption{\note{caption: scorecard}}
-  \label{fig:scorecard}
-\end{figure*}
+% D75: the per-1,000-releases table replaces the scorecard figure (practitioner units, smaller).
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: per 1,000 releases, headline scenario}}
+  \label{tab:per1000}
+  \resizebox{\columnwidth}{!}{\input{tables/per1000.tex}}
+\end{table}
+
+% Replaced by Table per1000 (D75); kept for the appendix or if space allows.
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{scorecard.pdf}
+%   \caption{\note{caption: scorecard}}
+%   \label{fig:scorecard}
+% \end{figure*}
 
 \begin{table}[t]
   \centering\footnotesize
@@ -121,6 +130,13 @@
   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
 \end{table}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{realdata_forest.pdf}
+  \caption{\note{caption: real-data forest, SARSOP minus tuned SPRT; post hoc}}
+  \label{fig:realforest}
+\end{figure}
+
 % ---------------------------------------------------------------- 7. Discussion and limitations (0.45 page)
 \section{Discussion and Limitations}
 \note{T§7: where the lead comes from; when it vanishes; static health; latency offset; synthetic evaluation; assumed prices; future work (onset hazard, offset model, human reports of silent bugs D31)}
@@ -138,6 +154,6 @@
 
 % ---------------------------------------------------------------- After the references
 \section*{AI Use Disclosure}
-\note{required at the end (syllabus): tools Claude Opus 5.5 and Claude Fable 5.2 (D59); uses: research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique; prose and captions your own; audit trail: commit trailers, exported transcripts}
+\note{required at the end (syllabus): tools: Claude Opus 5.5 (main sessions), a Sonnet-class Claude model (research and search subagents), Gemini (three data-search rounds) (D75, amends D59); uses: research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique; prose and captions your own; audit trail: commit trailers, exported transcripts}
 
 \end{document}

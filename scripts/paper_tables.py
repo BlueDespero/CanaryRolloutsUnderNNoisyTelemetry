@@ -190,7 +190,7 @@ def realdata_table() -> str:
 
 
 FIGURES = ("model_diagram", "scorecard", "pareto_simple", "margins_forest", "policy_map_row", "value_ceiling",
-           "belief_traces_vs_sprt")  # main-text candidates (D59); PDFs copied into paper/figures
+           "belief_traces_vs_sprt", "realdata_forest")  # main-text candidates (D59); PDFs copied into paper/figures
 
 
 def main() -> None:
