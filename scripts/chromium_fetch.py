@@ -66,13 +66,14 @@ def fetch_series(x):
     if case:
         tries.append(dict(measurement=t))
     err = None
-    for m in tries:
-        p = dict(test_suite=x["testsuite"], bot=f"{x['master']}:{x['bot']}", columns="revision,avg",
-                 min_revision=s - 4000, max_revision=s + 2000, **m)
-        d, err = post("timeseries2", p)
-        if d and d.get("data"):
-            return d["data"], None
-        err = err or "empty or missing data"
+    for cols in ("revision,avg", "revision,avg,std"):
+        for m in tries:
+            p = dict(test_suite=x["testsuite"], bot=f"{x['master']}:{x['bot']}", columns=cols,
+                     min_revision=s - 4000, max_revision=s + 2000, **m)
+            d, err = post("timeseries2", p, retries=2 if cols == "revision,avg" and m is tries[0] else 0)
+            if d and d.get("data"):
+                return [row[:2] for row in d["data"]], None
+            err = err or "empty or missing data"
     return None, err
 
 
@@ -80,8 +81,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/chromium_t9")
     ap.add_argument("--list-only", action="store_true")
+    ap.add_argument("--retry-failed", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out + "/series", exist_ok=True)
+    if a.retry_failed:
+        index = json.load(open(a.out + "/index.json"))
+        for r in index:
+            if r["series_ok"]:
+                continue
+            x = dict(test=r["test"], testsuite=r["testsuite"], master=r["master"], bot=r["bot"], start_revision=r["start_revision"])
+            data, err = fetch_series(x)
+            r["series_ok"], r["error"] = bool(data), err
+            if data:
+                json.dump(data, open(f"{a.out}/series/{r['id']}.json", "w"))
+        json.dump(index, open(a.out + "/index.json", "w"), indent=1)
+        for cls in ("ignored", "bug"):
+            c = [r for r in index if r["class"] == cls]
+            print(cls, "series_ok", sum(r["series_ok"] for r in c), "failed", sum(not r["series_ok"] for r in c))
+        return
     classes = {"ignored": list_alerts({"bug_id": -2}), "bug": None}
     allr = list_alerts({})
     classes["bug"] = [x for x in allr if (x["bug_id"] or 0) > 0]
