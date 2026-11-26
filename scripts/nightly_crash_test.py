@@ -48,6 +48,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data")) / "nightly_crash"
 CACHE = ROOT / ".cache" / "error_only"
 DAY = 86400
+# Addendum to the plan (technical, written before the corrected run): the model rebuilds every stage at the
+# window's report count, so a build needs at least 10 reports for the 1% stage to see one; smaller builds are
+# skipped and counted.
+MIN_REPORTS = 10
+SKIPPED_BUILDS = [0]
 
 
 class ErrorReplayer(replay.Replayer):
@@ -110,8 +115,10 @@ def windows(rec: dict, which: str) -> tuple[pd.DataFrame, int, int] | None:
         first2 = {f"{d0:%Y-%m-%d}", f"{d0 + timedelta(days=1):%Y-%m-%d}"}
         n = sum(v for d, v in days.items() if d in first2)
         e = sum(v for d, v in rec[which].get(b, {}).items() if d in first2)
-        if n > 0:
+        if n >= MIN_REPORTS:
             rows.append((t, n, e))
+        else:
+            SKIPPED_BUILDS[0] += 1
     df = pd.DataFrame(rows, columns=["time", "requests", "errors"]).sort_values("time").reset_index(drop=True)
     base = df[(df.time >= tb - 7 * DAY) & (df.time < tb - 3 * DAY)]
     seg = df[df.time >= tb - 3 * DAY].reset_index(drop=True)
@@ -149,6 +156,7 @@ def main() -> None:
         ctl = windows(rec, "control") if rec["control_signature"] else None
         if ctl is not None:
             segs.append((f"{c['bug']}-control", "noise", tb, ctl[0], ctl[1]))
+    print(f"builds skipped (under {MIN_REPORTS} reports in their first two days): {SKIPPED_BUILDS[0]}")
     print(f"case accounting: {counts}; used {sum(1 for s in segs if s[1] == 'bad')} cases and "
           f"{sum(1 for s in segs if s[1] == 'noise')} controls")
     rows = []

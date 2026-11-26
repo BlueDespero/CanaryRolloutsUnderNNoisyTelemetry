@@ -79,3 +79,14 @@ per-build user count, which is not public.
 
 `results/iter5r/nightly_crash_*.csv`, findings section 8, and one real-data table row,
 labelled post hoc.
+
+## Addendum (26 Nov 2026, technical, before any T7 result)
+
+The first run stopped with an error before producing any result. The model rebuilds every
+rollout stage at the window's report count, so a build with fewer than 10 crash reports in
+its first two days leaves the 1% stage with no reports, and the model cannot be built. Such
+builds are now skipped, and their number is reported.
+
+The data also limits the case count: crash-stats keeps about six months of reports, so 187
+of the 216 candidate bugs have no data. After the volume rule, 13 cases and 13 controls
+remain.
