@@ -97,6 +97,10 @@ bad versus good changes.
     needs a login for everything.
   - Bencher: one public project (633 alerts); its statuses (active, dismissed, silenced)
     say nothing about real vs noise.
+- **Gemini's second round** (LLVM LNT, WebKit perf, Grambow et al., Mooselab):
+  `reports/data-search-2026-11-26-gemini-round2.md`. None usable: LNT has 28
+  regressions in total, WebKit has 2 analysis tasks, and the two research packages have
+  too few or circular labels.
 
 ## Ideas not yet tried
 
