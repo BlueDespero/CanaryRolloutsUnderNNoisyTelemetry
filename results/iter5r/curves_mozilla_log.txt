@@ -1,0 +1,3 @@
+curves: SARSOP static (false rollback 0.01) done
+curves: SARSOP static (false rollback 0.03) done
+curves: SARSOP static (false rollback 0.1) done
