@@ -70,7 +70,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D56 | 2026-11-18 | Code review: keep the pre-registered drift fit (0.0373) although differences across removed windows inflate it; report the adjacent-only value (0.034) as a sensitivity; fix and rerun T2/T3 alarm dating | Claude; superseded by D58 (user, 24 Nov) | Superseded by D58 |
 | D57 | 2026-11-18 | Paper-improvement plan: analyses from committed results, plus three new experiments (CUSUM baseline, distilled per-stage table, extra tuning seeds); no new experiments after Fri 27 Nov, freeze by Sun 29 Nov | User | Active |
 | D58 | 2026-11-24 | Refit the latency drift from adjacent windows only (0.0344, noisy main 0.0688) as the paper's headline; the pre-registered 0.0373 results become robustness; rerun everything, most important first, until Sat 28 Nov noon | User | Active |
-| D59 | 2026-11-24 | Paper and freeze: IEEE two-column; figures keep their text, disclosed; disclosure names Opus 5.5 and Fable 5.2; repo private; no Ed post (6 pages incl. references assumed); keep the IBM from-start variant; D31 closed as future work; merge and push at the freeze | User | Active |
+| D59 | 2026-11-24 | Paper and freeze: IEEE two-column; figures keep their text, disclosed; disclosure names Opus 5.5 and Fable 5.2; repo private; no Ed post (6 pages incl. references assumed); keep the IBM from-start variant; D31 closed as future work; merge and push at the freeze | User | Active (dates and disclosure list amended by D75) |
 | D60 | 2026-11-24 | MongoDB CI performance data (Zenodo 5138516, 3.07 GB) approved; test T5 = share of automated change-point alerts triaged as noise, pre-registered before the labels are read | User | Active |
 | D61 | 2026-11-24 | Offset-aware model (post hoc): a hidden canary latency offset {0, +5.3%}, prior 50/50, static per rollout (56 states), tested in worlds with and without the offset at both mains | User | Active |
 | D62 | 2026-11-24 | Add a post-hoc P(bad) = 1% scenario at both mains, beside 5% (main) and 15% | User | Active |
@@ -86,7 +86,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D72 | 2026-11-26 | T6b: four more Perfherder suites (build_metrics, awsy, devtools, mozperftest) with the latency-only mapping; and T7: Nightly crash regressions (bug-to-build mapping, raw crash counts), both post hoc, plans written first | User | Active |
 | D73 | 2026-11-26 | T8 Rust compiler (triage-labelled regressions, wall-time series) and T9 Chromium (bug-filed vs ignored alerts, 2024), latency-only mapping, post hoc, plans written first | User | Active |
 | D74 | 2026-11-26 | Onset-aware SARSOP on the real labelled tests (T6, T6b, T7, T8), a pooled real-data analysis with a forest figure, matched operating curves on the Mozilla data, and a related-work check; post hoc, plan written first | User | Active |
-| D75 | 2026-11-26 | Final batch before the freeze: gap audit (G1-G12) and a ranked plan (analyses A1-A4, paper package P1-P9, freeze); awaiting the user's picks | Open | Open |
+| D75 | 2026-11-26 | Final batch before the freeze: experiments stop Sun 29 Nov noon, freeze Mon 30 Nov morning (amends D59's dates); held-out Mozilla test on Zenodo 14642239 (1.1 GB approved); AUC audit, reference rows, leave-one-out, SARSOP curve, worked example, GLR-CUSUM, cross-fit, offset+onset trial; paper package P1-P9; disclosure names Opus 5.5, Sonnet subagents and Gemini | User | Active |
 
 ## Entries
 
@@ -624,7 +624,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
     - The pre-registered budget verdict at 15% is "no clear difference" (+15.7 detection, +3.1 wrong flags, interval -0.4 to +6.2).
   - **D:** the related-work check is in `reports/related-work-check-2026-11-26.md`. Hedge the novelty claim.
 
-### D75. Final batch before the freeze (2026-11-26, Open)
+### D75. Final batch before the freeze (2026-11-26, User)
 - **Question:** what work is left that would still improve the paper, and what is missing? The user set this as the session goal after D74.
 - **Plan:** `docs/plans/final-batch-2026-11-26.md`.
   - 12 gaps, each checked in the repository.
@@ -645,5 +645,23 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - a threshold-free evidence audit (case-level AUC) plus reference rows and a leave-one-test-out check;
   - the paper package P1-P9;
   - the freeze as in D59.
-- **Reopen when:** the user picks; this entry then records the choice.
+- **Decision (26 Nov, user):**
+  - **Calendar** (amends D59's dates; the user starts the prose in about 72 hours):
+    - experiments stop **Sun 29 Nov noon**;
+    - freeze on **Mon 30 Nov morning**.
+  - **Held-out test:** the Besbes et al. Mozilla dataset (Zenodo 14642239, 1.1 GB, CC BY 4.0) is approved.
+    - Why: the live Treeherder API serves alerts only from about Aug 2025. T6 already used 25 Nov 2025 to 25 Nov 2026, leaving too few unused cases (talos, Aug-Nov 2025: 1 backed out, 8 fixed, 17 invalid).
+    - Its own plan is written before any outcome is looked at. If the data cannot be replayed, the test is dropped and reported as such.
+  - **Analyses:**
+    - all three planned analyses (A1-A3);
+    - the extras: #2 SARSOP operating curve, #4 worked example figure, #5 GLR-CUSUM, #7 cross-fitting;
+    - #3 offset+onset model, only if a 1-hour trial solve converges.
+    - Not done: semi-synthetic injection (future work).
+  - **The six plan decisions,** all as recommended:
+    - add the post hoc scripts to `run_all.py`;
+    - the student compiles on Overleaf;
+    - allow api.crossref.org for bibliography checks;
+    - the per-1,000 table replaces the scorecard figure;
+    - the disclosure names Claude Opus 5.5 (main sessions), the Sonnet-class Claude model (subagents) and Gemini (three data-search rounds). This amends D59, which named Opus 5.5 and Fable 5.2; Fable is dropped unless the student used it elsewhere.
+- **Reopen if:** an item cannot finish by Sun 29 Nov noon. It is then reported as not completed.
 
