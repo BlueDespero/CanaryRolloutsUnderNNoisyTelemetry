@@ -265,7 +265,44 @@ each policy, in outage-min/100 (paired SE):
 - **With onset:** its edge over the headline SARSOP is within noise. Only 9-15 of 1,500
   healthy releases per policy turned bad, and of those it ships 20% (fitted drift)
   against the headline SARSOP's 40%.
-- The IBM replays of E1 are reported in a later subsection when they finish.
+- The IBM replays follow in the next subsection.
+
+### E1 onset model on the IBM incidents (`onset_ibm_*`)
+
+Pre-registered segments (with the 90-minute warm-up). SARSOP-onset against the tuned rules
+of the same calibration (V0's for the headline, V2's for IBM):
+
+| Calibration, hazard | SARSOP-onset: detected; false alarms / 100 calm | better than / rule better / no clear difference | Headline SARSOP without onset (V0/V2) |
+|---|---|---|---|
+| headline 0.0344, q 0.002 | 10.9%; 1.60 | 4 / 1 / 5 | 8.0%; 1.35 → 2 / 0 / 8 |
+| headline 0.0344, q 0.0002 (check) | 9.1%; 1.58 | 4 / 1 / 5 | same |
+| headline 0.0688, q 0.002 | 10.9%; 0.99 | 5 / 0 / 5 | 7.4%; 0.71 → 1 / 0 / 9 |
+| IBM calibration, q 0.002 | 9.7%; 1.00 | 0 / 2 / 8 | 4.6%; 0.81 → 0 / 3 / 7 |
+| IBM calibration, q 0.0002 (check) | 8.6%; 0.89 | 0 / 2 / 8 | same |
+
+- **Headline calibration:** knowing that a release can turn bad mid-rollout lets SARSOP
+  catch as many incidents as the tuned SPRT, CUSUM and B7 (10.9% against 9.1-9.7%) with
+  fewer false alarms (0.99-1.60 against 1.44-2.35 per 100 calm windows).
+  - That turns the earlier trade-offs into wins over SPRT, CUSUM, B7 and Kayenta (and
+    CodeDeploy at 2×).
+  - The tuned Argo gate is still better at the fitted drift: it detects 22.9%.
+- **IBM calibration:** the re-tuned CUSUM and CodeDeploy are better (fewer false alarms at
+  equal detection), as in V2.
+- **The 10× lower hazard** gives nearly the same verdicts, so the result does not hinge on
+  the exact hazard.
+- **Segments from the incident start** (post hoc, detection only): the rules detect more
+  in most comparisons (rule better 3-6), as in V0.
+
+### E3 IBM at 5% and 25% stages (`stage_ibm_*`)
+
+| Stage | SARSOP detected; false alarms / 100 calm | better / rule better / no clear difference |
+|---|---|---|
+| 5% | 8.0%; 1.36 | 2 / 0 / 8 |
+| 10% (T2) | 8.0%; 1.35 | 2 / 0 / 8 |
+| 25% | 8.0%; 1.35 | 2 / 0 / 8 |
+
+The fixed stage does not change T2: the replay serves each window's real request count at
+any stage, and SARSOP acts the same at all three.
 
 ### E2 independent simulator: the Kayenta judge benchmark (synthetic, `kayenta_benchmark_*`)
 

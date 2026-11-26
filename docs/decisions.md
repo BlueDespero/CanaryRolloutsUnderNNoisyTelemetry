@@ -585,3 +585,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - T9 Chromium: alerts with a filed bug against ignored alerts of 2024, in spite of the warnings: a filed bug is not proof the regression was real, and the series API failed on 2 of 3 tries.
   - Plans in `docs/plans/t8-t9-rust-chromium-preregistration.md`; T9 is time-boxed to Fri 27 Nov 18:00 UTC.
 - **Rejected:** hand-editing Rust labels (the keyword classifier is used as it stands); Chromium positives restricted to fixed bugs (the issue tracker is not reachable).
+- **Outcome of D69 (26 Nov):** findings section 7.
+  - **E1 simulation:** the onset model costs nothing without onset.
+  - **E1 on IBM, headline calibration:** better than the tuned SPRT, CUSUM, B7 and Kayenta, worse than Argo at the fitted drift (4/1/5); 5/0/5 at 2×.
+  - **E1 on IBM, IBM calibration:** CUSUM and CodeDeploy better (0/2/8).
+  - **E2 (synthetic):** says little either way.
+  - **E3:** the stage does not change T2.
+  - **Tables and figure audit:** done.
