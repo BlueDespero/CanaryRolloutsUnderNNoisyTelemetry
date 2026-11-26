@@ -119,6 +119,21 @@ def realdata_table() -> str:
             rows.append((f"T2 post hoc: {label}", "detected; false alarms / 100 calm windows",
                          f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_calm:.2f}; best rule "
                          f"{pct(best.detected_share)}, {best.false_alarms_per_100_calm:.2f}"))
+    for prefix, label in (("perfherder", "T6 Mozilla perf regressions, registered mapping (post hoc)"),
+                          ("latency_only_t6", "T6 corrected: latency-only evidence (deviation, D71)"),
+                          ("perfherder_t6b", "T6b four more Mozilla perf suites (post hoc)"),
+                          ("nightly_crash", "T7 Firefox Nightly crash regressions (post hoc)")):
+        f = CAL_RESULTS / f"{prefix}_summary.csv"  # D70-D72
+        if not f.exists():
+            continue
+        g = pd.read_csv(f)
+        g = g[np.isclose(g.main_drift, d0)]
+        s, sp = g[g.policy == "SARSOP"].iloc[0], g[g.policy.str.startswith("B6 SPRT (")].iloc[0]
+        n = pd.read_csv(CAL_RESULTS / f"{'perfherder' if prefix == 'latency_only_t6' else prefix}_runs.csv")
+        n = n[np.isclose(n.main_drift, d0) & (n.policy == "SARSOP")].label.value_counts()
+        rows.append((label, f"real regressions flagged; noise flagged ({n.get('bad', 0)} real, {n.get('noise', 0)} noise)",
+                     f"SARSOP {pct(s.detected_share)}, {pct(s.wrong_flag_share)}; tuned SPRT "
+                     f"{pct(sp.detected_share)}, {pct(sp.wrong_flag_share)}"))
     ff = pd.read_csv(CAL_RESULTS / "firefox_replay.csv")
     f0 = ff[np.isclose(ff.main_drift, d0)]
     n_good = f0[~f0.bad].version.nunique()

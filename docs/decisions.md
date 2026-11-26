@@ -570,3 +570,9 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - T7 tries the Nightly crash regressions; its plan is written before its data is assembled. The user was told it is the riskiest to finish and defend: each bug needs mapping to its first bad build, and there are raw crash counts but no user counts.
 - **Rejected for T6b:** pooling it with T6 (it is reported separately so T6 stays as registered).
 - **Would reopen:** T7 is dropped if its data cannot be assembled by Fri 27 Nov 18:00 UTC.
+- **Outcome of D70-D72 (26 Nov):** all at the fitted drift; real regressions flagged, then noise flagged; findings section 8.
+  - **T6, registered mapping:** SARSOP 3.9% and 3.9%, an artefact of the neutral error channel.
+  - **T6 corrected (D71):** SARSOP 41.6% and 11.5% against the tuned SPRT's 39.0% and 12.3%.
+  - **T6b:** SARSOP 44.7% and 12.0% against 39.5% and 4.3%.
+  - **T7:** 13 cases; SARSOP 61.5% and 23.1% against 69.2% and 30.8%.
+  - **Overall:** no clear difference against the tuned SPRT or CUSUM anywhere. SARSOP flags later.
