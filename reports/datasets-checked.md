@@ -24,10 +24,11 @@ bad versus good changes.
 | GitLab.com canary alerts and incidents | test T4 | alert triage, no series |
 | MongoDB CI change-point alerts (Zenodo 5138516) | test T5 | triage labels |
 | Mozilla Perfherder alerts (talos, browsertime) | test T6 | real labelled before/after series |
-| Mozilla Perfherder (build_metrics, awsy, devtools, mozperftest) | test T6b | running |
-| Firefox Nightly crash regressions (Bugzilla topcrash+regression, crash-stats) | test T7 | running; crash-stats keeps about 6 months |
-| Rust compiler perf triage reports (rustc-perf) | noise-share row | series on perf.rust-lang.org not yet pulled |
+| Mozilla Perfherder (build_metrics, awsy, devtools, mozperftest) | test T6b | real labelled before/after series |
+| Firefox Nightly crash regressions (Bugzilla topcrash+regression, crash-stats) | test T7 | 13 cases; crash-stats keeps about 6 months |
+| Rust compiler perf triage reports (rustc-perf) | test T8 | per-commit wall-time series, triage labels |
 | .NET perf auto-filed issues (dotnet/perf-autofiling-issues) | noise-share row | labels only |
+| Chromium perf alerts (chromeperf, 2024) | test T9 | not completed: 8 usable ignored alerts |
 | Kubernetes 5000-node scale tests (GCS kubernetes-ci-logs) | illustration figure | one regression |
 | Kayenta AI-judge benchmark (Zenodo 24021904, generator Zenodo 22553878) | test E2 | synthetic |
 
@@ -80,8 +81,9 @@ bad versus good changes.
   Shopify, Dropbox, Stripe, Spotify, Zalando and others): no released numbers on canary
   false alarms or healthy offsets.
 - **Not yet reachable from here:**
-  - perf.rust-lang.org, lnt.llvm.org, perf.golang.org, speed.python.org,
-    chromeperf.appspot.com and perf.skia.org were just allowed; a search is running
+  - (perf.rust-lang.org became T8; chromeperf.appspot.com became T9, which was not
+    completed because only 8 ignored alerts had usable series; lnt.llvm.org and
+    perf.skia.org: see below; perf.golang.org and speed.python.org: series only, no labels)
   - Lucene and Elasticsearch nightly benchmarks
   - ClickHouse public CI database (play.clickhouse.com)
   - GH Archive
