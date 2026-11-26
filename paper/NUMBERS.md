@@ -49,6 +49,7 @@ Unless stated otherwise:
 | GLR best within 15% | 67.8% at 14.4% | `curves2_mozilla_points.csv` | family GLR |
 | Worked example alarms | onset and CUSUM 1.75 h, SPRT 6.45 h, static none | `onset_real_t6_runs.csv`, `latency_only_t6_runs.csv` | summary 46547, delay_h |
 | T9 Chromium dropped | 8 of 150 alerts passed the per-class minimum | `docs/decisions.md` D73 outcome | |
+| Offset+onset on IBM (fitted drift) | 12.6% detected, 0.70 false alarms per 100 calm; minus onset only +1.7 [-2.3, 6.3], -0.89 [-1.21, -0.61] | `offset_onset_{summary,decisions}.csv` | segments "preregistered" |
 | IBM, T2 | see `realdata.tex` row 2 | `ibm_incidents_summary.csv`, `onset_ibm_summary.csv` | preregistered segments |
 
 ## Simulation numbers

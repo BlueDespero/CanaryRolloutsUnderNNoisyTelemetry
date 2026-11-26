@@ -677,5 +677,5 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **#2:** the planning prior barely moves SARSOP's operating point (static 41-44% detected at 9-12% wrong flags), so it is no smooth knob.
   - **#5, #7:** GLR reaches 68% at 14.4% wrong flags. Under cross-fitting, static SARSOP ties SPRT and CUSUM at 15%, GLR beats it, and onset SARSOP has no qualifying setting.
   - **#4:** worked example on T6 cases 46547 (regression) and 48878 (noise).
-  - **#3:** the model has 56 states, not the plan's 112: the onset adds transitions, not states. The 1-hour trial passed the gate (relative gap 2.2e-3). the IBM replay is running; its result follows.
+  - **#3:** the model has 56 states, not the plan's 112: the onset adds transitions, not states. The 1-hour trial passed the gate (relative gap 2.2e-3); the 2× drift solve's gap is 3.2e-3. On IBM's pre-registered segments at the fitted drift it detects 12.6% with 0.70 false alarms per 100 calm windows (onset only: 10.9%, 1.60): better than 4 tuned rules, worse than none. Against onset only: detection +1.7 [-2.3, 6.3], false alarms -0.89 [-1.21, -0.61]. At 2× drift little changes. From the incident start (post hoc) the rules detect more in 8 of 10 comparisons.
 

@@ -617,7 +617,19 @@ The model has 56 states. The plan's 112 was wrong, because the onset adds transi
 
 **Trial at the fitted drift:** after 3,600 s, SARSOP's bounds are [0.20608, 0.20654], a relative gap of 2.2e-3. The gate (1% or less) is **passed**.
 
-The 2× drift solve and the IBM replay are running. Their results follow.
+**2× drift solve:** after 3,600 s, bounds [0.20581, 0.20646], a relative gap of 3.2e-3. Neither solve converged formally; both are within the gate. The policies are large (about 36,000 alpha vectors), so each IBM incident takes 3-5 minutes to replay.
+
+**IBM incidents, pre-registered segments** (as E1; the tuned rules are V0's; "false alarms" are per 100 calm windows):
+
+| Drift | Offset+onset: detected; false alarms | Onset only (E1) | Better than / rule better / no clear difference (10 tuned rules) | Offset+onset minus onset only |
+|---|---|---|---|---|
+| 0.0344 | 12.6%; 0.70 | 10.9%; 1.60 | 4 / 0 / 6 (E1: 4 / 1 / 5) | detection +1.7 [-2.3, +6.3], false alarms -0.89 [-1.21, -0.61]: better |
+| 0.0688 | 10.3%; 0.85 | 10.9%; 0.99 | 5 / 0 / 5 (E1: 5 / 0 / 5) | detection -0.6 [-2.9, +1.7], false alarms -0.15 [-0.28, -0.04]: no clear difference |
+
+- **Better than:** SPRT, B7, CUSUM and Kayenta at both drifts, plus CodeDeploy at 2×. The D68 rule counts fewer false alarms at no lower detection as better; the detection differences against these rules are small (0.0 to +4.6 points) and each interval includes 0.
+- **Argo** is no longer "rule better" at the fitted drift: it still detects 10.3 points more [-18.3, -2.3], but raises 0.86 more false alarms per 100 calm windows.
+- **Segments from the incident start** (post hoc, detection only): the rules detect more in 8 of 10 comparisons at both drifts. At the fitted drift offset+onset detects 19.4% against onset only's 27.4% (-8.0 [-13.1, -3.4]).
+- **Reading:** adding D61's offset to the onset model halves the onset model's false alarms on IBM at the fitted drift, with detection unchanged within its interval, and removes the one "rule better" verdict. At 2× drift it changes little. Caveats: post hoc, one dataset of 25 incidents, many contrasts with no multiplicity correction, and it detects less from the incident start.
 
 ### What this says
 
@@ -626,4 +638,5 @@ The 2× drift solve and the IBM replay are running. Their results follow.
   - The noise cost is larger (9 more noise flags per 100), so the pre-registered verdict stays "no clear difference".
 - **Without thresholds,** the onset belief ranks regressions above noise better than CUSUM and the static model on the post hoc tests, but not clearly on the held-out set.
 - **The strongest method on these benchmark series is a GLR change detector on the raw values,** not any symbol-based method. On real benchmark data, the shared symbol alphabet discards usable evidence. A continuous-observation model, or a finer alphabet for real data, is the obvious next step. This is a limitation of the observation model, not of the POMDP framing.
+- **Combining the offset and onset models helps on IBM.** At the fitted drift it keeps the onset model's detection with half its false alarms, and no tuned rule is better on the pre-registered segments.
 - **SARSOP's operating point is still insensitive to its cost and prior knobs.** A practitioner cannot dial it along a curve the way a threshold can be dialled.
