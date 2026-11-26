@@ -190,12 +190,10 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - **T9 Chromium:** dropped. Only 8 of 150 alerts passed the per-class minimum (D73).
 - **Data search:** stopped. Four rounds found nothing usable beyond T6h's Zenodo archive.
 
+- **D75 #3, offset+onset:** done. The gate passed, and on IBM at the fitted drift it keeps the onset model's detection (12.6%) with half its false alarms (0.70 against 1.60 per 100 calm windows). The D75 outcome is in `docs/decisions.md`.
+
 **Still to do:**
-1. **D75 #3, offset+onset:** finish if its 1-hour trial solve passes the 1% gap gate.
-   - Commands: `scripts/offset_onset.py solve`, then `ibm`, then `summary`.
-   - Write the result into findings section 10 and the D75 outcome. If the gate fails, report #3 as not completed.
-2. **Record the D75 outcome** in `docs/decisions.md`.
-3. **Freeze (Mon 30 Nov morning):**
+1. **Freeze (Mon 30 Nov morning):**
    - `/code-review` of everything since be26a38, and fix what it finds;
    - unit tests for the pooling arithmetic in `pooled_real.py`;
    - `CANARY_CALIBRATION=iter5r uv run python scripts/run_all.py --fresh --analysis-only --posthoc`, after which `git status` must be clean;
