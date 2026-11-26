@@ -1,0 +1,21 @@
+main_drift,rule,detected_diff,detected_diff_lo,detected_diff_hi,wrong_flag_diff,wrong_flag_diff_lo,wrong_flag_diff_hi,verdict,margin_verdict
+0.0344,"Argo static (success>=0.999, failureLimit 10)",0.4091,0.3068,0.5114,0.202,0.1478,0.2562,no clear difference,not shown
+0.0344,B0 fixed-schedule (bake 1),0.4091,0.3068,0.5114,0.202,0.1478,0.2562,no clear difference,not shown
+0.0344,"B1 flagger (k=1, N=3)",0.04545,-0.07955,0.1705,-0.0197,-0.07389,0.03448,no clear difference,not shown
+0.0344,"B6 SPRT (alpha=0.001, beta=0.8)",0.125,0.02273,0.2273,0.009852,-0.04433,0.06404,no clear difference,not shown
+0.0344,B7 belief-threshold (theta=0.7),0.1705,0.07955,0.2614,0.02956,-0.009852,0.07389,no clear difference,not shown
+0.0344,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.125,0.01136,0.2386,0.009852,-0.04433,0.06404,no clear difference,not shown
+0.0344,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.2841,0.1591,0.3977,0.1182,0.06404,0.1773,no clear difference,not shown
+0.0344,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.04545,-0.1705,0.09091,-0.1429,-0.202,-0.07882,no clear difference,not shown
+0.0344,"Kayenta score (fail<25.0, pass>=95.0)",0.4091,0.3068,0.5114,0.202,0.1478,0.2562,no clear difference,not shown
+0.0344,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.4091,0.3068,0.5114,0.202,0.1478,0.2562,no clear difference,not shown
+0.0688,"Argo static (success>=0.999, failureLimit 10)",0.3636,0.2614,0.4659,0.1724,0.1182,0.2266,no clear difference,not shown
+0.0688,B0 fixed-schedule (bake 1),0.3636,0.2614,0.4659,0.1724,0.1182,0.2266,no clear difference,not shown
+0.0688,"B1 flagger (k=1, N=2)",0.1023,0.01136,0.2045,0.02956,-0.0197,0.07882,no clear difference,not shown
+0.0688,"B6 SPRT (alpha=0.001, beta=0.8)",0.1932,0.1023,0.2955,0.06404,0.01478,0.1084,no clear difference,not shown
+0.0688,B7 belief-threshold (theta=0.5),0.1364,0.05682,0.2273,0.04926,0.009852,0.0936,no clear difference,not shown
+0.0688,"B8 CUSUM (h=5, bake 1, clear 0)",0.1932,0.1023,0.2955,0.06404,0.01478,0.1084,no clear difference,not shown
+0.0688,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.2386,0.1364,0.3409,0.1182,0.06897,0.1675,no clear difference,not shown
+0.0688,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.2955,0.1932,0.3977,0.04433,-0.009852,0.09852,no clear difference,not shown
+0.0688,"Kayenta score (fail<25.0, pass>=95.0)",0.3636,0.2614,0.4659,0.1724,0.1182,0.2266,no clear difference,not shown
+0.0688,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.3636,0.2614,0.4659,0.1724,0.1182,0.2266,no clear difference,not shown

@@ -1028,13 +1028,58 @@ def realdata_forest() -> None:
     save(fig, "realdata_forest")
 
 
+def worked_example() -> None:
+    """D75 #4: one T6 regression and one T6 noise case, chosen by the plan's rule (post hoc)."""
+    import json
+    tr = pd.read_csv(CAL_RESULTS / "worked_example_traces.csv")
+    meta = json.loads((CAL_RESULTS / "worked_example_cases.json").read_text())
+    fig, axes = plt.subplots(3, 2, figsize=(3.5, 3.6), sharex="col", gridspec_kw={"height_ratios": [1, 1.1, 1.1]})
+    titles = {"bad": "Real regression (backed out or fixed)", "noise": "Noise alert (triaged invalid)"}
+    style = {"static P(bad)": (BLUE, "-", "SARSOP, static health"), "onset P(bad)": (ORANGE, "-", "SARSOP, onset model"),
+             "SPRT sum": (AQUA, "-", "tuned SPRT sum"), "CUSUM statistic": (MUTED, "--", "tuned CUSUM")}
+    for j, label in enumerate(("bad", "noise")):
+        m, g = meta[label], tr[tr.label == label]
+        z = g[g.series == "z"]
+        ax = axes[0, j]
+        ax.bar(z.window, z.value, width=0.8, color=CONTEXT, zorder=2)
+        ax.set_title(f"{titles[label]}\nMozilla alert {m['case'].split('-')[1]}", fontsize=6.5, loc="left")
+        for row, names in ((1, ("static P(bad)", "onset P(bad)")), (2, ("SPRT sum", "CUSUM statistic"))):
+            ax = axes[row, j]
+            for name in names:
+                color, ls, _ = style[name]
+                d = g[g.series == name]
+                ax.plot(d.window, d.value, color=color, ls=ls, lw=1.0, zorder=3)
+                a = m["alarm_window"][name]
+                if a is not None:
+                    y = d[d.window <= a].value.iloc[-1] if (d.window <= a).any() else d.value.iloc[0]
+                    ax.scatter([a], [y], marker="x", s=18, color=color, zorder=4)
+            if row == 2:
+                ax.axhline(m["sprt_upper"], color=AQUA, lw=0.6, ls=":")
+                ax.axhline(m["cusum_h"], color=MUTED, lw=0.6, ls=":")
+        for ax in axes[:, j]:
+            ax.axvline(-0.5, color=INK, lw=0.7, zorder=1)
+            ax.tick_params(labelsize=6)
+            ax.grid(axis="x", visible=False)
+        axes[2, j].set_xlabel("Pushes relative to the alert", fontsize=6.5)
+    axes[0, 0].set_ylabel("latency\nshift (z)", fontsize=6.5)
+    axes[1, 0].set_ylabel("P(bad)", fontsize=6.5)
+    axes[2, 0].set_ylabel("evidence\nsum", fontsize=6.5)
+    handles = [plt.Line2D([], [], color=c, ls=ls, lw=1.0) for c, ls, _ in style.values()]
+    handles.append(plt.Line2D([], [], color=INK, marker="x", ls="none", ms=4))
+    fig.legend(handles, [lab for *_, lab in style.values()] + ["rollback"], loc="lower center", ncol=3, fontsize=6,
+               bbox_to_anchor=(0.5, -0.01), frameon=False)
+    fig.subplots_adjust(left=0.15, right=0.98, top=0.9, bottom=0.2, hspace=0.25, wspace=0.25)
+    save(fig, "worked_example")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
 if ITER5_FAMILY:  # D57 figures read that calibration's results only
     FIGURES.update({"scorecard": scorecard, "value_ceiling": value_ceiling, "margins_forest": margins_forest,
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
-                    "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest})
+                    "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
+                    "worked_example": worked_example})
 
 
 def main() -> None:
