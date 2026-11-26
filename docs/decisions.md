@@ -87,6 +87,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D73 | 2026-11-26 | T8 Rust compiler (triage-labelled regressions, wall-time series) and T9 Chromium (bug-filed vs ignored alerts, 2024), latency-only mapping, post hoc, plans written first | User | Active |
 | D74 | 2026-11-26 | Onset-aware SARSOP on the real labelled tests (T6, T6b, T7, T8), a pooled real-data analysis with a forest figure, matched operating curves on the Mozilla data, and a related-work check; post hoc, plan written first | User | Active |
 | D75 | 2026-11-26 | Final batch before the freeze: experiments stop Sun 29 Nov noon, freeze Mon 30 Nov morning (amends D59's dates); held-out Mozilla test on Zenodo 14642239 (1.1 GB approved); AUC audit, reference rows, leave-one-out, SARSOP curve, worked example, GLR-CUSUM, cross-fit, offset+onset trial; paper package P1-P9; disclosure names Opus 5.5, Sonnet subagents and Gemini | User | Active |
+| D76 | 2026-11-26 | Six more post hoc items before the stop: raw-number filtering with SARSOP's plan (plus a fine alphabet), offset+onset SARSOP on the Mozilla and Rust tests, a threshold dial and wider price sweep, injected regressions in real calm data, a claims hierarchy, repeatable solves | User | Active |
 
 ## Entries
 
@@ -679,3 +680,15 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **#4:** worked example on T6 cases 46547 (regression) and 48878 (noise).
   - **#3:** the model has 56 states, not the plan's 112: the onset adds transitions, not states. The 1-hour trial passed the gate (relative gap 2.2e-3); the 2× drift solve's gap is 3.2e-3. On IBM's pre-registered segments at the fitted drift it detects 12.6% with 0.70 false alarms per 100 calm windows (onset only: 10.9%, 1.60): better than 4 tuned rules, worse than none. Against onset only: detection +1.7 [-2.3, 6.3], false alarms -0.89 [-1.21, -0.61]. At 2× drift little changes. From the incident start (post hoc) the rules detect more in 8 of 10 comparisons.
 
+### D76. Six more items before the stop (2026-11-26, User)
+- **Why:** asked what would still improve the project regardless of the freeze, Claude proposed six items aimed at three D75 weaknesses: the symbol alphabet loses evidence (the GLR on raw values ranks best), SARSOP's operating point cannot be dialled, and the onset model's extra wrong flags on T6h.
+- **Decision (26 Nov, user, via `/goal`):** do all six:
+  1. raw-number filtering with SARSOP's plan, and a fine 12-level alphabet as the stronger version;
+  2. offset+onset SARSOP on T6, T6b, T8 and T6h;
+  3. a threshold dial on SARSOP's belief, and a wider false-rollback price sweep;
+  4. known regressions injected into real calm series;
+  5. a claims hierarchy for the paper;
+  6. repeatable SARSOP solves (a policy manifest, a determinism test, gap-based stopping for new solves).
+- **Plan:** `docs/plans/d76-analyses.md`, committed before any run. All items are post hoc.
+- **Alternatives:** stop at D75 and freeze (rejected by the user's goal); a per-stage grid solve with continuous observations instead of the fine alphabet (2-3 days to build and check, too long before the stop).
+- **Reopen if:** an item cannot finish by Sun 29 Nov noon; it is then reported as not completed. The freeze date (D75) is unchanged.
