@@ -103,6 +103,11 @@ bad versus good changes.
   `reports/data-search-2026-11-26-gemini-round2.md`. None usable: LNT has 28
   regressions in total, WebKit has 2 analysis tasks, and the two research packages have
   too few or circular labels.
+- **Gemini's third round** (Go, .NET, Lucene, Elasticsearch, Mozilla Beta/Android data
+  artifact, Tor, Socorro and others): `reports/data-search-2026-11-26-gemini-round3.md`.
+  None usable. Mozilla Beta has 0 backed-out or fixed alerts and 11 invalid (its
+  regressions are triaged on autoland), and Go has under 30 confirmed regressions with a
+  series.
 
 ## Ideas not yet tried
 
