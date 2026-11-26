@@ -85,6 +85,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D71 | 2026-11-25 | Correct T6 and E2 for latency-only data: drop the error channel (it was fed as healthy, which reads as evidence against a bug); re-solve SARSOP; report original and corrected (deviation after seeing results) | User | Active |
 | D72 | 2026-11-26 | T6b: four more Perfherder suites (build_metrics, awsy, devtools, mozperftest) with the latency-only mapping; and T7: Nightly crash regressions (bug-to-build mapping, raw crash counts), both post hoc, plans written first | User | Active |
 | D73 | 2026-11-26 | T8 Rust compiler (triage-labelled regressions, wall-time series) and T9 Chromium (bug-filed vs ignored alerts, 2024), latency-only mapping, post hoc, plans written first | User | Active |
+| D74 | 2026-11-26 | Onset-aware SARSOP on the real labelled tests (T6, T6b, T7, T8), a pooled real-data analysis with a forest figure, matched operating curves on the Mozilla data, and a related-work check; post hoc, plan written first | User | Active |
 
 ## Entries
 
@@ -595,3 +596,15 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Outcome of D73 (26 Nov):**
   - **T8 (Rust):** SARSOP 16.2% and 6.1% against the tuned SPRT's 11.2% and 3.0%; no clear difference anywhere.
   - **T9 (Chromium):** not completed. Only 8 of 150 ignored alerts passed the drop rules (under the planned 30 per class), so it is reported descriptively and has no paper row.
+
+### D74. Onset model on the real tests, pooling, operating curves (2026-11-26, User)
+- **Why:** after four search rounds (three with Gemini) found no new usable data, the user asked what would help the paper most. Each real labelled test on its own ends in "no clear difference", and the onset model (D69, E1) is the only SARSOP variant that beat most tuned rules on real data (IBM).
+- **Decision:** the user chose all four proposed items:
+  - A: onset-aware SARSOP (q 0.002, check 0.0002, as in E1) on T6 (corrected), T6b, T7 and T8;
+  - B: a pooled analysis over those four tests (case-weighted primary, equal-weight secondary) with a forest figure;
+  - C: matched operating curves on the Mozilla data (SARSOP at four false-rollback costs, static and onset, against the SPRT and CUSUM grids; wrong-flag budgets of 5%, 10% and 15%);
+  - D: a related-work check of the novelty claim.
+- **Plan:** `docs/plans/d74-onset-real-pooled-curves.md`, committed before any solve or replay.
+- **Rejected:** more data searching (four rounds found nothing new); new simulation scenarios.
+- **Reopen if:** a part cannot finish by Sat 28 Nov noon; it is then reported as not completed.
+
