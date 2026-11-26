@@ -1,0 +1,5 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+('static', 0.01): [0.23231, 0.23241], converged True, gap 4.26e-04
+('static', 0.02): [0.22548, 0.22557], converged True, gap 4.43e-04
+('static', 0.1): [0.17546, 0.17556], converged True, gap 5.47e-04
+('static', 0.2): [0.11643, 0.11653], converged True, gap 8.50e-04
