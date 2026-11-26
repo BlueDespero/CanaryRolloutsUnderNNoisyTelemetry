@@ -973,13 +973,68 @@ def d57_policy_pictures() -> None:
     belief_traces_vs_sprt(sols)
 
 
+REALDATA_ROWS = {"T6": "Mozilla perf (T6)", "T6b": "Mozilla, 4 more suites (T6b)", "T7": "Nightly crashes (T7)",
+                 "T8": "Rust compiler (T8)", "pooled (cases)": "Pooled, case-weighted", "pooled (tests)":
+                 "Pooled, equal test weights"}
+
+
+def realdata_forest() -> None:
+    """D74 part B: SARSOP minus the tuned SPRT on the real labelled tests, static and onset (fitted drift)."""
+    dec = pd.read_csv(CAL_RESULTS / "pooled_real_decisions.csv")
+    rates = pd.read_csv(CAL_RESULTS / "pooled_real_rates.csv")
+    dec = dec[np.isclose(dec.main_drift, MEASURED) & dec.rule.str.startswith("B6 SPRT")]
+    rates = rates[np.isclose(rates.main_drift, MEASURED) & (rates.policy == "SARSOP")]
+    ibm = {"static": pd.read_csv(CAL_RESULTS / "fair_tests_decisions.csv").query(
+               "group == 'V0 drift 0.0344' and segments == 'preregistered' and sarsop == 'SARSOP'"),
+           "onset q 0.002": pd.read_csv(CAL_RESULTS / "onset_ibm_decisions.csv").query(
+               "group == 'headline drift 0.0344, q 0.002' and segments == 'preregistered'")}
+    ibm = {k: v[v.rule.str.startswith("B6 SPRT")].iloc[0] for k, v in ibm.items()}
+    style = {"static": (BLUE, "o", "SARSOP (static health)"), "onset q 0.002": (ORANGE, "s", "SARSOP (onset, q 0.002)")}
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.5), sharey=True)
+    tests = list(REALDATA_ROWS)
+    ylabels = []
+    for i, t in enumerate(tests):
+        n = rates[(rates.test == t) & (rates.variant == "static")].iloc[0]
+        ylabels.append(f"{REALDATA_ROWS[t]}\n{int(n.n_bad)} real, {int(n.n_noise)} noise")
+    ylabels.append("IBM incidents (T2; not pooled)\n25 incidents x 7 data centres")
+    for ax, (col, xlabel) in zip(axes, (("detected", "Real regressions flagged"), ("wrong_flag", "Noise cases flagged"))):
+        for variant, (color, marker, _) in style.items():
+            off = -0.15 if variant == "static" else 0.15
+            for i, t in enumerate(tests):
+                r = dec[(dec.test == t) & (dec.variant == variant)].iloc[0]
+                pt, lo, hi = (100 * r[f"{col}_diff{s}"] for s in ("", "_lo", "_hi"))
+                ax.plot([lo, hi], [i + off, i + off], color=color, lw=0.9, zorder=2)
+                ax.scatter(pt, i + off, s=11, marker=marker, color=color, zorder=3)
+            if col == "detected":
+                r = ibm[variant]
+                pt, lo, hi = (100 * r[f"detected_diff{s}"] for s in ("", "_lo", "_hi"))
+                ax.plot([lo, hi], [len(tests) + off] * 2, color=color, lw=0.9, zorder=2)
+                ax.scatter(pt, len(tests) + off, s=11, marker=marker, color=color, zorder=3)
+        if col == "wrong_flag":
+            ax.text(0, len(tests), "no noise class", ha="center", va="center", fontsize=6.5, color=MUTED)
+        ax.axhline(3.5, color=GRID, lw=0.8)
+        ax.axhline(5.5, color=GRID, lw=0.8)
+        zero_line(ax)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlabel(f"{xlabel}: SARSOP minus tuned SPRT\n(percentage points, 95% interval)")
+    axes[0].set_yticks(range(len(ylabels)), ylabels, fontsize=6.5)
+    axes[0].invert_yaxis()
+    axes[0].set_title("More detection is better", loc="left", fontsize=7.2)
+    axes[1].set_title("Fewer wrong flags is better (left)", loc="left", fontsize=7.2)
+    handles = [plt.Line2D([], [], marker=m, color=c, ls="-", lw=0.9, ms=3.5) for c, m, _ in style.values()]
+    fig.legend(handles, [lab for *_, lab in style.values()], loc="upper center", ncol=2, fontsize=6.5,
+               bbox_to_anchor=(0.6, 0.0))
+    fig.subplots_adjust(bottom=0.25, wspace=0.08)
+    save(fig, "realdata_forest")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
 if ITER5_FAMILY:  # D57 figures read that calibration's results only
     FIGURES.update({"scorecard": scorecard, "value_ceiling": value_ceiling, "margins_forest": margins_forest,
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
-                    "d57_policy_pictures": d57_policy_pictures})
+                    "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest})
 
 
 def main() -> None:
