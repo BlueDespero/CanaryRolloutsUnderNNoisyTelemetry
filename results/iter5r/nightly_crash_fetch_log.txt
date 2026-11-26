@@ -14,3 +14,8 @@ bug 2072503: first bad build 20260916050621, 0 case reports
 bug 2073241: first bad build 20260826091205, 0 case reports
 bug 2073852: first bad build 20260918224451, 72 case reports
 bug 2073887: first bad build 20260918224451, 23 case reports
+bug 2074630: first bad build 20260922045445, 0 case reports
+bug 2077022: first bad build 20260923091338, 6 case reports
+bug 2079984: first bad build 20261007162542, 223 case reports
+bug 2081123: first bad build 20261009014148, 0 case reports
+bug 2081641: first bad build 20261013162320, 154 case reports
