@@ -119,7 +119,17 @@ def realdata_table() -> str:
             rows.append((f"T2 post hoc: {label}", "detected; false alarms / 100 calm windows",
                          f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_calm:.2f}; best rule "
                          f"{pct(best.detected_share)}, {best.false_alarms_per_100_calm:.2f}"))
-    for prefix, label in (("perfherder", "T6 Mozilla perf regressions, registered mapping (post hoc)"),
+    onset = CAL_RESULTS / "onset_ibm_summary.csv"  # D69 E1, post hoc; same best-rule rule as T2
+    if onset.exists():
+        g = pd.read_csv(onset)
+        g = g[(g.segments == "preregistered") & (g.group == f"headline drift {d0:g}, q 0.002")]
+        s = g[g.kind == "SARSOP"].iloc[0]
+        rules = g[(g.kind != "SARSOP") & (g.false_alarms_per_100_calm <= s.false_alarms_per_100_calm)]
+        best = rules.loc[rules.detected_share.idxmax()]
+        rows.append(("T2 post hoc: onset-aware SARSOP", "detected; false alarms / 100 calm windows",
+                     f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_calm:.2f}; best rule "
+                     f"{pct(best.detected_share)}, {best.false_alarms_per_100_calm:.2f}"))
+    for prefix, label in (("perfherder","T6 Mozilla perf regressions, registered mapping (post hoc)"),
                           ("latency_only_t6", "T6 corrected: latency-only evidence (deviation, D71)"),
                           ("perfherder_t6b", "T6b four more Mozilla perf suites (post hoc)"),
                           ("nightly_crash", "T7 Firefox Nightly crash regressions (post hoc)")):
