@@ -1072,6 +1072,35 @@ def worked_example() -> None:
     save(fig, "worked_example")
 
 
+def curves_mozilla() -> None:
+    """D74 part C and D75 #2/#5: every setting on the Mozilla cases (T6 corrected + T6b), fitted drift."""
+    pts = pd.read_csv(CAL_RESULTS / "curves2_mozilla_points.csv")
+    style = {"SPRT": (AQUA, "^", "SPRT (B6 grid)"), "CUSUM": (CONTEXT, "v", "CUSUM (B8 grid)"),
+             "GLR": (MUTED, "D", "GLR on raw values"), "SARSOP static": (BLUE, "o", "SARSOP, static health"),
+             "SARSOP onset": (ORANGE, "s", "SARSOP, onset model")}
+    fig, ax = plt.subplots(figsize=(3.5, 2.7))
+    for fam, (color, marker, label) in style.items():
+        g = pts[pts.family == fam].sort_values("wrong")
+        size = 14 if fam.startswith("SARSOP") else 7
+        ax.scatter(100 * g.wrong, 100 * g.detected, s=size, marker=marker, color=color, label=label,
+                   zorder=4 if fam.startswith("SARSOP") else 3, edgecolors="white", linewidths=0.3)
+        best = np.maximum.accumulate(g.detected.to_numpy())  # best detection within each wrong-flag level
+        ax.step(100 * g.wrong, 100 * best, where="post", color=color, lw=0.8, alpha=0.9, zorder=2)
+    for b in (5, 10, 15):
+        ax.axvline(b, color=GRID, lw=0.8, ls="--", zorder=1)
+        ax.text(b, 2, f" {b}%", fontsize=6, color=MUTED, va="bottom")
+    ax.scatter([0], [0], marker="x", color=INK, s=14, zorder=5)
+    ax.annotate("never flag", (0, 0), xytext=(1.5, 6), fontsize=6, color=MUTED)
+    ax.set_xlim(-1, 40)
+    ax.set_ylim(0, 80)
+    ax.set_xlabel("Noise alerts flagged (%)")
+    ax.set_ylabel("Real regressions flagged (%)")
+    ax.legend(fontsize=6, loc="lower right", frameon=False)
+    ax.set_title("Mozilla perf alerts (T6 + T6b), every setting; always flag = (100, 100)", fontsize=6.5, loc="left")
+    fig.tight_layout()
+    save(fig, "curves_mozilla")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
@@ -1079,7 +1108,7 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
     FIGURES.update({"scorecard": scorecard, "value_ceiling": value_ceiling, "margins_forest": margins_forest,
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
-                    "worked_example": worked_example})
+                    "worked_example": worked_example, "curves_mozilla": curves_mozilla})
 
 
 def main() -> None:
