@@ -40,6 +40,7 @@ from fair_tests import (
     REPS,
     SEED,
     STAGE,
+    OffsetReplayer,
     _rates,
     _replay_policies,
     _verdict,
@@ -49,7 +50,6 @@ from offset_model import OFFSET_PRIOR, OFFSETS
 from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
 
 from canary import experiment as ex
-from canary import replay
 from canary.models import onset as on
 from canary.policies import AlphaVectorPolicy
 
@@ -94,7 +94,9 @@ def cmd_solve() -> None:
           f"relative gap {r['relative_gap']:.2e}")
 
 
-class OffsetOnsetReplayer(replay.Replayer):
+class OffsetOnsetReplayer(OffsetReplayer):
+    """D61's replayer (same 56 states and start belief) with the onset transition added."""
+
     def build_model(self, params):
         return on.onset_offset_pomdp(params, Q, OFFSETS, OFFSET_PRIOR)
 
