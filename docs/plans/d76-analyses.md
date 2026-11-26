@@ -88,3 +88,8 @@ Experiments stop Sun 29 Nov noon (UTC). Anything unfinished then is reported as 
 
 - A solve that does not reach the 1% gap within its backstop is used, marked, and listed in the manifest.
 - If the raw filter cannot reproduce the symbol filter's results when given symbol likelihoods (a code check), item 1 stops until fixed.
+
+## Addendum (26 Nov, 23:05 UTC, after the item 4 run, before any rerun)
+
+- **T8 has no calm series** of 24 or more windows before its change point, so item 4 uses 537 series from T6, T6b and T6h.
+- **Extra budgets (post hoc):** at the pre-registered 10% false-alarm budget, 6 of the 9 families with a setting knob (six P(bad) dials, SPRT, CUSUM, GLR) have no setting at all: their lowest false-alarm share on the untouched windows is above 10% (the SPRT grid's is 11.7%; five of the six P(bad) dials bottom out at 12-19% even at theta 0.999). Item 4 is therefore also reported at 15% and 20%, labelled as an addition chosen after seeing this. The 10% results stay the primary ones.

@@ -60,6 +60,7 @@ SIZES = (0.0, 0.02, 0.05, 0.10, 0.20)
 MIN_CALM, FIRST_U, TAIL = 24, 12, 6
 SEED_U, SEED_BOOT = 78, 77
 BUDGET = 0.10
+BUDGETS = (0.10, 0.15, 0.20)  # 0.10 pre-registered; 0.15 and 0.20 added after the first run (plan addendum)
 CHUNKS = 3
 
 
@@ -168,49 +169,53 @@ def main() -> None:
                             **{f"median_delay_{s:g}": np.nanmedian(delay[m][:, k]) if det[m][:, k].any() else np.nan
                                for k, s in enumerate(SIZES)}} for m in names])
     points.to_csv(CAL_RESULTS / "d76_inject_points.csv", index=False, float_format="%.4g")
-    # Selection: within each family, the most sensitive setting whose false-alarm share is within the budget.
-    selected = {}
-    for f, g in points.groupby("family"):
-        ok = g[g.false_alarm_share <= BUDGET + 1e-12]
-        if len(ok):
-            mean_det = ok[[f"detected_{s:g}" for s in SIZES[1:]]].mean(axis=1)
-            selected[f] = ok.assign(m=mean_det).sort_values(["false_alarm_share", "m", "method"],
-                                                            ascending=[False, False, True]).iloc[0].method
-    sel = points[points.method.isin(selected.values())].sort_values("family")
-    sel.to_csv(CAL_RESULTS / "d76_inject_selected.csv", index=False, float_format="%.4g")
-    print(f"\nselected within a {BUDGET:.0%} false-alarm share (detected share at each injected size):")
-    for r in sel.itertuples():
-        row = points.set_index("method").loc[r.method]
-        print(f"  {r.family[:44]:<44} {r.method[-28:]:<28} false alarms {r.false_alarm_share:5.1%}  "
-              + "  ".join(f"{s:g}: {row[f'detected_{s:g}']:5.1%}" for s in SIZES[1:]))
     rng = np.random.default_rng(SEED_BOOT)
     draws = rng.integers(0, len(ids), size=(REPS, len(ids)))
-    pairs = [(f"dial {a}", b) for a in DIAL_FILTERS for b in ("SPRT", "CUSUM", "GLR")]
-    pairs += [(f"dial {m} / raw", f"dial {m} / symbols") for m in ("static", "onset", "offset+onset")]
-    pairs += [(f"SARSOP {m} / raw", f"SARSOP {m} / symbols") for m in ("static", "onset", "offset+onset")]
-    rows = []
-    for a, b in pairs:
-        if a not in selected and not a.startswith("SARSOP"):
-            continue
-        ma = a if a.startswith("SARSOP") else selected.get(a)
-        mb = b if b.startswith("SARSOP") else selected.get(b)
-        if ma is None or mb is None:
-            continue
-        for k, s in enumerate(SIZES[1:], start=1):
-            dd = det[ma][:, k].astype(float) - det[mb][:, k].astype(float)
-            df = fa[ma].astype(float) - fa[mb].astype(float)
-            bd, bf = dd[draws].mean(axis=1), df[draws].mean(axis=1)
-            d_lo, d_hi = np.quantile(bd, [0.025, 0.975])
-            f_lo, f_hi = np.quantile(bf, [0.025, 0.975])
-            rows.append({"a": a, "b": b, "setting_a": ma, "setting_b": mb, "size": s, "detected_diff": dd.mean(),
-                         "detected_diff_lo": d_lo, "detected_diff_hi": d_hi, "fa_diff": df.mean(), "fa_diff_lo": f_lo,
-                         "fa_diff_hi": f_hi, "verdict": _verdict(d_lo, d_hi, f_lo, f_hi, dd.mean(), df.mean())})
+    sel_rows, rows = [], []
+    for budget in BUDGETS:
+        # Selection: within each family, the most sensitive setting whose false-alarm share is within the budget.
+        selected = {}
+        for f, g in points.groupby("family"):
+            ok = g[g.false_alarm_share <= budget + 1e-12]
+            if len(ok):
+                mean_det = ok[[f"detected_{s:g}" for s in SIZES[1:]]].mean(axis=1)
+                selected[f] = ok.assign(m=mean_det).sort_values(["false_alarm_share", "m", "method"],
+                                                                ascending=[False, False, True]).iloc[0].method
+        sel = points[points.method.isin(selected.values())].sort_values("family").assign(budget=budget)
+        sel_rows.append(sel)
+        print(f"\nselected within a {budget:.0%} false-alarm share (detected share at each injected size):")
+        for r in sel.itertuples():
+            row = points.set_index("method").loc[r.method]
+            print(f"  {r.family[:44]:<44} {r.method[-28:]:<28} false alarms {r.false_alarm_share:5.1%}  "
+                  + "  ".join(f"{s:g}: {row[f'detected_{s:g}']:5.1%}" for s in SIZES[1:]))
+        pairs = [(f"dial {a}", b) for a in DIAL_FILTERS for b in ("SPRT", "CUSUM", "GLR")]
+        pairs += [(f"dial {m} / raw", f"dial {m} / symbols") for m in ("static", "onset", "offset+onset")]
+        if budget == BUDGET:  # the fixed SARSOP policies do not depend on the budget
+            pairs += [(f"SARSOP {m} / {v}", f"SARSOP {m} / symbols") for m in ("static", "onset", "offset+onset")
+                      for v in ("raw", "raw t3")]
+        for a, b in pairs:
+            ma = a if a.startswith("SARSOP") else selected.get(a)
+            mb = b if b.startswith("SARSOP") else selected.get(b)
+            if ma is None or mb is None:
+                continue
+            for k, s in enumerate(SIZES[1:], start=1):
+                dd = det[ma][:, k].astype(float) - det[mb][:, k].astype(float)
+                df = fa[ma].astype(float) - fa[mb].astype(float)
+                bd, bf = dd[draws].mean(axis=1), df[draws].mean(axis=1)
+                d_lo, d_hi = np.quantile(bd, [0.025, 0.975])
+                f_lo, f_hi = np.quantile(bf, [0.025, 0.975])
+                rows.append({"budget": budget, "a": a, "b": b, "setting_a": ma, "setting_b": mb, "size": s,
+                             "detected_diff": dd.mean(), "detected_diff_lo": d_lo, "detected_diff_hi": d_hi,
+                             "fa_diff": df.mean(), "fa_diff_lo": f_lo, "fa_diff_hi": f_hi,
+                             "verdict": _verdict(d_lo, d_hi, f_lo, f_hi, dd.mean(), df.mean())})
+    pd.concat(sel_rows).to_csv(CAL_RESULTS / "d76_inject_selected.csv", index=False, float_format="%.4g")
     con = pd.DataFrame(rows)
     con.to_csv(CAL_RESULTS / "d76_inject_contrasts.csv", index=False, float_format="%.4g")
     print("\ncontrasts (a minus b; detection at each size, false-alarm share):")
     for r in con.itertuples():
-        print(f"  {r.a:<28} - {r.b:<26} d {r.size:4.0%}: detection {r.detected_diff:+.3f} [{r.detected_diff_lo:+.3f}, "
-              f"{r.detected_diff_hi:+.3f}], false alarms {r.fa_diff:+.3f}  {r.verdict}")
+        print(f"  {r.budget:.0%} {r.a:<29} - {r.b:<29} d {r.size:4.0%}: detection {r.detected_diff:+.3f} "
+              f"[{r.detected_diff_lo:+.3f}, {r.detected_diff_hi:+.3f}], false alarms {r.fa_diff:+.3f} "
+              f"[{r.fa_diff_lo:+.3f}, {r.fa_diff_hi:+.3f}]  {r.verdict}")
 
 
 if __name__ == "__main__":
