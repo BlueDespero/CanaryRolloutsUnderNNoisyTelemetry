@@ -163,7 +163,14 @@ def _rates(flag_bad: np.ndarray, flag_noise: np.ndarray) -> tuple[np.ndarray, np
 
 
 def cmd_analyse() -> None:
-    runs = all_runs()
+    analyse(all_runs(), FAMILIES, SARSOP_FAMILIES, RULE_FAMILIES, "curves2_mozilla", SEED_D75)
+
+
+def analyse(runs: pd.DataFrame, families, sarsop_families, rule_families, prefix: str, boot_seed: int,
+            budgets=BUDGETS) -> pd.DataFrame:
+    """Matched budgets on all cases and cross-fitting; writes <prefix>_points.csv and _decisions.csv (D76 reuses it)."""
+    FAMILIES, SARSOP_FAMILIES, RULE_FAMILIES, BUDGETS, SEED_D75 = (  # the D75 names, kept
+        families, sarsop_families, rule_families, budgets, boot_seed)
     flag = runs.pivot_table(index="summary_id", columns="policy", values="flagged_after", aggfunc="first").astype(float)
     labels = runs.drop_duplicates("summary_id").set_index("summary_id").label.reindex(flag.index)
     family = runs.drop_duplicates("policy").set_index("policy").family.reindex(flag.columns)
@@ -172,7 +179,7 @@ def cmd_analyse() -> None:
     fb, fn = flag[labels == "bad"].to_numpy(), flag[labels == "noise"].to_numpy()
     points = pd.DataFrame({"policy": pols, "family": family.to_numpy(), "detected": fb.mean(axis=0),
                            "wrong": fn.mean(axis=0)})
-    points.to_csv(CAL_RESULTS / "curves2_mozilla_points.csv", index=False, float_format="%.4g")
+    points.to_csv(CAL_RESULTS / f"{prefix}_points.csv", index=False, float_format="%.4g")
     col = {p: i for i, p in enumerate(pols)}
     rng = np.random.default_rng(SEED_D75)
     ib, inn = np.flatnonzero(labels.to_numpy() == "bad"), np.flatnonzero(labels.to_numpy() == "noise")
@@ -227,7 +234,7 @@ def cmd_analyse() -> None:
     def halves(idx, seed):
         r = np.random.default_rng(seed)
         h = np.zeros(len(idx), int)
-        for t in ("t6", "t6b"):
+        for t in sorted(set(test)):
             m = np.flatnonzero(test.to_numpy()[idx] == t)
             h[r.permutation(m)[: len(m) // 2]] = 1
         return h
@@ -264,7 +271,7 @@ def cmd_analyse() -> None:
                        split_seeds_detected_diff_min=min(spread), split_seeds_detected_diff_max=max(spread))
             rows.append(row)
     dec = pd.DataFrame(rows)
-    dec.to_csv(CAL_RESULTS / "curves2_mozilla_decisions.csv", index=False, float_format="%.4g")
+    dec.to_csv(CAL_RESULTS / f"{prefix}_decisions.csv", index=False, float_format="%.4g")
     for r in dec.itertuples():
         if r.verdict == "no setting within the budget":
             print(f"{r.analysis:<14} <= {r.budget:.0%}: {r.sarsop_family} vs {r.rule_family}: {r.verdict}")
@@ -273,6 +280,7 @@ def cmd_analyse() -> None:
               f"{r.rule_family:<6} {r.rule_detected:.3f}/{r.rule_wrong:.3f}: detection {r.detected_diff:+.3f} "
               f"[{r.detected_diff_lo:+.3f}, {r.detected_diff_hi:+.3f}], wrong {r.wrong_diff:+.3f} "
               f"[{r.wrong_diff_lo:+.3f}, {r.wrong_diff_hi:+.3f}]: {r.verdict}")
+    return dec
 
 
 def main() -> None:

@@ -78,6 +78,10 @@ def key(kind: str, drift: float, view: str, cost: float | None = None) -> str:
     return hashlib.sha256(repr((kind, p, view, Q, OFFSETS, OFFSET_PRIOR, GAP, "d76-v1")).encode()).hexdigest()[:24]
 
 
+def cached(kind: str, drift: float, view: str, cost: float | None = None) -> bool:
+    return (CACHE / f"{key(kind, drift, view, cost)}.pkl").exists()
+
+
 def solved(kind: str, drift: float, view: str, cost: float | None = None) -> dict:
     path = CACHE / f"{key(kind, drift, view, cost)}.pkl"
     if path.exists():
