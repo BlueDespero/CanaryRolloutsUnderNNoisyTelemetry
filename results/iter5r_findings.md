@@ -343,3 +343,30 @@ windows after a real regression raised a latency flag, against 21% after a noise
 - The first, registered result was an artefact of feeding SARSOP evidence its model
   misreads, not a property of the method. That is also a warning for real deployments:
   a POMDP is only as good as its observation model.
+
+### T6b: four more Perfherder suites (D72, post hoc; latency-only from the start)
+
+- **Data:** 38 real regressions and 92 noise alerts from build_metrics, awsy, devtools and
+  mozperftest (`perfherder_t6b_*`).
+- **Fitted drift:**
+  - SARSOP flags 44.7% of regressions and 12.0% of noise alerts.
+  - The tuned SPRT and CUSUM flag 39.5% and 4.3%; Flagger's counter 42.1% and 9.8%.
+- **2× drift:** SARSOP 44.7% and 14.1%; the tuned SPRT and CUSUM 28.9% and 9.8%.
+- **Verdict:** all 10 comparisons are "no clear difference". SARSOP catches a little more,
+  flags more noise, and flags later (median 7.8 h against 0.1-0.2 h).
+- **By suite (SARSOP, fitted drift):** mozperftest 71% against 15%, devtools 47% against
+  11%, build_metrics 25% against 13%.
+
+### T7: Firefox Nightly crash regressions (D72, post hoc; errors only)
+
+- **Data:**
+  - 13 real crash regressions (Bugzilla topcrash+regression bugs with a regressor) and 13
+    control signatures (`nightly_crash_*`).
+  - crash-stats keeps about six months of reports, so 187 of 216 candidate bugs have no
+    data, and 16 more had under 20 reports.
+  - 905 builds with under 10 reports were skipped (plan addendum).
+- **Both drifts:** SARSOP flags 61.5% of regressions and 23.1% of controls. The tuned SPRT,
+  CUSUM and B7 flag 69.2% and 30.8%, at a median 64.8 h after the first bad build against
+  75-84 h.
+- **Verdict:** SARSOP is better than 1 rule (see `nightly_crash_decisions.csv`), with no
+  clear difference against the other 9. With 13 cases per class, the intervals are wide.
