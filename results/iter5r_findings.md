@@ -640,3 +640,117 @@ The model has 56 states. The plan's 112 was wrong, because the onset adds transi
 - **The strongest method on these benchmark series is a GLR change detector on the raw values,** not any symbol-based method. On real benchmark data, the shared symbol alphabet discards usable evidence. A continuous-observation model, or a finer alphabet for real data, is the obvious next step. This is a limitation of the observation model, not of the POMDP framing.
 - **Combining the offset and onset models helps on IBM.** At the fitted drift it keeps the onset model's detection with half its false alarms, and no tuned rule is better on the pre-registered segments.
 - **SARSOP's operating point is still insensitive to its cost and prior knobs.** A practitioner cannot dial it along a curve the way a threshold can be dialled.
+
+## 11. D76: raw-number filtering, fine alphabet, offset+onset on Mozilla, a dial, injected regressions (post hoc; plan `docs/plans/d76-analyses.md`)
+
+All figures are at the fitted drift unless stated otherwise. "Points" means percentage points. Intervals are 95% bootstrap intervals (seed 77). Verdicts use the D68 rule, with no multiplicity correction. Every item is post hoc.
+
+**Words used below:**
+- **Symbol filter:** SARSOP's usual belief update, which first turns each window into one of 5-17 symbols.
+- **Raw filter:** the same update fed the window's actual numbers through the model's own densities (Normal log-latency, over-dispersed Binomial errors). "Raw t3" swaps the Normal for a heavier-tailed Student-t.
+- **Fine alphabet:** SARSOP re-solved on 12 levels per signal instead of 3-4.
+- **Dial:** roll back when P(bad) passes a threshold, swept over 40 values.
+
+**Code check:** the new trace code reproduces every registered SARSOP row (static and onset, all five tests, both drifts: 0 of 1,990 cases differ) and D75's P(bad) scores exactly.
+
+### Solves (`d76_solves.csv`, `d76_solve_log.txt`)
+
+- 24 solves with gap-based stopping (target 0.002 absolute, about 1%; backstop 3,600 CPU seconds).
+- Met the target: all errors-only and full-view fine-alphabet solves, the fitted-drift latency-only fine static solve and all 10 price-sweep solves.
+- Hit the backstop (used and marked, as planned): the latency-only fine solves (gaps 3.2-8.8%) and offset+onset in the latency view (3.9% at the fitted drift, 15.5% at 2×). The 2× offset+onset rows are weak and are not interpreted.
+
+### #1. Raw numbers instead of symbols
+
+**Simulation** (`d76_sim.csv`; the likelihood is exactly right here):
+- Static SARSOP with the raw filter ships 0.8% of mild bugs instead of 1.9%, with no healthy release rolled back.
+- It costs 0.19 ± 0.02 outage-min/100 less (0.11 ± 0.05 less at 2× drift). The Student-t check gives 0.16 ± 0.02.
+
+**Real labelled tests, pooled T6-T8** (208 regressions, 496 noise alerts; `d76_pooled_*`):
+
+| Filter | Regressions flagged | Noise flagged | Minus tuned SPRT: detection | Minus tuned SPRT: wrong flags | Verdict |
+|---|---|---|---|---|---|
+| Static, symbols (D74) | 33.7% | 11.5% | +3.4 [−2.4, +8.7] | +0.8 [−1.8, +3.2] | no clear difference |
+| Static, raw | 33.2% | 7.3% | +2.9 [−2.4, +7.7] | −3.4 [−6.0, −1.0] | **SARSOP better** |
+| Static, raw t3 | 28.4% | 9.3% | −1.9 | −1.4 | no clear difference |
+| Onset, symbols (D74) | 43.3% | 13.9% | +13.0 [8.2, 17.8] | +3.2 [1.0, 5.6] | no clear difference |
+| Onset, raw | 41.8% | 13.9% | +11.5 [5.8, 17.3] | +3.2 [0.4, 6.0] | no clear difference |
+| Fine static, symbols | 28.8% | 9.7% | −1.4 | −1.0 | no clear difference |
+| Fine onset, symbols | 41.8% | 14.1% | +11.5 [6.7, 16.8] | +3.4 [0.4, 6.7] | no clear difference |
+
+- **Static raw minus static symbols:** detection −0.5 [−4.8, +3.8], wrong flags −4.2 [−6.7, −1.8]. The raw filter removes about a third of the noise flags at the same detection, and it is the first SARSOP variant "better" than the tuned SPRT and CUSUM on the pooled real tests.
+- **Held out (T6h, 88 and 203):** static raw flags 34.1% of regressions and 20.2% of noise, against 40.9% and 20.2% for static symbols (detection −6.8 [−15.9, +2.3]). The noise saving does not replicate there.
+- **At 2× drift:** raw versus symbols changes little (static: −0.5 detection, −2.2 wrong flags).
+
+**Threshold-free AUC** (`d76_auc_*`; D75 A1's audit, pooled T6-T8 / T6h):
+
+| Score | Pooled | T6h |
+|---|---|---|
+| Static, symbols | 0.613 | 0.612 |
+| Static, raw | 0.638 | **0.662** |
+| Onset, symbols | 0.655 | 0.620 |
+| Onset, raw t3 | 0.705 | 0.616 |
+| Offset+onset, symbols | 0.700 | 0.603 |
+| Offset+onset, raw t3 | **0.734** | 0.607 |
+| Fine onset, symbols | 0.709 | 0.597 |
+| CUSUM statistic | 0.601 | 0.585 |
+| GLR on raw values (D75) | 0.695 | 0.609 |
+
+- **Raw minus symbols, static:** +0.025 [+0.001, +0.050] pooled, **+0.050 [+0.014, +0.089] on T6h**. This is the one ranking gain that replicates on held-out data.
+- **Static raw minus GLR:** −0.057 pooled, **+0.052 [+0.015, +0.089] on T6h**. Offset+onset raw minus GLR: −0.002 pooled (a tie).
+- **So the gap to the GLR found in D75 closes:** the best pooled score is now a POMDP belief (offset+onset, raw t3, 0.734), and on the held-out set the static raw belief ranks best of all scores.
+- The fine alphabet raises the pooled AUC (+0.032 static, +0.054 onset), but not on T6h (+0.015, −0.024).
+
+### #2. Offset+onset on Mozilla and Rust
+
+- **Prediction (fewer wrong flags than onset, as on IBM): not confirmed.** Pooled T6-T8 (symbols): 44.2% of regressions and 20.2% of noise flagged, against onset's 43.3% and 13.9%. Minus onset: detection +1.0 [−1.4, +3.4], wrong flags **+6.2 [+2.8, +9.7]**.
+- **T6h:** 51.1% and 29.1% against 47.7% and 28.6% (+3.4, +0.5).
+- **A likely reason (not tested):** on IBM the offset absorbs a steady healthy slowdown. On these benchmark series a noise alert is often a real, steady shift that the onset part then reads as a new bug, and the extra offset state makes small steady shifts cheaper to believe in either way.
+- **T7 check:** in the errors-only view the offset+onset and onset beliefs agree exactly (difference 0.0), as expected.
+
+### #3. A dial on SARSOP's belief, and a wider price sweep
+
+**Price sweep** (static SARSOP, T6+T6b, costs 0.003-1, a 333-fold range; `d76_price_mozilla.csv`): detection stays at 41-43% and wrong flags at 11.3-12.0%. Changing the price of a false rollback does not move SARSOP's operating point (D75 #2 found the same for the prior).
+
+**Threshold on P(bad), Mozilla T6+T6b** (`d76_dial_mozilla_*`; matched budget, settings chosen on all cases):
+
+| Budget | Dial | Its best setting | Best rule setting | Detection difference | Verdict |
+|---|---|---|---|---|---|
+| 10% | static, symbols | 45.2%, 8.0% | GLR 33.9%, 9.1% | +11.3 [+3.5, +19.1] | **SARSOP better** |
+| 10% | static, symbols | 45.2%, 8.0% | SPRT 38.3%, 10.0% | +7.0 [0.0, +14.8] | no clear difference |
+| 10% | static, raw | 43.5%, 6.7% | SPRT 38.3%, 10.0% | +5.2; wrong flags −3.3 [−6.2, −0.4] | **SARSOP better** |
+| 15% | onset, symbols | 58.3%, 14.0% | SPRT/CUSUM 42.6%, 11.1% | +15.7 [+9.6, +22.6] | no clear difference |
+| 15% | onset, symbols | 58.3%, 14.0% | GLR 67.8%, 14.4% | −9.6 [−20.0, +0.9] | no clear difference |
+| 15% | static, raw | 43.5%, 6.7% | SPRT/CUSUM 42.6%, 11.1% | +0.9; wrong flags −4.4 [−7.6, −1.6] | **SARSOP better** |
+
+- **The static belief gives a usable dial** below 10% wrong flags. The onset and offset+onset beliefs do not: on these series they jump from almost nothing flagged to more than 10%.
+- **Cross-fitting** (choose on one half, score on the other) keeps the static raw dial "better" than the SPRT and CUSUM at 15% (wrong flags −5.1 [−7.8, −0.2]), and the onset raw dial "better" than the SPRT at 15% (detection +21.7 [+6.9, +29.6]). The intervals are wide.
+- **T6h alone:** no dial works. For every filter, the only threshold within 15% wrong flags catches nothing; the GLR reaches 18.2% at 8.4% and 31.8% at 13.3%.
+- **IBM:** see below.
+
+### #4. Known regressions injected into real calm series (`d76_inject_*`)
+
+- **Data:** the calm stretch before the change point of 537 Mozilla series (T6 263, T6b 92, T6h 182; median 45 pushes). T8 has no calm stretch of 24 pushes. A slowdown of 2, 5, 10 or 20% starts at a random push (median push 24).
+- **False alarms** are alarms before the slowdown starts. They are identical for every size.
+- **The pre-registered 10% budget is hard to meet on real calm data:** the SPRT grid's lowest false-alarm share is 11.7%, and five of the six P(bad) dials bottom out at 12-19% even at a threshold of 0.999. 15% and 20% budgets were added after this was seen (plan addendum).
+
+**Detected share at the 10% false-alarm budget** (each family's most sensitive setting within it):
+
+| Method | False alarms | 2% | 5% | 10% | 20% |
+|---|---|---|---|---|---|
+| Offset+onset P(bad) > 0.73 | 9.9% | 13.6% | **57.2%** | 81.9% | 89.0% |
+| CUSUM (h 16) | 9.5% | 4.5% | 10.6% | 60.3% | 76.7% |
+| GLR (> 58.8) | 9.3% | 6.0% | 11.4% | 41.3% | 85.7% |
+
+- **Against CUSUM and GLR:** the offset+onset dial detects 46 more 5% slowdowns per 100 (+46.6 [+41.7, +51.2] and +45.8 [+41.3, +50.7]), at a false-alarm share 0.4 and 0.6 points higher (intervals −1.5 to +2.6). The strict D68 rule calls this "no clear difference" because the false-alarm point estimate is above 0.
+- **At 15%:** the same dial is "better" than the SPRT and CUSUM at 2, 5 and 10% slowdowns (+46.2 [+41.7, +50.8] at 5%).
+- **The fixed SARSOP policies** sit at 10-23% false alarms. Offset+onset with symbols: 14.0%; it detects 63% of 5% slowdowns.
+- **Raw versus symbols on calm real series:** the raw filter adds 3-8 points of false alarms (static +3.0 [+1.1, +4.8]; onset +4.3; offset+onset +8.2) without more detection. The Student-t version removes 3 points of false alarms but loses detection of large shifts.
+- **Caveat:** an injected step at a random time is exactly what the onset model assumes, so this test favours it by construction. Real regressions are not always steps.
+
+### What this says (D76)
+
+- **The symbols cost ranking power, and raw numbers win it back:** with the same plan, the raw belief ranks real regressions better (held-out T6h +0.050), beats the GLR on T6h, and in simulation ships fewer mild bugs. On pooled real alerts it cuts noise flags by a third at equal detection.
+- **The raw belief is over-confident on real calm series:** in the injection test it raises more false alarms than the symbol belief. A Normal likelihood is too thin-tailed for real benchmark noise; the symbols' bounded evidence is a crude but effective guard.
+- **A threshold on SARSOP's belief is the dial practitioners need,** at least for the static model: at 10% wrong flags it detects more than the best GLR setting on Mozilla, and on injected 5% slowdowns the offset+onset belief detects five times as many as CUSUM or GLR at the same false-alarm share. Pricing false rollbacks does not provide such a dial.
+- **The offset+onset model is not a free fix:** it halves false alarms on IBM but adds noise flags on Mozilla.
+- **The fine alphabet adds little** and is hard to solve in the latency-only view (gaps of 3-9% after an hour).
