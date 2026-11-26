@@ -1,3 +1,4 @@
 builds skipped (under 10 reports in their first two days): 905
 case accounting: {'cases': 216, 'no data (retention)': 187, 'no first bad build': 0, 'under 20 reports': 16, 'too few builds': 0}; used 13 cases and 13 controls
 errors-only SARSOP, drift 0.0344: [0.21048, 0.21058], relative gap 4.65e-04
+errors-only SARSOP, drift 0.0688: [0.21049, 0.21057], relative gap 3.80e-04

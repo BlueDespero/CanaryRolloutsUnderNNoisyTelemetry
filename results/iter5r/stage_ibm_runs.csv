@@ -5291,3 +5291,759 @@ E3 stage 5%,0.0344,preregistered,a23,datacenter6,"Kayenta score default (fail<75
 E3 stage 5%,0.0344,post hoc: from start,a23,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,7,0,,False,False,
 E3 stage 5%,0.0344,preregistered,a23,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,25,18,,False,False,
 E3 stage 5%,0.0344,post hoc: from start,a23,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,7,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,SARSOP,SARSOP,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,SARSOP,SARSOP,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,SARSOP,SARSOP,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,SARSOP,SARSOP,228,0,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,SARSOP,SARSOP,246,13,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,SARSOP,SARSOP,228,0,1.71032e+09,False,True,530
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,SARSOP,SARSOP,246,18,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,SARSOP,SARSOP,228,0,1.71029e+09,False,True,60
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,SARSOP,SARSOP,246,18,1.7103e+09,False,True,200
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,SARSOP,SARSOP,228,0,1.71029e+09,False,True,125
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,SARSOP,SARSOP,246,7,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,SARSOP,SARSOP,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,SARSOP,SARSOP,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,SARSOP,SARSOP,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,B0 fixed-schedule (bake 1),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,B0 fixed-schedule (bake 1),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"B1 flagger (k=1, N=3)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"B1 flagger (k=1, N=3)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"B1 flagger (k=1, N=3)",tuned,246,8,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"B1 flagger (k=1, N=3)",tuned,228,0,1.71029e+09,False,True,15
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"B1 flagger (k=1, N=3)",tuned,246,3,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"B1 flagger (k=1, N=3)",tuned,228,0,1.71029e+09,False,True,15
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"B1 flagger (k=1, N=3)",tuned,246,4,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"B1 flagger (k=1, N=3)",tuned,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"B1 flagger (k=1, N=3)",tuned,246,18,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"B1 flagger (k=1, N=3)",tuned,228,0,1.71029e+09,False,True,40
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"B1 flagger (k=1, N=3)",tuned,246,3,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"B1 flagger (k=1, N=3)",tuned,228,0,1.71029e+09,False,True,15
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"B1 flagger (k=1, N=3)",tuned,246,18,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"B1 flagger (k=1, N=3)",tuned,228,0,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,6,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,1.7103e+09,False,True,260
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,16,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,1.71029e+09,False,True,55
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,18,1.71029e+09,False,True,80
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,1.71029e+09,False,True,80
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,11,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,B7 belief-threshold (theta=0.7),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,B7 belief-threshold (theta=0.7),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,B7 belief-threshold (theta=0.7),tuned,246,9,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,B7 belief-threshold (theta=0.7),tuned,228,0,1.71029e+09,False,True,20
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,B7 belief-threshold (theta=0.7),tuned,246,4,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,B7 belief-threshold (theta=0.7),tuned,228,0,1.7103e+09,False,True,225
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,B7 belief-threshold (theta=0.7),tuned,246,5,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,B7 belief-threshold (theta=0.7),tuned,228,0,1.71029e+09,False,True,50
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,B7 belief-threshold (theta=0.7),tuned,246,18,1.71029e+09,False,True,125
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,B7 belief-threshold (theta=0.7),tuned,228,0,1.71029e+09,False,True,100
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,B7 belief-threshold (theta=0.7),tuned,246,5,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,B7 belief-threshold (theta=0.7),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,B7 belief-threshold (theta=0.7),tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,B7 belief-threshold (theta=0.7),tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,5,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,7,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,1.71029e+09,False,True,45
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,18,1.71029e+09,False,True,40
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,1.71029e+09,False,True,50
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,5,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,246,18,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,228,0,1.71034e+09,False,True,945
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"Argo static (success>=0.999, failureLimit 10)",tuned,246,18,1.71031e+09,False,True,460
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,246,13,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,1.71029e+09,False,True,105
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,246,16,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,1.7103e+09,False,True,170
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,246,17,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,1.71029e+09,False,True,70
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,246,18,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,1.71029e+09,False,True,75
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,246,11,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,1.71031e+09,False,True,435
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,12,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,1.71029e+09,False,True,10
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,2,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,4,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,3,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,1,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,246,18,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,228,0,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,1.71029e+09,False,True,35
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,1.71029e+09,False,True,35
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,246,18,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,228,0,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,5,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,1.71035e+09,False,True,1105
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,16,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,1.71029e+09,False,True,80
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,18,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,18,1.71029e+09,False,True,35
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,1.71029e+09,False,True,35
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,1,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,6,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,1.7103e+09,False,True,260
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,16,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,1.71029e+09,False,True,55
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,18,1.71029e+09,False,True,80
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,1.71029e+09,False,True,80
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"B1 flagger default (k=1, N=10)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"B1 flagger default (k=1, N=10)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"B1 flagger default (k=1, N=10)",default,246,17,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"B1 flagger default (k=1, N=10)",default,228,0,1.71031e+09,False,True,385
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"B1 flagger default (k=1, N=10)",default,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"B1 flagger default (k=1, N=10)",default,228,0,1.71029e+09,False,True,50
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"B1 flagger default (k=1, N=10)",default,246,15,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"B1 flagger default (k=1, N=10)",default,228,0,1.71029e+09,False,True,75
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"B1 flagger default (k=1, N=10)",default,246,18,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"B1 flagger default (k=1, N=10)",default,228,0,1.71029e+09,False,True,75
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"B1 flagger default (k=1, N=10)",default,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"B1 flagger default (k=1, N=10)",default,228,0,1.7103e+09,False,True,225
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"B1 flagger default (k=1, N=10)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"B1 flagger default (k=1, N=10)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,5,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,1.71029e+09,False,True,15
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,4,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,1.71029e+09,False,True,105
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,4,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,18,1.71029e+09,False,True,55
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,1.71029e+09,False,True,70
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,7,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,1.71029e+09,False,True,25
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"B6 SPRT default (alpha=0.05, beta=0.2)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"B6 SPRT default (alpha=0.05, beta=0.2)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,1.71029e+09,False,True,35
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,1.71031e+09,False,True,320
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,1.71031e+09,False,True,330
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,1.71029e+09,False,True,65
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,1.71029e+09,False,True,75
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,10,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"Argo static default (success>=0.95, failureLimit 3)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"Argo static default (success>=0.95, failureLimit 3)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,1.71029e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71029e+09,False,True,10
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,2,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71029e+09,False,True,15
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,7,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,3,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,1,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71029e+09,False,True,10
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,246,18,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,228,0,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,246,18,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,228,0,1.71034e+09,False,True,845
+E3 stage 5%,0.0344,preregistered,a14,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,246,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,228,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a14,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,246,2,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,246,1,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,246,1,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,246,3,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,30
+E3 stage 5%,0.0344,preregistered,a14,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,246,1,1.71028e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,5
+E3 stage 5%,0.0344,preregistered,a14,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,246,18,1.71029e+09,False,True,105
+E3 stage 5%,0.0344,post hoc: from start,a14,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,228,0,1.71029e+09,False,True,105
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,SARSOP,SARSOP,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,SARSOP,SARSOP,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,SARSOP,SARSOP,28,7,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,SARSOP,SARSOP,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,SARSOP,SARSOP,28,18,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,SARSOP,SARSOP,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,SARSOP,SARSOP,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,SARSOP,SARSOP,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,SARSOP,SARSOP,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,SARSOP,SARSOP,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,SARSOP,SARSOP,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,SARSOP,SARSOP,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,SARSOP,SARSOP,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,SARSOP,SARSOP,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,B0 fixed-schedule (bake 1),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,B0 fixed-schedule (bake 1),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"B1 flagger (k=1, N=3)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"B1 flagger (k=1, N=3)",tuned,28,3,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"B1 flagger (k=1, N=3)",tuned,10,0,1.7172e+09,False,True,22.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"B1 flagger (k=1, N=3)",tuned,28,3,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"B1 flagger (k=1, N=3)",tuned,10,0,1.7172e+09,False,True,17.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"B1 flagger (k=1, N=3)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"B1 flagger (k=1, N=3)",tuned,10,0,1.7172e+09,False,True,17.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"B1 flagger (k=1, N=3)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"B1 flagger (k=1, N=3)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"B1 flagger (k=1, N=3)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"B1 flagger (k=1, N=3)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,6,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.7172e+09,False,True,37.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,14,1.7172e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.7172e+09,False,True,52.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,1.7172e+09,False,True,17.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,B7 belief-threshold (theta=0.7),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,B7 belief-threshold (theta=0.7),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,B7 belief-threshold (theta=0.7),tuned,28,4,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,B7 belief-threshold (theta=0.7),tuned,10,0,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,B7 belief-threshold (theta=0.7),tuned,28,8,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,B7 belief-threshold (theta=0.7),tuned,10,0,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,B7 belief-threshold (theta=0.7),tuned,28,4,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,B7 belief-threshold (theta=0.7),tuned,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,B7 belief-threshold (theta=0.7),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,B7 belief-threshold (theta=0.7),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,B7 belief-threshold (theta=0.7),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,B7 belief-threshold (theta=0.7),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,B7 belief-threshold (theta=0.7),tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,B7 belief-threshold (theta=0.7),tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,1.7172e+09,False,True,32.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,9,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,1.7172e+09,False,True,32.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,28,16,1.7172e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,28,11,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,28,13,1.7172e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,1,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,7.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,1,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,7.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,7.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,8,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,18,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,13,1.7172e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,2,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.7172e+09,False,True,42.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,4,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,1.7172e+09,False,True,17.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,1.7172e+09,False,True,32.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,11,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,1.7172e+09,False,True,52.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,1.7172e+09,False,True,17.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"B1 flagger default (k=1, N=10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"B1 flagger default (k=1, N=10)",default,28,11,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"B1 flagger default (k=1, N=10)",default,28,10,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"B1 flagger default (k=1, N=10)",default,10,0,1.7172e+09,False,True,52.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"B1 flagger default (k=1, N=10)",default,28,15,1.7172e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"B1 flagger default (k=1, N=10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"B1 flagger default (k=1, N=10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"B1 flagger default (k=1, N=10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"B1 flagger default (k=1, N=10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,4,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,5,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,4,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"B6 SPRT default (alpha=0.05, beta=0.2)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"B6 SPRT default (alpha=0.05, beta=0.2)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,17,1.7172e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"Argo static default (success>=0.95, failureLimit 3)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"Argo static default (success>=0.95, failureLimit 3)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,3,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,2,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.7172e+09,False,True,17.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,18,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.7172e+09,False,True,27.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,8,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+E3 stage 5%,0.0344,preregistered,a25,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,28,1,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.7172e+09,False,True,7.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,28,1,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.7172e+09,False,True,7.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,28,2,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.7172e+09,False,True,7.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,28,8,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,28,8,1.71719e+09,True,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,10,0,1.7172e+09,False,True,12.75
+E3 stage 5%,0.0344,preregistered,a25,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,28,18,,False,False,
+E3 stage 5%,0.0344,post hoc: from start,a25,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,10,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,SARSOP,SARSOP,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,SARSOP,SARSOP,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,SARSOP,SARSOP,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,SARSOP,SARSOP,32,11,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,SARSOP,SARSOP,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,SARSOP,SARSOP,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,SARSOP,SARSOP,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,SARSOP,SARSOP,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,B0 fixed-schedule (bake 1),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,B0 fixed-schedule (bake 1),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"B1 flagger (k=1, N=3)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"B1 flagger (k=1, N=3)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"B1 flagger (k=1, N=3)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"B1 flagger (k=1, N=3)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"B1 flagger (k=1, N=3)",tuned,32,3,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"B1 flagger (k=1, N=3)",tuned,14,0,1.70689e+09,False,True,23
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"B1 flagger (k=1, N=3)",tuned,32,3,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"B1 flagger (k=1, N=3)",tuned,14,0,1.70689e+09,False,True,28
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"B1 flagger (k=1, N=3)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"B1 flagger (k=1, N=3)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"B1 flagger (k=1, N=3)",tuned,32,18,1.70689e+09,False,True,28
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"B1 flagger (k=1, N=3)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"B1 flagger (k=1, N=3)",tuned,32,10,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"B1 flagger (k=1, N=3)",tuned,14,0,1.70689e+09,False,True,68
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,5,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,1.70689e+09,False,True,48
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,32,13,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,B7 belief-threshold (theta=0.7),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,B7 belief-threshold (theta=0.7),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,B7 belief-threshold (theta=0.7),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,B7 belief-threshold (theta=0.7),tuned,32,3,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,B7 belief-threshold (theta=0.7),tuned,14,0,1.70689e+09,False,True,38
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,B7 belief-threshold (theta=0.7),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,B7 belief-threshold (theta=0.7),tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,B7 belief-threshold (theta=0.7),tuned,32,10,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,B7 belief-threshold (theta=0.7),tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,5,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,1.70689e+09,False,True,33
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,5,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,1.70689e+09,False,True,38
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,32,13,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,True,73
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,32,11,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,True,73
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,True,63
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,32,11,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,True,58
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,32,11,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"Argo static (success>=0.999, failureLimit 10)",tuned,14,0,1.70689e+09,False,True,58
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,18,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,2,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,1.70689e+09,False,True,28
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,14,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,14,0,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,1.70689e+09,False,True,53
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,1.70689e+09,False,True,53
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,14,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,14,0,1.70689e+09,False,True,38
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,4,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,1.70689e+09,False,True,3
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"Kayenta score (fail<25.0, pass>=95.0)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,5,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,1.70689e+09,False,True,43
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,32,12,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"B1 flagger default (k=1, N=10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"B1 flagger default (k=1, N=10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"B1 flagger default (k=1, N=10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"B1 flagger default (k=1, N=10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"B1 flagger default (k=1, N=10)",default,32,10,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"B1 flagger default (k=1, N=10)",default,14,0,1.70689e+09,False,True,58
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"B1 flagger default (k=1, N=10)",default,32,10,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"B1 flagger default (k=1, N=10)",default,14,0,1.70689e+09,False,True,68
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"B1 flagger default (k=1, N=10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"B1 flagger default (k=1, N=10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"B1 flagger default (k=1, N=10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"B1 flagger default (k=1, N=10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"B1 flagger default (k=1, N=10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"B1 flagger default (k=1, N=10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,3,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,1.70689e+09,False,True,38
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"B6 SPRT default (alpha=0.05, beta=0.2)",default,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"B6 SPRT default (alpha=0.05, beta=0.2)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,10,1.70689e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,1.70689e+09,False,True,58
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"Argo static default (success>=0.95, failureLimit 3)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"Argo static default (success>=0.95, failureLimit 3)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,18,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,32,18,,False,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter1,"Kayenta score default (fail<75, pass>=95)",default,14,0,,False,False,
+E3 stage 25%,0.0344,preregistered,a1,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,32,18,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter2,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,preregistered,a1,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter3,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,preregistered,a1,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter4,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,8
+E3 stage 25%,0.0344,preregistered,a1,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,32,9,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter5,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,18
+E3 stage 25%,0.0344,preregistered,a1,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,32,3,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter6,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,28
+E3 stage 25%,0.0344,preregistered,a1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,32,1,1.70688e+09,True,False,
+E3 stage 25%,0.0344,post hoc: from start,a1,datacenter7,"Kayenta score default (fail<75, pass>=95)",default,14,0,1.70689e+09,False,True,8
