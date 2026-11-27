@@ -1,0 +1,105 @@
+job (0.0344, 'grid') done
+job (0.0344, 'static') done
+job (0.0688, 'static') done
+job (0.0344, 'static') done
+job (0.0688, 'static') done
+job (0.0344, 'grid') done
+job (0.0688, 'onset') done
+job (0.0344, 'onset') done
+job (0.0344, 'offset+onset') done
+job (0.0344, 'fine static') done
+job (0.0688, 'offset+onset') done
+job (0.0688, 'fine static') done
+job (0.0344, 'fine onset') done
+job (0.0688, 'fine onset') done
+check static / symbols: 700 of 700 rows matched, 0 differ
+check onset / symbols: 700 of 700 rows matched, 0 differ
+check offset+onset / symbols: 700 of 700 rows matched, 0 differ
+
+=== drift 0.0344, post hoc: from start ===
+  static / symbols          23.4%,   nan/100 calm: better than 2, rule better 5, tie 2
+  static / raw              34.9%,   nan/100 calm: better than 3, rule better 3, tie 3; minus static / symbols: +0.114 [+0.063, +0.166] / +nan [+nan, +nan] SARSOP better
+  static / raw t3           16.6%,   nan/100 calm: better than 2, rule better 7, tie 0; minus static / symbols: -0.069 [-0.120, -0.017] / +nan [+nan, +nan] rule better
+  onset / symbols           27.4%,   nan/100 calm: better than 2, rule better 5, tie 2
+  onset / raw               52.0%,   nan/100 calm: better than 6, rule better 1, tie 2; minus onset / symbols: +0.246 [+0.177, +0.314] / +nan [+nan, +nan] SARSOP better
+  onset / raw t3            26.9%,   nan/100 calm: better than 2, rule better 4, tie 3; minus onset / symbols: -0.006 [-0.074, +0.063] / +nan [+nan, +nan] no clear difference
+  offset+onset / symbols    19.4%,   nan/100 calm: better than 2, rule better 7, tie 0; minus onset / symbols: -0.080 [-0.131, -0.034] / +nan [+nan, +nan] rule better
+  offset+onset / raw        51.4%,   nan/100 calm: better than 6, rule better 1, tie 2; minus offset+onset / symbols: +0.320 [+0.251, +0.389] / +nan [+nan, +nan] SARSOP better
+  offset+onset / raw t3     25.1%,   nan/100 calm: better than 2, rule better 5, tie 2; minus offset+onset / symbols: +0.057 [+0.017, +0.103] / +nan [+nan, +nan] SARSOP better
+  fine static / symbols     14.3%,   nan/100 calm: better than 1, rule better 7, tie 1; minus static / symbols: -0.091 [-0.126, -0.057] / +nan [+nan, +nan] rule better
+  fine onset / symbols      17.7%,   nan/100 calm: better than 2, rule better 7, tie 0; minus onset / symbols: -0.097 [-0.143, -0.057] / +nan [+nan, +nan] rule better
+
+=== drift 0.0344, preregistered ===
+  static / symbols           8.0%,  1.36/100 calm: better than 2, rule better 0, tie 7
+  static / raw               0.6%,  2.55/100 calm: better than 0, rule better 5, tie 4; minus static / symbols: -0.074 [-0.114, -0.034] / +1.20 [+0.78, +1.61] rule better
+  static / raw t3            4.6%,  0.87/100 calm: better than 0, rule better 1, tie 8; minus static / symbols: -0.034 [-0.063, -0.006] / -0.48 [-0.85, -0.13] no clear difference
+  onset / symbols           10.9%,  1.60/100 calm: better than 3, rule better 1, tie 5
+  onset / raw               13.1%,  4.47/100 calm: better than 0, rule better 3, tie 6; minus onset / symbols: +0.023 [-0.040, +0.080] / +2.87 [+2.23, +3.58] no clear difference
+  onset / raw t3             9.7%,  1.44/100 calm: better than 3, rule better 0, tie 6; minus onset / symbols: -0.011 [-0.046, +0.029] / -0.16 [-0.52, +0.19] no clear difference
+  offset+onset / symbols    12.6%,  0.70/100 calm: better than 3, rule better 0, tie 6; minus onset / symbols: +0.017 [-0.023, +0.063] / -0.89 [-1.23, -0.60] SARSOP better
+  offset+onset / raw        13.1%,  4.07/100 calm: better than 0, rule better 3, tie 6; minus offset+onset / symbols: +0.006 [-0.069, +0.074] / +3.36 [+2.58, +4.19] no clear difference
+  offset+onset / raw t3      9.1%,  1.40/100 calm: better than 3, rule better 0, tie 6; minus offset+onset / symbols: -0.034 [-0.069, -0.006] / +0.69 [+0.43, +0.97] rule better
+  fine static / symbols      7.4%,  0.60/100 calm: better than 0, rule better 0, tie 9; minus static / symbols: -0.006 [-0.046, +0.034] / -0.76 [-1.02, -0.52] no clear difference
+  fine onset / symbols      11.4%,  0.74/100 calm: better than 3, rule better 0, tie 6; minus onset / symbols: +0.006 [-0.029, +0.046] / -0.86 [-1.12, -0.61] SARSOP better
+
+=== drift 0.0688, post hoc: from start ===
+  static / symbols          12.0%,   nan/100 calm: better than 1, rule better 7, tie 1
+  static / raw              28.6%,   nan/100 calm: better than 3, rule better 2, tie 4; minus static / symbols: +0.166 [+0.120, +0.217] / +nan [+nan, +nan] SARSOP better
+  static / raw t3           14.3%,   nan/100 calm: better than 1, rule better 6, tie 2; minus static / symbols: +0.023 [-0.017, +0.063] / +nan [+nan, +nan] no clear difference
+  onset / symbols           18.3%,   nan/100 calm: better than 2, rule better 5, tie 2
+  onset / raw               43.4%,   nan/100 calm: better than 6, rule better 1, tie 2; minus onset / symbols: +0.251 [+0.194, +0.309] / +nan [+nan, +nan] SARSOP better
+  onset / raw t3            24.6%,   nan/100 calm: better than 2, rule better 2, tie 5; minus onset / symbols: +0.063 [+0.017, +0.109] / +nan [+nan, +nan] SARSOP better
+  offset+onset / symbols    17.7%,   nan/100 calm: better than 2, rule better 7, tie 0; minus onset / symbols: -0.006 [-0.017, +0.000] / +nan [+nan, +nan] no clear difference
+  offset+onset / raw        41.1%,   nan/100 calm: better than 6, rule better 1, tie 2; minus offset+onset / symbols: +0.234 [+0.177, +0.291] / +nan [+nan, +nan] SARSOP better
+  offset+onset / raw t3     23.4%,   nan/100 calm: better than 2, rule better 3, tie 4; minus offset+onset / symbols: +0.057 [+0.006, +0.103] / +nan [+nan, +nan] SARSOP better
+  fine static / symbols      6.3%,   nan/100 calm: better than 1, rule better 7, tie 1; minus static / symbols: -0.057 [-0.097, -0.023] / +nan [+nan, +nan] rule better
+  fine onset / symbols       9.7%,   nan/100 calm: better than 1, rule better 7, tie 1; minus onset / symbols: -0.086 [-0.131, -0.034] / +nan [+nan, +nan] rule better
+
+=== drift 0.0688, preregistered ===
+  static / symbols           7.4%,  0.71/100 calm: better than 1, rule better 0, tie 8
+  static / raw               6.3%,  1.72/100 calm: better than 0, rule better 2, tie 7; minus static / symbols: -0.011 [-0.051, +0.023] / +1.00 [+0.72, +1.32] rule better
+  static / raw t3            3.4%,  0.87/100 calm: better than 0, rule better 1, tie 8; minus static / symbols: -0.040 [-0.080, -0.006] / +0.15 [-0.11, +0.42] rule better
+  onset / symbols           10.9%,  0.99/100 calm: better than 4, rule better 0, tie 5
+  onset / raw                9.7%,  3.09/100 calm: better than 0, rule better 3, tie 6; minus onset / symbols: -0.011 [-0.080, +0.046] / +2.09 [+1.40, +2.89] rule better
+  onset / raw t3             8.6%,  1.28/100 calm: better than 2, rule better 0, tie 7; minus onset / symbols: -0.023 [-0.057, +0.011] / +0.28 [+0.07, +0.54] rule better
+  offset+onset / symbols    10.3%,  0.85/100 calm: better than 4, rule better 0, tie 5; minus onset / symbols: -0.006 [-0.029, +0.017] / -0.15 [-0.28, -0.04] no clear difference
+  offset+onset / raw        10.3%,  2.88/100 calm: better than 0, rule better 2, tie 7; minus offset+onset / symbols: +0.000 [-0.063, +0.057] / +2.03 [+1.37, +2.76] rule better
+  offset+onset / raw t3      8.6%,  1.24/100 calm: better than 2, rule better 0, tie 7; minus offset+onset / symbols: -0.017 [-0.051, +0.017] / +0.39 [+0.19, +0.62] rule better
+  fine static / symbols      5.7%,  0.16/100 calm: better than 0, rule better 0, tie 9; minus static / symbols: -0.017 [-0.063, +0.029] / -0.55 [-0.74, -0.36] no clear difference
+  fine onset / symbols      11.4%,  0.19/100 calm: better than 4, rule better 0, tie 5; minus onset / symbols: +0.006 [-0.046, +0.057] / -0.80 [-0.98, -0.62] SARSOP better
+budget 0.5 dial static / symbols      vs SPRT: no setting within the budget
+budget 0.5 dial static / symbols      vs CUSUM: no setting within the budget
+budget 0.5 dial static / raw          vs SPRT: no setting within the budget
+budget 0.5 dial static / raw          vs CUSUM: no setting within the budget
+budget 0.5 dial onset / symbols       vs SPRT: no setting within the budget
+budget 0.5 dial onset / symbols       vs CUSUM: no setting within the budget
+budget 0.5 dial onset / raw           vs SPRT: no setting within the budget
+budget 0.5 dial onset / raw           vs CUSUM: no setting within the budget
+budget 0.5 dial offset+onset / symbols vs SPRT: no setting within the budget
+budget 0.5 dial offset+onset / symbols vs CUSUM: no setting within the budget
+budget 0.5 dial offset+onset / raw    vs SPRT: no setting within the budget
+budget 0.5 dial offset+onset / raw    vs CUSUM: no setting within the budget
+budget 1 dial static / symbols      vs SPRT: no setting within the budget
+budget 1 dial static / symbols      vs CUSUM: no setting within the budget
+budget 1 dial static / raw          vs SPRT: no setting within the budget
+budget 1 dial static / raw          vs CUSUM: no setting within the budget
+budget 1 dial onset / symbols       vs SPRT: no setting within the budget
+budget 1 dial onset / symbols       vs CUSUM: no setting within the budget
+budget 1 dial onset / raw           vs SPRT: no setting within the budget
+budget 1 dial onset / raw           vs CUSUM: no setting within the budget
+budget 1 dial offset+onset / symbols vs SPRT: no setting within the budget
+budget 1 dial offset+onset / symbols vs CUSUM: 0.126/0.70 vs 0.149/0.79: detection -0.023 [-0.069, +0.023] no clear difference
+budget 1 dial offset+onset / raw    vs SPRT: no setting within the budget
+budget 1 dial offset+onset / raw    vs CUSUM: no setting within the budget
+budget 2 dial static / symbols      vs SPRT: 0.103/1.02 vs 0.149/1.31: detection -0.046 [-0.097, +0.006] no clear difference
+budget 2 dial static / symbols      vs CUSUM: 0.103/1.02 vs 0.154/1.19: detection -0.051 [-0.097, -0.006] no clear difference
+budget 2 dial static / raw          vs SPRT: no setting within the budget
+budget 2 dial static / raw          vs CUSUM: no setting within the budget
+budget 2 dial onset / symbols       vs SPRT: 0.120/1.17 vs 0.149/1.31: detection -0.029 [-0.074, +0.017] no clear difference
+budget 2 dial onset / symbols       vs CUSUM: 0.120/1.17 vs 0.154/1.19: detection -0.034 [-0.069, +0.006] no clear difference
+budget 2 dial onset / raw           vs SPRT: no setting within the budget
+budget 2 dial onset / raw           vs CUSUM: no setting within the budget
+budget 2 dial offset+onset / symbols vs SPRT: 0.143/1.89 vs 0.149/1.31: detection -0.006 [-0.063, +0.063] rule better
+budget 2 dial offset+onset / symbols vs CUSUM: 0.143/1.89 vs 0.154/1.19: detection -0.011 [-0.074, +0.057] rule better
+budget 2 dial offset+onset / raw    vs SPRT: no setting within the budget
+budget 2 dial offset+onset / raw    vs CUSUM: no setting within the budget

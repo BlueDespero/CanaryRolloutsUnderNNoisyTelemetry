@@ -725,7 +725,27 @@ All figures are at the fitted drift unless stated otherwise. "Points" means perc
 - **The static belief gives a usable dial** below 10% wrong flags. The onset and offset+onset beliefs do not: on these series they jump from almost nothing flagged to more than 10%.
 - **Cross-fitting** (choose on one half, score on the other) keeps the static raw dial "better" than the SPRT and CUSUM at 15% (wrong flags −5.1 [−7.8, −0.2]), and the onset raw dial "better" than the SPRT at 15% (detection +21.7 [+6.9, +29.6]). The intervals are wide.
 - **T6h alone:** no dial works. For every filter, the only threshold within 15% wrong flags catches nothing; the GLR reaches 18.2% at 8.4% and 31.8% at 13.3%.
-- **IBM:** see below.
+- **IBM:** see the IBM part below.
+
+### #1 and #3 on the IBM incidents (T2's pre-registered segments; `d76_ibm_*`)
+
+The symbol filters reproduce V0, E1 and D75 #3 exactly (700 of 700 runs each). "False alarms" are per 100 calm windows; "better / rule better / tie" counts the 9 tuned rules of V0 (D68 rule, bootstrap over incidents).
+
+| Filter (fitted drift) | Detected | False alarms | Better / rule better / tie | Minus its symbol (or onset) version |
+|---|---|---|---|---|
+| Static, symbols (V0) | 8.0% | 1.36 | 2 / 0 / 7 | — |
+| Static, raw | 0.6% | 2.55 | 0 / 5 / 4 | −7.4 detection, +1.20 false alarms: worse |
+| Static, raw t3 | 4.6% | 0.87 | 0 / 1 / 8 | −3.4, −0.48 |
+| Onset, symbols (E1) | 10.9% | 1.60 | 3 / 1 / 5 | — |
+| Onset, raw | 13.1% | 4.47 | 0 / 3 / 6 | +2.3, +2.87 |
+| Onset, raw t3 | 9.7% | 1.44 | 3 / 0 / 6 | −1.1, −0.16 |
+| Offset+onset, symbols (D75 #3) | 12.6% | 0.70 | 3 / 0 / 6 | +1.7, −0.89 (minus onset) |
+| Fine static, symbols | 7.4% | 0.60 | 0 / 0 / 9 | −0.6, −0.76 |
+| **Fine onset, symbols** | **11.4%** | **0.74** | **3 / 0 / 6** | **+0.6 [−2.9, +4.6], −0.86 [−1.12, −0.61]: better** |
+
+- **Raw numbers (Normal) are over-confident on IBM too:** false alarms rise 2-3 times. Over the whole incident (segments from the start, post hoc, detection only) they detect far more: onset raw 52.0% against 27.4% for onset symbols, better than 6 rules and worse than 1. The trade-off is the same as on calm Mozilla series.
+- **The 12-level alphabet helps on IBM:** with the onset model it halves the false alarms at the same detection and is better than the tuned SPRT, B7 and Kayenta (false alarms −1.54, −1.58 and −1.25). At 2× drift: 11.4% and 0.19, better than 4 rules. With both channels the fine solves converged; only the latency-only fine solves did not.
+- **The dial on IBM:** almost no threshold keeps false alarms within 0.5 or 1 per 100 calm windows (only offset+onset with symbols at 1: 12.6%, 0.70, tied with CUSUM's 14.9%, 0.79). Within 2, the static and onset dials detect 3-5 points fewer than the best SPRT and CUSUM settings (ties). The dial does not help on IBM.
 
 ### #4. Known regressions injected into real calm series (`d76_inject_*`)
 
@@ -753,4 +773,5 @@ All figures are at the fitted drift unless stated otherwise. "Points" means perc
 - **The raw belief is over-confident on real calm series:** in the injection test it raises more false alarms than the symbol belief. A Normal likelihood is too thin-tailed for real benchmark noise; the symbols' bounded evidence is a crude but effective guard.
 - **A threshold on SARSOP's belief is the dial practitioners need,** at least for the static model: at 10% wrong flags it detects more than the best GLR setting on Mozilla, and on injected 5% slowdowns the offset+onset belief detects five times as many as CUSUM or GLR at the same false-alarm share. Pricing false rollbacks does not provide such a dial.
 - **The offset+onset model is not a free fix:** it halves false alarms on IBM but adds noise flags on Mozilla.
-- **The fine alphabet adds little** and is hard to solve in the latency-only view (gaps of 3-9% after an hour).
+- **The fine alphabet helps where it can be solved:** on IBM (both signals, converged solves) the 12-level onset policy halves false alarms at equal detection. In the latency-only view its solves end at gaps of 3-9% and it adds little on Mozilla.
+- **On IBM, raw numbers trade false alarms for detection,** and no dial setting reaches 1 false alarm per 100 calm windows except offset+onset.

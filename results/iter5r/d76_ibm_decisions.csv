@@ -1,0 +1,433 @@
+main_drift,segments,filter,rule,detected_diff,detected_diff_lo,detected_diff_hi,fa_diff,fa_diff_lo,fa_diff_hi,verdict
+0.0344,post hoc: from start,static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.06286,-0.1829,0.04571,,,,no clear difference
+0.0344,post hoc: from start,static / symbols,B0 fixed-schedule (bake 1),0.2343,0.1714,0.3029,,,,SARSOP better
+0.0344,post hoc: from start,static / symbols,"B1 flagger (k=1, N=3)",-0.3314,-0.4114,-0.2457,,,,rule better
+0.0344,post hoc: from start,static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.1086,-0.1543,-0.06286,,,,rule better
+0.0344,post hoc: from start,static / symbols,B7 belief-threshold (theta=0.7),-0.1086,-0.1429,-0.07429,,,,rule better
+0.0344,post hoc: from start,static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.3771,-0.4743,-0.2743,,,,rule better
+0.0344,post hoc: from start,static / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.2343,-0.3086,-0.1657,,,,rule better
+0.0344,post hoc: from start,static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.05143,-0.1143,0.02286,,,,no clear difference
+0.0344,post hoc: from start,static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.16,0.07986,0.24,,,,SARSOP better
+0.0344,post hoc: from start,static / raw,"Argo static (success>=0.999, failureLimit 10)",0.05143,-0.06286,0.1657,,,,no clear difference
+0.0344,post hoc: from start,static / raw,B0 fixed-schedule (bake 1),0.3486,0.3086,0.3943,,,,SARSOP better
+0.0344,post hoc: from start,static / raw,"B1 flagger (k=1, N=3)",-0.2171,-0.3029,-0.1371,,,,rule better
+0.0344,post hoc: from start,static / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.005714,-0.05729,0.07429,,,,no clear difference
+0.0344,post hoc: from start,static / raw,B7 belief-threshold (theta=0.7),0.005714,-0.04571,0.05714,,,,no clear difference
+0.0344,post hoc: from start,static / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.2629,-0.36,-0.16,,,,rule better
+0.0344,post hoc: from start,static / raw,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.12,-0.2,-0.04,,,,rule better
+0.0344,post hoc: from start,static / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.06286,0.005571,0.1314,,,,SARSOP better
+0.0344,post hoc: from start,static / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.2743,0.2114,0.3371,,,,SARSOP better
+0.0344,post hoc: from start,static / raw,static / symbols,0.1143,0.06286,0.1657,,,,SARSOP better
+0.0344,post hoc: from start,static / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1314,-0.24,-0.02286,,,,rule better
+0.0344,post hoc: from start,static / raw t3,B0 fixed-schedule (bake 1),0.1657,0.1257,0.2114,,,,SARSOP better
+0.0344,post hoc: from start,static / raw t3,"B1 flagger (k=1, N=3)",-0.4,-0.4801,-0.3143,,,,rule better
+0.0344,post hoc: from start,static / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.1771,-0.24,-0.1086,,,,rule better
+0.0344,post hoc: from start,static / raw t3,B7 belief-threshold (theta=0.7),-0.1771,-0.2286,-0.12,,,,rule better
+0.0344,post hoc: from start,static / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.4457,-0.5314,-0.3486,,,,rule better
+0.0344,post hoc: from start,static / raw t3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.3029,-0.3886,-0.2171,,,,rule better
+0.0344,post hoc: from start,static / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.12,-0.1771,-0.05714,,,,rule better
+0.0344,post hoc: from start,static / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.09143,0.02857,0.1543,,,,SARSOP better
+0.0344,post hoc: from start,static / raw t3,static / symbols,-0.06857,-0.12,-0.01714,,,,rule better
+0.0344,post hoc: from start,onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.02286,-0.1371,0.08571,,,,no clear difference
+0.0344,post hoc: from start,onset / symbols,B0 fixed-schedule (bake 1),0.2743,0.2057,0.3429,,,,SARSOP better
+0.0344,post hoc: from start,onset / symbols,"B1 flagger (k=1, N=3)",-0.2914,-0.3714,-0.2114,,,,rule better
+0.0344,post hoc: from start,onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.06857,-0.1143,-0.02857,,,,rule better
+0.0344,post hoc: from start,onset / symbols,B7 belief-threshold (theta=0.7),-0.06857,-0.1086,-0.02857,,,,rule better
+0.0344,post hoc: from start,onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.3371,-0.4287,-0.24,,,,rule better
+0.0344,post hoc: from start,onset / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.1943,-0.2686,-0.1257,,,,rule better
+0.0344,post hoc: from start,onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.01143,-0.08,0.06857,,,,no clear difference
+0.0344,post hoc: from start,onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.2,0.12,0.28,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,"Argo static (success>=0.999, failureLimit 10)",0.2229,0.1429,0.3086,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,B0 fixed-schedule (bake 1),0.52,0.4457,0.6,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,"B1 flagger (k=1, N=3)",-0.04571,-0.09714,0.005714,,,,no clear difference
+0.0344,post hoc: from start,onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.1771,0.12,0.24,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,B7 belief-threshold (theta=0.7),0.1771,0.1143,0.24,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.09143,-0.1543,-0.02286,,,,rule better
+0.0344,post hoc: from start,onset / raw,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.05143,-0.01143,0.1143,,,,no clear difference
+0.0344,post hoc: from start,onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.2343,0.1657,0.3029,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.4457,0.3714,0.5201,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw,onset / symbols,0.2457,0.1771,0.3143,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.02857,-0.1371,0.06857,,,,no clear difference
+0.0344,post hoc: from start,onset / raw t3,B0 fixed-schedule (bake 1),0.2686,0.2057,0.3429,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw t3,"B1 flagger (k=1, N=3)",-0.2971,-0.3771,-0.2171,,,,rule better
+0.0344,post hoc: from start,onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.07429,-0.1486,0,,,,no clear difference
+0.0344,post hoc: from start,onset / raw t3,B7 belief-threshold (theta=0.7),-0.07429,-0.1429,-0.005714,,,,rule better
+0.0344,post hoc: from start,onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.3429,-0.4287,-0.2514,,,,rule better
+0.0344,post hoc: from start,onset / raw t3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.2,-0.28,-0.1257,,,,rule better
+0.0344,post hoc: from start,onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.01714,-0.06286,0.02857,,,,no clear difference
+0.0344,post hoc: from start,onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1943,0.1257,0.2629,,,,SARSOP better
+0.0344,post hoc: from start,onset / raw t3,onset / symbols,-0.005714,-0.07429,0.06286,,,,no clear difference
+0.0344,post hoc: from start,offset+onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1029,-0.2,-0.01714,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,B0 fixed-schedule (bake 1),0.1943,0.1371,0.2571,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / symbols,"B1 flagger (k=1, N=3)",-0.3714,-0.4286,-0.3143,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.1486,-0.2057,-0.09714,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,B7 belief-threshold (theta=0.7),-0.1486,-0.2,-0.09714,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.4171,-0.4914,-0.3486,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.2743,-0.3371,-0.2171,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.09143,-0.1429,-0.04,,,,rule better
+0.0344,post hoc: from start,offset+onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.12,0.05714,0.1771,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / symbols,onset / symbols,-0.08,-0.1314,-0.03429,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw,"Argo static (success>=0.999, failureLimit 10)",0.2171,0.1371,0.3029,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw,B0 fixed-schedule (bake 1),0.5143,0.4343,0.5943,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw,"B1 flagger (k=1, N=3)",-0.05143,-0.1029,0,,,,no clear difference
+0.0344,post hoc: from start,offset+onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.1714,0.1143,0.2343,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw,B7 belief-threshold (theta=0.7),0.1714,0.1086,0.2343,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.09714,-0.1657,-0.02857,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",0.04571,-0.01714,0.1086,,,,no clear difference
+0.0344,post hoc: from start,offset+onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.2286,0.16,0.2973,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.44,0.3657,0.52,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw,offset+onset / symbols,0.32,0.2514,0.3886,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.04571,-0.16,0.05714,,,,no clear difference
+0.0344,post hoc: from start,offset+onset / raw t3,B0 fixed-schedule (bake 1),0.2514,0.1886,0.3257,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw t3,"B1 flagger (k=1, N=3)",-0.3143,-0.3943,-0.2343,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.09143,-0.1657,-0.01714,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw t3,B7 belief-threshold (theta=0.7),-0.09143,-0.16,-0.02286,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.36,-0.4514,-0.2686,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw t3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.2171,-0.2971,-0.1429,,,,rule better
+0.0344,post hoc: from start,offset+onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.03429,-0.08571,0.01157,,,,no clear difference
+0.0344,post hoc: from start,offset+onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1771,0.1086,0.2459,,,,SARSOP better
+0.0344,post hoc: from start,offset+onset / raw t3,offset+onset / symbols,0.05714,0.01714,0.1029,,,,SARSOP better
+0.0344,post hoc: from start,fine static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1543,-0.2629,-0.05143,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,B0 fixed-schedule (bake 1),0.1429,0.09143,0.1943,,,,SARSOP better
+0.0344,post hoc: from start,fine static / symbols,"B1 flagger (k=1, N=3)",-0.4229,-0.4971,-0.3486,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.2,-0.2514,-0.1543,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,B7 belief-threshold (theta=0.7),-0.2,-0.24,-0.1657,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.4686,-0.56,-0.377,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.3257,-0.4,-0.2571,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.1429,-0.2,-0.07429,,,,rule better
+0.0344,post hoc: from start,fine static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.06857,0,0.1314,,,,no clear difference
+0.0344,post hoc: from start,fine static / symbols,static / symbols,-0.09143,-0.1257,-0.05714,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.12,-0.2343,-0.01714,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,B0 fixed-schedule (bake 1),0.1771,0.1086,0.2514,,,,SARSOP better
+0.0344,post hoc: from start,fine onset / symbols,"B1 flagger (k=1, N=3)",-0.3886,-0.4629,-0.32,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.1657,-0.2171,-0.1143,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,B7 belief-threshold (theta=0.7),-0.1657,-0.2114,-0.12,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.4343,-0.5257,-0.3429,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.2914,-0.3543,-0.2286,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.1086,-0.1657,-0.04,,,,rule better
+0.0344,post hoc: from start,fine onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1029,0.02286,0.1829,,,,SARSOP better
+0.0344,post hoc: from start,fine onset / symbols,onset / symbols,-0.09714,-0.1429,-0.05714,,,,rule better
+0.0344,preregistered,static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1486,-0.2343,-0.07429,-0.2062,-0.7141,0.342,no clear difference
+0.0344,preregistered,static / symbols,B0 fixed-schedule (bake 1),0.08,0.04571,0.1144,1.355,1.082,1.657,no clear difference
+0.0344,preregistered,static / symbols,"B1 flagger (k=1, N=3)",-0.1314,-0.2114,-0.057,-2.369,-2.74,-1.988,no clear difference
+0.0344,preregistered,static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.01143,-0.05714,0.03429,-0.9219,-1.306,-0.5604,no clear difference
+0.0344,preregistered,static / symbols,B7 belief-threshold (theta=0.7),0,-0.04571,0.04,-0.9583,-1.338,-0.6108,SARSOP better
+0.0344,preregistered,static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.06857,-0.1257,-0.01714,-4.276,-5.141,-3.573,no clear difference
+0.0344,preregistered,static / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.1029,-0.1771,-0.03429,-1.376,-1.643,-1.084,no clear difference
+0.0344,preregistered,static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0,-0.04571,0.04571,-0.6326,-0.9806,-0.2477,SARSOP better
+0.0344,preregistered,static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.01714,-0.04,0.06857,1.095,0.7012,1.488,no clear difference
+0.0344,preregistered,static / raw,"Argo static (success>=0.999, failureLimit 10)",-0.2229,-0.3029,-0.1486,0.9903,0.3378,1.714,rule better
+0.0344,preregistered,static / raw,B0 fixed-schedule (bake 1),0.005714,0,0.01714,2.552,2.061,3.063,no clear difference
+0.0344,preregistered,static / raw,"B1 flagger (k=1, N=3)",-0.2057,-0.2914,-0.1257,-1.172,-1.76,-0.5947,no clear difference
+0.0344,preregistered,static / raw,"B6 SPRT (alpha=0.001, beta=0.8)",-0.08571,-0.12,-0.05143,0.2746,-0.1329,0.686,rule better
+0.0344,preregistered,static / raw,B7 belief-threshold (theta=0.7),-0.07429,-0.1143,-0.04,0.2382,-0.1626,0.6293,rule better
+0.0344,preregistered,static / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.1429,-0.2057,-0.08,-3.08,-3.887,-2.351,no clear difference
+0.0344,preregistered,static / raw,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.1771,-0.2629,-0.1027,-0.1797,-0.5776,0.2492,no clear difference
+0.0344,preregistered,static / raw,"Kayenta score (fail<25.0, pass>=95.0)",-0.07429,-0.12,-0.03429,0.5639,0.1813,0.9399,rule better
+0.0344,preregistered,static / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",-0.05714,-0.12,-0.01129,2.292,1.795,2.835,rule better
+0.0344,preregistered,static / raw,static / symbols,-0.07429,-0.1143,-0.03429,1.196,0.7837,1.607,rule better
+0.0344,preregistered,static / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1829,-0.2686,-0.1086,-0.6873,-1.088,-0.2837,no clear difference
+0.0344,preregistered,static / raw t3,B0 fixed-schedule (bake 1),0.04571,0.01714,0.08,0.8741,0.6114,1.178,no clear difference
+0.0344,preregistered,static / raw t3,"B1 flagger (k=1, N=3)",-0.1657,-0.2514,-0.08571,-2.85,-3.367,-2.33,no clear difference
+0.0344,preregistered,static / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.04571,-0.09143,-0.005714,-1.403,-1.941,-0.8503,no clear difference
+0.0344,preregistered,static / raw t3,B7 belief-threshold (theta=0.7),-0.03429,-0.06857,-0.005714,-1.439,-2.004,-0.9018,no clear difference
+0.0344,preregistered,static / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.1029,-0.1657,-0.05143,-4.757,-5.808,-3.881,no clear difference
+0.0344,preregistered,static / raw t3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.1371,-0.2171,-0.06857,-1.857,-2.293,-1.444,no clear difference
+0.0344,preregistered,static / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.03429,-0.08,0.01143,-1.114,-1.513,-0.6397,no clear difference
+0.0344,preregistered,static / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",-0.01714,-0.08,0.03429,0.6141,0.3423,0.8711,rule better
+0.0344,preregistered,static / raw t3,static / symbols,-0.03429,-0.06286,-0.005714,-0.4811,-0.8539,-0.1327,no clear difference
+0.0344,preregistered,onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.12,-0.2114,-0.04,0.03798,-0.4706,0.5959,rule better
+0.0344,preregistered,onset / symbols,B0 fixed-schedule (bake 1),0.1086,0.06286,0.1657,1.599,1.279,1.912,no clear difference
+0.0344,preregistered,onset / symbols,"B1 flagger (k=1, N=3)",-0.1029,-0.183,-0.02286,-2.125,-2.456,-1.782,no clear difference
+0.0344,preregistered,onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",0.01714,-0.04,0.06857,-0.6777,-1.025,-0.3454,SARSOP better
+0.0344,preregistered,onset / symbols,B7 belief-threshold (theta=0.7),0.02857,-0.02286,0.08,-0.7141,-1.07,-0.3873,SARSOP better
+0.0344,preregistered,onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.04,-0.09143,0.01143,-4.032,-4.947,-3.305,no clear difference
+0.0344,preregistered,onset / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.07429,-0.1429,-0.01143,-1.132,-1.417,-0.8587,no clear difference
+0.0344,preregistered,onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0.02857,-0.01714,0.07429,-0.3883,-0.7382,-0.02163,SARSOP better
+0.0344,preregistered,onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.04571,-0.01143,0.1029,1.339,0.8895,1.749,no clear difference
+0.0344,preregistered,onset / raw,"Argo static (success>=0.999, failureLimit 10)",-0.09714,-0.1657,-0.03429,2.912,2.041,3.882,rule better
+0.0344,preregistered,onset / raw,B0 fixed-schedule (bake 1),0.1314,0.07429,0.1944,4.474,3.696,5.329,no clear difference
+0.0344,preregistered,onset / raw,"B1 flagger (k=1, N=3)",-0.08,-0.1486,-0.01143,0.7497,-0.006792,1.553,rule better
+0.0344,preregistered,onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.04,-0.01143,0.09714,2.197,1.487,2.943,no clear difference
+0.0344,preregistered,onset / raw,B7 belief-threshold (theta=0.7),0.05143,0,0.1086,2.16,1.47,2.906,no clear difference
+0.0344,preregistered,onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.01714,-0.06286,0.02857,-1.158,-1.88,-0.511,no clear difference
+0.0344,preregistered,onset / raw,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.05143,-0.12,0.01143,1.742,1.06,2.481,rule better
+0.0344,preregistered,onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.05143,-0.005714,0.1143,2.486,1.798,3.257,no clear difference
+0.0344,preregistered,onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.06857,0.01143,0.1371,4.214,3.351,5.135,no clear difference
+0.0344,preregistered,onset / raw,onset / symbols,0.02286,-0.04,0.08,2.874,2.228,3.583,no clear difference
+0.0344,preregistered,onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1314,-0.2171,-0.04571,-0.12,-0.6131,0.3841,no clear difference
+0.0344,preregistered,onset / raw t3,B0 fixed-schedule (bake 1),0.09714,0.04,0.1714,1.441,1.115,1.782,no clear difference
+0.0344,preregistered,onset / raw t3,"B1 flagger (k=1, N=3)",-0.1143,-0.1943,-0.03429,-2.283,-2.747,-1.805,no clear difference
+0.0344,preregistered,onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",0.005714,-0.05714,0.07429,-0.8357,-1.336,-0.3454,SARSOP better
+0.0344,preregistered,onset / raw t3,B7 belief-threshold (theta=0.7),0.01714,-0.04,0.08571,-0.8721,-1.408,-0.3809,SARSOP better
+0.0344,preregistered,onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.05143,-0.12,0.02286,-4.19,-5.202,-3.323,no clear difference
+0.0344,preregistered,onset / raw t3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.08571,-0.16,-0.01143,-1.29,-1.678,-0.9103,no clear difference
+0.0344,preregistered,onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",0.01714,-0.03429,0.06857,-0.5463,-0.9128,-0.1513,SARSOP better
+0.0344,preregistered,onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.03429,-0.01714,0.09157,1.181,0.8508,1.498,no clear difference
+0.0344,preregistered,onset / raw t3,onset / symbols,-0.01143,-0.04571,0.02857,-0.158,-0.5234,0.1865,no clear difference
+0.0344,preregistered,offset+onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1029,-0.1886,-0.02286,-0.8565,-1.248,-0.4635,no clear difference
+0.0344,preregistered,offset+onset / symbols,B0 fixed-schedule (bake 1),0.1257,0.05714,0.2057,0.7049,0.4308,0.9675,no clear difference
+0.0344,preregistered,offset+onset / symbols,"B1 flagger (k=1, N=3)",-0.08571,-0.1657,-0.01714,-3.019,-3.439,-2.588,no clear difference
+0.0344,preregistered,offset+onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",0.03429,-0.03429,0.1086,-1.572,-2.076,-1.074,SARSOP better
+0.0344,preregistered,offset+onset / symbols,B7 belief-threshold (theta=0.7),0.04571,-0.02286,0.1257,-1.609,-2.123,-1.101,SARSOP better
+0.0344,preregistered,offset+onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.02286,-0.09714,0.04571,-4.927,-5.95,-4.078,no clear difference
+0.0344,preregistered,offset+onset / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.05714,-0.12,0,-2.026,-2.414,-1.626,no clear difference
+0.0344,preregistered,offset+onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0.04571,-0.01143,0.1029,-1.283,-1.614,-0.8774,SARSOP better
+0.0344,preregistered,offset+onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.06286,0.005714,0.1314,0.4449,0.1029,0.7571,no clear difference
+0.0344,preregistered,offset+onset / symbols,onset / symbols,0.01714,-0.02286,0.06286,-0.8945,-1.23,-0.6029,SARSOP better
+0.0344,preregistered,offset+onset / raw,"Argo static (success>=0.999, failureLimit 10)",-0.09714,-0.1657,-0.03429,2.505,1.607,3.421,rule better
+0.0344,preregistered,offset+onset / raw,B0 fixed-schedule (bake 1),0.1314,0.07429,0.1944,4.067,3.319,4.87,no clear difference
+0.0344,preregistered,offset+onset / raw,"B1 flagger (k=1, N=3)",-0.08,-0.1486,-0.01143,0.3425,-0.4597,1.173,rule better
+0.0344,preregistered,offset+onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.04,-0.01143,0.09714,1.79,1.125,2.499,no clear difference
+0.0344,preregistered,offset+onset / raw,B7 belief-threshold (theta=0.7),0.05143,0,0.1086,1.753,1.094,2.473,no clear difference
+0.0344,preregistered,offset+onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.01714,-0.06286,0.02857,-1.565,-2.358,-0.8667,no clear difference
+0.0344,preregistered,offset+onset / raw,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.05143,-0.12,0.01143,1.335,0.6582,2.032,rule better
+0.0344,preregistered,offset+onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.05143,-0.005714,0.1143,2.079,1.415,2.81,no clear difference
+0.0344,preregistered,offset+onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.06857,0.01143,0.1371,3.807,2.981,4.679,no clear difference
+0.0344,preregistered,offset+onset / raw,offset+onset / symbols,0.005714,-0.06857,0.07429,3.362,2.582,4.194,no clear difference
+0.0344,preregistered,offset+onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1371,-0.2229,-0.05143,-0.1641,-0.6276,0.2975,no clear difference
+0.0344,preregistered,offset+onset / raw t3,B0 fixed-schedule (bake 1),0.09143,0.03429,0.1657,1.397,1.08,1.708,no clear difference
+0.0344,preregistered,offset+onset / raw t3,"B1 flagger (k=1, N=3)",-0.12,-0.2,-0.04,-2.327,-2.771,-1.856,no clear difference
+0.0344,preregistered,offset+onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",0,-0.06286,0.06857,-0.8798,-1.382,-0.3963,SARSOP better
+0.0344,preregistered,offset+onset / raw t3,B7 belief-threshold (theta=0.7),0.01143,-0.04571,0.08,-0.9162,-1.444,-0.4368,SARSOP better
+0.0344,preregistered,offset+onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.05714,-0.1257,0.01714,-4.234,-5.237,-3.379,no clear difference
+0.0344,preregistered,offset+onset / raw t3,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.09143,-0.1601,-0.01714,-1.334,-1.718,-0.9589,no clear difference
+0.0344,preregistered,offset+onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",0.01143,-0.03429,0.06286,-0.5904,-0.9512,-0.1849,SARSOP better
+0.0344,preregistered,offset+onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02857,-0.02286,0.08586,1.137,0.8306,1.424,no clear difference
+0.0344,preregistered,offset+onset / raw t3,offset+onset / symbols,-0.03429,-0.06857,-0.005714,0.6924,0.4263,0.9696,rule better
+0.0344,preregistered,fine static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1543,-0.2229,-0.09143,-0.962,-1.403,-0.4928,no clear difference
+0.0344,preregistered,fine static / symbols,B0 fixed-schedule (bake 1),0.07429,0.04,0.1086,0.5994,0.3916,0.8213,no clear difference
+0.0344,preregistered,fine static / symbols,"B1 flagger (k=1, N=3)",-0.1371,-0.2116,-0.06857,-3.125,-3.511,-2.747,no clear difference
+0.0344,preregistered,fine static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.01714,-0.06857,0.02857,-1.678,-2.116,-1.283,no clear difference
+0.0344,preregistered,fine static / symbols,B7 belief-threshold (theta=0.7),-0.005714,-0.05714,0.05143,-1.714,-2.174,-1.312,no clear difference
+0.0344,preregistered,fine static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.07429,-0.1429,-0.01143,-5.032,-6.048,-4.212,no clear difference
+0.0344,preregistered,fine static / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.1086,-0.1771,-0.04571,-2.132,-2.499,-1.795,no clear difference
+0.0344,preregistered,fine static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.005714,-0.05143,0.04,-1.388,-1.689,-1.087,no clear difference
+0.0344,preregistered,fine static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.01143,-0.04,0.05714,0.3394,0.001997,0.6483,no clear difference
+0.0344,preregistered,fine static / symbols,static / symbols,-0.005714,-0.04571,0.03429,-0.7558,-1.022,-0.5161,no clear difference
+0.0344,preregistered,fine onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1143,-0.2057,-0.03429,-0.8264,-1.293,-0.3242,no clear difference
+0.0344,preregistered,fine onset / symbols,B0 fixed-schedule (bake 1),0.1143,0.06857,0.1657,0.735,0.495,0.9797,no clear difference
+0.0344,preregistered,fine onset / symbols,"B1 flagger (k=1, N=3)",-0.09714,-0.1771,-0.02286,-2.989,-3.372,-2.579,no clear difference
+0.0344,preregistered,fine onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",0.02286,-0.02857,0.07429,-1.542,-1.939,-1.17,SARSOP better
+0.0344,preregistered,fine onset / symbols,B7 belief-threshold (theta=0.7),0.03429,-0.01714,0.08,-1.578,-2.001,-1.21,SARSOP better
+0.0344,preregistered,fine onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",-0.03429,-0.1029,0.02286,-4.896,-5.885,-4.078,no clear difference
+0.0344,preregistered,fine onset / symbols,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",-0.06857,-0.1371,-0.005714,-1.996,-2.306,-1.704,no clear difference
+0.0344,preregistered,fine onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0.03429,-0.01143,0.08,-1.253,-1.536,-0.9766,SARSOP better
+0.0344,preregistered,fine onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.05143,-0.01143,0.1143,0.4751,0.1318,0.7824,no clear difference
+0.0344,preregistered,fine onset / symbols,onset / symbols,0.005714,-0.02857,0.04571,-0.8644,-1.117,-0.6149,SARSOP better
+0.0688,post hoc: from start,static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1771,-0.2914,-0.06857,,,,rule better
+0.0688,post hoc: from start,static / symbols,B0 fixed-schedule (bake 1),0.12,0.08,0.16,,,,SARSOP better
+0.0688,post hoc: from start,static / symbols,"B1 flagger (k=1, N=2)",-0.48,-0.56,-0.4,,,,rule better
+0.0688,post hoc: from start,static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.08571,-0.1371,-0.04,,,,rule better
+0.0688,post hoc: from start,static / symbols,B7 belief-threshold (theta=0.5),-0.1257,-0.1829,-0.07429,,,,rule better
+0.0688,post hoc: from start,static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.2857,-0.3886,-0.1827,,,,rule better
+0.0688,post hoc: from start,static / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.2286,-0.3429,-0.1257,,,,rule better
+0.0688,post hoc: from start,static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.12,-0.1829,-0.05143,,,,rule better
+0.0688,post hoc: from start,static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.04571,-0.02286,0.1029,,,,no clear difference
+0.0688,post hoc: from start,static / raw,"Argo static (success>=0.999, failureLimit 10)",-0.01143,-0.12,0.09143,,,,no clear difference
+0.0688,post hoc: from start,static / raw,B0 fixed-schedule (bake 1),0.2857,0.24,0.3371,,,,SARSOP better
+0.0688,post hoc: from start,static / raw,"B1 flagger (k=1, N=2)",-0.3143,-0.3943,-0.2286,,,,rule better
+0.0688,post hoc: from start,static / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.08,0.02857,0.1314,,,,SARSOP better
+0.0688,post hoc: from start,static / raw,B7 belief-threshold (theta=0.5),0.04,0,0.08571,,,,no clear difference
+0.0688,post hoc: from start,static / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.12,-0.2114,-0.02857,,,,rule better
+0.0688,post hoc: from start,static / raw,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.06286,-0.1657,0.03429,,,,no clear difference
+0.0688,post hoc: from start,static / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.04571,-0.005714,0.09714,,,,no clear difference
+0.0688,post hoc: from start,static / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.2114,0.1371,0.2743,,,,SARSOP better
+0.0688,post hoc: from start,static / raw,static / symbols,0.1657,0.12,0.2171,,,,SARSOP better
+0.0688,post hoc: from start,static / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1543,-0.28,-0.03429,,,,rule better
+0.0688,post hoc: from start,static / raw t3,B0 fixed-schedule (bake 1),0.1429,0.1029,0.1829,,,,SARSOP better
+0.0688,post hoc: from start,static / raw t3,"B1 flagger (k=1, N=2)",-0.4571,-0.5486,-0.36,,,,rule better
+0.0688,post hoc: from start,static / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.06286,-0.12,0,,,,no clear difference
+0.0688,post hoc: from start,static / raw t3,B7 belief-threshold (theta=0.5),-0.1029,-0.1543,-0.05143,,,,rule better
+0.0688,post hoc: from start,static / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.2629,-0.3714,-0.1541,,,,rule better
+0.0688,post hoc: from start,static / raw t3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.2057,-0.3257,-0.08571,,,,rule better
+0.0688,post hoc: from start,static / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.09714,-0.16,-0.02857,,,,rule better
+0.0688,post hoc: from start,static / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.06857,-0.005714,0.1371,,,,no clear difference
+0.0688,post hoc: from start,static / raw t3,static / symbols,0.02286,-0.01714,0.06286,,,,no clear difference
+0.0688,post hoc: from start,onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1143,-0.2114,-0.01714,,,,rule better
+0.0688,post hoc: from start,onset / symbols,B0 fixed-schedule (bake 1),0.1829,0.12,0.2457,,,,SARSOP better
+0.0688,post hoc: from start,onset / symbols,"B1 flagger (k=1, N=2)",-0.4171,-0.48,-0.36,,,,rule better
+0.0688,post hoc: from start,onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.02286,-0.05143,0,,,,no clear difference
+0.0688,post hoc: from start,onset / symbols,B7 belief-threshold (theta=0.5),-0.06286,-0.1029,-0.02286,,,,rule better
+0.0688,post hoc: from start,onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.2229,-0.3086,-0.1314,,,,rule better
+0.0688,post hoc: from start,onset / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1657,-0.2571,-0.08,,,,rule better
+0.0688,post hoc: from start,onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.05714,-0.1143,0,,,,no clear difference
+0.0688,post hoc: from start,onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1086,0.03429,0.1771,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,"Argo static (success>=0.999, failureLimit 10)",0.1371,0.03429,0.2343,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,B0 fixed-schedule (bake 1),0.4343,0.3543,0.5086,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,"B1 flagger (k=1, N=2)",-0.1657,-0.2286,-0.1029,,,,rule better
+0.0688,post hoc: from start,onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.2286,0.1713,0.2914,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,B7 belief-threshold (theta=0.5),0.1886,0.1257,0.2514,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.02857,-0.02857,0.09143,,,,no clear difference
+0.0688,post hoc: from start,onset / raw,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.08571,-0.01143,0.1829,,,,no clear difference
+0.0688,post hoc: from start,onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.1943,0.1371,0.2571,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.36,0.2857,0.4343,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw,onset / symbols,0.2514,0.1943,0.3086,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.05143,-0.1657,0.05714,,,,no clear difference
+0.0688,post hoc: from start,onset / raw t3,B0 fixed-schedule (bake 1),0.2457,0.1829,0.3143,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw t3,"B1 flagger (k=1, N=2)",-0.3543,-0.44,-0.2629,,,,rule better
+0.0688,post hoc: from start,onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",0.04,-0.01143,0.09143,,,,no clear difference
+0.0688,post hoc: from start,onset / raw t3,B7 belief-threshold (theta=0.5),0,-0.05143,0.04571,,,,no clear difference
+0.0688,post hoc: from start,onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.16,-0.2514,-0.06857,,,,rule better
+0.0688,post hoc: from start,onset / raw t3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1029,-0.2114,0,,,,no clear difference
+0.0688,post hoc: from start,onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",0.005714,-0.04,0.05143,,,,no clear difference
+0.0688,post hoc: from start,onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1714,0.09143,0.2401,,,,SARSOP better
+0.0688,post hoc: from start,onset / raw t3,onset / symbols,0.06286,0.01714,0.1086,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.12,-0.2171,-0.02857,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,B0 fixed-schedule (bake 1),0.1771,0.1143,0.24,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / symbols,"B1 flagger (k=1, N=2)",-0.4229,-0.4857,-0.3657,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.02857,-0.05714,-0.005714,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,B7 belief-threshold (theta=0.5),-0.06857,-0.1029,-0.03429,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.2286,-0.3087,-0.1371,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1714,-0.2571,-0.09143,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.06286,-0.1143,-0.005714,,,,rule better
+0.0688,post hoc: from start,offset+onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.1029,0.03429,0.1657,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / symbols,onset / symbols,-0.005714,-0.01714,0,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw,"Argo static (success>=0.999, failureLimit 10)",0.1143,0.01714,0.2114,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw,B0 fixed-schedule (bake 1),0.4114,0.3314,0.4857,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw,"B1 flagger (k=1, N=2)",-0.1886,-0.2457,-0.1314,,,,rule better
+0.0688,post hoc: from start,offset+onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.2057,0.1429,0.2629,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw,B7 belief-threshold (theta=0.5),0.1657,0.1029,0.2286,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.005714,-0.04,0.05714,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",0.06286,-0.02857,0.1543,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.1714,0.12,0.2229,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.3371,0.2629,0.4114,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw,offset+onset / symbols,0.2343,0.1771,0.2914,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.06286,-0.1771,0.04571,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw t3,B0 fixed-schedule (bake 1),0.2343,0.1714,0.3029,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw t3,"B1 flagger (k=1, N=2)",-0.3657,-0.4514,-0.28,,,,rule better
+0.0688,post hoc: from start,offset+onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",0.02857,-0.02857,0.08,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw t3,B7 belief-threshold (theta=0.5),-0.01143,-0.06286,0.03429,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.1714,-0.2571,-0.08,,,,rule better
+0.0688,post hoc: from start,offset+onset / raw t3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1143,-0.2171,-0.01143,,,,rule better
+0.0688,post hoc: from start,offset+onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.005714,-0.04571,0.04,,,,no clear difference
+0.0688,post hoc: from start,offset+onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.16,0.08571,0.2286,,,,SARSOP better
+0.0688,post hoc: from start,offset+onset / raw t3,offset+onset / symbols,0.05714,0.005714,0.1029,,,,SARSOP better
+0.0688,post hoc: from start,fine static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.2343,-0.3429,-0.1314,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,B0 fixed-schedule (bake 1),0.06286,0.03429,0.09143,,,,SARSOP better
+0.0688,post hoc: from start,fine static / symbols,"B1 flagger (k=1, N=2)",-0.5371,-0.6229,-0.4514,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.1429,-0.2057,-0.08,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,B7 belief-threshold (theta=0.5),-0.1829,-0.2343,-0.1314,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.3429,-0.4457,-0.2343,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.2857,-0.3943,-0.1829,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.1771,-0.2514,-0.1029,,,,rule better
+0.0688,post hoc: from start,fine static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",-0.01143,-0.06871,0.04,,,,no clear difference
+0.0688,post hoc: from start,fine static / symbols,static / symbols,-0.05714,-0.09714,-0.02286,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.2,-0.3086,-0.09714,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,B0 fixed-schedule (bake 1),0.09714,0.05714,0.1429,,,,SARSOP better
+0.0688,post hoc: from start,fine onset / symbols,"B1 flagger (k=1, N=2)",-0.5029,-0.5716,-0.4286,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.1086,-0.16,-0.05714,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,B7 belief-threshold (theta=0.5),-0.1486,-0.2,-0.09714,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.3086,-0.4057,-0.2057,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.2514,-0.3543,-0.1543,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.1429,-0.2057,-0.07429,,,,rule better
+0.0688,post hoc: from start,fine onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02286,-0.04,0.08,,,,no clear difference
+0.0688,post hoc: from start,fine onset / symbols,onset / symbols,-0.08571,-0.1314,-0.03429,,,,rule better
+0.0688,preregistered,static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1543,-0.2343,-0.08,-0.8501,-1.209,-0.4916,no clear difference
+0.0688,preregistered,static / symbols,B0 fixed-schedule (bake 1),0.07429,0.04,0.1086,0.7114,0.495,0.9339,no clear difference
+0.0688,preregistered,static / symbols,"B1 flagger (k=1, N=2)",-0.1086,-0.1714,-0.04571,-3.911,-4.551,-3.32,no clear difference
+0.0688,preregistered,static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.02286,-0.07429,0.02857,-0.7252,-0.9889,-0.4692,no clear difference
+0.0688,preregistered,static / symbols,B7 belief-threshold (theta=0.5),0.005714,-0.04571,0.05714,-1.109,-1.509,-0.777,SARSOP better
+0.0688,preregistered,static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.02857,-0.08571,0.02857,-2.512,-3.352,-1.767,no clear difference
+0.0688,preregistered,static / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1143,-0.1943,-0.05143,-1.533,-1.873,-1.178,no clear difference
+0.0688,preregistered,static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.01143,-0.06857,0.04571,-1.004,-1.462,-0.5266,no clear difference
+0.0688,preregistered,static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.01143,-0.04571,0.06286,0.4514,0.109,0.7716,no clear difference
+0.0688,preregistered,static / raw,"Argo static (success>=0.999, failureLimit 10)",-0.1657,-0.24,-0.09143,0.154,-0.3258,0.6347,rule better
+0.0688,preregistered,static / raw,B0 fixed-schedule (bake 1),0.06286,0.02857,0.1029,1.715,1.427,2.034,no clear difference
+0.0688,preregistered,static / raw,"B1 flagger (k=1, N=2)",-0.12,-0.1886,-0.05714,-2.907,-3.578,-2.255,no clear difference
+0.0688,preregistered,static / raw,"B6 SPRT (alpha=0.001, beta=0.8)",-0.03429,-0.08571,0.01143,0.2788,-0.05269,0.6327,no clear difference
+0.0688,preregistered,static / raw,B7 belief-threshold (theta=0.5),-0.005714,-0.04,0.03429,-0.1048,-0.5365,0.2964,no clear difference
+0.0688,preregistered,static / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.04,-0.1086,0.01714,-1.508,-2.219,-0.8604,no clear difference
+0.0688,preregistered,static / raw,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1257,-0.2,-0.06271,-0.529,-0.9829,-0.05873,no clear difference
+0.0688,preregistered,static / raw,"Kayenta score (fail<25.0, pass>=95.0)",-0.02286,-0.06857,0.02286,-0.0003781,-0.414,0.4533,no clear difference
+0.0688,preregistered,static / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,-0.06286,0.05143,1.455,1.088,1.803,rule better
+0.0688,preregistered,static / raw,static / symbols,-0.01143,-0.05143,0.02286,1.004,0.7218,1.315,rule better
+0.0688,preregistered,static / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1943,-0.2743,-0.1257,-0.6961,-1.073,-0.304,no clear difference
+0.0688,preregistered,static / raw t3,B0 fixed-schedule (bake 1),0.03429,0.005714,0.06857,0.8654,0.5768,1.177,no clear difference
+0.0688,preregistered,static / raw t3,"B1 flagger (k=1, N=2)",-0.1486,-0.2057,-0.09714,-3.757,-4.477,-3.108,no clear difference
+0.0688,preregistered,static / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.06286,-0.1029,-0.02286,-0.5712,-0.8872,-0.2265,no clear difference
+0.0688,preregistered,static / raw t3,B7 belief-threshold (theta=0.5),-0.03429,-0.06857,0,-0.9549,-1.366,-0.5659,no clear difference
+0.0688,preregistered,static / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.06857,-0.12,-0.02286,-2.358,-3.134,-1.617,no clear difference
+0.0688,preregistered,static / raw t3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1543,-0.2343,-0.09143,-1.379,-1.763,-0.9953,no clear difference
+0.0688,preregistered,static / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",-0.05143,-0.09143,-0.01143,-0.8504,-1.207,-0.4652,no clear difference
+0.0688,preregistered,static / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",-0.02857,-0.07429,0.01143,0.6054,0.3332,0.8902,rule better
+0.0688,preregistered,static / raw t3,static / symbols,-0.04,-0.08,-0.005714,0.154,-0.1068,0.424,rule better
+0.0688,preregistered,onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.12,-0.1943,-0.04571,-0.5673,-0.9911,-0.1587,no clear difference
+0.0688,preregistered,onset / symbols,B0 fixed-schedule (bake 1),0.1086,0.05714,0.1714,0.9942,0.7705,1.224,no clear difference
+0.0688,preregistered,onset / symbols,"B1 flagger (k=1, N=2)",-0.07429,-0.1429,0,-3.628,-4.273,-3.069,no clear difference
+0.0688,preregistered,onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",0.01143,-0.03429,0.05714,-0.4424,-0.6659,-0.2155,SARSOP better
+0.0688,preregistered,onset / symbols,B7 belief-threshold (theta=0.5),0.04,-0.01143,0.09143,-0.826,-1.245,-0.505,SARSOP better
+0.0688,preregistered,onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.005714,-0.05714,0.06857,-2.229,-3.074,-1.503,SARSOP better
+0.0688,preregistered,onset / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.08,-0.1486,-0.01143,-1.25,-1.641,-0.8465,no clear difference
+0.0688,preregistered,onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0.02286,-0.02286,0.06857,-0.7216,-1.116,-0.3279,SARSOP better
+0.0688,preregistered,onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.04571,-0.01143,0.1029,0.7342,0.4267,1.012,no clear difference
+0.0688,preregistered,onset / raw,"Argo static (success>=0.999, failureLimit 10)",-0.1314,-0.2,-0.07429,1.525,0.6836,2.387,rule better
+0.0688,preregistered,onset / raw,B0 fixed-schedule (bake 1),0.09714,0.05143,0.1429,3.086,2.364,3.843,no clear difference
+0.0688,preregistered,onset / raw,"B1 flagger (k=1, N=2)",-0.08571,-0.143,-0.02857,-1.536,-2.248,-0.7496,no clear difference
+0.0688,preregistered,onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0,-0.06857,0.06286,1.65,0.9325,2.442,rule better
+0.0688,preregistered,onset / raw,B7 belief-threshold (theta=0.5),0.02857,-0.03429,0.08571,1.266,0.4421,2.081,no clear difference
+0.0688,preregistered,onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.005714,-0.03429,0.02286,-0.1368,-0.7092,0.3722,no clear difference
+0.0688,preregistered,onset / raw,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.09143,-0.1543,-0.02857,0.8418,0.03742,1.679,rule better
+0.0688,preregistered,onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.01143,-0.04571,0.06857,1.37,0.6269,2.166,no clear difference
+0.0688,preregistered,onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.03429,-0.01143,0.08,2.826,2.008,3.643,no clear difference
+0.0688,preregistered,onset / raw,onset / symbols,-0.01143,-0.08,0.04571,2.092,1.397,2.891,rule better
+0.0688,preregistered,onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1429,-0.2229,-0.06286,-0.2853,-0.733,0.1707,no clear difference
+0.0688,preregistered,onset / raw t3,B0 fixed-schedule (bake 1),0.08571,0.03429,0.1543,1.276,0.9675,1.611,no clear difference
+0.0688,preregistered,onset / raw t3,"B1 flagger (k=1, N=2)",-0.09714,-0.1714,-0.01143,-3.346,-3.995,-2.708,no clear difference
+0.0688,preregistered,onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.01143,-0.06286,0.03443,-0.1604,-0.4486,0.1635,no clear difference
+0.0688,preregistered,onset / raw t3,B7 belief-threshold (theta=0.5),0.01714,-0.02286,0.06286,-0.5441,-0.9894,-0.1588,SARSOP better
+0.0688,preregistered,onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.01714,-0.07429,0.05143,-1.947,-2.717,-1.236,no clear difference
+0.0688,preregistered,onset / raw t3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1029,-0.1771,-0.02857,-0.9682,-1.396,-0.5232,no clear difference
+0.0688,preregistered,onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",0,-0.05143,0.05143,-0.4396,-0.7948,-0.03128,SARSOP better
+0.0688,preregistered,onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02286,-0.04,0.08571,1.016,0.7469,1.308,no clear difference
+0.0688,preregistered,onset / raw t3,onset / symbols,-0.02286,-0.05714,0.01143,0.282,0.07322,0.5376,rule better
+0.0688,preregistered,offset+onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1257,-0.2,-0.05143,-0.7134,-1.076,-0.3531,no clear difference
+0.0688,preregistered,offset+onset / symbols,B0 fixed-schedule (bake 1),0.1029,0.04571,0.1657,0.848,0.5996,1.105,no clear difference
+0.0688,preregistered,offset+onset / symbols,"B1 flagger (k=1, N=2)",-0.08,-0.1486,-0.005714,-3.774,-4.428,-3.186,no clear difference
+0.0688,preregistered,offset+onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",0.005714,-0.04,0.05143,-0.5885,-0.8599,-0.3307,SARSOP better
+0.0688,preregistered,offset+onset / symbols,B7 belief-threshold (theta=0.5),0.03429,-0.01714,0.08571,-0.9722,-1.392,-0.6143,SARSOP better
+0.0688,preregistered,offset+onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0,-0.05143,0.05714,-2.375,-3.188,-1.66,SARSOP better
+0.0688,preregistered,offset+onset / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.08571,-0.1543,-0.01714,-1.396,-1.738,-1.067,no clear difference
+0.0688,preregistered,offset+onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0.01714,-0.02286,0.05714,-0.8677,-1.268,-0.4545,SARSOP better
+0.0688,preregistered,offset+onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.04,-0.005857,0.09143,0.588,0.3063,0.8692,no clear difference
+0.0688,preregistered,offset+onset / symbols,onset / symbols,-0.005714,-0.02857,0.01714,-0.1461,-0.283,-0.04036,no clear difference
+0.0688,preregistered,offset+onset / raw,"Argo static (success>=0.999, failureLimit 10)",-0.1257,-0.1943,-0.06286,1.314,0.4873,2.136,rule better
+0.0688,preregistered,offset+onset / raw,B0 fixed-schedule (bake 1),0.1029,0.05714,0.1486,2.875,2.206,3.594,no clear difference
+0.0688,preregistered,offset+onset / raw,"B1 flagger (k=1, N=2)",-0.08,-0.1371,-0.02271,-1.747,-2.473,-0.9722,no clear difference
+0.0688,preregistered,offset+onset / raw,"B6 SPRT (alpha=0.001, beta=0.8)",0.005714,-0.06286,0.06857,1.438,0.7794,2.178,no clear difference
+0.0688,preregistered,offset+onset / raw,B7 belief-threshold (theta=0.5),0.03429,-0.02857,0.09143,1.055,0.2649,1.86,no clear difference
+0.0688,preregistered,offset+onset / raw,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0,-0.02857,0.03429,-0.348,-0.8711,0.1179,no clear difference
+0.0688,preregistered,offset+onset / raw,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.08571,-0.1543,-0.02286,0.6306,-0.1363,1.421,rule better
+0.0688,preregistered,offset+onset / raw,"Kayenta score (fail<25.0, pass>=95.0)",0.01714,-0.04,0.07429,1.159,0.4647,1.895,no clear difference
+0.0688,preregistered,offset+onset / raw,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.04,-0.005714,0.08571,2.615,1.872,3.381,no clear difference
+0.0688,preregistered,offset+onset / raw,offset+onset / symbols,0,-0.063,0.05714,2.027,1.374,2.763,rule better
+0.0688,preregistered,offset+onset / raw t3,"Argo static (success>=0.999, failureLimit 10)",-0.1429,-0.2229,-0.06286,-0.3234,-0.7403,0.1023,no clear difference
+0.0688,preregistered,offset+onset / raw t3,B0 fixed-schedule (bake 1),0.08571,0.03429,0.1543,1.238,0.9612,1.55,no clear difference
+0.0688,preregistered,offset+onset / raw t3,"B1 flagger (k=1, N=2)",-0.09714,-0.1714,-0.01143,-3.384,-4.018,-2.759,no clear difference
+0.0688,preregistered,offset+onset / raw t3,"B6 SPRT (alpha=0.001, beta=0.8)",-0.01143,-0.06286,0.03443,-0.1985,-0.4948,0.1278,no clear difference
+0.0688,preregistered,offset+onset / raw t3,B7 belief-threshold (theta=0.5),0.01714,-0.02286,0.06286,-0.5821,-1.026,-0.1941,SARSOP better
+0.0688,preregistered,offset+onset / raw t3,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.01714,-0.07429,0.05143,-1.985,-2.736,-1.293,no clear difference
+0.0688,preregistered,offset+onset / raw t3,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1029,-0.1771,-0.02857,-1.006,-1.405,-0.5947,no clear difference
+0.0688,preregistered,offset+onset / raw t3,"Kayenta score (fail<25.0, pass>=95.0)",0,-0.05143,0.05143,-0.4777,-0.83,-0.07884,SARSOP better
+0.0688,preregistered,offset+onset / raw t3,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.02286,-0.04,0.08571,0.9781,0.7408,1.245,no clear difference
+0.0688,preregistered,offset+onset / raw t3,offset+onset / symbols,-0.01714,-0.05143,0.01714,0.39,0.1888,0.6236,rule better
+0.0688,preregistered,fine static / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1714,-0.2629,-0.09714,-1.401,-1.791,-1.013,no clear difference
+0.0688,preregistered,fine static / symbols,B0 fixed-schedule (bake 1),0.05714,0.02857,0.09143,0.1604,0.03185,0.2922,no clear difference
+0.0688,preregistered,fine static / symbols,"B1 flagger (k=1, N=2)",-0.1257,-0.1657,-0.08,-4.462,-5.045,-3.947,no clear difference
+0.0688,preregistered,fine static / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",-0.04,-0.09714,0.01714,-1.276,-1.512,-1.041,no clear difference
+0.0688,preregistered,fine static / symbols,B7 belief-threshold (theta=0.5),-0.01143,-0.06286,0.04,-1.66,-2.004,-1.359,no clear difference
+0.0688,preregistered,fine static / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",-0.04571,-0.1086,0.01143,-3.063,-3.833,-2.391,no clear difference
+0.0688,preregistered,fine static / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.1314,-0.2171,-0.05714,-2.084,-2.462,-1.696,no clear difference
+0.0688,preregistered,fine static / symbols,"Kayenta score (fail<25.0, pass>=95.0)",-0.02857,-0.09157,0.03429,-1.555,-1.948,-1.147,no clear difference
+0.0688,preregistered,fine static / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",-0.005714,-0.05729,0.04571,-0.09963,-0.3659,0.1289,no clear difference
+0.0688,preregistered,fine static / symbols,static / symbols,-0.01714,-0.06286,0.02857,-0.551,-0.7404,-0.3567,no clear difference
+0.0688,preregistered,fine onset / symbols,"Argo static (success>=0.999, failureLimit 10)",-0.1143,-0.2114,-0.02857,-1.368,-1.76,-0.9818,no clear difference
+0.0688,preregistered,fine onset / symbols,B0 fixed-schedule (bake 1),0.1143,0.06286,0.1714,0.1931,0.0638,0.3267,no clear difference
+0.0688,preregistered,fine onset / symbols,"B1 flagger (k=1, N=2)",-0.06857,-0.1257,-0.01143,-4.429,-5.012,-3.92,no clear difference
+0.0688,preregistered,fine onset / symbols,"B6 SPRT (alpha=0.001, beta=0.8)",0.01714,-0.04571,0.08,-1.244,-1.492,-1.02,SARSOP better
+0.0688,preregistered,fine onset / symbols,B7 belief-threshold (theta=0.5),0.04571,-0.01143,0.1029,-1.627,-1.974,-1.324,SARSOP better
+0.0688,preregistered,fine onset / symbols,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",0.01143,-0.05143,0.07429,-3.03,-3.79,-2.361,SARSOP better
+0.0688,preregistered,fine onset / symbols,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.07429,-0.1714,0.01143,-2.051,-2.443,-1.667,no clear difference
+0.0688,preregistered,fine onset / symbols,"Kayenta score (fail<25.0, pass>=95.0)",0.02857,-0.03429,0.09143,-1.523,-1.9,-1.132,SARSOP better
+0.0688,preregistered,fine onset / symbols,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0.05143,-0.005714,0.1086,-0.06694,-0.3354,0.1639,no clear difference
+0.0688,preregistered,fine onset / symbols,onset / symbols,0.005714,-0.04571,0.05714,-0.8011,-0.9813,-0.6199,SARSOP better
