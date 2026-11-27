@@ -236,4 +236,4 @@ The user asked (26 Nov, `/goal`) for every "highest value" and "solid, smaller g
 - `run_all.py --fresh --analysis-only --posthoc` with a clean `git status` (the D76 steps add several hours; the IBM and injection steps reuse their `.cache` checkpoints unless those are cleared);
 - tag, merge and push;
 - the `/export` reminder.
-
+- **Freeze-day risk found on 27 Nov:** scripts that write run files as parallel jobs finish (`fair_tests.py curves`, `d75_curves.py replay`, `onset_model.py ibm`) may write rows in a different order on a fresh run, which would make `git status` dirty with no real change. Compare such files ignoring row order (`sort a.csv | cmp - <(sort b.csv)`), or sort them before writing, as D76 now does.
