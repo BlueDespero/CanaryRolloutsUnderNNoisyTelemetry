@@ -172,6 +172,7 @@ def cmd_traces() -> None:
         done = done.sort_values(["test", "main_drift", "filter", "case"]).reset_index(drop=True)
         done.to_csv(out, index=False, float_format="%.17g")
         check(done)
+        ckpt.unlink(missing_ok=True)  # finished: a later run (run_all --fresh) starts from scratch
 
 
 def check(tr: pd.DataFrame) -> None:
