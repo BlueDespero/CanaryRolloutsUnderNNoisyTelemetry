@@ -1217,7 +1217,7 @@ def key_results() -> None:
         ("Simulation (2 worlds)", "ships 1.9% of mild bugs,\nrolls back 0.0% healthy",
          "5.2%, 0.2%\n(tuned SPRT)", "SARSOP better\n(+1.42 ± 0.10 min/100)", "pre-registered"),
         ("Wrong-model worlds (28)", "better in 26 of 28", "better in 1 (a slow\nhealthy canary)",
-         "SARSOP better\nin 26, 1 tie", "pre-registered"),
+         "SARSOP better\nin 26, 1 tie", "pre-registered\n(26 of 28)"),
         ("Held-out Mozilla alerts\n(88 real, 203 noise)",
          f"catches {100 * st.loc['SARSOP', 'detected_share']:.0f}%,\nnoise {100 * st.loc['SARSOP', 'wrong_flag_share']:.0f}%",
          f"{100 * st.loc[sprt, 'detected_share']:.0f}%, {100 * st.loc[sprt, 'wrong_flag_share']:.0f}%\n(tuned SPRT)",
