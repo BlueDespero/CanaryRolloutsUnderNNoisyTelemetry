@@ -1,4 +1,4 @@
-# Handover, updated 26 Nov 2026 (cloud session; latest status in the last section)
+# Handover, updated 27 Nov 2026 (cloud session; latest status in the last section)
 
 The state of the project and what to do next. Read this together with `CLAUDE.md` (conventions and course rules), `docs/plans/iteration-4.md` (the approved plan), `docs/decisions.md` (every decision, D1–D60, with its reasons), `results/iter5r/` (the headline from 24 Nov: drift refitted from adjacent windows, D58), `results/iter5_findings.md` and `results/iter5/tables.md` (the pre-registered iteration 5 results, now robustness), and `results/iter3/`, `results/iter4/` (the P(bad) 15% results, kept as a robustness check).
 
@@ -206,3 +206,34 @@ Plan steps refer to `docs/plans/iteration-3.md`.
 - check Ed for rubric changes and staff question 6 (do references count toward the 6 pages?).
 
 **Run hygiene:** start parallel jobs with `OMP_NUM_THREADS=1` (NumPy threads oversubscribed the 4 CPUs). Write the logs of running jobs to the scratchpad: the Stop hook requires a clean tree.
+
+## 27 Nov 01:40 UTC: D76 done; only the freeze is left
+
+The user asked (26 Nov, `/goal`) for every "highest value" and "solid, smaller gain" item; that is D76 (plan `docs/plans/d76-analyses.md`, results in `results/iter5r_findings.md` section 11, ranked in `paper/CLAIMS.md`).
+
+- **#1 raw numbers instead of symbols:**
+  - Simulation: fewer mild bugs shipped (1.9% to 0.8%).
+  - Real labelled tests: better ranking (held-out AUC +0.050), and 4.2 points fewer noise flags on pooled T6-T8 (not on T6h).
+  - Over-confident on calm real data and on IBM: more false alarms.
+  - The 12-level alphabet halves the onset policy's IBM false alarms.
+- **#2 offset+onset on Mozilla:** adds wrong flags (+6.2 points); the prediction failed.
+- **#3 dial:**
+  - A threshold on static P(bad) beats the GLR at 10% wrong flags on Mozilla.
+  - The price sweep is flat.
+  - The dial does not work on T6h or IBM.
+- **#4 injected slowdowns:** at 10% false alarms, the offset+onset belief detects 57% of 5% slowdowns against 11% for CUSUM and GLR.
+- **#5:** `paper/CLAIMS.md`: one primary claim, four secondary, exploratory E1-E10.
+- **#6:**
+  - `results/iter5r/solution_manifest.csv` (712 cached policies; 601 repeat exactly);
+  - `solution_manifest.py --check` at the end of `run_all.py --posthoc`;
+  - a determinism test.
+- **Run lessons:**
+  - Start jobs longer than 2 hours detached (`nohup ... &`): background tool commands are stopped at 2 hours.
+  - pomdpsol's `--timeout` counts CPU time, while our wrapper kills it at twice that in wall time. Do not overload the CPUs while long solves run.
+
+**Still to do:** the freeze on Mon 30 Nov morning, as in the 26 Nov section:
+- code review;
+- `run_all.py --fresh --analysis-only --posthoc` with a clean `git status` (the D76 steps add several hours; the IBM and injection steps reuse their `.cache` checkpoints unless those are cleared);
+- tag, merge and push;
+- the `/export` reminder.
+
