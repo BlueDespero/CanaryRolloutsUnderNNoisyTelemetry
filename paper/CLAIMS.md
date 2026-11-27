@@ -28,7 +28,7 @@ Numbers are at the fitted drift (0.0344) unless stated. "Outage-min/100" is outa
 
 | # | Result | Evidence | Source |
 |---|---|---|---|
-| E1 | Allowing a release to turn bad mid-rollout (onset model) helps on IBM. | 10.9% detected, 1.60 false alarms per 100 calm windows; better than 4 tuned rules, worse than 1. | `onset_ibm_*` (D69) |
+| E1 | Allowing a release to turn bad mid-rollout (onset model) helps on IBM. | 10.9% detected, 1.60 false alarms per 100 calm windows; better than 3-4 tuned rules (D69 counted 10 rules, D76 counts V0's 9), worse than 1. | `onset_ibm_*` (D69) |
 | E2 | Adding the latency offset to the onset model halves its IBM false alarms. | 12.6%, 0.70; minus onset only: +1.7 [−2.3, 6.3] detection, −0.89 [−1.21, −0.61] false alarms. | `offset_onset_*` (D75 #3) |
 | E3 | SARSOP's operating point barely moves with its cost or prior. | Static SARSOP 41-44% detected at 9-12% wrong flags for P(bad) 0.01-0.4. | `curves2_mozilla_*` (D75 #2) |
 | E4 | Raw numbers instead of symbols, with the same plan, help in simulation. | Mild bugs shipped 1.9% to 0.8%; −0.19 ± 0.02 outage-min/100 (−0.11 ± 0.05 at 2×). | `d76_sim.csv` (D76 #1) |
@@ -36,8 +36,8 @@ Numbers are at the fitted drift (0.0344) unless stated. "Outage-min/100" is outa
 | E6 | Raw numbers cut noise flags on pooled real alerts, but not on the held-out set, and add false alarms on calm real series. | Pooled T6-T8 static raw minus symbols: detection −0.5 [−4.8, +3.8], wrong flags −4.2 [−6.7, −1.8]; "better" than the tuned SPRT and CUSUM. T6h: detection −6.8, wrong flags 0. Injection: +3.0 to +8.2 points of false alarms. | `d76_pooled_*`, `d76_inject_*` (D76 #1, #4) |
 | E7 | A threshold on SARSOP's belief is a usable dial; its cost and prior are not. | Mozilla, 10% wrong flags: static P(bad) 45.2% against GLR 33.9% (+11.3 [+3.5, +19.1]). Price sweep over a 333-fold range: 41-43% detected, 11-12% wrong flags. T6h: no dial setting works. | `d76_dial_*`, `d76_price_mozilla.csv` (D76 #3) |
 | E8 | On known slowdowns injected into real calm series, the offset+onset belief detects far more small shifts at the same false-alarm share. | 10% false alarms: 5% slowdowns detected 57.2% against CUSUM 10.6% and GLR 11.4% (+46 points, intervals about ±5); false alarms +0.4 to +0.6 points. The injected step matches the onset model's assumption. | `d76_inject_*` (D76 #4) |
-| E9 | The offset+onset model is not a general fix, and a finer alphabet adds little. | Mozilla pooled: offset+onset minus onset wrong flags +6.2 [+2.8, +9.7]. Fine alphabet: no detection gain on the pooled tests; latency-only solves end at gaps of 3-9%. | `d76_pooled_*`, `d76_solves.csv` (D76 #1, #2) |
-| E10 | IBM with raw numbers, the fine alphabet and the dial. | Filled in when the IBM replay finishes. | `d76_ibm_*` |
+| E9 | The offset+onset model is not a general fix. | Mozilla pooled: offset+onset minus onset wrong flags +6.2 [+2.8, +9.7] (on IBM it halves false alarms, E2). | `d76_pooled_*` (D76 #2) |
+| E10 | A finer alphabet helps on IBM, where it can be solved; raw numbers and the dial do not. | IBM fitted drift: 12-level onset 11.4% detected, 0.74 false alarms per 100 calm windows against onset's 10.9%, 1.60 (minus onset −0.86 [−1.12, −0.61]); better than 3 tuned rules, worse than none. Raw numbers: false alarms ×2-3. Dial: no setting within 1 false alarm except offset+onset. On Mozilla the fine alphabet adds little (latency-only solves end at 3-9% gaps). | `d76_ibm_*`, `d76_pooled_*`, `d76_solves.csv` (D76 #1, #3) |
 
 ## Not claimed
 

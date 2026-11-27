@@ -696,10 +696,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **#1 raw numbers:**
     - Simulation: mild bugs shipped 1.9% to 0.8%, −0.19 ± 0.02 outage-min/100.
     - Real tests: ranks regressions better (AUC +0.050 on held-out T6h) and cuts pooled noise flags by 4.2 points at equal detection ("better" than the tuned SPRT), but not on T6h. On injected calm series it raises 3-8 points more false alarms.
-    - Fine alphabet: little gain; the latency-only solves end at gaps of 3-9%.
+    - Fine alphabet: little gain on Mozilla (the latency-only solves end at gaps of 3-9%); on IBM it halves the onset policy's false alarms.
   - **#2 offset+onset on Mozilla:** the prediction failed: +6.2 [2.8, 9.7] points of wrong flags against onset alone.
   - **#3 dial:** a threshold on static P(bad) beats the best GLR setting at 10% wrong flags on Mozilla (+11.3 [3.5, 19.1]). The price sweep is flat over costs 0.003-1. No dial works on T6h.
   - **#4 injection:** at 10% false alarms the offset+onset belief detects 57% of 5% slowdowns against 11% for CUSUM and GLR. 15% and 20% budgets were added post hoc (plan addendum), because most families had no setting within 10%.
   - **#5:** `paper/CLAIMS.md`.
   - **#6:** `results/iter5r/solution_manifest.csv` (712 policies: 601 repeatable, 111 stopped by their time limit), a determinism test, and a freeze-check step.
-  - **IBM (#1, #3):** follows when its replay ends.
+  - **IBM (#1, #3):** raw numbers double or triple false alarms on the pre-registered segments. The 12-level onset policy halves them at equal detection (11.4%, 0.74 per 100 calm windows; better than 3 tuned rules, worse than none). The dial cannot reach 1 false alarm per 100 calm windows except with offset+onset.

@@ -729,7 +729,7 @@ All figures are at the fitted drift unless stated otherwise. "Points" means perc
 
 ### #1 and #3 on the IBM incidents (T2's pre-registered segments; `d76_ibm_*`)
 
-The symbol filters reproduce V0, E1 and D75 #3 exactly (700 of 700 runs each). "False alarms" are per 100 calm windows; "better / rule better / tie" counts the 9 tuned rules of V0 (D68 rule, bootstrap over incidents).
+The symbol filters reproduce V0, E1 and D75 #3 exactly (700 of 700 runs each). "False alarms" are per 100 calm windows; "better / rule better / tie" counts the 9 tuned rules in V0's runs (D68 rule, bootstrap over incidents). The tuned CUSUM (D57) is not among them, which is why E1 and D75 #3 report 10 rules.
 
 | Filter (fitted drift) | Detected | False alarms | Better / rule better / tie | Minus its symbol (or onset) version |
 |---|---|---|---|---|
