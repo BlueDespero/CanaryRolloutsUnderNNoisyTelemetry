@@ -65,11 +65,13 @@ git status   # must show no changed results
 - price sweep: about 1 h on 3 workers;
 - each latency-only onset solve: 900 s (time limit);
 - D75 offset+onset trial: up to 1 h.
+- D76 (all on 4 CPUs): solves about 2.5 h, because four latency-only solves run to the 3,600 CPU-second backstop; real-test traces about 1 h; IBM replay about 4 h; injection about 1 h. The IBM, injection and offset+onset replays reuse their `.cache` results when the policy fingerprint matches, so the freeze check takes minutes for them.
+- Run jobs longer than 2 hours detached (`nohup ... &`), and do not overload the CPUs while SARSOP runs: its time limit counts CPU seconds, and our wrapper stops it at twice that in wall-clock time.
 
 The tables in `paper/tables/` are written by `scripts/paper_tables.py` (model, ladder, realdata, realdata_appendix) and `scripts/reviewer_tables.py` (per1000, compute). The figures come from `scripts/make_figures.py` into `figures/paper/iter5r/`, and `paper_tables.py` copies them into `paper/figures/`.
 
 ## 4. Where each analysis is planned and recorded
 
 - **Pre-registrations and plans:** `docs/plans/`. Their commit ids are in `docs/analysis-registry.md`, which also gives each result's status (pre-registered, planned or post hoc).
-- **Decisions:** `docs/decisions.md` (D1-D75).
+- **Decisions:** `docs/decisions.md` (D1-D76).
 - **Findings:** `results/iter5r_findings.md`.
