@@ -86,7 +86,11 @@ def main() -> None:
         print(f"  CHANGED {r.cache}/{r.file} {r.entry}: {r.sha256_manifest} -> {r.sha256_cache}")
     for r in missing.itertuples():
         print(f"  missing {r.cache}/{r.file} {r.entry} (re-solved on use; repeatable: {r.repeatable_from_scratch_manifest})")
-    if len(changed):
+    for r in extra.itertuples():
+        print(f"  EXTRA {r.cache}/{r.file} {r.entry}: {r.sha256_cache} (a solve the manifest does not know)")
+    # A changed input re-solves under a new file name (the name is a hash of the inputs), so
+    # it shows as an extra policy, not as a changed one: both fail the check.
+    if len(changed) or len(extra):
         raise SystemExit("cached SARSOP policies differ from the manifest")
 
 

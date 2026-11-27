@@ -168,11 +168,12 @@ def cmd_traces() -> None:
             done.to_csv(ckpt, index=False, float_format="%.17g")  # full precision for the AUCs
             print(f"{rows[0]['test']} drift {rows[0]['main_drift']:g} {rows[0]['filter']}: {len(rows)} cases",
                   flush=True)
-    if not waiting:
-        done = done.sort_values(["test", "main_drift", "filter", "case"]).reset_index(drop=True)
-        done.to_csv(out, index=False, float_format="%.17g")
-        check(done)
-        ckpt.unlink(missing_ok=True)  # finished: a later run (run_all --fresh) starts from scratch
+    if waiting:  # nonzero exit: run_all keeps the step open and restores the committed traces
+        raise SystemExit(f"{len(waiting)} trace jobs still wait for d76_solve.py")
+    done = done.sort_values(["test", "main_drift", "filter", "case"]).reset_index(drop=True)
+    done.to_csv(out, index=False, float_format="%.17g")
+    check(done)
+    ckpt.unlink(missing_ok=True)  # finished: a later run (run_all --fresh) starts from scratch
 
 
 def check(tr: pd.DataFrame) -> None:
@@ -188,18 +189,20 @@ def check(tr: pd.DataFrame) -> None:
             m = got.merge(reg.astype({"summary_id": str}), on=["main_drift", "summary_id"], suffixes=("", "_reg"))
             diff = (m.flagged_after != m.flagged_after_reg) | (m.false_alarm != m.false_alarm_reg)
             print(f"check {test} {filt}: {len(m)} of {len(got)} cases matched, {int(diff.sum())} differ")
-            bad += int(diff.sum()) + (len(m) != len(got))
+            bad += int(diff.sum()) + (len(m) != len(got)) + (len(m) == 0)
     scores = pd.read_csv(CAL_RESULTS / "evidence_auc_scores.csv")
     for filt, col in (("static / symbols", "static P(bad)"), ("onset / symbols", "onset P(bad)")):
         m = tr[tr["filter"] == filt].merge(scores, on=["test", "main_drift", "case"])
         err = np.abs(m.pbad_post_max - m[col]).max()
         print(f"check AUC score {filt}: {len(m)} cases, max difference {err:.2e}")
-        bad += err > 1e-9
+        bad += len(m) == 0 or not err <= 1e-9  # an empty merge or a NaN fails too
     t7o = tr[(tr.test == "t7") & tr["filter"].isin(["onset / raw", "offset+onset / raw"])]
     spread = t7o.groupby(["main_drift", "case"]).pbad_post_max.agg(np.ptp).max()
     print(f"check T7 offset+onset = onset (raw): max difference {spread:.2e}")
-    bad += spread > 1e-9
-    print("checks passed" if not bad else f"CHECKS FAILED ({bad})")
+    bad += not spread <= 1e-9
+    if bad:
+        raise SystemExit(f"CHECKS FAILED ({bad})")
+    print("checks passed")
 
 
 # ----------------------------------------------------------------------------- pooled (items 1 and 2)
