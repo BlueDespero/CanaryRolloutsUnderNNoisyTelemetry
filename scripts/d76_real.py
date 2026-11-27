@@ -39,7 +39,7 @@ import pandas as pd
 from cusum import GRID as CUSUM_GRID
 from cusum import label as cusum_label
 from evidence_audit import segments
-from fair_tests import REPS, STAGE, OffsetReplayer, _verdict, main_solution
+from fair_tests import REPS, STAGE, OffsetReplayer, main_solution
 from latency_only import LatencyReplayer, sarsop_latency
 from offset_model import OFFSET_PRIOR, OFFSETS
 from onset_real import Q_MAIN, OnsetViewReplayer, onset_view
@@ -218,33 +218,6 @@ def runs_for(tr: pd.DataFrame, filt: str, test: str) -> pd.DataFrame:
     return pd.concat([mine[cols], refs[cols], reg[cols]], ignore_index=True)
 
 
-def pooled_tables(per: dict, drift: float, variant: str, tests, rng) -> tuple[list, list]:
-    """D74 part B's arithmetic (case-weighted pooling; bootstrap within test-by-class strata)."""
-    rules = sorted(set.intersection(*(set(f["bad"].columns) for f in per.values())) - {"SARSOP"})
-    idx = {t: {c: rng.integers(0, len(per[t][c]), size=(REPS, len(per[t][c]))) for c in ("bad", "noise")}
-           for t in tests}
-    rates, decisions, point, boot = [], [], {}, {}
-    name = "pooled (cases)" if len(tests) > 1 else tests[0]
-    for p in ["SARSOP", *rules]:
-        for c in ("bad", "noise"):
-            vals = {t: per[t][c][p].to_numpy() for t in tests}
-            total = sum(len(v) for v in vals.values())
-            point[p, c] = sum(v.sum() for v in vals.values()) / total
-            boot[p, c] = sum(vals[t][idx[t][c]].sum(axis=1) for t in tests) / total
-        rates.append({"variant": variant, "main_drift": drift, "test": name, "policy": p,
-                      "detected_share": point[p, "bad"], "wrong_flag_share": point[p, "noise"],
-                      "n_bad": sum(len(per[t]["bad"]) for t in tests), "n_noise": sum(len(per[t]["noise"]) for t in tests)})
-    for r in rules:
-        dd, dw = point["SARSOP", "bad"] - point[r, "bad"], point["SARSOP", "noise"] - point[r, "noise"]
-        d_lo, d_hi = np.quantile(boot["SARSOP", "bad"] - boot[r, "bad"], [0.025, 0.975])
-        w_lo, w_hi = np.quantile(boot["SARSOP", "noise"] - boot[r, "noise"], [0.025, 0.975])
-        decisions.append({"variant": variant, "main_drift": drift, "test": name, "rule": r, "detected_diff": dd,
-                          "detected_diff_lo": d_lo, "detected_diff_hi": d_hi, "wrong_flag_diff": dw,
-                          "wrong_flag_diff_lo": w_lo, "wrong_flag_diff_hi": w_hi,
-                          "verdict": _verdict(d_lo, d_hi, w_lo, w_hi, dd, dw)})
-    return rates, decisions
-
-
 def flags(runs: pd.DataFrame, drift: float) -> dict:
     g = runs[np.isclose(runs.main_drift, drift)]
     piv = g.pivot_table(index="summary_id", columns="policy", values="flagged_after", aggfunc="first").astype(float)
@@ -260,7 +233,7 @@ def cmd_pooled() -> None:
             rng = np.random.default_rng(SEED_D76)
             per = {t: flags(runs_for(tr, filt, t), drift) for t in TESTS}
             for tests in (POOLED, ("t6h",)):
-                r, d = pooled_tables({t: per[t] for t in tests}, drift, filt, tests, rng)
+                r, d = d75_stats.pooled_tables({t: per[t] for t in tests}, drift, filt, tests, rng, REPS)
                 rates += r
                 decisions += d
     rates, dec = pd.DataFrame(rates), pd.DataFrame(decisions)

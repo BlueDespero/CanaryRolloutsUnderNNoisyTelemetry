@@ -1,6 +1,7 @@
 """Pure statistics of the D75 evidence audit (docs/plans/d75-analyses.md), kept free of the
 calibration imports so that they can be unit-tested: GLR change statistics, pairwise AUC with ties,
-and the pooled AUC over pairs within tests."""
+the pooled AUC over pairs within tests, and (D76) the D68 verdict and the case-weighted pooling of
+D74 part B."""
 
 from __future__ import annotations
 
@@ -76,3 +77,47 @@ def auc_tables(scores: pd.DataFrame, tests: tuple[str, ...], pooled_name: str, r
                                  "diff": point[t, a] - point[t, b], "diff_lo": lo, "diff_hi": hi,
                                  "verdict": "higher" if lo > 0 else "lower" if hi < 0 else "no clear difference"})
     return auc_rows, con_rows
+
+
+def verdict(d_lo, d_hi, f_lo, f_hi, ddet, dfa) -> str:
+    """The D68 decision rule (SARSOP minus the rule; detection up and false alarms down are good).
+
+    The same rule as ``fair_tests._verdict``, here so that it can be tested without the calibration.
+    """
+    if (d_lo > 0 and dfa <= 0) or (f_hi < 0 and ddet >= 0):
+        return "SARSOP better"
+    if (d_hi < 0 and dfa >= 0) or (f_lo > 0 and ddet <= 0):
+        return "rule better"
+    return "no clear difference"
+
+
+def pooled_tables(per: dict, drift: float, variant: str, tests, rng, reps: int) -> tuple[list, list]:
+    """D74 part B's arithmetic: case-weighted pooling over ``tests``, bootstrap within test-by-class strata.
+
+    ``per[test][cls]`` is a cases x policies frame of 0/1 flags (cls "bad" or "noise"), with a "SARSOP"
+    column. Every policy is resampled with the same indices, so the differences are paired.
+    """
+    rules = sorted(set.intersection(*(set(per[t]["bad"].columns) for t in tests)) - {"SARSOP"})
+    idx = {t: {c: rng.integers(0, len(per[t][c]), size=(reps, len(per[t][c]))) for c in ("bad", "noise")}
+           for t in tests}
+    rates, decisions, point, boot = [], [], {}, {}
+    name = "pooled (cases)" if len(tests) > 1 else tests[0]
+    for p in ["SARSOP", *rules]:
+        for c in ("bad", "noise"):
+            vals = {t: per[t][c][p].to_numpy() for t in tests}
+            total = sum(len(v) for v in vals.values())
+            point[p, c] = sum(v.sum() for v in vals.values()) / total
+            boot[p, c] = sum(vals[t][idx[t][c]].sum(axis=1) for t in tests) / total
+        rates.append({"variant": variant, "main_drift": drift, "test": name, "policy": p,
+                      "detected_share": point[p, "bad"], "wrong_flag_share": point[p, "noise"],
+                      "n_bad": sum(len(per[t]["bad"]) for t in tests), "n_noise": sum(len(per[t]["noise"]) for t in tests)})
+    for r in rules:
+        dd, dw = point["SARSOP", "bad"] - point[r, "bad"], point["SARSOP", "noise"] - point[r, "noise"]
+        d_lo, d_hi = np.quantile(boot["SARSOP", "bad"] - boot[r, "bad"], [0.025, 0.975])
+        w_lo, w_hi = np.quantile(boot["SARSOP", "noise"] - boot[r, "noise"], [0.025, 0.975])
+        decisions.append({"variant": variant, "main_drift": drift, "test": name, "rule": r, "detected_diff": dd,
+                          "detected_diff_lo": d_lo, "detected_diff_hi": d_hi, "wrong_flag_diff": dw,
+                          "wrong_flag_diff_lo": w_lo, "wrong_flag_diff_hi": w_hi,
+                          "verdict": verdict(d_lo, d_hi, w_lo, w_hi, dd, dw)})
+    return rates, decisions
+
