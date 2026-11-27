@@ -26,6 +26,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from cache_io import atomic_write
 from fair_tests import main_solution
 from offset_model import OFFSET_PRIOR, OFFSETS
 from run_iter2 import CAL_RESULTS, MAIN, MAIN_DRIFTS, realistic_params
@@ -90,8 +91,7 @@ def solved(kind: str, drift: float, view: str, cost: float | None = None) -> dic
     res = sarsop.solve(model, precision=GAP, timeout=BACKSTOP)
     out = {"policy": res.policy, "lower": res.lower, "upper": res.upper, "converged": res.converged,
            "relative_gap": res.relative_gap, "seconds": res.seconds}
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(pickle.dumps(out))
+    atomic_write(path, out)
     return out
 
 

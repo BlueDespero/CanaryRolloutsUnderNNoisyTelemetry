@@ -38,6 +38,7 @@ from pathlib import Path
 import latency_only as lo
 import numpy as np
 import pandas as pd
+from cache_io import atomic_write, tag
 from cusum import GRID as CUSUM_GRID
 from cusum import label as cusum_label
 from d75_curves import GLR_GRID
@@ -46,7 +47,7 @@ from d76_real import DIAL_FILTERS, FILTERS, THETAS, setup
 from evidence_audit import segments
 from fair_tests import REPS, STAGE, _verdict, main_solution
 from kayenta_benchmark import policies as t6_policies
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, CALIBRATION, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary import real_windows as rw
@@ -99,11 +100,13 @@ def rule_policies() -> list[tuple[str, str, object, object]]:
 
 
 def _chunk(i: int) -> dict:
-    path = CACHE / f"chunk{i}.pkl"
+    filters = {f: setup(f, "latency", D0) for f in FILTERS}
+    key = tag(CALIBRATION, *(p.alphas for _, p in filters.values()), SIZES, MIN_CALM, FIRST_U, TAIL, SEED_U,
+              tuple(THETAS), tuple(GLR_GRID), CHUNKS, "v1")
+    path = CACHE / f"chunk{i}_{key}.pkl"
     if path.exists():
         return pickle.loads(path.read_bytes())
     series = calm_series()[i::CHUNKS]
-    filters = {f: setup(f, "latency", D0) for f in FILTERS}
     rules = rule_policies()
     out: dict[str, np.ndarray] = {}
 
@@ -134,8 +137,7 @@ def _chunk(i: int) -> dict:
         print(f"chunk {i}: series {j + 1} of {len(series)}", flush=True)
     res = {"ids": [s[0] for s in series], "u": np.array([s[2] for s in series]),
            "n": np.array([len(s[1]) for s in series]), "idx": out}
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(pickle.dumps(res))
+    atomic_write(path, res)
     return res
 
 

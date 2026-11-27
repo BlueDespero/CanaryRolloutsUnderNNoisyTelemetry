@@ -35,6 +35,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from cache_io import atomic_write, tag
 from fair_tests import (
     DATA,
     REPS,
@@ -47,7 +48,7 @@ from fair_tests import (
     main_solution,
 )
 from offset_model import OFFSET_PRIOR, OFFSETS
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, CALIBRATION, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary.models import onset as on
@@ -69,8 +70,7 @@ def solved(drift: float) -> dict:
     res = ex.solve_sarsop(on.onset_offset_pomdp(sp, Q, OFFSETS, OFFSET_PRIOR), timeout=TRIAL_TIMEOUT)
     out = {"policy": res.policy, "lower": res.lower, "upper": res.upper, "converged": res.converged,
            "relative_gap": res.relative_gap}
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(pickle.dumps(out))
+    atomic_write(path, out)
     return out
 
 
@@ -104,14 +104,14 @@ class OffsetOnsetReplayer(OffsetReplayer):
 def _replay(job) -> list[dict]:
     """One incident at one drift, checkpointed (each takes 3-5 minutes with ~36,000 alpha vectors)."""
     drift, number = job
-    done = CACHE / "ibm_runs" / f"{drift:g}_{number}.pkl"
+    alphas = solved(drift)["policy"]
+    done = CACHE / "ibm_runs" / f"{CALIBRATION}_{drift:g}_{number}_{tag(alphas, 'v1')}.pkl"
     if done.exists():
         return pickle.loads(done.read_bytes())
     sp = main_solution(drift).sarsop_params
-    pol = AlphaVectorPolicy(solved(drift)["policy"], name=NAME)
+    pol = AlphaVectorPolicy(alphas, name=NAME)
     rows = _replay_policies([(NAME, "SARSOP", pol, OffsetOnsetReplayer(sp, STAGE))], number, "D75 offset+onset", drift)
-    done.parent.mkdir(parents=True, exist_ok=True)
-    done.write_bytes(pickle.dumps(rows))
+    atomic_write(done, rows)
     return rows
 
 

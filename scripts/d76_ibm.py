@@ -32,6 +32,7 @@ import numpy as np
 import offset_onset as oo
 import onset_model as om1
 import pandas as pd
+from cache_io import atomic_write, tag
 from cusum import GRID as CUSUM_GRID
 from cusum import label as cusum_label
 from d76_real import MODELS, MODES, THETAS
@@ -48,7 +49,7 @@ from fair_tests import (
     utc,
 )
 from offset_model import OFFSETS
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, CALIBRATION, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary import replay
@@ -104,10 +105,18 @@ def outcome(times, idx, start) -> dict:
             "delay_min": (t_alarm - start) / 60 if after else np.nan}
 
 
+def job_tag(drift: float, model: str) -> str:
+    """Fingerprint of everything a cached job depends on: calibration, policy, thresholds, version."""
+    if model == "grid":
+        return tag(CALIBRATION, main_solution(drift).params, ex.GRID["B6 SPRT"], CUSUM_GRID, "v1")
+    _, alphas, offsets = model_setup(model, drift)
+    return tag(CALIBRATION, alphas, offsets, tuple(THETAS), "v1")
+
+
 def _job(job) -> tuple[list, list, list]:
     """One (drift, model) over every incident: the replayer's calibrated models are built once per bin."""
     drift, model = job
-    path = CACHE / f"{drift:g}_{model.replace(' ', '_').replace('+', '-')}.pkl"
+    path = CACHE / f"{drift:g}_{model.replace(' ', '_').replace('+', '-')}_{job_tag(drift, model)}.pkl"
     if path.exists():
         return pickle.loads(path.read_bytes())
     numbers = pd.read_csv(DATA / "ibm" / "anomaly_windows.csv").number.tolist()
@@ -146,8 +155,7 @@ def _job(job) -> tuple[list, list, list]:
                                          **outcome(times, replay.first_true(pb > th), start)})
             print(f"  {model} drift {drift:g}: incident {number} done", flush=True)
     out = (runs, dial, grid)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(pickle.dumps(out))
+    atomic_write(path, out)
     return out
 
 
@@ -180,6 +188,8 @@ def check(runs: pd.DataFrame) -> None:
         m = runs[runs.policy == filt].merge(reg, on=keys, suffixes=("", "_reg"))
         diff = (m.detected != m.detected_reg) | (m.false_alarm != m.false_alarm_reg)
         print(f"check {filt}: {len(m)} of {(runs.policy == filt).sum()} rows matched, {int(diff.sum())} differ")
+        if diff.any() or len(m) == 0 or len(m) != (runs.policy == filt).sum():
+            raise SystemExit(f"check failed for {filt}")
 
 
 def boot_rates(g: pd.DataFrame, draws) -> dict:
