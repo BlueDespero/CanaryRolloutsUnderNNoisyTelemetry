@@ -692,3 +692,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Plan:** `docs/plans/d76-analyses.md`, committed before any run. All items are post hoc.
 - **Alternatives:** stop at D75 and freeze (rejected by the user's goal); a per-stage grid solve with continuous observations instead of the fine alphabet (2-3 days to build and check, too long before the stop).
 - **Reopen if:** an item cannot finish by Sun 29 Nov noon; it is then reported as not completed. The freeze date (D75) is unchanged.
+- **Outcome (27 Nov):** `results/iter5r_findings.md` section 11; ranked in `paper/CLAIMS.md` (E4-E10).
+  - **#1 raw numbers:**
+    - Simulation: mild bugs shipped 1.9% to 0.8%, −0.19 ± 0.02 outage-min/100.
+    - Real tests: ranks regressions better (AUC +0.050 on held-out T6h) and cuts pooled noise flags by 4.2 points at equal detection ("better" than the tuned SPRT), but not on T6h. On injected calm series it raises 3-8 points more false alarms.
+    - Fine alphabet: little gain; the latency-only solves end at gaps of 3-9%.
+  - **#2 offset+onset on Mozilla:** the prediction failed: +6.2 [2.8, 9.7] points of wrong flags against onset alone.
+  - **#3 dial:** a threshold on static P(bad) beats the best GLR setting at 10% wrong flags on Mozilla (+11.3 [3.5, 19.1]). The price sweep is flat over costs 0.003-1. No dial works on T6h.
+  - **#4 injection:** at 10% false alarms the offset+onset belief detects 57% of 5% slowdowns against 11% for CUSUM and GLR. 15% and 20% budgets were added post hoc (plan addendum), because most families had no setting within 10%.
+  - **#5:** `paper/CLAIMS.md`.
+  - **#6:** `results/iter5r/solution_manifest.csv` (712 policies: 601 repeatable, 111 stopped by their time limit), a determinism test, and a freeze-check step.
+  - **IBM (#1, #3):** follows when its replay ends.
