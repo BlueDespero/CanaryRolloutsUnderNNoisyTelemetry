@@ -16,6 +16,11 @@ step uses the model's transitions, so an onset hazard (D69) applies as in the sy
 filter. A policy then acts on this belief with SARSOP's alpha vectors, which were solved
 for the symbol model: the plan is not re-optimised for raw numbers.
 
+Unlike the symbol model, whose observation table has a floor, the raw update has none: one
+window far in a Normal tail can drive a state's probability to exactly zero, and it never
+recovers. This is the model's own likelihood (no new parameters, as pre-registered), and it
+is one reason the raw filter is over-confident on real data (results/iter5r_findings.md §11).
+
 State layout: health-major, ``(health * K + k) * C + stage`` with K offsets (K = 1 for the
 28-state models, as :func:`canary.models.canary.state_index`; K = 2 for D61's offset model).
 """
@@ -39,6 +44,8 @@ _LOG_ZW = np.log(obs._Z_W)
 def log_likelihood(tel: obs.TelemetryParams, share: float, errors: int, shift: float,
                    channels=("errors", "latency"), offsets=(0.0,), tail: str = "normal") -> np.ndarray:
     """log density of one window's numbers for each (health, offset), shape (health, len(offsets))."""
+    if not (np.isfinite(errors) and np.isfinite(shift)):
+        raise ValueError(f"window numbers must be finite, got errors={errors}, shift={shift}")
     n = tel.n_requests(share)
     ll = np.zeros((len(cm.HEALTH), len(offsets)))
     if "errors" in channels:
