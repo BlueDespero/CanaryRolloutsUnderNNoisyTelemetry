@@ -171,10 +171,12 @@ def cmd_replay() -> None:
             dial += d
             grid += g
             print(f"job {futs[f]} done", flush=True)
-    pd.DataFrame(runs).to_csv(CAL_RESULTS / "d76_ibm_runs.csv", index=False, float_format="%.6g")
-    pd.DataFrame(dial).to_csv(CAL_RESULTS / "d76_ibm_dial_runs.csv", index=False, float_format="%.6g")
-    pd.DataFrame(grid).to_csv(CAL_RESULTS / "d76_ibm_grid_runs.csv", index=False, float_format="%.6g")
-    check(pd.DataFrame(runs))
+    keys = ["main_drift", "policy", "incident", "data_centre", "variant"]  # job order varies: sort for stable files
+    runs, dial, grid = (pd.DataFrame(x).sort_values(keys, kind="stable") for x in (runs, dial, grid))
+    runs.to_csv(CAL_RESULTS / "d76_ibm_runs.csv", index=False, float_format="%.6g")
+    dial.to_csv(CAL_RESULTS / "d76_ibm_dial_runs.csv", index=False, float_format="%.6g")
+    grid.to_csv(CAL_RESULTS / "d76_ibm_grid_runs.csv", index=False, float_format="%.6g")
+    check(runs)
 
 
 def check(runs: pd.DataFrame) -> None:

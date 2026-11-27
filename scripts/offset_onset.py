@@ -125,7 +125,8 @@ def cmd_ibm() -> None:
         for f in as_completed([pool.submit(_replay, j) for j in jobs]):
             rows += f.result()
             print(f"{len(rows)} rows so far", flush=True)
-    pd.DataFrame(rows).to_csv(CAL_RESULTS / "offset_onset_ibm_runs.csv", index=False, float_format="%.6g")
+    rows = pd.DataFrame(rows).sort_values(["main_drift", "incident", "data_centre", "variant"], kind="stable")
+    rows.to_csv(CAL_RESULTS / "offset_onset_ibm_runs.csv", index=False, float_format="%.6g")  # sorted: stable files
     print(f"{len(rows)} runs written", flush=True)
 
 
