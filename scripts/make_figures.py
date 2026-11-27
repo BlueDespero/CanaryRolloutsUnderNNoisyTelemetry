@@ -1227,7 +1227,7 @@ def key_results() -> None:
         ("Injected 5% slowdowns\n(537 calm series)",
          f"catches {100 * sel.loc['dial offset+onset / symbols', 'detected_0.05']:.0f}%\n(belief threshold)",
          f"{100 * sel.loc['CUSUM', 'detected_0.05']:.0f}% (CUSUM),\n{100 * sel.loc['GLR', 'detected_0.05']:.0f}% (GLR)",
-         "SARSOP belief\nbetter", "post hoc"),
+         "more caught; the test\nfavours the model", "post hoc"),
     ]
     head = ("Test (cases)", "SARSOP", "Best tuned rule", "Verdict", "Status")
     fig, ax = plt.subplots(figsize=(7.16, 2.3))
