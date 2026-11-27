@@ -1124,6 +1124,134 @@ def curves_mozilla() -> None:
     save(fig, "curves_mozilla")
 
 
+# ----------------------------------------------------------------------------- D76 glance figures
+
+RULE_GREY = "#8c8b86"  # every tuned rule: one neutral family, so SARSOP (blue) stands out
+
+
+def overview() -> None:
+    """A two-panel overview: the simulation ladder and the real-data trade-off (D76 presentation work)."""
+    vc = pd.read_csv(D57 / "value_ceiling.csv")
+    v = vc[np.isclose(vc.main_drift, MEASURED) & (vc.kind == "policy")]
+    rows = [("Belief threshold (no lookahead)", "B7 belief-threshold (theta=0.7)", RULE_GREY),
+            ("CUSUM, tuned", None, RULE_GREY),
+            ("SPRT, tuned (best rule)", "B6 SPRT (alpha=0.001, beta=0.8)", RULE_GREY),
+            ("SARSOP, 9 fixed symbols", "SARSOP [fixed 9 symbols]", "#8fb6e8"),
+            ("SARSOP (POMDP)", "SARSOP", BLUE)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.5), gridspec_kw={"width_ratios": [1, 1.15]})
+    for i, (label, row, color) in enumerate(rows):
+        r = v[v.row.str.startswith("B8")].iloc[0] if row is None else v[v.row == row].iloc[0]
+        share, se = 100 * r.share_of_attainable_gain, 100 * r.share_se
+        a.barh(i, share, color=color, height=0.62, zorder=3)
+        a.errorbar(share, i, xerr=1.96 * se, fmt="none", ecolor=INK, lw=0.7, zorder=4)
+        a.text(share + 1.96 * se + 1.5, i, f"{share:.0f}%", va="center", fontsize=7, color=INK)
+    a.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=7)
+    a.set_xlim(0, 112)
+    a.set_xticks([0, 25, 50, 75, 100])
+    a.axvline(100, color=MUTED, lw=0.8, ls="--")
+    a.set_xlabel("Share of the attainable gain (%)\n0 = ignore telemetry, 100 = told about every visible bug")
+    a.set_title("(a) Simulation (calibrated to public data)", loc="left", fontsize=7.5)
+    a.grid(axis="y", visible=False)
+    pts = pd.read_csv(CAL_RESULTS / "d76_dial_mozilla_points.csv")
+    for fam, color, label in (("SPRT", RULE_GREY, "tuned rules, every setting"),
+                              ("CUSUM", RULE_GREY, None), ("GLR", RULE_GREY, None),
+                              ("dial static / symbols", BLUE, "threshold on SARSOP belief")):
+        g = pts[(pts.family == fam) & (pts.detected > 0)].sort_values("wrong")  # settings that flag nothing: omitted
+        best = np.maximum.accumulate(g.detected.to_numpy())
+        b.step(100 * g.wrong, 100 * best, where="post", color=color, lw=1.3 if color == BLUE else 0.9,
+               label=label, zorder=3 if color == BLUE else 2, alpha=1 if color == BLUE else 0.8)
+    p2 = pd.read_csv(CAL_RESULTS / "curves2_mozilla_points.csv")
+    for fam, marker, color, label in (("SARSOP static", "o", BLUE, "SARSOP, static model"),
+                                      ("SARSOP onset", "s", ORANGE, "SARSOP, onset model")):
+        g = p2[p2.family == fam]
+        b.scatter(100 * g.wrong, 100 * g.detected, marker=marker, s=16, color=color, edgecolors="white",
+                  linewidths=0.4, zorder=5, label=label)
+    b.set_xlim(0, 40)
+    b.set_ylim(0, 80)
+    b.set_xlabel("Noise alerts flagged (%)  (lower is better)")
+    b.set_ylabel("Real regressions flagged (%)")
+    b.set_title("(b) Real Mozilla perf alerts (post hoc)", loc="left", fontsize=7.5)
+    b.legend(fontsize=6.3, loc="lower right")
+    fig.tight_layout(w_pad=1.5)
+    save(fig, "overview")
+
+
+def injection() -> None:
+    """D76 #4: share of injected slowdowns caught at a matched 10% false-alarm rate, 537 calm Mozilla series."""
+    sel = pd.read_csv(CAL_RESULTS / "d76_inject_selected.csv")
+    sel = sel[np.isclose(sel.budget, 0.10)]
+    n = 537
+    sizes = (0.02, 0.05, 0.10, 0.20)
+    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    for fam, color, marker, label in (("dial offset+onset / symbols", BLUE, "o", "threshold on SARSOP's belief"),
+                                      ("CUSUM", RULE_GREY, "v", "CUSUM, best setting"),
+                                      ("GLR", MUTED, "D", "GLR on raw values, best setting")):
+        r = sel[sel.family == fam].iloc[0]
+        y = np.array([r[f"detected_{s:g}"] for s in sizes])
+        lo, hi = np.array([_wilson(v, n) for v in y]).T
+        x = 100 * np.array(sizes)
+        ax.fill_between(x, 100 * lo, 100 * hi, color=color, alpha=0.15, lw=0)
+        ax.plot(x, 100 * y, marker=marker, ms=3.5, color=color, lw=1.4 if color == BLUE else 1.0,
+                label=f"{label} ({100 * r.false_alarm_share:.1f}% false alarms)")
+    ax.set_xscale("log")
+    ax.set_xticks([2, 5, 10, 20], ["+2%", "+5%", "+10%", "+20%"])
+    ax.minorticks_off()
+    ax.set_ylim(0, 100)
+    ax.set_xlabel("Injected slowdown")
+    ax.set_ylabel("Slowdowns caught (%)")
+    ax.set_title("Known slowdowns added to 537 calm real series;\nall methods held to about 10% false alarms",
+                 loc="left", fontsize=7)
+    ax.legend(fontsize=6.2, loc="lower right")
+    fig.tight_layout()
+    save(fig, "injection")
+
+
+def key_results() -> None:
+    """A results-at-a-glance table as an image (D76 presentation work); numbers from paper/NUMBERS.md sources."""
+    st = pd.read_csv(CAL_RESULTS / "heldout_t6h_onset_summary.csv")
+    st = st[np.isclose(st.main_drift, MEASURED)].set_index("policy")
+    sprt = [p for p in st.index if p.startswith("B6 SPRT (alpha=0.001")][0]
+    sel = pd.read_csv(CAL_RESULTS / "d76_inject_selected.csv")
+    sel = sel[np.isclose(sel.budget, 0.10)].set_index("family")
+    rows = [
+        ("Simulation (2 worlds)", "ships 1.9% of mild bugs,\nrolls back 0.0% healthy",
+         "5.2%, 0.2%\n(tuned SPRT)", "SARSOP better\n(+1.42 ± 0.10 min/100)", "pre-registered"),
+        ("Wrong-model worlds (28)", "better in 26 of 28", "better in 1 (a slow\nhealthy canary)",
+         "SARSOP better\nin 26, 1 tie", "pre-registered"),
+        ("Held-out Mozilla alerts\n(88 real, 203 noise)",
+         f"catches {100 * st.loc['SARSOP', 'detected_share']:.0f}%,\nnoise {100 * st.loc['SARSOP', 'wrong_flag_share']:.0f}%",
+         f"{100 * st.loc[sprt, 'detected_share']:.0f}%, {100 * st.loc[sprt, 'wrong_flag_share']:.0f}%\n(tuned SPRT)",
+         "trade-off", "pre-registered"),
+        ("IBM incidents (25)", "detects 8.0%, 1.35 false\nalarms per 100 calm", "7.4%, 0.46\n(best rule)", "trade-off",
+         "pre-registered"),
+        ("Injected 5% slowdowns\n(537 calm series)",
+         f"catches {100 * sel.loc['dial offset+onset / symbols', 'detected_0.05']:.0f}%\n(belief threshold)",
+         f"{100 * sel.loc['CUSUM', 'detected_0.05']:.0f}% (CUSUM),\n{100 * sel.loc['GLR', 'detected_0.05']:.0f}% (GLR)",
+         "SARSOP belief\nbetter", "post hoc"),
+    ]
+    head = ("Test (cases)", "SARSOP", "Best tuned rule", "Verdict", "Status")
+    fig, ax = plt.subplots(figsize=(7.16, 2.3))
+    ax.axis("off")
+    widths = (0.25, 0.22, 0.20, 0.20, 0.13)
+    xs = np.concatenate([[0], np.cumsum(widths)[:-1]])
+    verdict_color = {"SARSOP better": BLUE, "trade-off": MUTED, "SARSOP belief": BLUE}
+    for x, h in zip(xs, head):
+        ax.text(x, 1.0, h, fontsize=7.5, weight="bold", va="top", color=INK)
+    ax.axhline(0.9, color=INK, lw=0.6)
+    for i, row in enumerate(rows):
+        y = 0.84 - i * 0.175
+        for j, (x, cell) in enumerate(zip(xs, row)):
+            color = INK
+            if j == 3:
+                color = next((c for k, c in verdict_color.items() if cell.startswith(k)), INK)
+            ax.text(x, y, cell, fontsize=6.8, va="top", color=color, weight="bold" if j == 3 else "normal")
+        if i < len(rows) - 1:
+            ax.axhline(y - 0.155, color=GRID, lw=0.5)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.02)
+    save(fig, "key_results")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
@@ -1131,7 +1259,8 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
     FIGURES.update({"scorecard": scorecard, "value_ceiling": value_ceiling, "margins_forest": margins_forest,
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
-                    "worked_example": worked_example, "curves_mozilla": curves_mozilla})
+                    "worked_example": worked_example, "curves_mozilla": curves_mozilla, "overview": overview,
+                    "injection": injection, "key_results": key_results})
 
 
 def main() -> None:
