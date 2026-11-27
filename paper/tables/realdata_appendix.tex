@@ -21,5 +21,10 @@ Rust compiler perf triage, 2025 (post hoc) & share of flagged regressions judged
 .NET auto-filed perf issues, 2023--25 (post hoc) & closed issues labelled Noise (7,038 closed, Look Again excluded) & 23\%; by year 28\%, 24\%, 18\% \\
 T6h Mozilla 2023--24, held out: static SARSOP (pre-registered) & real regressions flagged; noise flagged (88 real, 203 noise) & SARSOP 40.9\%, 20.2\%; tuned SPRT 28.4\%, 19.2\% \\
 T6h Mozilla 2023--24, held out: onset SARSOP (pre-registered) & real regressions flagged; noise flagged (88 real, 203 noise) & SARSOP 47.7\%, 28.6\%; tuned SPRT 28.4\%, 19.2\% \\
+T6--T8 pooled: raw numbers, offset+onset (D76, post hoc) & real regressions flagged; noise flagged (208 real, 496 noise) & static / symbols 33.7\%, 11.5\%; static / raw 33.2\%, 7.3\%; offset+onset / symbols 44.2\%, 20.2\% \\
+T6h: raw numbers, offset+onset (D76, post hoc) & real regressions flagged; noise flagged (88 real, 203 noise) & static / symbols 40.9\%, 20.2\%; static / raw 34.1\%, 20.2\%; offset+onset / symbols 51.1\%, 29.1\% \\
+T2 IBM: raw numbers, 12-level alphabet (D76, post hoc) & detected; false alarms / 100 calm windows & onset / symbols 10.9\%, 1.60; onset / raw 13.1\%, 4.47; fine onset / symbols 11.4\%, 0.74 \\
+T6 + T6b: threshold on SARSOP's belief (D76, post hoc) & best setting within 10\% noise flagged: regressions flagged & belief 45.2\% (8.0\% noise); GLR 33.9\% (9.1\%); difference +11.3 (+3.5 to +19.1) points \\
+Injected slowdowns, 537 calm Mozilla series (D76, post hoc) & 5\% slowdowns caught at about 10\% false alarms & belief threshold 57.2\%; CUSUM 10.6\%; GLR 11.4\% \\
 \bottomrule
 \end{tabular}

@@ -31,6 +31,12 @@ from canary.models import canary as cm  # noqa: E402
 OUT = ROOT / "paper" / "tables"
 
 
+def half_up(x: float, digits: int = 2) -> str:
+    """Round half up from the stored decimal (0.735 -> "0.74"), as the findings quote it."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
 def pct(x: float, digits: int = 1) -> str:
     return f"{100 * x:.{digits}f}\\%"
 
@@ -262,11 +268,57 @@ def realdata_rows() -> list[tuple[str, str, str]]:
                          f"real regressions flagged; noise flagged ({n.get('bad', 0)} real, {n.get('noise', 0)} noise)",
                          (f"SARSOP {pct(s.detected_share)}, {pct(s.wrong_flag_share)}; tuned SPRT "
                           f"{pct(sp.detected_share)}, {pct(sp.wrong_flag_share)}")))
+    rows += d76_rows()
+    return rows
+
+
+def d76_rows() -> list[tuple[str, str, str]]:
+    """D76 (post hoc): raw numbers, the 12-level alphabet, the belief dial and injected slowdowns."""
+    d0 = MAIN_DRIFTS[0]
+    rows = []
+    f = CAL_RESULTS / "d76_pooled_rates.csv"
+    if f.exists():
+        r = pd.read_csv(f)
+        r = r[np.isclose(r.main_drift, d0) & (r.policy == "SARSOP")].set_index(["variant", "test"])
+        for test, label in (("pooled (cases)", "T6--T8 pooled"), ("t6h", "T6h")):
+            cell = "; ".join(f"{v} {pct(r.loc[(v, test)].detected_share)}, {pct(r.loc[(v, test)].wrong_flag_share)}"
+                             for v in ("static / symbols", "static / raw", "offset+onset / symbols"))
+            n = r.loc[("static / symbols", test)]
+            rows.append((f"{label}: raw numbers, offset+onset (D76, post hoc)",
+                         f"real regressions flagged; noise flagged ({n.n_bad} real, {n.n_noise} noise)", cell))
+    f = CAL_RESULTS / "d76_ibm_summary.csv"
+    if f.exists():
+        g = pd.read_csv(f)
+        g = g[np.isclose(g.main_drift, d0) & (g.segments == "preregistered")].set_index("policy")
+        rows.append(("T2 IBM: raw numbers, 12-level alphabet (D76, post hoc)",
+                     "detected; false alarms / 100 calm windows",
+                     "; ".join(f"{v} {pct(g.loc[v].detected_share)}, {half_up(g.loc[v].false_alarms_per_100_calm)}"
+                               for v in ("onset / symbols", "onset / raw", "fine onset / symbols"))))
+    f = CAL_RESULTS / "d76_dial_mozilla_decisions.csv"
+    if f.exists():
+        d = pd.read_csv(f)
+        d = d[(d.analysis == "matched budget") & np.isclose(d.budget, 0.10) & (d.sarsop_family == "dial static / symbols")
+              & (d.rule_family == "GLR")].iloc[0]
+        rows.append(("T6 + T6b: threshold on SARSOP's belief (D76, post hoc)",
+                     "best setting within 10\\% noise flagged: regressions flagged",
+                     f"belief {pct(d.sarsop_detected)} ({pct(d.sarsop_wrong)} noise); GLR {pct(d.rule_detected)} "
+                     f"({pct(d.rule_wrong)}); difference {100 * d.detected_diff:+.1f} "
+                     f"({100 * d.detected_diff_lo:+.1f} to {100 * d.detected_diff_hi:+.1f}) points"))
+    f = CAL_RESULTS / "d76_inject_selected.csv"
+    if f.exists():
+        g = pd.read_csv(f)
+        g = g[np.isclose(g.budget, 0.10)].set_index("family")
+        rows.append(("Injected slowdowns, 537 calm Mozilla series (D76, post hoc)",
+                     "5\\% slowdowns caught at about 10\\% false alarms",
+                     "; ".join(f"{k} {pct(g.loc[f].loc['detected_0.05'])}" for k, f in
+                               (("belief threshold", "dial offset+onset / symbols"), ("CUSUM", "CUSUM"),
+                                ("GLR", "GLR")))))
     return rows
 
 
 FIGURES = ("model_diagram", "scorecard", "pareto_simple", "margins_forest", "policy_map_row", "value_ceiling",
-           "belief_traces_vs_sprt", "realdata_forest", "worked_example", "curves_mozilla")  # main-text candidates (D59); PDFs copied into paper/figures
+           "belief_traces_vs_sprt", "realdata_forest", "worked_example", "curves_mozilla", "overview",
+           "injection", "key_results")  # main-text candidates (D59); PDFs copied into paper/figures
 
 
 def main() -> None:
