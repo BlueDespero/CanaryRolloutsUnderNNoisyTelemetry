@@ -5,10 +5,10 @@ selection: 115 regressions, 450 noise (T6 + T6b); held out: 88, 203 (T6h); 473 s
   dial static / raw         43.5% /  6.7% -> held out  33.0% / 20.7%   (static / raw P(bad) > 0.7864)
   dial onset / symbols       0.0% /  0.0% -> held out   0.0% /  0.5%   (onset / symbols P(bad) > 0.01)
   dial onset / raw           0.0% /  0.0% -> held out   0.0% /  0.5%   (onset / raw P(bad) > 0.01)
-  SARSOP static              nan% /  nan% -> held out   nan% /  nan%   (nan)
-  SARSOP onset               nan% /  nan% -> held out   nan% /  nan%   (nan)
+  SARSOP static            no setting within the budget on T6 + T6b
+  SARSOP onset             no setting within the budget on T6 + T6b
   SPRT                      38.3% / 10.0% -> held out  30.7% / 18.7%   (B6 SPRT (alpha=0.05, beta=0.05))
-  CUSUM                      nan% /  nan% -> held out   nan% /  nan%   (nan)
+  CUSUM                    no setting within the budget on T6 + T6b
   GLR                       33.9% /  9.1% -> held out  26.1% / 12.3%   (GLR (h=83.77))
   dial static / symbols    - SPRT  detection +0.011 [-0.148, +0.148], wrong flags -0.010 [-0.108, +0.039]  no clear difference
   dial static / symbols    - GLR   detection +0.057 [-0.159, +0.205], wrong flags +0.054 [-0.138, +0.113]  no clear difference

@@ -638,59 +638,82 @@ def scorecard() -> None:
     save(fig, "scorecard")
 
 
-def value_ceiling() -> None:
-    """Share of the attainable gain each policy captures (0 = ignore telemetry, 100% = visible-bug oracle)."""
+def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
+    """The ablation ladder at ``drift`` in absolute units (D77 item 7): gain over ignoring telemetry.
+
+    Returns rows (label, gain and 95% half-width in outage-min per 100 releases, share of the
+    attainable gain, colour, status) and the visible-bug oracle's gain. ``full`` adds the
+    points table, the best tool default and every D77 per-stage rule.
+    """
     vc = pd.read_csv(D57 / "value_ceiling.csv")
-    dist = pd.read_csv(D57 / "distilled_eval.csv")
-    rows = [("SARSOP (POMDP)", lambda s: s == "SARSOP"),
-            ("SARSOP as a points table", None),
-            ("SARSOP, fixed 9 symbols", lambda s: s == "SARSOP [fixed 9 symbols]"),
-            ("SPRT, tuned", lambda s: _is_tuned(s, "B6 SPRT")),
-            ("CUSUM, tuned", lambda s: s.startswith("B8")),
-            ("belief threshold B7, tuned", lambda s: _is_tuned(s, "B7 belief")),
-            ("best tool default", "default")]
-    m0 = vc[np.isclose(vc.main_drift, MEASURED) & (vc.kind == "policy") & vc.row.str.contains("default")]
-    best_default = m0.loc[m0["return"].idxmax()].row
-    rows[-1] = (f"best tool default ({best_default.split(' (')[0].replace(' default', '').replace('flagger', 'Flagger')})",
-                "default")
-    fig, ax = plt.subplots(figsize=(2.4, 2.7))
-    y = np.arange(len(rows))[::-1]
-    for k, d in enumerate(MAINS):
-        color, marker, label = DRIFT_STYLE[d]
-        v = vc[np.isclose(vc.main_drift, d)]
-        ref = v[v.kind == "reference"].set_index("row")["return"]
-        span = ref["visible_oracle"] - ref["blind"]
-        pol = v[v.kind == "policy"]
-        shares, errs = [], []
-        for name, match in rows:
-            if match is None:
-                r = dist[np.isclose(dist.main_drift, d) & dist.policy.str.contains("additive")].iloc[0]
-                ret, se = r["return"], r["return_se"]
-            elif match == "default":  # the measured drift's best default, the same tool at both drifts
-                dd = pol[pol.row == best_default]
-                r = dd.iloc[0]
-                ret, se = r["return"], r["return_se"]
-            else:
-                r = pol[pol.row.map(match)].iloc[0]
-                ret, se = r["return"], r["return_se"]
-            shares.append(100 * (ret - ref["blind"]) / span)
-            errs.append(100 * 1.96 * se / span)
-        off = 0.15 if k == 0 else -0.15
-        ax.barh(y + off, shares, height=0.28, color=color, alpha=0.9, label=label, zorder=3)
-        ax.errorbar(shares, y + off, xerr=errs, fmt="none", ecolor=INK, lw=0.7, zorder=4)
-        for yy, s, e in zip(y + off, shares, errs):
-            # in a column right of the 100% oracle line, so no label meets a bar end or an error bar
-            ax.text(103, yy, f"{s:.0f}%", va="center", ha="left", fontsize=6.5, color=INK)
-    ax.axvline(100, color=MUTED, lw=0.8, ls="--")
-    ax.text(100, len(rows) - 0.45, "100% = an oracle told about\nevery visible bug", ha="right", va="bottom",
-            fontsize=6.5, color=MUTED)
-    ax.set_ylim(-0.6, len(rows) + 0.2)
-    ax.set_yticks(y, [r[0] for r in rows], fontsize=6.8)
-    ax.set_xlim(0, 115)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("share of the attainable gain\nover ignoring telemetry (%)")
-    ax.grid(axis="y", visible=False)
-    ax.legend(loc="upper center", fontsize=6.5, bbox_to_anchor=(0.4, -0.34), ncol=2)
+    v = vc[np.isclose(vc.main_drift, drift)]
+    ref = v[v.kind == "reference"].set_index("row")["return"]
+    blind, span = ref["blind"], ref["visible_oracle"] - ref["blind"]
+    pol = v[v.kind == "policy"]
+    rows = []
+
+    def add(label, ret, se, color, status):
+        rows.append({"label": label, "gain": (ret - blind) * MIN100, "half": 1.96 * se * MIN100,
+                     "share": (ret - blind) / span, "color": color, "status": status})
+
+    def of(match):
+        r = pol[pol.row.map(match)].iloc[0]
+        return r["return"], r["return_se"]
+
+    st_path = D57 / "stage_thresholds.csv"
+    st = pd.read_csv(st_path) if st_path.exists() else pd.DataFrame(columns=["main_drift", "variant"])
+    st = st[np.isclose(st.main_drift.astype(float), drift)].set_index("variant") if len(st) else st
+    add("Belief threshold: one threshold,\nno hold, no lookahead", *of(lambda s: _is_tuned(s, "B7 belief")),
+        RULE_GREY, "planned (D57)")
+    if full and "per-stage threshold" in st.index:
+        r = st.loc["per-stage threshold"]
+        add("Belief threshold per stage,\nno hold (post hoc)", r["return"], r.return_se, RULE_GREY, "post hoc (D77)")
+    add("CUSUM, tuned", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
+    add("SPRT, tuned (best rule)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
+    if "per-stage band" in st.index:
+        r = st.loc["per-stage band"]
+        add("Belief rule per stage, two\nthresholds and hold (post hoc)", r["return"], r.return_se, "#5f5e5a",
+            "post hoc (D77)")
+    add("SARSOP, 9 fixed symbols", *of(lambda s: s == "SARSOP [fixed 9 symbols]"), "#8fb6e8", "pre-registered")
+    if full and "per-stage band, SARSOP's symbols" in st.index:
+        r = st.loc["per-stage band, SARSOP's symbols"]
+        add("Belief rule per stage with hold,\non SARSOP's symbols (post hoc)", r["return"], r.return_se, "#5f5e5a",
+            "post hoc (D77)")
+    add("SARSOP (POMDP), tuned symbols", *of(lambda s: s == "SARSOP"), BLUE, "pre-registered")
+    if full:
+        dist = pd.read_csv(D57 / "distilled_eval.csv")
+        r = dist[np.isclose(dist.main_drift, drift) & dist.policy.str.contains("additive")].iloc[0]
+        add("SARSOP as a points table", r["return"], r["return_se"], "#8fb6e8", "planned (D57)")
+    return rows, span * MIN100
+
+
+def value_ceiling() -> None:
+    """The full ablation ladder in absolute units, both drifts (D57; D77 item 7 merges overview (a) into it).
+
+    Bars: gain over ignoring telemetry in outage-equivalent minutes per 100 releases, with
+    the share of the attainable gain as a label; the dashed line is the visible-bug oracle.
+    """
+    fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.0), sharey=True)
+    for ax, d in zip(axes, MAINS):
+        rows, oracle = ladder_rows(d, full=True)
+        for i, r in enumerate(rows):
+            ax.barh(i, r["gain"], color=r["color"], height=0.62, zorder=3)
+            ax.errorbar(r["gain"], i, xerr=r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
+            ax.text(oracle + 0.3, i, f"{r['gain']:.1f} ({100 * r['share']:.0f}%)", va="center", fontsize=6.2,
+                    color=INK)
+        ax.axvline(oracle, color=MUTED, lw=0.8, ls="--")
+        ax.text(oracle, len(rows) - 0.35, f"visible-bug oracle {oracle:.1f}", ha="right", va="bottom", fontsize=6,
+                color=MUTED)
+        ax.set_xlim(0, oracle * 1.35)
+        ax.set_title(f"{DRIFT_STYLE[d][2]}", loc="left", fontsize=7)
+        ax.set_xlabel("Gain over ignoring telemetry\n(outage-equivalent minutes per 100 releases)")
+        ax.grid(axis="y", visible=False)
+        axes[0].set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=6.2)
+    axes[0].set_ylim(-0.6, len(rows) + 0.3)
+    fig.text(0.01, 0.005, "QMDP and FIB (upper-bound planners) never ship a healthy release: they assume the health "
+             "is revealed after one step, so waiting looks free. 95% intervals.", fontsize=5.8, color=MUTED)
+    status_tag(fig, "simulation; ladder planned (D57), per-stage rules post hoc (D77)")
+    fig.tight_layout(rect=(0, 0.03, 1, 0.97), w_pad=1.0)
     save(fig, "value_ceiling")
 
 
@@ -1187,49 +1210,51 @@ RULE_GREY = "#8c8b86"  # every tuned rule: one neutral family, so SARSOP (blue) 
 
 
 def overview() -> None:
-    """A two-panel overview: the simulation ladder and the real-data trade-off (D76 presentation work)."""
-    vc = pd.read_csv(D57 / "value_ceiling.csv")
-    v = vc[np.isclose(vc.main_drift, MEASURED) & (vc.kind == "policy")]
-    rows = [("Belief threshold (no lookahead)", "B7 belief-threshold (theta=0.7)", RULE_GREY),
-            ("CUSUM, tuned", None, RULE_GREY),
-            ("SPRT, tuned (best rule)", "B6 SPRT (alpha=0.001, beta=0.8)", RULE_GREY),
-            ("SARSOP, 9 fixed symbols", "SARSOP [fixed 9 symbols]", "#8fb6e8"),
-            ("SARSOP (POMDP)", "SARSOP", BLUE)]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.5), gridspec_kw={"width_ratios": [1, 1.15]})
-    for i, (label, row, color) in enumerate(rows):
-        r = v[v.row.str.startswith("B8")].iloc[0] if row is None else v[v.row == row].iloc[0]
-        share, se = 100 * r.share_of_attainable_gain, 100 * r.share_se
-        a.barh(i, share, color=color, height=0.62, zorder=3)
-        a.errorbar(share, i, xerr=1.96 * se, fmt="none", ecolor=INK, lw=0.7, zorder=4)
-        a.text(share + 1.96 * se + 1.5, i, f"{share:.0f}%", va="center", fontsize=7, color=INK)
-    a.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=7)
-    a.set_xlim(0, 112)
-    a.set_xticks([0, 25, 50, 75, 100])
-    a.axvline(100, color=MUTED, lw=0.8, ls="--")
-    a.set_xlabel("Share of the attainable gain (%)\n0 = ignore telemetry, 100 = told about every visible bug")
-    a.set_title("(a) Simulation (calibrated to public data)", loc="left", fontsize=7.5)
+    """Figure 1: the simulation ladder and the held-out real-data comparison (D76 presentation work, D77 redesign).
+
+    (a) the ladder in absolute units (gain over ignoring telemetry) with the share as a label;
+    (b) each family's setting chosen on Mozilla T6 + T6b at <= 15% wrong flags and scored on
+    the held-out T6h alerts (``heldout_budget.py``), so no family is tuned on the cases scored.
+    """
+    rows, oracle = ladder_rows(MEASURED, full=False)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.75), gridspec_kw={"width_ratios": [1, 1.05]})
+    for i, r in enumerate(rows):
+        a.barh(i, r["gain"], color=r["color"], height=0.62, zorder=3)
+        a.errorbar(r["gain"], i, xerr=r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
+        a.text(oracle + 0.3, i, f"{r['gain']:.1f} ({100 * r['share']:.0f}%)", va="center", fontsize=6.5, color=INK)
+    a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=6.3)
+    a.axvline(oracle, color=MUTED, lw=0.8, ls="--")
+    a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.1f}", ha="right", va="bottom", fontsize=6,
+           color=MUTED)
+    a.set_xlim(0, oracle * 1.4)
+    a.set_ylim(-0.6, len(rows) + 0.2)
+    a.set_xlabel("Gain over ignoring telemetry (outage-equivalent\nminutes per 100 releases; share of attainable gain)")
+    a.set_title("(a) Simulator calibrated to public data (pre-registered)", loc="left", fontsize=7)
     a.grid(axis="y", visible=False)
-    pts = pd.read_csv(CAL_RESULTS / "d76_dial_mozilla_points.csv")
-    for fam, color, label in (("SPRT", RULE_GREY, "tuned rules, every setting"),
-                              ("CUSUM", RULE_GREY, None), ("GLR", RULE_GREY, None),
-                              ("dial static / symbols", BLUE, "threshold on SARSOP belief")):
-        g = pts[(pts.family == fam) & (pts.detected > 0)].sort_values("wrong")  # settings that flag nothing: omitted
-        best = np.maximum.accumulate(g.detected.to_numpy())
-        b.step(100 * g.wrong, 100 * best, where="post", color=color, lw=1.3 if color == BLUE else 0.9,
-               label=label, zorder=3 if color == BLUE else 2, alpha=1 if color == BLUE else 0.8)
-    p2 = pd.read_csv(CAL_RESULTS / "curves2_mozilla_points.csv")
-    for fam, marker, color, label in (("SARSOP static", "o", BLUE, "SARSOP, static model"),
-                                      ("SARSOP onset", "s", ORANGE, "SARSOP, onset model")):
-        g = p2[p2.family == fam]
-        b.scatter(100 * g.wrong, 100 * g.detected, marker=marker, s=16, color=color, edgecolors="white",
-                  linewidths=0.4, zorder=5, label=label)
-    b.set_xlim(0, 40)
-    b.set_ylim(0, 80)
-    b.set_xlabel("Noise alerts flagged (%)  (lower is better)")
-    b.set_ylabel("Real regressions flagged (%)")
-    b.set_title("(b) Real Mozilla perf alerts (post hoc)", loc="left", fontsize=7.5)
-    b.legend(fontsize=6.3, loc="lower right")
-    fig.tight_layout(w_pad=1.5)
+    pts = pd.read_csv(CAL_RESULTS / "heldout_budget_points.csv")
+    pts = pts[np.isclose(pts.budget, 0.15)].set_index("family")
+    fams = [("GLR", "GLR on raw values", RULE_GREY), ("CUSUM", "CUSUM, tuned", RULE_GREY),
+            ("SPRT", "SPRT, tuned", RULE_GREY), ("dial static / symbols", "threshold on SARSOP's P(bad)", "#8fb6e8"),
+            ("SARSOP static", "SARSOP, static model", BLUE), ("SARSOP onset", "SARSOP, onset model", ORANGE)]
+    for i, (f, label, color) in enumerate(fams):
+        r = pts.loc[f]
+        det = r.heldout_detected
+        lo, hi = _wilson(det, 88)
+        b.barh(i, 100 * det, color=color, height=0.62, zorder=3)
+        b.errorbar(100 * det, i, xerr=[[100 * (det - lo)], [100 * (hi - det)]], fmt="none", ecolor=INK, lw=0.7,
+                   zorder=4)
+        b.text(72, i, f"{100 * r.heldout_wrong:.0f}%", va="center", ha="right", fontsize=6.5, color=INK)
+    b.text(72, len(fams) - 0.4, "noise\nflagged", ha="right", va="bottom", fontsize=6, color=MUTED)
+    b.set_yticks(range(len(fams)), [f[1] for f in fams], fontsize=6.3)
+    b.set_xlim(0, 75)
+    b.set_ylim(-0.6, len(fams) + 0.5)
+    b.set_xlabel("Real regressions flagged on held-out alerts (%, 95% interval)\n"
+                 "setting chosen on Nov 2025-26 alerts at <= 15% noise flagged")
+    b.set_title("(b) Real Mozilla alerts from 2023-24, held out (post hoc)", loc="left", fontsize=7)
+    b.grid(axis="y", visible=False)
+    fig.suptitle("Simulator: planning wins.  Real data: no clear win (every method flags about twice its "
+                 "noise budget on new data).", x=0.01, ha="left", fontsize=7.5, weight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.95), w_pad=1.5)
     save(fig, "overview")
 
 

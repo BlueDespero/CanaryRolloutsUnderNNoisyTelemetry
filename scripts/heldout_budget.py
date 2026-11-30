@@ -4,7 +4,8 @@ D75 and D76 matched each family's best setting to a wrong-flag budget on the sam
 cases they were scored on, which favours families with large grids (D75 #7 measured the
 effect: 2.6 to 5.2 points of detection). Here each family's setting is chosen on Mozilla
 T6 + T6b (fitted drift: the best detection with wrong flags at most the budget) and scored
-on T6h, the held-out Mozilla alerts from May 2023 to May 2024 (disjoint in time).
+on T6h, the held-out Mozilla alerts from May 2023 to May 2024 (T6 and T6b are Nov 2025 to Nov 2026, so
+the two periods are disjoint).
 
 Families (fixed in D77): the tuned-rule grids SPRT (31 settings), CUSUM (240) and the GLR
 on raw values (40 thresholds); the dial, a threshold on SARSOP's P(bad) (40 thresholds),
@@ -155,7 +156,7 @@ def main() -> None:
     for budget in BUDGETS:
         print(f"\n=== budget {budget:.0%}: chosen on T6 + T6b, scored on T6h ===")
         for r in pts[pts.budget == budget].itertuples():
-            if r.chosen_on_t6_t6b is None:
+            if pd.isna(r.chosen_on_t6_t6b):
                 print(f"  {r.family:<24} no setting within the budget on T6 + T6b")
                 continue
             print(f"  {r.family:<24} {r.selection_detected:6.1%} / {r.selection_wrong:5.1%} -> held out "

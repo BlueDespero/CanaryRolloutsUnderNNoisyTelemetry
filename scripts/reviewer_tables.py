@@ -35,7 +35,19 @@ TABLES = ROOT / "paper" / "tables"
 LADDER_ROWS = ("B7", "CUSUM", "SPRT", "SARSOP on the default", "SARSOP on its tuned", "points table")
 
 
+PLAIN = {"belief threshold B7": "Belief threshold (one threshold)", "CUSUM, tuned": "CUSUM, tuned",
+         "SPRT, tuned": "SPRT, tuned (best rule)", "SARSOP on the default 9 symbols": "SARSOP, 9 fixed symbols",
+         "SARSOP on its tuned symbols": "SARSOP, tuned symbols", "SARSOP as a points table": "SARSOP as a points table",
+         "Argo static": "Argo static gate, tuned"}
+
+
 def per_1000() -> pd.DataFrame:
+    """Counts per 1,000 releases at the main prior (5% bad), from the ladder plus the tuned Argo gate (D77).
+
+    ``cost_vs_sarsop`` is the whole score gap (harm, waiting and wrong rollbacks valued at the
+    model's prices) in outage-equivalent minutes per 1,000 releases: ten times the headline
+    margin. ``outage_minutes_per_1000`` is harm to users only, which is why it differs less.
+    """
     lad = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
     prior = realistic_params(**MAIN).prior
     rows = []
@@ -48,6 +60,17 @@ def per_1000() -> pd.DataFrame:
                      "minutes_to_ship": r.minutes_to_ship,
                      "outage_minutes_per_1000": 10 * r.harm_min_per_100,
                      "behind_sarsop_outage_min_per_1000": 10 * r.behind_sarsop_min_per_100})
+    sweep = pd.read_csv(CAL_RESULTS / "sweep_table.csv")
+    for d in MAIN_DRIFTS:
+        m = sweep[(sweep.varied == "main") & np.isclose(sweep.drift, d)]
+        sar = m[m.policy == "SARSOP"].iloc[0]
+        a = m[m.policy.str.startswith("Argo static (")].iloc[0]
+        rows.append({"main_drift": d, "policy": "Argo static",
+                     "healthy_rolled_back_per_1000": 1000 * prior[0] * a.false_rollback_rate,
+                     "mild_bugs_shipped_per_1000": 1000 * prior[1] * a.escape_rate_regression,
+                     "minutes_to_ship": 5 * a.healthy_mean_steps,
+                     "outage_minutes_per_1000": 10 * a.harm_minutes_per_100,
+                     "behind_sarsop_outage_min_per_1000": 10 * 294.0 * (sar["return"] - a["return"])})
     return pd.DataFrame(rows)
 
 
@@ -109,12 +132,26 @@ def md_table(df: pd.DataFrame) -> str:
 
 
 def latex_per_1000(df: pd.DataFrame) -> str:
-    d = df[np.isclose(df.main_drift, MAIN_DRIFTS[0])]
-    body = "\n".join(
-        f"{r.policy} & {r.healthy_rolled_back_per_1000:.1f} & {r.mild_bugs_shipped_per_1000:.1f} & "
-        f"{r.minutes_to_ship:.0f} & {r.outage_minutes_per_1000:.0f} \\\\" for r in d.itertuples())
-    return ("\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n"
-            "Policy & Healthy rolled back & Mild bugs shipped & Min to ship & Outage-min \\\\\n\\midrule\n"
+    """Per 1,000 releases at the fitted drift; each header states its denominator; the best value per column in bold."""
+    d = df[np.isclose(df.main_drift, MAIN_DRIFTS[0])].copy()
+    cols = [("healthy_rolled_back_per_1000", "{:.1f}"), ("mild_bugs_shipped_per_1000", "{:.1f}"),
+            ("minutes_to_ship", "{:.0f}"), ("outage_minutes_per_1000", "{:.0f}"),
+            ("behind_sarsop_outage_min_per_1000", "{:+.1f}")]
+    best = {c: f.format(d[c].min()) for c, f in cols}
+
+    def cell(c, f, v):
+        t = f.format(v)
+        if c == "behind_sarsop_outage_min_per_1000" and abs(v) < 0.05:
+            t = "0.0"
+        return f"\\textbf{{{t}}}" if f.format(v) == best[c] else t
+
+    body = "\n".join(f"{PLAIN.get(r.policy, r.policy)} & " + " & ".join(cell(c, f, getattr(r, c)) for c, f in cols)
+                      + " \\\\" for r in d.itertuples())
+    return ("\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\n"
+            " & Healthy & Mild bugs & Minutes & Harm only & Total cost \\\\\n"
+            "Policy & rolled back & shipped & to ship & (outage- & vs SARSOP \\\\\n"
+            " & per 1,000 & per 1,000 & (healthy & minutes per & (outage-eq.\\ min \\\\\n"
+            " & releases & releases & release) & 1,000) & per 1,000) \\\\\n\\midrule\n"
             + body + "\n\\bottomrule\n\\end{tabular}\n")
 
 
