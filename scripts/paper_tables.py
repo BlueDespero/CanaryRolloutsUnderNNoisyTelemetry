@@ -47,26 +47,24 @@ def model_table() -> str:
     fit = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
     prior = ", ".join(f"{x:.4g}" for x in p.prior)
     n = [round(s * t.requests_per_window) for s in p.stages]
-    # D77: a "Source" column (fitted, documented, assumed) replaces the internal decision numbers.
+    # D77: a "Source" column (fitted, documented, assumed) replaces the internal decision numbers; after the
+    # trial review, only the values a reader needs (exact parameters are in the repository).
     rows = [
-        ("Hidden health $h$", "healthy, mild bug (regression), critical, silent", "design"),
-        ("Observed stage $c$", "1, 5, 10, 25, 50\\% live; 100\\% and rolled back absorbing", "industry stage sets"),
-        ("$|\\mathcal{S}|$, $|\\mathcal{A}|$", f"{len(cm.HEALTH)} $\\times$ {cm.n_stages(p)} = "
-         f"{len(cm.HEALTH) * cm.n_stages(p)}; 3 (progress, hold, roll back)", ""),
-        ("$|\\mathcal{O}|$", f"{t.n_symbols + 1} (default) or 17 (tuned), incl.\\ terminal", "tuned per scenario"),
-        ("Transitions", "stage deterministic; health fixed in a rollout", "assumed"),
-        ("Window", f"{p.step_minutes:g} min; {t.requests_per_window:,.0f} requests at 100\\%; "
-         f"canary $n$ = {', '.join(f'{x:,}' for x in n)}", "assumed"),
-        ("Error rate $p_h$", ", ".join(pct(x) for x in t.error_rate), "assumed, swept"),
-        ("Latency increase", ", ".join(f"+{100 * x:.0f}\\%" for x in t.latency_increase), "assumed, swept"),
-        ("Latency drift $\\tau$", f"{MAIN_DRIFTS[0]:g} (fit), {MAIN_DRIFTS[1]:g} (2$\\times$)", "fitted, public data"),
-        ("Error wobble $s$", f"{fit['s_main']:g}", "fitted, public data"),
-        ("Prior $b_0(h)$", f"({prior}); P(bad) {pct(MAIN['p_bad'], 0)}, silent {pct(MAIN['silent_share'], 0)} of bad",
+        ("Hidden health", "healthy (errors 0.1\\%); mild bug (errors 0.3\\%, latency +5\\%); critical bug (errors 5\\%, "
+         "latency doubled); silent bug (looks healthy)", "assumed, swept"),
+        ("Stages (observed)", "1, 5, 10, 25, 50\\% of users; then shipped (100\\%) or rolled back",
+         "industry stage sets"),
+        ("Actions", "progress, hold one more 5-minute window, roll back", "design"),
+        ("Observations", f"one symbol per window from errors and latency ({t.n_symbols} symbols by default; "
+         "SARSOP's cut-offs tuned)", "tuned like the rules"),
+        ("Canary traffic", f"{', '.join(f'{x:,}' for x in n)} requests per window, by stage", "assumed"),
+        ("Healthy noise", "latency drift and error-rate wobble from window to window",
+         "fitted, public data"),
+        ("Prior", f"{pct(MAIN['p_bad'], 0)} of releases are bad; {pct(MAIN['silent_share'], 0)} of those are silent",
          "assumed, swept"),
-        ("Cost unit", f"critical bug at 100\\% = $-1$ = {p.critical_outage_minutes:.2f} outage-min",
-         "documented (1 h recovery)"),
-        ("Rewards", f"ship healthy $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
-         f"per step $-${p.time_cost:g}, bad deployed $-${MAIN['inflight']:g}", "assumed, swept"),
+        ("Rewards", f"ship a healthy release $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
+         f"harm in outage-minutes; small cost per window", "assumed, swept"),
+        ("Unit", f"critical bug at 100\\% = {p.critical_outage_minutes:.2f} outage-minutes", "documented"),
         ("Discount $\\gamma$", f"{p.gamma:g}", "assumed"),
     ]
     body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)

@@ -76,10 +76,11 @@ plt.rcParams.update({
 
 
 # D77 item 6: the status of every main-text candidate figure that does not set its own tag.
-STATUS = {"scorecard": "simulation; pre-registered", "pareto_simple": "simulation; planned (iteration 4)",
+STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; pre-registered except one world", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation pre-registered; real data post hoc"}
+          "model_diagram": "the model", "overview": "simulation pre-registered; real data post hoc",
+          "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
 
 
 def save(fig, name: str) -> None:
@@ -736,7 +737,7 @@ def value_ceiling() -> None:
 FOREST_FAMILY = {"sweep": "one setting changed\n(12 settings x 2 drifts)",
                  "wrong-model world": "wrong model\n(14 worlds x 2 drifts)",
                  "price": "different prices\n(9 settings x 2 drifts)", "CUSUM (D57)": "against CUSUM\n(2 drifts)"}
-FOREST_NOTE = {"post-hoc: canary 5.3% slower for every release": "canary steadily 5.3% slower\n(post hoc world)",
+FOREST_NOTE = {"post-hoc: canary 5.3% slower for every release": "canary steadily 5.3% slower (post hoc)",
                "healthy errors 0.15% (monitoring assumes 0.1%)": "healthy errors 0.15%,\nmodel assumes 0.1%",
                "error_cv = 0.0": "no error-rate wobble"}
 
@@ -747,72 +748,53 @@ def status_tag(fig, text: str) -> None:
 
 
 def margins_forest() -> None:
-    """Every SARSOP-minus-best-rule margin the paper reports, with 95% intervals (results/<cal>/stats_margins.csv).
+    """Every SARSOP-minus-best-rule margin the paper reports (results/<cal>/stats_margins.csv).
 
-    D77 relabelling: the axis says "SARSOP advantage" with arrows for the direction, the
-    tie and loss rows carry direct labels, and the shape gives the status (circle
-    pre-registered, square post hoc) while the fill gives the verdict.
+    D77 review round: a reader-tested redesign. One row per kind of change, one dot per
+    margin, colour only for the verdict (win, tie, loss); intervals are drawn only for the
+    tie and loss rows, which carry direct labels. Status: the one post hoc world is named in
+    its label.
     """
     m = pd.read_csv(D57 / "stats_margins.csv")
-    fig, ax = plt.subplots(figsize=(3.3, 3.9))
-    y, ticks, row = [], [], 0
-    for fam, label in FOREST_FAMILY.items():
-        g = m[m.family == fam].sort_values("margin_min_per_100")
-        start = row
-        for r in g.itertuples():
-            main = next((d for d in MAINS if np.isclose(d, r.main_drift)), None)
-            color = DRIFT_STYLE[main][0] if main is not None else MUTED  # drift sweep points: no single main
+    fams = [("sweep", "one setting\nchanged (12)"), ("wrong-model world", "wrong model\n(14 worlds)"),
+            ("price", "different\nprices (9)"), ("CUSUM (D57)", "against\nCUSUM (1)")]
+    color = {"win": BLUE, "tie": "white", "loss": INK}
+    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    rng = np.random.default_rng(0)
+    for i, (fam, _) in enumerate(fams):
+        g = m[m.family == fam]
+        y = i + rng.uniform(-0.22, 0.22, len(g))
+        for (r, yy) in zip(g.itertuples(), y):
+            v = r.verdict_95
+            if v == "loss":
+                yy = i - 0.1
+            elif v == "tie":
+                yy = i + (0.25 if fam == "wrong-model world" else 0.0)
+            ax.scatter(r.margin_min_per_100, yy, s=14, facecolors=color[v], edgecolors=INK if v != "win" else BLUE,
+                       linewidths=0.7, zorder=3 if v == "win" else 4)
+            if v == "win":
+                continue
             lo, hi = r.margin_min_per_100 - 1.96 * r.se_min_per_100, r.margin_min_per_100 + 1.96 * r.se_min_per_100
-            tie, loss = r.verdict_95 == "tie", r.verdict_95 == "loss"
-            ax.plot([lo, hi], [row, row], color=INK if (tie or loss) else CONTEXT, lw=0.8, zorder=2)
-            ax.scatter(r.margin_min_per_100, row, s=11, marker="s" if r.post_hoc else "o",
-                       facecolors=INK if loss else ("white" if tie else color),
-                       edgecolors=INK if (tie or loss) else color, linewidths=0.7, zorder=3)
-            if tie or loss:
-                note = FOREST_NOTE.get(r.case, r.case)
-                verdict = "loss" if loss else "tie"
-                text = f"{verdict}: {note},\n{r.margin_min_per_100:+.2f} \u00b1 {1.96 * r.se_min_per_100:.2f}"
-                if fam == "sweep":  # top row: room on the right
-                    ax.annotate(text.replace(",\n", ", "), (hi, row), xytext=(4, 0), textcoords="offset points",
-                                fontsize=5.6, color=INK, va="center", ha="left")
-                elif loss:  # above the loss, where the left half is empty
-                    ax.annotate(text, (lo, row), xytext=(0, 5), textcoords="offset points", fontsize=5.6,
-                                color=INK, va="bottom", ha="left")
-                else:  # left of the point
-                    ax.annotate(text, (lo, row), xytext=(-4, -1), textcoords="offset points", fontsize=5.6,
-                                color=INK, va="top", ha="right")
-            row += 1
-        ticks.append(((start + row - 1) / 2, label))
-        ax.axhline(row + 0.5, color=GRID, lw=0.8)
-        row += 1.5
+            ax.plot([lo, hi], [yy, yy], color=INK, lw=0.8, zorder=2)
+            note = FOREST_NOTE.get(r.case, r.case)
+            if v == "loss":  # above the line, in the empty left half
+                ax.annotate("loss: canary steadily\n5.3% slower (post hoc)", (lo, yy), xytext=(0, 4),
+                            textcoords="offset points", fontsize=6, ha="left", va="bottom", color=INK)
+            else:  # left of the point, in the empty left half
+                ax.annotate("tie: " + note.replace(", ", ",\n"), (lo, yy), xytext=(-4, 0), textcoords="offset points",
+                            fontsize=6, ha="right", va="center", color=INK)
     zero_line(ax)
-    ax.set_yticks([t for t, _ in ticks], [lab for _, lab in ticks], fontsize=6.5)
-    ax.invert_yaxis()
+    ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=6.8)
+    ax.set_ylim(len(fams) - 0.5, -0.8)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 100 releases, 95% interval)")
+    ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 100 releases)")
     lo_x, hi_x = ax.get_xlim()
-    ax.text(lo_x, -2.2, "\u2190 SARSOP worse", ha="left", va="bottom", fontsize=6.2, color=MUTED)
-    ax.text(hi_x, -2.2, "SARSOP better \u2192", ha="right", va="bottom", fontsize=6.2, color=MUTED)
-    n = len(m)
+    ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=6.2, color=MUTED)
+    ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=6.2, color=MUTED)
     wins, ties, losses = (int((m.verdict_95 == v).sum()) for v in ("win", "tie", "loss"))
-    n_post = int(m.post_hoc.sum())
-    lost = f"{losses} loss{'es' if losses != 1 else ''}" if losses else "no losses"
-    ax.set_title(f"SARSOP wins {wins} of {n} margins (about 36 settings x 2 drifts):\n"
-                 f"{ties} tie{'s' if ties != 1 else ''}, {lost}; {int(m.win_after_holm.sum())} wins survive a Holm "
-                 f"correction", loc="left", fontsize=7.0, pad=12)
-    handles = [plt.Line2D([], [], marker="o", color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS] + \
-              [plt.Line2D([], [], marker="o", color=MUTED, ls="", ms=3.5),
-               plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
-    labels = [f"win, {DRIFT_STYLE[d][2]}" for d in MAINS] + ["win, drift-sweep point", "tie (interval includes 0)"]
-    if losses:
-        handles.append(plt.Line2D([], [], marker="o", color=INK, ls="", ms=3.5))
-        labels.append("loss (interval below 0)")
-    handles += [plt.Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=MUTED, ls="", ms=3.5),
-                plt.Line2D([], [], marker="s", markerfacecolor="none", markeredgecolor=MUTED, ls="", ms=3.5)]
-    labels += ["circle: pre-registered world or setting", f"square: post hoc world ({n_post} margins)"]
-    fig.legend(handles, labels, loc="upper center", ncol=2, fontsize=6.0, bbox_to_anchor=(0.45, 0.0))
-    status_tag(fig, "simulation; pre-registered except the squares")
-    fig.subplots_adjust(bottom=0.12, top=0.86)
+    ax.set_title(f"SARSOP wins {wins} of {len(m)} comparisons: {ties} ties, {losses} loss", loc="left",
+                 fontsize=7.0, pad=12)
+    fig.subplots_adjust(left=0.2, right=0.97, top=0.84, bottom=0.2)
     save(fig, "margins_forest")
 
 
@@ -874,15 +856,18 @@ def model_diagram() -> None:
         _box(ax, x, yb, wb, hb, text, fs=6.2)
     for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
         _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
-    _arrow(ax, (0.765 + wb / 2, yb + hb), (xs[-1] + w / 2, top - 0.005), color=INK, rad=-0.3)
-    ax.text(0.585, 0.48, "action", fontsize=6.5, color=INK, ha="left")
+    # D77 review round: the action applies at whatever stage the release is in, so the arrow goes
+    # up to the stage row's rail, not to one stage box.
+    _arrow(ax, (0.79, yb + hb), (0.71, rail - 0.005), color=INK)
+    ax.text(0.735, (yb + hb + rail) / 2, "action at the\ncurrent stage", fontsize=6.5, color=INK,
+            ha="right", va="center")
     _arrow(ax, (0.1, rail - 0.005), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
     ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=6.5, color=MUTED, ha="left", va="center")
     # Where baselines read the evidence
-    readers = ["read here: Flagger, Argo,\nCodeDeploy and SLO burn-\nrate gates (raw metrics)",
-               "read here: Flagger's\nfailure counter (B1),\nKayenta-style score",
-               "read here: SPRT and CUSUM\n(sum the evidence), belief\nthreshold B7",
-               "distilled for engineers:\na points table with two\nthresholds per stage"]
+    readers = ["the rules' static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate) decide here",
+               "Flagger's failure counter\nand a Kayenta-style score\ndecide here",
+               "SPRT, CUSUM and the\nbelief threshold\ndecide here",
+               "SARSOP's choice, also\nas a table of per-stage\npoints and thresholds"]
     for (x, _), text in zip(boxes, readers):
         ax.text(x + wb / 2, 0.09, text, fontsize=6.5, color=MUTED, ha="center", va="center")
     save(fig, "model_diagram")
@@ -1044,9 +1029,7 @@ def d57_policy_pictures() -> None:
     belief_traces_vs_sprt(sols)
 
 
-REALDATA_ROWS = {"T6": "Mozilla perf alerts (T6; post hoc)", "T6b": "Mozilla, 4 more suites (T6b; post hoc)",
-                 "T8": "Rust compiler (T8; post hoc)", "pooled (cases)": "Pooled T6-T8, case-weighted\n(incl. 13+13 "
-                 "Firefox crash cases)"}
+REALDATA_ROWS = {"pooled (cases)": "Mozilla, Rust and Firefox\nalerts, pooled (post hoc)"}  # D77: per-test rows in the appendix table
 
 
 def realdata_forest() -> None:
@@ -1076,20 +1059,20 @@ def realdata_forest() -> None:
     ylabels = []
     for t in tests:
         n = rates[(rates.test == t) & (rates.variant == "static")].iloc[0]
-        ylabels.append(f"{REALDATA_ROWS[t]}\n{int(n.n_bad)} real, {int(n.n_noise)} noise")
+        ylabels.append(f"{REALDATA_ROWS[t]}\n{int(n.n_bad)} real, {int(n.n_noise)} noise alerts")
     rows = {t: i for i, t in enumerate(tests)}
     n = pd.read_csv(CAL_RESULTS / "heldout_t6h_runs.csv")
     n = n[np.isclose(n.main_drift, MEASURED) & (n.policy == "SARSOP")].label.value_counts()
     rows["T6h"] = len(ylabels)
-    ylabels.append(f"Mozilla 2023-24, held out\n(T6h; pre-registered) {n.get('bad', 0)} real, {n.get('noise', 0)} noise")
+    ylabels.append(f"Mozilla 2023-24, held out\n(pre-registered)\n{n.get('bad', 0)} real, {n.get('noise', 0)} noise alerts")
     rows["IBM"] = len(ylabels)
-    ylabels.append("IBM incidents (T2; pre-registered)\n25 incidents x 7 data centres")
+    ylabels.append("IBM incidents\n(pre-registered)\n25 incidents x 7 centres")
     names = {"static": "static", "onset q 0.002": "onset"}
     other = [f"{lab} {names[v]}: {r.verdict}" for lab, rs in (("IBM", ibm), ("held-out", held)) for v, r in rs.items()
              if r.verdict != "no clear difference"]
     other += [f"{t} {names[r.variant]}: {r.verdict}" for r in dec[dec.test.isin(tests)].itertuples()
               if r.verdict != "no clear difference" for t in [r.test]]
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.3), sharey=True)
     panels = (("detected", 1, "Extra real regressions flagged"), ("wrong_flag", -1, "Noise flags avoided"))
     for ax, (col, sign, xlabel) in zip(axes, panels):
         for variant, (color, marker, _) in style.items():
@@ -1105,18 +1088,18 @@ def realdata_forest() -> None:
                            edgecolors=edge or color, linewidths=0.6 if edge else 0)
         if col == "wrong_flag":
             f0, f1 = (ibm[v] for v in style)
-            ax.text(0, rows["IBM"], "no noise class; false alarms per 100 calm windows,\n"
-                    f"SARSOP minus SPRT: static {f0.fa_diff:+.2f}, onset {f1.fa_diff:+.2f}", ha="center",
-                    va="center", fontsize=5.8, color=MUTED)
-        for y in (len(tests) - 1.5, len(tests) - 0.5, rows["T6h"] + 0.5):  # before pooled, after pooled, after T6h
+            ax.text(ax.get_xlim()[0] + 0.5, rows["IBM"], "no noise alerts here; SARSOP raises\n"
+                    f"{-f0.fa_diff:.2f} (static) and {-f1.fa_diff:.2f} (onset) fewer false\nalarms per 100 calm windows",
+                    ha="left", va="center", fontsize=6.2, color=MUTED)
+        for y in (0.5, 1.5):
             ax.axhline(y, color=GRID, lw=0.8)
         zero_line(ax)
         ax.grid(axis="y", visible=False)
-        ax.set_xlabel(f"{xlabel}, SARSOP vs tuned SPRT\n(percentage points, 95% interval)")
+        ax.set_xlabel(f"{xlabel}, SARSOP vs tuned SPRT\n(percentage points, 95% interval)", fontsize=7.5)
         lo_x, hi_x = ax.get_xlim()
         ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="bottom", fontsize=6.2, color=MUTED)
         ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="bottom", fontsize=6.2, color=MUTED)
-    axes[0].set_yticks(range(len(ylabels)), ylabels, fontsize=6.3)
+    axes[0].set_yticks(range(len(ylabels)), ylabels, fontsize=7)
     axes[0].set_ylim(len(ylabels) - 0.5, -0.9)
     verdict = ("Strict-rule verdict: no clear difference in every row" + (f" except {'; '.join(other)}" if other else "")
                + "\n(better = one measure's interval past 0 and the other measure no worse)")
@@ -1249,27 +1232,37 @@ def overview() -> None:
     a.grid(axis="y", visible=False)
     pts = pd.read_csv(CAL_RESULTS / "heldout_budget_points.csv")
     pts = pts[np.isclose(pts.budget, 0.15)].set_index("family")
-    fams = [("GLR", "GLR on raw values", RULE_GREY), ("CUSUM", "CUSUM, tuned", RULE_GREY),
-            ("SPRT", "SPRT, tuned", RULE_GREY), ("dial static / symbols", "threshold on SARSOP's P(bad)", "#8fb6e8"),
-            ("SARSOP static", "SARSOP, static model", BLUE), ("SARSOP onset", "SARSOP, onset model", ORANGE)]
-    for i, (f, label, color) in enumerate(fams):
+    # D77 review round: arrows from the operating point on the selection data (hollow) to the held-out
+    # one (filled), so the shift right (twice the noise) is visible, not only stated.
+    fams = [("SARSOP onset", "SARSOP, onset model", ORANGE, (4, 5)),
+            ("SARSOP static", "SARSOP, static model", BLUE, (-1, 9)),
+            ("SPRT", "SPRT = CUSUM", RULE_GREY, (5, -6)),
+            ("dial static / symbols", "threshold on P(bad)", "#8fb6e8", (5, -9)),
+            ("GLR", "GLR on raw values", MUTED, (3, -9))]
+    b.axvline(15, color=MUTED, lw=0.8, ls="--", zorder=1)
+    b.text(15.4, 2, "noise budget\nused to choose", fontsize=6, color=MUTED, va="bottom")
+    for f, label, color, (dx, dy) in fams:
         r = pts.loc[f]
-        det = r.heldout_detected
-        lo, hi = _wilson(det, 88)
-        b.barh(i, 100 * det, color=color, height=0.62, zorder=3)
-        b.errorbar(100 * det, i, xerr=[[100 * (det - lo)], [100 * (hi - det)]], fmt="none", ecolor=INK, lw=0.7,
-                   zorder=4)
-        b.text(72, i, f"{100 * r.heldout_wrong:.0f}%", va="center", ha="right", fontsize=6.5, color=INK)
-    b.text(72, len(fams) - 0.4, "noise\nflagged", ha="right", va="bottom", fontsize=6, color=MUTED)
-    b.set_yticks(range(len(fams)), [f[1] for f in fams], fontsize=6.3)
-    b.set_xlim(0, 75)
-    b.set_ylim(-0.6, len(fams) + 0.5)
-    b.set_xlabel("Real regressions flagged on held-out alerts (%, 95% interval)\n"
-                 "setting chosen on Nov 2025-26 alerts at <= 15% noise flagged")
-    b.set_title("(b) Real Mozilla alerts from 2023-24, held out (post hoc)", loc="left", fontsize=7)
-    b.grid(axis="y", visible=False)
-    fig.suptitle("Simulator: planning wins.  Real data: no clear win (every method flags about twice its "
-                 "noise budget on new data).", x=0.01, ha="left", fontsize=7.5, weight="bold")
+        x0, y0, x1, y1 = (100 * r.selection_wrong, 100 * r.selection_detected, 100 * r.heldout_wrong,
+                          100 * r.heldout_detected)
+        b.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                   arrowprops=dict(arrowstyle="-|>", color=color, lw=1.0, shrinkA=3, shrinkB=3), zorder=3)
+        b.scatter([x0], [y0], s=18, facecolors="white", edgecolors=color, linewidths=1.0, zorder=4)
+        b.scatter([x1], [y1], s=20, color=color, zorder=5)
+        b.annotate(label, (x1, y1), xytext=(dx, dy), textcoords="offset points", fontsize=6.0, color=INK,
+                   ha="left" if dx >= 0 else "right", va="center")
+    b.set_xlim(0, 48)
+    b.set_ylim(0, 100)
+    b.set_yticks([0, 20, 40, 60, 80])
+    b.set_xlabel("Noise alerts flagged (%)  (lower is better)")
+    b.set_ylabel("Real regressions flagged (%)")
+    b.scatter([], [], s=18, facecolors="white", edgecolors=INK, label="setting chosen on Nov 2025-26 alerts")
+    b.scatter([], [], s=20, color=INK, label="the same setting on held-out 2023-24 alerts")
+    b.legend(fontsize=6.0, loc="upper right")
+    b.set_title("(b) Real Mozilla alerts: each method chosen on one period,\n     scored on another (post hoc)",
+                loc="left", fontsize=7)
+    fig.suptitle("Simulator: planning wins.  Real data: no clear win.", x=0.01, ha="left", fontsize=7.5,
+                 weight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.95), w_pad=1.5)
     save(fig, "overview")
 
@@ -1390,6 +1383,72 @@ def key_results() -> None:
 
 # ----------------------------------------------------------------------------- D77 additions
 
+def policy_bands() -> None:
+    """D77 review round: SARSOP's action against P(bad) at each stage, beside the belief threshold's one line.
+
+    The belief puts 1 - p on "healthy" and p on the bad healths in the prior's proportions
+    (a one-dimensional slice of the 3-simplex at each stage). SARSOP's action comes from its
+    alpha vectors at the measured drift; the tuned belief threshold rolls back above its
+    single theta at every stage and never holds.
+    """
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_iter2 import MAIN, realistic_params
+
+    from canary import experiment as ex
+    from canary.models import canary as cm
+
+    sol = ex.solve_scenario(realistic_params(**dict(MAIN, drift=MEASURED)), n_tune=200)
+    model, params = sol.sarsop_model, sol.sarsop_params
+    C = cm.n_stages(params)
+    prior = np.asarray(params.prior, float)
+    bad = prior.copy()
+    bad[0] = 0.0
+    bad /= bad.sum()
+    ps = np.geomspace(1e-3, 0.999, 600)
+    live = len(params.stages)
+    theta = sol.tuned["B7 belief-threshold"].theta
+    colors = {cm.PROGRESS: "#eda100", cm.HOLD: "#e87ba4", cm.ROLLBACK: "#008300"}
+    names = {cm.PROGRESS: "progress", cm.HOLD: "hold (wait one more window)", cm.ROLLBACK: "roll back"}
+    fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    for c in range(live):
+        acts = []
+        for p in ps:
+            w = (1 - p) * np.eye(len(cm.HEALTH))[0] + p * bad
+            b = np.zeros(model.n_states)
+            for h in range(len(cm.HEALTH)):
+                b[h * C + c] = w[h]
+            acts.append(sol.sarsop.policy.action(b))
+        acts = np.array(acts)
+        start = 0
+        for i in range(1, len(ps) + 1):
+            if i == len(ps) or acts[i] != acts[start]:
+                lo = ps[start] if start else ps[0]
+                hi = ps[i] if i < len(ps) else 1.0
+                ax.barh(c, hi - lo, left=lo, height=0.62, color=colors[acts[start]], lw=0, zorder=2)
+                start = i
+    ax.axvline(theta, color=INK, lw=1.0, ls="--", zorder=3)
+    ax.text(theta * 0.93, live - 0.45, f"belief threshold\n(rolls back above {theta:g})", ha="right",
+            va="bottom", fontsize=6.2, color=INK)
+    ax.set_xscale("log")
+    ax.set_xlim(1e-3, 1)
+    ax.set_xticks([0.001, 0.01, 0.05, 0.2, 1], ["0.1%", "1%", "5%", "20%", "100%"])
+    ax.minorticks_off()
+    ax.axvline(prior[1:].sum(), color=MUTED, lw=0.6, ls=":", zorder=3)
+    ax.set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=6.8)
+    ax.set_ylim(-0.5, live + 0.35)
+    ax.set_ylabel("Share of traffic on\nthe new version")
+    ax.set_xlabel("Belief that the release is bad, P(bad)  (dotted: before any data, 5%)")
+    ax.grid(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=colors[a]) for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)]
+    fig.legend(handles, [names[a] for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)], loc="lower center", ncol=3,
+               fontsize=6.2, bbox_to_anchor=(0.55, -0.02))
+    fig.subplots_adjust(left=0.2, right=0.97, top=0.9, bottom=0.33)
+    save(fig, "policy_bands")
+
+
+
 def bounds() -> None:
     """D77 item 11: solver bounds, exact references and simulated returns on one value axis (post hoc figure).
 
@@ -1479,7 +1538,7 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
                     "worked_example": worked_example, "curves_mozilla": curves_mozilla, "overview": overview,
-                    "injection": injection, "key_results": key_results, "bounds": bounds})
+                    "injection": injection, "key_results": key_results, "bounds": bounds, "policy_bands": policy_bands})
 
 
 def main() -> None:
