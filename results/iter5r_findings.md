@@ -775,3 +775,46 @@ The symbol filters reproduce V0, E1 and D75 #3 exactly (700 of 700 runs each). "
 - **The offset+onset model is not a free fix:** it halves false alarms on IBM but adds noise flags on Mozilla.
 - **The fine alphabet helps where it can be solved:** on IBM (both signals, converged solves) the 12-level onset policy halves false alarms at equal detection. In the latency-only view its solves end at gaps of 3-9% and it adds little on Mozilla.
 - **On IBM, raw numbers trade false alarms for detection,** and no dial setting reaches 1 false alarm per 100 calm windows except offset+onset.
+
+## 12. D77: solver bounds, per-stage belief rules, held-out matched budgets (post hoc; plan in `docs/decisions.md` D77)
+
+All three were planned on 30 Nov after the skimming-reviewer report (`reports/Paper figures for skimming reviewers.md`), before any run. All are post hoc.
+
+### Item 11. Solver bounds and simulated returns (figure `bounds.pdf`; no new run)
+
+Values relative to the visible-bug oracle, outage-equivalent minutes per 100 releases (fitted drift; 2× drift in brackets):
+
+| Quantity | Value |
+|---|---|
+| Full information (health known at the start) | +4.45 |
+| QMDP = FIB upper bound at the start belief | +4.33 |
+| Visible-bug oracle | 0 |
+| SARSOP lower to upper bound (tuned symbols) | −0.47 to −0.44 (−0.61 to −0.59) |
+| SARSOP simulated on raw telemetry, 95% interval | −0.51 ± 0.05 (−0.60 ± 0.06) |
+| SARSOP on 9 fixed symbols: bounds; simulated | −0.93 to −0.90; −0.99 ± 0.13 |
+| Tuned SPRT, simulated | −1.93 ± 0.20 |
+| Ignore telemetry (exact) | −10.57 |
+
+- **The solve converged:** the final relative gap is 0.05% at both drifts.
+- **Simulator, filter and solver agree:** SARSOP's simulated return lies within 0.1 outage-min/100 of its bound interval. The bounds are computed on the model's symbols; the simulation runs on raw telemetry turned into symbols, so a small gap is expected.
+- **QMDP and FIB** give a loose upper bound (+4.33, near full information). As policies they never ship (−125), because they assume the health is revealed after one step. The BAWS lower bound is −2,511.
+
+### Item 13. Held-out matched budgets (`heldout_budget_*`)
+
+Each family's setting is chosen on Mozilla T6 + T6b (Nov 2025 to Nov 2026; 115 real, 450 noise) and scored on T6h (May 2023 to May 2024; 88 real, 203 noise). The bootstrap redoes the selection in every resample.
+
+**15% budget** (selection set → held out, detected / noise flagged):
+
+| Family | Chosen on T6 + T6b | On held-out T6h |
+|---|---|---|
+| SARSOP, onset model (as solved) | 58.3% / 14.2% | 47.7% / 28.6% |
+| SARSOP, static model (as solved) | 42.6% / 11.6% | 40.9% / 20.2% |
+| Threshold on static P(bad) (symbols) | 45.2% / 8.0% | 31.8% / 17.7% |
+| SPRT, tuned | 42.6% / 11.1% | 37.5% / 19.2% |
+| CUSUM, tuned | 42.6% / 11.1% | 37.5% / 19.2% |
+| GLR on raw values | 67.8% / 14.4% | 37.5% / 33.5% |
+
+- **Every family flags about twice its noise budget on the held-out alerts,** and most lose detection. The GLR, best in-sample, loses the most (68% to 38% detected, 14% to 34% noise).
+- **Verdicts (D68):** every contrast against SPRT and CUSUM is "no clear difference". Static SARSOP is "better" than the GLR (wrong flags −13.3 [−20.2, −1.0], detection +3.4). Onset SARSOP detects more than SPRT and CUSUM (+10.2 [+2.3, +25.0]) at more noise (+9.4 [+0.5, +13.8]).
+- **10% budget:** SARSOP as solved and CUSUM have no setting within 10% on the selection set. The static dial ties SPRT and GLR on T6h.
+- **Reading:** chosen on one period and scored on another, no method separates from the tuned rules. The in-sample GLR lead (D75 #5) does not carry over.

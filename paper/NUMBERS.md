@@ -12,7 +12,7 @@ Unless stated otherwise:
 | Table (`paper/tables/`) | Written by | Reads |
 |---|---|---|
 | `model.tex` | `scripts/paper_tables.py` | `noise_fit.json`, the model parameters |
-| `per1000.tex` | `scripts/reviewer_tables.py` | the headline sweep summaries (per 1,000 releases) |
+| `per1000.tex` | `scripts/reviewer_tables.py` | `stats_ladder.csv`, `sweep_table.csv` (Argo row); "Harm only" is harm to users; "Total cost vs SARSOP" is the whole score gap, ten times the per-100 margin (SPRT +14.2 per 1,000 = +1.42 per 100) |
 | `ladder.tex` | `scripts/paper_tables.py` | `stats_ladder.csv` |
 | `compute.tex` | `scripts/reviewer_tables.py` | solve logs and timing runs |
 | `realdata.tex` (main, 6 rows) | `scripts/paper_tables.py` | below |
@@ -27,7 +27,11 @@ Unless stated otherwise:
 | `value_ceiling.pdf` | `value_ceiling.csv`, `distilled_eval.csv` |
 | `realdata_forest.pdf` | `pooled_real_{decisions,rates}.csv`, `heldout_t6h_{static,onset}_decisions.csv`, `fair_tests_decisions.csv` (IBM static), `onset_ibm_decisions.csv` (IBM onset) |
 | `worked_example.pdf` | `worked_example_{traces.csv,cases.json}` |
-| `curves_mozilla.pdf` | `curves2_mozilla_points.csv` (includes D74's rows) |
+| `curves_mozilla.pdf` | `curves2_mozilla_points.csv` (includes D74's rows), `d76_dial_mozilla_points.csv` (the dial) |
+| `overview.pdf` (Figure 1, D77) | (a) `value_ceiling.csv`, `stage_thresholds.csv`; (b) `heldout_budget_points.csv` (15% budget) |
+| `key_results.pdf` (D77) | `heldout_t6h_onset_summary.csv`, `d76_inject_selected.csv`, `stats.md` §0, §3, §4 |
+| `bounds.pdf` (D77, appendix) | `sweep_checks.json` (main rows), `value_ceiling.csv` |
+| `injection.pdf` (appendix) | `d76_inject_selected.csv`, `d76_inject_contrasts.csv` |
 
 ## Real-data numbers quoted in the skeleton notes
 
