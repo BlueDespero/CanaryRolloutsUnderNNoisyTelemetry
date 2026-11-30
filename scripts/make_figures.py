@@ -75,7 +75,16 @@ plt.rcParams.update({
 })
 
 
+# D77 item 6: the status of every main-text candidate figure that does not set its own tag.
+STATUS = {"scorecard": "simulation; pre-registered", "pareto_simple": "simulation; planned (iteration 4)",
+          "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
+          "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
+          "model_diagram": "the model", "overview": "simulation pre-registered; real data post hoc"}
+
+
 def save(fig, name: str) -> None:
+    if ITER5_FAMILY and name in STATUS:
+        fig.text(0.995, 0.998, STATUS[name], ha="right", va="top", fontsize=5.8, color=MUTED)
     OUT.mkdir(parents=True, exist_ok=True)
     # No creation date in the PDF, so an unchanged figure gives an unchanged file.
     fig.savefig(OUT / f"{name}.pdf", dpi=300, metadata={"CreationDate": None})
@@ -587,8 +596,8 @@ def scorecard_rows(drift: float, default_name: str | None = None) -> list[tuple[
             ("SARSOP as a points table", t),
             ("SPRT, tuned (best rule)", pick("B6 SPRT")),
             ("CUSUM, tuned", c),
-            ("belief threshold B7, tuned", pick("B7 belief")),
-            (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '').replace('flagger', 'Flagger')}",
+            ("belief threshold\n(one threshold), tuned", pick("B7 belief")),
+            (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '').replace('B1 flagger', 'Flagger counter')}",
              best_default)]
     out = []
     for label, r in rows:
@@ -630,6 +639,13 @@ def scorecard() -> None:
         ax.set_title(title, loc="left", fontsize=7.2)
         ax.grid(axis="y", visible=False)
         ax.set_xlim(0, ax.get_xlim()[1] * 1.08)
+        if key == "mild":  # D77: the default's 85-93% would squeeze the tuned policies into a corner
+            for k, d in enumerate(MAINS):
+                v = 100 * data[d][-1][1]["mild"][0]
+                if v > 40:
+                    ax.annotate(f"{v:.0f}% \u2192", (40, y[-1] + (0.14 if k == 0 else -0.14)), fontsize=5.8,
+                                ha="right", va="center", color=DRIFT_STYLE[d][0])
+            ax.set_xlim(0, 40)
     axes[0].set_yticks(y, labels, fontsize=6.8)
     axes[0].set_ylim(-0.6, len(labels) - 0.4)
     handles = [plt.Line2D([], [], marker=DRIFT_STYLE[d][1], color=DRIFT_STYLE[d][0], ls="", ms=4) for d in MAINS]
@@ -1006,8 +1022,8 @@ def belief_traces_vs_sprt(sols: dict, n: int = 20) -> None:
             p_end.append(ep2.steps * params.step_minutes)
         ax.scatter(s_end, np.full(n, -0.04), marker="|", s=40, color=BLUE, zorder=4)
         ax.scatter(p_end, np.full(n, -0.1), marker="|", s=40, color=ORANGE, zorder=4)
-        ax.set_title(f"{n} {title} (drift {MEASURED:g}); median of these {n}:\ndecision after "
-                     f"{np.median(s_end):.0f} min (SARSOP), {np.median(p_end):.0f} min (tuned SPRT)", loc="left")
+        ax.set_title(f"{n} {title} (drift {MEASURED:g})\nmedian decision after {np.median(s_end):.0f} min "
+                     f"(SARSOP), {np.median(p_end):.0f} min (tuned SPRT)", loc="left", fontsize=6.8)
         ax.set_xlabel("minutes since the rollout started")
     axes[0].set_ylabel("SARSOP's estimate:\nP(release is bad)")
     axes[0].set_ylim(-0.14, 1.03)
