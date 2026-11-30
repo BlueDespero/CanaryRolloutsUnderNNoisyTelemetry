@@ -1,4 +1,4 @@
-# Section plan for the final paper (version 3, 30 Nov; D77)
+# Section plan for the final paper (version 4, 30 Nov; D77)
 
 This is the plan you fill in. For each section of `paper/main.tex` it gives:
 - **who** the section is for;
@@ -12,7 +12,8 @@ It replaces `reports/Canary POMDP paper template.md` (18 Nov).
 - A private trial draft was written from it (never shown, never committed).
 - It was compiled in IEEE format: about 3,250 words plus captions filled exactly 6 pages, references and AI disclosure included.
 - Three role-played readers graded it from the PDF alone: a senior CS undergraduate, a POMDP-literate PhD student and a TA using the course rubric. The TA scored it 71/100.
-- Their findings, and what this version changes, are at the end ("What the trial review found").
+- Version 3 was tried the same way (trial draft 2, same three readers): the TA's score rose to 75/100 and all three readers named the new policy figure the clearest. Version 4 answers their remaining points.
+- Both rounds' findings, and what changed, are at the end ("What the trial reviews found").
 
 Everything here is notes, not paper text. The prose, captions included, must be yours (course rule, D7). Every number below was checked against the file named next to it. Paths are relative to `results/iter5r/` unless another folder is given.
 
@@ -81,9 +82,9 @@ Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but
 | Simulation headline (+1.42 outage-min/100; mild bugs shipped) | §5 | Abstract: the same two numbers; nowhere else |
 | How SARSOP decides (holding, per-stage thresholds) | §5 with the policy figure | §9: one clause, no numbers |
 | Robustness (69 of 72, the loss and its cause) | §5 with the margins figure | §7: "the remedy was designed on the world it fixes", one line |
-| Real-data verdict ("no clear win") | §6 | Abstract: one clause. §9: one clause. Not in §1, §7 or a caption |
+| Real-data verdict ("no clear win") | §6, its last sentence | Abstract: one clause. §9: one clause. Not in §1, §5, §7 or any caption (both trial drafts repeated it five or six times; Figure 1 no longer carries a banner) |
 | Why real data differ (the observation model) | §7 | Abstract: one clause |
-| Status of each result | §4 defines the labels | One word in parentheses where the result appears; captions do not repeat it (the figures carry a tag) |
+| Status of each result | §4 defines the labels and says that unmarked results are pre-registered or planned | Mark only post hoc results, with "(post hoc)" once where each first appears. Round 2 readers found a label on every result defensive. Captions do not repeat it (the figures carry a small tag) |
 | Contributions | §1 says what was **built and tested** | Not what was **found**: the abstract says that |
 
 ## Floats: seven in the body
@@ -98,14 +99,15 @@ Figures carry plain names, a status tag and units. LaTeX numbers floats in the o
 | `tab:per1000` | Per 1,000 releases | `tables/per1000.tex` | the headline in practitioner units | §5 |
 | `fig:policy` | SARSOP's action by stage (new) | `figures/policy_bands.pdf` | the mechanism: rolls back above about 35% P(bad) at every stage, and from 10% traffic on holds for one more window when unsure; the belief threshold has one line at 70% and never holds | §5 |
 | `fig:forest` | All 72 comparisons | `figures/margins_forest.pdf` | robustness | §5 |
-| `fig:realforest` | Real data vs the tuned SPRT (full width) | `figures/realdata_forest.pdf` | pooled alerts, the held-out set, IBM | §6 |
+| `tab:realverdict` | Real data vs the tuned SPRT | `tables/realdata_verdicts.tex` | pooled alerts, the held-out set, IBM; each row with its strict-rule verdict | §6 |
 
 **Appendix** (commented out until staff say whether appendices count; staff question 6):
+- `figures/realdata_forest.pdf` (the same comparisons as `tab:realverdict`, with intervals drawn; round 2 readers found it slow to read, so the table replaced it in the body);
 - `tables/realdata_appendix.tex` (every real-data row) and `tables/realdata.tex` (calibration check, IBM, AUC, alert noise);
 - `tables/ladder.tex`;
 - `figures/bounds.pdf`, `figures/value_ceiling.pdf`, `figures/curves_mozilla.pdf`, `figures/injection.pdf`, `figures/worked_example.pdf`, `figures/scorecard.pdf`, `figures/belief_traces_vs_sprt.pdf`.
 
-The body has no Table III: all three readers found the mixed real-data table unreadable. Its few numbers now live in the text, once each.
+The old mixed real-data table is gone from the body: all three round 1 readers found it unreadable, and its few numbers now live in the text, once each. The new `tab:realverdict` has one kind of row only.
 
 **If over six pages, cut in this order:**
 1. Shrink the model diagram to one column.
@@ -116,7 +118,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
 
 ### Abstract (about 150 words; at most two numbers)
 
-**For:** everyone. The trial abstract had about ten numbers, and all three readers found it too dense.
+**For:** everyone. The first trial abstract had about ten numbers, and all three readers found it too dense. Even two numbers drew "what is an outage-equivalent minute?" in round 2, so gloss the unit concretely.
 
 **Cover:**
 1. The decision: progress, hold or roll back a staged release when telemetry is noisy.
@@ -176,7 +178,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
 **For:** the grader ("appropriateness", "references") and the POMDP reader.
 
 **Cover:**
-- **Why SARSOP:** a small model (28 states, 3 actions), a policy computed offline, and bounds on its own value. Cite it and the binary.
+- **Why SARSOP:** a small model (28 states, 3 actions), a policy computed offline, and bounds on its own value. Cite it and the binary. The TA asked why not exact value iteration over the belief: answer in one clause (the belief is small but continuous; SARSOP's bounds certify how close its policy is to optimal). Give its stopping setting in one clause (it stops when its bounds are within a target gap).
 - **Validity, in one sentence with at most one number:** "reproduces the textbook Tiger value; its bounds on our model are within 0.1%; simulated returns land on them" (appendix bounds figure).
 - **The rules, one clause each:**
   - SPRT: adds up evidence window by window until it crosses a limit;
@@ -185,7 +187,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
   - static gates: Flagger, Argo, CodeDeploy and SLO burn rate;
   - GLR (real data only).
   - All are tuned on separate simulated releases, and their documented defaults are also shown.
-- **QMDP and FIB:** upper-bound methods; their failure is a §5 result.
+- **QMDP and FIB:** do not promise them here. They appear in §5 in one clause; round 2's undergraduate looked for a promised result and did not find it.
 
 **Leave out:** tuning grids, alphabet candidates, Tiger numbers.
 
@@ -206,7 +208,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
 - **Conventions:** brackets are 95% intervals; the 72 comparisons are corrected for many comparisons; the strict rule, saying it is conservative; "no clear difference" is not "equal".
 - **Status labels:** define them once here.
 
-**Leave out:** seeds, sample counts per tuning run, commands. Give the repository link once.
+**Leave out:** seeds, sample counts per tuning run, commands. Give the repository link once. The repository is private (D59), so decide before submitting: make it public, or write "code available on request". The TA counted a missing link against reproducibility.
 
 ### §5 Results in simulation (about 550 words; overview (a), Table II, policy figure, margins figure)
 
@@ -214,7 +216,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
 
 **Cover, in this order:**
 1. **Headline** (Table II):
-   - SARSOP costs 1.42 outage-min/100 less than the tuned SPRT [1.23, 1.61].
+   - SARSOP costs 1.42 outage-min/100 less than the tuned SPRT [1.23, 1.61]. Make it concrete: per 1,000 releases that is about 14 minutes of full-outage-equivalent cost (Table II's last column). Round 2's undergraduate could not tell whether 1.42 matters.
    - Per 1,000 releases:
      - healthy releases rolled back: 0.0 against 1.9;
      - mild bugs shipped: 0.5 against 1.3;
@@ -231,6 +233,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
      - one roll-back threshold per stage, no hold: 80% (71% at twice the drift);
      - two thresholds per stage with a hold: **[filled in once the run ends]**.
    - Then the policy figure: SARSOP rolls back above about 35% at every stage and holds for one more window in a band that widens with traffic. The belief threshold's single 70% line ships many mild bugs.
+   - **Say why holding helps, in plain words** (round 2's PhD reader: "never explains why a hold option has value"). A window at 50% traffic carries 50 times the requests of a window at 1%. So one more window later in the rollout settles a doubt that a rule must otherwise gamble on, and it costs only a few minutes. A rule that cannot hold must pick one roll-back bar for every situation; a high bar avoids wrong rollbacks but ships mild bugs. Present the last point as your reading of the figure, not as a measured fact.
    - QMDP and FIB never ship. One clause: they assume the health is revealed after one step, so waiting looks free.
 3. **Robustness** (margins figure):
    - SARSOP wins 69 of 72 comparisons. The 72 are 36 settings at two drifts (12 one-setting changes, 14 wrong-model worlds, 9 prices and the CUSUM comparison), so not 72 independent tests.
@@ -266,6 +269,9 @@ The body has no Table III: all three readers found the mixed real-data table unr
 
 **Where:** `tables/realdata.tex` (T1 and IBM rows); `pooled_real_decisions.csv`; `heldout_t6h_{static,onset}_decisions.csv`; `heldout_budget_points.csv`; `stats.md` §4; `iter5r_findings.md` §8 to §10 and §12.
 
+- **IBM, two comparisons that look contradictory but are not:** against the tuned SPRT (Table `tab:realverdict`) SARSOP raises fewer false alarms at equal detection. Against Flagger's untuned default it raises about three times as many at equal detection. Say which comparison each number is.
+- **Power** (round 2's PhD reader): with these sample sizes and the strict rule, "no clear difference" is the likely outcome even if a small effect exists. The real replays are single-stage before-and-after series, so they cannot test the planner's per-stage choices at all. Say both in one sentence each.
+
 **Leave out:** test codes, per-test rows (appendix table), AUC (§7), and the injection test.
 
 ### §7 Discussion and limitations (about 300 words)
@@ -276,7 +282,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
 - **Why the simulated lead does not carry over:**
   - The real replays are single-stage before-and-after series, so the planner's per-stage choices cannot help. With one stage, a belief is close to a threshold on the posterior, which is close to a tuned SPRT.
   - Real latency is noisier than the model's, so the symbols throw evidence away.
-- **Evidence for the second point** (the PhD reader said it was only asserted):
+- **Evidence for the second point** (the PhD reader said it was only asserted). Write "consistent with", not "because": both readers in round 2 noted that neither point is tested by an experiment that changes the model.
   - A detector on the raw values (the GLR) ranks real regressions best: AUC 0.695 against 0.655, pooled.
   - Giving the same SARSOP plan the raw numbers instead of symbols ranks held-out regressions better: AUC +0.050 [0.014, 0.089] (exploratory, post hoc).
   - Where: `d76_auc_contrasts.csv`; `paper/CLAIMS.md` E5.
@@ -313,7 +319,7 @@ Finish with one sentence on what none of them do: plan over stages with a belief
 **Cover:**
 - the answer in words;
 - the main limit;
-- two sentences of future work: fit the latency channel or let the planner act on raw values, then test on a real staged rollout with several stages.
+- two sentences of future work: re-solve with a latency model fitted to the real series (or let the planner act on raw values) to test whether the lead returns, then test on a real staged rollout with several stages.
 
 The trial TA and the undergraduate both asked for more than one sentence of future work.
 
@@ -335,7 +341,9 @@ Trial draft 2 (about 3,000 words of text, 450 of captions, the seven body floats
 - Set `\finaltrue` (the build then fails on any leftover `\note`).
 - Rebuild, and confirm the page count after every edit: the trial draft filled exactly 6 pages, with no slack.
 
-## What the trial review found (30 Nov), and what changed
+## What the trial reviews found (30 Nov), and what changed
+
+### Round 1 (trial draft 1; TA 71/100)
 
 | Finding | Readers | Change in this plan or the figures |
 |---|---|---|
@@ -355,3 +363,21 @@ Trial draft 2 (about 3,000 words of text, 450 of captions, the seven body floats
 | Model diagram arrow and codes confusing | undergraduate, PhD | Arrow points at the current stage; codes removed |
 | One sentence of future work | TA, undergraduate | §9 has two sentences |
 | "[X%]" placeholder visible | all three | Filled when the per-stage run ends |
+
+### Round 2 (trial draft 2 from version 3; TA 75/100)
+
+| Finding | Readers | Change in version 4 or the figures |
+|---|---|---|
+| Figure text too small at print size; sans-serif looks pasted in | TA, PhD | Figures use a Times-like serif; body-figure text is at least 7 pt |
+| Figure 1b still cluttered; its point not obvious | all three | Four methods instead of five; the legend no longer covers data |
+| Real-data forest slow to read | all three | Replaced in the body by a one-kind-of-row table with the verdict per row; the figure is in the appendix |
+| The verdict still repeated (Figure 1's banner, §5, §7) | all three | Banner removed; the plan forbids the verdict outside the abstract, §6 and §9 |
+| Status labels everywhere read as defensive | all three | Mark only post hoc results |
+| Why holding helps is not explained | PhD | §5 gives the plain reason (traffic grows, so evidence per window grows) |
+| Is 1.42 a lot? | undergraduate | §5 gives it per 1,000 releases in minutes |
+| Real-data diagnosis untested; tests underpowered | PhD, TA | §6 states low power and the single-stage limit; §7 says "consistent with"; §9's future work is the test that would settle it |
+| QMDP/FIB promised in §3, missing later | undergraduate | §3 no longer promises them |
+| Missing code link, solver settings, why not exact VI | TA | §4 and §3 notes |
+| "One dot = one comparison" unclear in the margins figure | TA | Written in the figure |
+| Bar labels "(95%)" read as an interval | undergraduate | Now "(95% of max)" |
+

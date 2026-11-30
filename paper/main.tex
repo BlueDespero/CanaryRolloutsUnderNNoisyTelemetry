@@ -82,14 +82,6 @@
 
 % ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
 \section{Results in Simulation}
-% Real-data forest (discussed in §6), placed here so it lands near §6.
-% Full width: drawn at 7 in, it would print at 3 pt in one column (figure audit, D75 P7).
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{realdata_forest.pdf}
-  \caption{\note{caption: each labelled test against the tuned SPRT; status per row}}
-  \label{fig:realforest}
-\end{figure*}
 \note{Plan §5.1 headline (Table~\ref{tab:per1000}): say the gain is mostly speed and fewer wrong rollbacks, not harm; the Argo exception}
 \note{Plan §5.2 fair comparison: SARSOP on the rules' 9 symbols, 91\% vs 82\%}
 \note{Plan §5.3 where the gain comes from: ladder (Fig.~\ref{fig:overview}a, per-stage belief rules post hoc), then Fig.~\ref{fig:policy}: holding and per-stage thresholds; QMDP/FIB in one clause}
@@ -118,7 +110,14 @@
 
 % ---------------------------------------------------------------- 6. Real-data tests (about 400 words)
 \section{Tests on Real Data}
-\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise (Fig.~\ref{fig:realforest}); define the onset model; (4) chosen on one period, scored on another (Fig.~\ref{fig:overview}b); (5) the verdict, once. No test codes, no AUC}
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: what each column compares; what the verdict rule is}}
+  \label{tab:realverdict}
+  \resizebox{\columnwidth}{!}{\input{tables/realdata_verdicts.tex}}
+\end{table}
+
+\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise and IBM vs the SPRT (Table~\ref{tab:realverdict}); define the onset model; say the tests have low power and single-stage replays cannot test planning; (4) chosen on one period, scored on another (Fig.~\ref{fig:overview}b); (5) the verdict, once. No test codes, no AUC}
 
 % ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}
@@ -139,6 +138,8 @@
 % Appendix (plan, "Floats"): keep only if staff allow appendices (staff question 6).
 % \appendix
 % \section{Supplementary Results}
+% \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{realdata_forest.pdf}
+%   \caption{\note{caption: real data vs the tuned SPRT, intervals}}\label{fig:realforest}\end{figure*}
 % \begin{table}[t]\centering\footnotesize\caption{\note{caption: real-data checks}}\label{tab:realdata}
 %   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}\end{table}
 % \begin{table}[t]\centering\footnotesize\caption{\note{caption: the ladder at both drifts}}\label{tab:ladder}

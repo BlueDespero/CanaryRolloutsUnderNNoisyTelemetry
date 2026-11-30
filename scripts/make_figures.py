@@ -68,7 +68,10 @@ DRIFT_STYLE = {MEASURED: (BLUE, "o", f"drift {_drift(MEASURED)} (measured)"),
 
 plt.rcParams.update({
     "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "legend.fontsize": 7,
-    "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+    # D77 review round: a Times-like serif to match the IEEE text (STIX ships with matplotlib, so the
+    # figures look the same on any machine)
+    "font.family": "STIXGeneral", "mathtext.fontset": "stix", "axes.edgecolor": MUTED, "axes.labelcolor": INK,
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
     "legend.frameon": False, "savefig.bbox": "tight", "pdf.fonttype": 42,
@@ -759,7 +762,7 @@ def margins_forest() -> None:
     fams = [("sweep", "one setting\nchanged (12)"), ("wrong-model world", "wrong model\n(14 worlds)"),
             ("price", "different\nprices (9)"), ("CUSUM (D57)", "against\nCUSUM (1)")]
     color = {"win": BLUE, "tie": "white", "loss": INK}
-    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    fig, ax = plt.subplots(figsize=(3.4, 3.0))
     rng = np.random.default_rng(0)
     for i, (fam, _) in enumerate(fams):
         g = m[m.family == fam]
@@ -779,21 +782,23 @@ def margins_forest() -> None:
             note = FOREST_NOTE.get(r.case, r.case)
             if v == "loss":  # above the line, in the empty left half
                 ax.annotate("loss: canary steadily\n5.3% slower (post hoc)", (lo, yy), xytext=(0, 4),
-                            textcoords="offset points", fontsize=6, ha="left", va="bottom", color=INK)
+                            textcoords="offset points", fontsize=7, ha="left", va="bottom", color=INK)
             else:  # left of the point, in the empty left half
                 ax.annotate("tie: " + note.replace(", ", ",\n"), (lo, yy), xytext=(-4, 0), textcoords="offset points",
-                            fontsize=6, ha="right", va="center", color=INK)
+                            fontsize=7, ha="right", va="center", color=INK)
     zero_line(ax)
-    ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=6.8)
+    ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=7.8)
     ax.set_ylim(len(fams) - 0.5, -0.8)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 100 releases)")
     lo_x, hi_x = ax.get_xlim()
-    ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=6.2, color=MUTED)
-    ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=6.2, color=MUTED)
+    ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7.2, color=MUTED)
+    ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7.2, color=MUTED)
     wins, ties, losses = (int((m.verdict_95 == v).sum()) for v in ("win", "tie", "loss"))
+    ax.text(0.99, 0.02, "one dot = one comparison", transform=ax.transAxes, ha="right", va="bottom", fontsize=7,
+            color=MUTED)
     ax.set_title(f"SARSOP wins {wins} of {len(m)} comparisons: {ties} ties, {losses} loss", loc="left",
-                 fontsize=7.0, pad=12)
+                 fontsize=8, pad=12)
     fig.subplots_adjust(left=0.2, right=0.97, top=0.84, bottom=0.2)
     save(fig, "margins_forest")
 
@@ -822,7 +827,7 @@ def model_diagram() -> None:
     ax.set_ylim(0, 1)
     ax.axis("off")
     ax.text(0.0, 1.075, "State: stage (observed) × release health (hidden, fixed for the rollout):\nhealthy, mild bug, "
-            "critical bug, or silent bug (a bug with healthy-looking telemetry)", fontsize=6.8, color=INK, ha="left",
+            "critical bug, or silent bug (a bug with healthy-looking telemetry)", fontsize=7.8, color=INK, ha="left",
             va="top")
     # Top row: stages, with hold loops, progress arrows and a rollback rail under them
     stages = ["1%", "5%", "10%", "25%", "50%"]
@@ -841,11 +846,11 @@ def model_diagram() -> None:
     _box(ax, 0.75, top + 0.02, 0.13, 0.08, "100%: shipped", fc="#e8f7f1", ec=AQUA, fs=6.3)
     _box(ax, 0.75, rail - 0.04, 0.13, 0.08, "rolled back", fc="#fdeee7", ec=ORANGE, fs=6.3)
     _arrow(ax, (xs[-1] + w, top + h / 2), (0.75, top + 0.06), color=BLUE)
-    ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=6.5, color=MUTED, va="center")
-    ax.text(0.89, rail, "− cost if it was healthy", fontsize=6.5, color=MUTED, va="center")
+    ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=7.5, color=MUTED, va="center")
+    ax.text(0.89, rail, "− cost if it was healthy", fontsize=7.5, color=MUTED, va="center")
     ax.text(0.0, 0.965, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
             "roll back from any stage (orange).\nHarm to users grows with the share exposed to a bug; "
-            "waiting costs time.", fontsize=6.5, color=MUTED, ha="left", va="top")
+            "waiting costs time.", fontsize=7.5, color=MUTED, ha="left", va="top")
     # Bottom row: the monitoring loop
     yb, hb, wb = 0.2, 0.2, 0.215
     boxes = [(0.005, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
@@ -859,17 +864,17 @@ def model_diagram() -> None:
     # D77 review round: the action applies at whatever stage the release is in, so the arrow goes
     # up to the stage row's rail, not to one stage box.
     _arrow(ax, (0.79, yb + hb), (0.71, rail - 0.005), color=INK)
-    ax.text(0.735, (yb + hb + rail) / 2, "action at the\ncurrent stage", fontsize=6.5, color=INK,
+    ax.text(0.735, (yb + hb + rail) / 2, "action at the\ncurrent stage", fontsize=7.5, color=INK,
             ha="right", va="center")
     _arrow(ax, (0.1, rail - 0.005), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
-    ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=6.5, color=MUTED, ha="left", va="center")
+    ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=7.5, color=MUTED, ha="left", va="center")
     # Where baselines read the evidence
     readers = ["the rules' static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate) decide here",
                "Flagger's failure counter\nand a Kayenta-style score\ndecide here",
                "SPRT, CUSUM and the\nbelief threshold\ndecide here",
                "SARSOP's choice, also\nas a table of per-stage\npoints and thresholds"]
     for (x, _), text in zip(boxes, readers):
-        ax.text(x + wb / 2, 0.09, text, fontsize=6.5, color=MUTED, ha="center", va="center")
+        ax.text(x + wb / 2, 0.09, text, fontsize=7.5, color=MUTED, ha="center", va="center")
     save(fig, "model_diagram")
 
 
@@ -1220,15 +1225,16 @@ def overview() -> None:
     for i, r in enumerate(rows):
         a.barh(i, r["gain"], color=r["color"], height=0.62, zorder=3)
         a.errorbar(r["gain"], i, xerr=r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
-        a.text(oracle + 0.3, i, f"{r['gain']:.1f} ({100 * r['share']:.0f}%)", va="center", fontsize=6.5, color=INK)
-    a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=6.3)
+        a.text(oracle + 0.3, i, f"{r['gain']:.1f}  ({100 * r['share']:.0f}% of max)", va="center", fontsize=7.5,
+               color=INK)
+    a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=7.3)
     a.axvline(oracle, color=MUTED, lw=0.8, ls="--")
-    a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.1f}", ha="right", va="bottom", fontsize=6,
+    a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.1f}", ha="right", va="bottom", fontsize=7,
            color=MUTED)
-    a.set_xlim(0, oracle * 1.4)
+    a.set_xlim(0, oracle * 1.65)
     a.set_ylim(-0.6, len(rows) + 0.2)
     a.set_xlabel("Gain over ignoring telemetry (outage-equivalent\nminutes per 100 releases; share of attainable gain)")
-    a.set_title("(a) Simulator calibrated to public data (pre-registered)", loc="left", fontsize=7)
+    a.set_title("(a) Simulator calibrated to public data (pre-registered)", loc="left", fontsize=8)
     a.grid(axis="y", visible=False)
     pts = pd.read_csv(CAL_RESULTS / "heldout_budget_points.csv")
     pts = pts[np.isclose(pts.budget, 0.15)].set_index("family")
@@ -1237,10 +1243,9 @@ def overview() -> None:
     fams = [("SARSOP onset", "SARSOP, onset model", ORANGE, (4, 5)),
             ("SARSOP static", "SARSOP, static model", BLUE, (-1, 9)),
             ("SPRT", "SPRT = CUSUM", RULE_GREY, (5, -6)),
-            ("dial static / symbols", "threshold on P(bad)", "#8fb6e8", (5, -9)),
             ("GLR", "GLR on raw values", MUTED, (3, -9))]
     b.axvline(15, color=MUTED, lw=0.8, ls="--", zorder=1)
-    b.text(15.4, 2, "noise budget\nused to choose", fontsize=6, color=MUTED, va="bottom")
+    b.text(15.4, 2, "noise budget\nused to choose", fontsize=7, color=MUTED, va="bottom")
     for f, label, color, (dx, dy) in fams:
         r = pts.loc[f]
         x0, y0, x1, y1 = (100 * r.selection_wrong, 100 * r.selection_detected, 100 * r.heldout_wrong,
@@ -1249,20 +1254,19 @@ def overview() -> None:
                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.0, shrinkA=3, shrinkB=3), zorder=3)
         b.scatter([x0], [y0], s=18, facecolors="white", edgecolors=color, linewidths=1.0, zorder=4)
         b.scatter([x1], [y1], s=20, color=color, zorder=5)
-        b.annotate(label, (x1, y1), xytext=(dx, dy), textcoords="offset points", fontsize=6.0, color=INK,
+        b.annotate(label, (x1, y1), xytext=(dx, dy), textcoords="offset points", fontsize=7, color=INK,
                    ha="left" if dx >= 0 else "right", va="center")
     b.set_xlim(0, 48)
-    b.set_ylim(0, 100)
+    b.set_ylim(0, 118)
     b.set_yticks([0, 20, 40, 60, 80])
     b.set_xlabel("Noise alerts flagged (%)  (lower is better)")
     b.set_ylabel("Real regressions flagged (%)")
     b.scatter([], [], s=18, facecolors="white", edgecolors=INK, label="setting chosen on Nov 2025-26 alerts")
     b.scatter([], [], s=20, color=INK, label="the same setting on held-out 2023-24 alerts")
-    b.legend(fontsize=6.0, loc="upper right")
+    b.legend(fontsize=7, loc="upper left")
     b.set_title("(b) Real Mozilla alerts: each method chosen on one period,\n     scored on another (post hoc)",
-                loc="left", fontsize=7)
-    fig.suptitle("Simulator: planning wins.  Real data: no clear win.", x=0.01, ha="left", fontsize=7.5,
-                 weight="bold")
+                loc="left", fontsize=8)
+    # D77 review round 2: no banner headline; the paper's text states the verdict once
     fig.tight_layout(rect=(0, 0, 1, 0.95), w_pad=1.5)
     save(fig, "overview")
 
@@ -1430,20 +1434,20 @@ def policy_bands() -> None:
                 start = i
     ax.axvline(theta, color=INK, lw=1.0, ls="--", zorder=3)
     ax.text(theta * 0.93, live - 0.45, f"belief threshold\n(rolls back above {theta:g})", ha="right",
-            va="bottom", fontsize=6.2, color=INK)
+            va="bottom", fontsize=7.2, color=INK)
     ax.set_xscale("log")
     ax.set_xlim(1e-3, 1)
     ax.set_xticks([0.001, 0.01, 0.05, 0.2, 1], ["0.1%", "1%", "5%", "20%", "100%"])
     ax.minorticks_off()
     ax.axvline(prior[1:].sum(), color=MUTED, lw=0.6, ls=":", zorder=3)
-    ax.set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=6.8)
+    ax.set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=7.8)
     ax.set_ylim(-0.5, live + 0.35)
     ax.set_ylabel("Share of traffic on\nthe new version")
     ax.set_xlabel("Belief that the release is bad, P(bad)  (dotted: before any data, 5%)")
     ax.grid(False)
     handles = [plt.Rectangle((0, 0), 1, 1, color=colors[a]) for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)]
     fig.legend(handles, [names[a] for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)], loc="lower center", ncol=3,
-               fontsize=6.2, bbox_to_anchor=(0.55, -0.02))
+               fontsize=7.2, bbox_to_anchor=(0.55, -0.02))
     fig.subplots_adjust(left=0.2, right=0.97, top=0.9, bottom=0.33)
     save(fig, "policy_bands")
 
