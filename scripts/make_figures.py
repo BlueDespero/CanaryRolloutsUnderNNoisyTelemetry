@@ -1278,48 +1278,72 @@ def injection() -> None:
 
 
 def key_results() -> None:
-    """A results-at-a-glance table as an image (D76 presentation work); numbers from paper/NUMBERS.md sources."""
+    """A results-at-a-glance table as an image (D76 presentation work, D77 relabelling).
+
+    Numbers come from the results files (paper/NUMBERS.md lists them). D77: rows grouped into
+    "same world as the model", "real data" and "favourable by construction"; every cell names
+    the SARSOP variant, the comparator and what counts as a false alarm, with n and a 95%
+    interval; the IBM row says the rule is equal on detection with fewer false alarms.
+    """
     st = pd.read_csv(CAL_RESULTS / "heldout_t6h_onset_summary.csv")
     st = st[np.isclose(st.main_drift, MEASURED)].set_index("policy")
     sprt = [p for p in st.index if p.startswith("B6 SPRT (alpha=0.001")][0]
     sel = pd.read_csv(CAL_RESULTS / "d76_inject_selected.csv")
     sel = sel[np.isclose(sel.budget, 0.10)].set_index("family")
-    rows = [
-        ("Simulation (2 worlds)", "ships 1.9% of mild bugs,\nrolls back 0.0% healthy",
-         "5.2%, 0.2%\n(tuned SPRT)", "SARSOP better\n(+1.42 ± 0.10 min/100)", "pre-registered"),
-        ("Wrong-model worlds (28)", "better in 26 of 28", "better in 1 (a slow\nhealthy canary)",
-         "SARSOP better\nin 26, 1 tie", "pre-registered\n(26 of 28)"),
-        ("Held-out Mozilla alerts\n(88 real, 203 noise)",
-         f"catches {100 * st.loc['SARSOP', 'detected_share']:.0f}%,\nnoise {100 * st.loc['SARSOP', 'wrong_flag_share']:.0f}%",
-         f"{100 * st.loc[sprt, 'detected_share']:.0f}%, {100 * st.loc[sprt, 'wrong_flag_share']:.0f}%\n(tuned SPRT)",
-         "trade-off", "pre-registered"),
-        ("IBM incidents (25)", "detects 8.0%, 1.35 false\nalarms per 100 calm", "7.4%, 0.46\n(best rule)", "trade-off",
-         "pre-registered"),
-        ("Injected 5% slowdowns\n(537 calm series)",
-         f"catches {100 * sel.loc['dial offset+onset / symbols', 'detected_0.05']:.0f}%\n(belief threshold)",
-         f"{100 * sel.loc['CUSUM', 'detected_0.05']:.0f}% (CUSUM),\n{100 * sel.loc['GLR', 'detected_0.05']:.0f}% (GLR)",
-         "more caught; the test\nfavours the model", "post hoc"),
+    nb, nn = 88, 203
+
+    def pct(rate, n):
+        lo, hi = _wilson(rate, n)
+        return f"{100 * rate:.0f}% ({100 * lo:.0f}-{100 * hi:.0f})"
+
+    s_det, s_wr = st.loc["SARSOP", "detected_share"], st.loc["SARSOP", "wrong_flag_share"]
+    r_det, r_wr = st.loc[sprt, "detected_share"], st.loc[sprt, "wrong_flag_share"]
+    bands = [
+        ("Same world as the model (simulation)", [
+            ("Calibrated simulator\n(1,500 releases per health)", "ships 1.9% (1.3-2.8)\nof mild bugs; 0.0% healthy\n"
+             "rolled back", "tuned SPRT: 5.2%\n(4.2-6.4); 0.2% rolled back", "SARSOP better: +1.42\n(1.23-1.61) outage-\nmin per 100 releases", "pre-registered"),
+            ("Wrong-model worlds\n(14 worlds x 2 drifts)", "better in 26 of 28", "1 loss (canary steadily\n5.3% "
+             "slower), 1 tie", "SARSOP better\nin 26 of 28", "pre-registered\n(26 of 28)")]),
+        ("Real data", [
+            (f"Held-out Mozilla alerts\n({nb} real, {nn} noise)", f"onset SARSOP flags\n{pct(s_det, nb)} of real,\n"
+             f"{pct(s_wr, nn)} of noise", f"tuned SPRT:\n{pct(r_det, nb)},\n{pct(r_wr, nn)}",
+             "no clear difference:\nmore caught, more noise", "pre-registered"),
+            ("IBM incidents\n(25 incidents x 7 centres)", "static SARSOP: 8.0%\n(4.6-11.4) detected; 1.36\n"
+             "false alarms per 100\ncalm windows", "Flagger static default:\n7.4% (2.9-12.6); 0.46", "worse: equal detection,\n3x the false alarms\n(read off; no paired test)", "pre-registered")]),
+        ("Favourable to the model by construction", [
+            ("Injected 5% slowdowns\n(537 calm real series)",
+             f"belief threshold catches\n{100 * sel.loc['dial offset+onset / symbols', 'detected_0.05']:.0f}% at "
+             f"{100 * sel.loc['dial offset+onset / symbols', 'false_alarm_share']:.1f}% false alarms",
+             f"CUSUM {100 * sel.loc['CUSUM', 'detected_0.05']:.0f}%, GLR "
+             f"{100 * sel.loc['GLR', 'detected_0.05']:.0f}%\n(about 9.5% false alarms)",
+             "no clear difference:\nthe test matches\nthe model", "post hoc")]),
     ]
-    head = ("Test (cases)", "SARSOP", "Best tuned rule", "Verdict", "Status")
-    fig, ax = plt.subplots(figsize=(7.16, 2.3))
+    head = ("Test (cases)", "SARSOP", "Comparator", "Verdict (strict rule)", "Status")
+    fig, ax = plt.subplots(figsize=(7.16, 3.9))
     ax.axis("off")
-    widths = (0.25, 0.22, 0.20, 0.20, 0.13)
+    widths = (0.21, 0.24, 0.22, 0.21, 0.12)
     xs = np.concatenate([[0], np.cumsum(widths)[:-1]])
-    verdict_color = {"SARSOP better": BLUE, "trade-off": MUTED, "SARSOP belief": BLUE}
+    verdict_color = {"SARSOP better": BLUE, "worse": INK, "no clear": MUTED}
     for x, h in zip(xs, head):
-        ax.text(x, 1.0, h, fontsize=7.5, weight="bold", va="top", color=INK)
-    ax.axhline(0.9, color=INK, lw=0.6)
-    for i, row in enumerate(rows):
-        y = 0.84 - i * 0.175
-        for j, (x, cell) in enumerate(zip(xs, row)):
-            color = INK
-            if j == 3:
-                color = next((c for k, c in verdict_color.items() if cell.startswith(k)), INK)
-            ax.text(x, y, cell, fontsize=6.8, va="top", color=color, weight="bold" if j == 3 else "normal")
-        if i < len(rows) - 1:
-            ax.axhline(y - 0.155, color=GRID, lw=0.5)
+        ax.text(x, 1.0, h, fontsize=7.2, weight="bold", va="top", color=INK)
+    y = 0.94
+    ax.axhline(y, color=INK, lw=0.6)
+    for band, rows in bands:
+        y -= 0.015
+        ax.text(0, y, band, fontsize=6.6, style="italic", va="top", color=MUTED)
+        y -= 0.05
+        for row in rows:
+            lines = max(cell.count("\n") + 1 for cell in row)
+            for j, (x, cell) in enumerate(zip(xs, row)):
+                color = next((c for k, c in verdict_color.items() if cell.startswith(k)), INK) if j == 3 else INK
+                ax.text(x, y, cell, fontsize=6.4, va="top", color=color, weight="bold" if j == 3 else "normal",
+                        linespacing=1.15)
+            y -= 0.05 * lines + 0.03
+            ax.axhline(y + 0.012, color=GRID, lw=0.5)
+    ax.text(0, y - 0.005, "Detection and false-alarm shares with 95% intervals. Strict rule: 'better' needs one "
+            "measure's interval past 0 and the other measure no worse.", fontsize=5.8, color=MUTED, va="top")
     ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1.02)
+    ax.set_ylim(y - 0.06, 1.02)
     save(fig, "key_results")
 
 
