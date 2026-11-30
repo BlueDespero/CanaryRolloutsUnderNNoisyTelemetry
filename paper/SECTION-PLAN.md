@@ -47,7 +47,7 @@ Each result has **one home**. Other sections may refer to it ("§5", "Fig. 1") b
 
 ## Floats: seven in the body, the rest in the appendix
 
-Each float carries one result, and no two show the same numbers. Figures already carry plain names, a status tag and units (D77).
+Each float carries one result, and no two show the same numbers. Figures already carry plain names, a status tag and units (D77). LaTeX numbers floats in the order they are placed, so refer to them with `\ref{label}`, never a typed number; the numbers below are what a draft following "Placement in LaTeX" produced.
 
 | # | Float | Generated file | Carries | Section |
 |---|---|---|---|---|
@@ -55,8 +55,8 @@ Each float carries one result, and no two show the same numbers. Figures already
 | Fig. 2 | Model diagram (full width) | `figures/model_diagram.pdf` | states, actions, observations and the loop | §2 |
 | Table I | Model elements and parameters, with a source for each | `tables/model.tex` | numbers of the model | §2 |
 | Table II | Per 1,000 releases | `tables/per1000.tex` | the practitioner view of the headline | §5 |
-| Fig. 3 | All 72 margins | `figures/margins_forest.pdf` | robustness | §5 |
-| Fig. 4 | Real-data forest (full width) | `figures/realdata_forest.pdf` | each labelled test vs the tuned SPRT | §6 |
+| Fig. 3 (`fig:realforest`) | Real-data forest (full width) | `figures/realdata_forest.pdf` | each labelled test vs the tuned SPRT | §6 |
+| Fig. 4 (`fig:forest`) | All 72 margins | `figures/margins_forest.pdf` | robustness | §5 |
 | Table III | Real-data checks no figure shows | `tables/realdata.tex` | calibration check, IBM, AUC, alert noise | §6 |
 
 **Appendix** (commented out in `main.tex` until staff say whether appendices count; staff question 6):
@@ -105,7 +105,7 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
 **For:** the grader ("problem clearly stated") and peer reviewers.
 
 **Cover:**
-- **The hook: real numbers on why release alerts are hard.** Between 23% and 67% of performance alerts in four public projects were noise (GitLab, MongoDB, Rust, .NET; Table III, last row). This is the only place that row is discussed.
+- **The hook: real numbers on why release alerts are hard.** Define a "noise alert" here (an alert that engineers later judged invalid); §4 and §6 then use the term. Between 23% and 67% of performance alerts in four public projects were noise (GitLab, MongoDB, Rust, .NET; Table III, last row). This is the only place that row is discussed.
   - Do not tell a single-incident story: no project file has the details (date, service, impact) one would need, and the worked example is a result, not motivation (appendix).
 - Why thresholds struggle:
   - a small canary sees few requests;
@@ -120,7 +120,7 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
 
 **Leave out:** the results' numbers (they live in §5 and §6) and the definitions of the rules (§3). Cite the nearest work by reference only; the comparison is in §8.
 
-### §2 Problem formulation (about 550 words; Fig. 2, Table I)
+### §2 Problem formulation (about 500 words; Fig. 2, Table I)
 
 **For:** the POMDP reader and the grader ("approach clearly stated").
 
@@ -137,7 +137,7 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
   - errors are Binomial with a per-window rate wobble;
   - latency is a log-normal shift with drift;
   - both are reduced to symbols whose cut-offs are tuned.
-- **Table I's Source column:** say which values are fitted, which are documented and which are assumed and swept. This answers "how realistic are the assumptions?" in one place.
+- **Table I's Source column** says which values are fitted, documented, or assumed and swept. Point to it in one clause; do not list the sources again in the text.
 
 **Where:** `tables/model.tex`; `noise_fit.json` (drift 0.0344, wobble 0.4628); `reports/Canary POMDP parameters and risks.md` (the reasons behind each assumed value).
 
@@ -165,7 +165,7 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
 
 **Leave out:** the tuning grids and the alphabet candidates.
 
-### §4 Calibration and experimental protocol (about 250 words)
+### §4 Calibration and experimental protocol (about 300 words)
 
 **For:** the grader ("clearly described metrics", reproducibility) and the sceptical peer reviewer.
 
@@ -218,7 +218,7 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
    - QMDP and FIB never ship. One clause gives the mechanism: they assume the health is revealed after one step, so waiting looks free.
    - Optional, one sentence: SARSOP's policy compresses into a per-stage points table that loses 0.03 outage-min/100.
 3. **Robustness** (Fig. 3):
-   - SARSOP wins 69 of 72 margins (about 36 settings × 2 drifts), and 67 survive Holm.
+   - SARSOP wins 69 of 72 margins, and 67 survive Holm. The 72 are 36 settings at 2 drifts: 12 one-setting changes, 14 wrong-model worlds, 9 prices and the CUSUM comparison. Say so: they are not 72 independent tests.
    - There are two ties.
    - The one loss is a canary steadily 5.3% slower (−3.66; post hoc world).
    - Name the remedy: the offset-aware model turns it into +2.39 and costs 0.12 when there is no offset.
@@ -239,7 +239,7 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
 2. **IBM incidents** (pre-registered; Table III):
    - SARSOP detects 8.0% with 1.36 false alarms per 100 calm windows.
    - Flagger's untuned default detects 7.4% with 0.46.
-   - Say plainly: equal detection, three times the false alarms.
+   - Give only the reading (equal detection, about three times the false alarms) and point to Table III; do not restate its numbers.
 3. **Labelled regressions against noise alerts** (Fig. 4):
    - Mozilla, Rust and Firefox crashes, pooled, post hoc: the onset model flags +13.0 points more real regressions and +3.2 more noise.
    - Held-out Mozilla 2023 to 2024, pre-registered: +19.3 detection and +9.4 noise.

@@ -9,9 +9,10 @@
 % from figures/paper/iter5r/ at the freeze. Set \finaltrue before submitting: any \note
 % left in the text then stops the build.
 %
-% Word budget (D75 audit): with about 2 pages of floats and 0.75 page of references, and if
-% references count toward the 6 pages (D59's assumption; ask on Ed, staff question 6),
-% about 3,200 words of text fit. The budget per section is given in each heading comment.
+% Word budget: a trial build (30 Nov, D77) with about 3,250 words of text, 480 words of
+% captions, the seven body floats, the references and the AI disclosure filled 6 pages, ending
+% at about 82% of page 6. So the budgets per section (heading comments) fit even if references
+% count toward the limit (staff question 6). Going over them costs about 0.1 page per 100 words.
 \documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -36,10 +37,8 @@
 \note{Plan: Abstract (170 words). Decision; POMDP + SARSOP vs tuned rules; one simulation number (+1.42 outage-min/100, 95\% 1.23--1.61; mild bugs shipped 1.9\% vs 5.2\%); real data in one clause (no clear win); cause in one clause (observation model)}
 \end{abstract}
 
-% ---------------------------------------------------------------- 1. Introduction (about 350 words)
-\section{Introduction}
-\note{Plan §1: one concrete bad release; why thresholds struggle; research question; three contributions, each pointing to §2, §5 (Fig.~1a), §6 (Fig.~1b); novelty hedged, nearest work named only (comparison in §8). No numbers, no rule definitions}
-
+% Full-width floats go one section before their discussion: IEEE places a figure* at the top of
+% the next page at the earliest (SECTION-PLAN.md, "Placement in LaTeX"). Refer to floats with \ref.
 % Figure 1: discussed in §5 (panel a) and §6 (panel b); cited here.
 \begin{figure*}[t]
   \centering
@@ -48,16 +47,23 @@
   \label{fig:overview}
 \end{figure*}
 
-% ---------------------------------------------------------------- 2. Formulation (about 550 words)
-\section{Problem Formulation}
-\note{Plan §2: the tuple in textbook notation; why health is hidden and fixed; the silent state; the reward and the unit (defined only here: outage-min/100, 1 unit = 2.94 outage-min); observation model in two sentences; Table~I's Source column answers "how realistic"}
+% ---------------------------------------------------------------- 1. Introduction (about 350 words)
+\section{Introduction}
+\note{Plan §1: one concrete bad release; why thresholds struggle; research question; three contributions, each pointing to §2, §5 (Fig.~1a), §6 (Fig.~1b); novelty hedged, nearest work named only (comparison in §8). No numbers, no rule definitions}
 
+
+% Fig. 2 (model diagram, discussed in §2)
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{model_diagram.pdf}
   \caption{\note{caption: model diagram}}
   \label{fig:model}
 \end{figure*}
+
+% ---------------------------------------------------------------- 2. Formulation (about 500 words)
+\section{Problem Formulation}
+\note{Plan §2: the tuple in textbook notation; why health is hidden and fixed; the silent state; the reward and the unit (defined only here: outage-min/100, 1 unit = 2.94 outage-min); observation model in two sentences; Table~I's Source column answers "how realistic"}
+
 
 \begin{table}[t]
   \centering\footnotesize
@@ -70,12 +76,20 @@
 \section{Solution Method and Baselines}
 \note{Plan §3: why SARSOP (small, offline, bounds; cite it and the binary); validity in 1--2 sentences (Tiger; 0.05\% gap; simulated return within 0.1 of the bounds); define each rule once (SPRT, CUSUM, belief threshold, static gates, GLR on real data only); tuned on a separate seed, defaults shown. QMDP/FIB results go to §5}
 
-% ---------------------------------------------------------------- 4. Calibration and protocol (about 250 words)
+% ---------------------------------------------------------------- 4. Calibration and protocol (about 300 words)
 \section{Calibration and Experimental Protocol}
 \note{Plan §4: calibration on public data, pre-registered split, post hoc refit (same headline); seeds and sample sizes; common random numbers; define every metric once; ± = standard error, [ ] = 95\%; Holm; the strict real-data rule; the three status labels. Repository link only for regeneration}
 
 % ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
 \section{Results in Simulation}
+% Real-data forest (discussed in §6), placed here so it lands near §6.
+% Full width: drawn at 7 in, it would print at 3 pt in one column (figure audit, D75 P7).
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{realdata_forest.pdf}
+  \caption{\note{caption: each labelled test against the tuned SPRT; status per row}}
+  \label{fig:realforest}
+\end{figure*}
 \note{Plan §5.1 headline: Table~II; reconcile harm-only vs total cost in one sentence; name the Argo exception}
 \note{Plan §5.2 where the gain comes from: Fig.~1a ladder, incl.\ the per-stage belief rules (post hoc); QMDP/FIB mechanism in one clause; points table optional, one sentence}
 \note{Plan §5.3 robustness: Fig.~3, 69 of 72 (about 36 settings x 2 drifts), 67 after Holm; two ties; the one loss and the offset remedy (post hoc); tuning seeds}
@@ -107,13 +121,6 @@
   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
 \end{table}
 
-% Full width: drawn at 7 in, it would print at 3 pt in one column (figure audit, D75 P7).
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{realdata_forest.pdf}
-  \caption{\note{caption: each labelled test against the tuned SPRT; status per row}}
-  \label{fig:realforest}
-\end{figure*}
 
 % ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}
