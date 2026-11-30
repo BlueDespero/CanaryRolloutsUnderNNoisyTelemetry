@@ -1234,12 +1234,19 @@ def overview() -> None:
 
 
 def injection() -> None:
-    """D76 #4: share of injected slowdowns caught at a matched 10% false-alarm rate, 537 calm Mozilla series."""
+    """D76 #4: share of injected slowdowns caught at a matched 10% false-alarm rate, 537 calm Mozilla series.
+
+    D77 relabelling: the title says the test favours the model by construction, the legend
+    gives each method's false-alarm share, the bands are defined, and the strict-rule
+    verdict is stated.
+    """
     sel = pd.read_csv(CAL_RESULTS / "d76_inject_selected.csv")
     sel = sel[np.isclose(sel.budget, 0.10)]
+    con = pd.read_csv(CAL_RESULTS / "d76_inject_contrasts.csv")
+    con = con[np.isclose(con.budget, 0.10) & (con.a == "dial offset+onset / symbols")]
     n = 537
     sizes = (0.02, 0.05, 0.10, 0.20)
-    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    fig, ax = plt.subplots(figsize=(3.4, 3.4))
     for fam, color, marker, label in (("dial offset+onset / symbols", BLUE, "o", "threshold on SARSOP's belief"),
                                       ("CUSUM", RULE_GREY, "v", "CUSUM, best setting"),
                                       ("GLR", MUTED, "D", "GLR on raw values, best setting")):
@@ -1254,12 +1261,19 @@ def injection() -> None:
     ax.set_xticks([2, 5, 10, 20], ["+2%", "+5%", "+10%", "+20%"])
     ax.minorticks_off()
     ax.set_ylim(0, 100)
-    ax.set_xlabel("Injected slowdown")
-    ax.set_ylabel("Slowdowns caught (%)")
-    ax.set_title("Known slowdowns added to 537 calm real series;\nall methods held to about 10% false alarms",
-                 loc="left", fontsize=7)
-    ax.legend(fontsize=6.2, loc="lower right")
-    fig.tight_layout()
+    ax.set_xlabel("Injected slowdown (a step in latency)")
+    ax.set_ylabel("Slowdowns caught (%)\n(band: 95% interval)")
+    fa = " and ".join(f"{100 * r.fa_diff:.1f}" for r in con.drop_duplicates("b").itertuples())
+    verdicts = set(con.verdict)
+    ax.set_title("Favourable to the model by construction: the injected step\nis exactly the change the "
+                 "model assumes. 537 calm real series,\neach method held to about 10% false alarms",
+                 loc="left", fontsize=6.3)
+    fig.legend(*ax.get_legend_handles_labels(), fontsize=5.8, loc="lower left", bbox_to_anchor=(0.02, 0.06),
+               frameon=False)
+    fig.text(0.04, 0.01, f"Strict-rule verdict: {', '.join(sorted(verdicts))} (the belief raises {fa} points\n"
+             "more false alarms than CUSUM and GLR, so 'better' is not met)", fontsize=5.8, color=MUTED)
+    status_tag(fig, "real calm series, injected; post hoc")
+    fig.subplots_adjust(left=0.17, right=0.97, top=0.82, bottom=0.36)
     save(fig, "injection")
 
 
