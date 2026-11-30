@@ -7,7 +7,7 @@ This page ranks what the evidence supports, so the paper leads with one claim an
 - **Planned:** written down before the run, but chosen after earlier results were seen.
 - **Post hoc:** chosen after seeing results. A plan was still committed before each run, but the choice of analysis was informed by earlier outcomes.
 
-Numbers are at the fitted drift (0.0344) unless stated. "Outage-min/100" is outage-equivalent minutes per 100 releases. Intervals are 95%.
+Numbers are at the fitted drift (0.0344) unless stated. "Outage-min/100" is outage-equivalent minutes per 100 releases. Bracketed intervals are 95%; a ± value is one standard error (so +1.42 ± 0.10 has the 95% interval 1.23 to 1.61).
 
 ## Primary claim
 

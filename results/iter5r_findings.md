@@ -52,7 +52,7 @@ uses the paired standard error from `stats_margins.csv`.
   the offset, SARSOP rolls back 0.0% of healthy releases and returns 0.211.
 - **The two ties:**
   - sweep, error_cv = 0 at 2× drift: +0.15 ± 0.07, equivalent within ±0.5;
-  - healthy errors 0.15% at 2× drift: +0.56 ± 0.47, inconclusive.
+  - healthy errors 0.15% at 2× drift: +0.56 ± 0.47 (standard error; 95% interval ± 0.93), inconclusive.
 
 The forest figure (`figures/paper/iter5r/margins_forest.pdf`) now draws the loss as
 a filled black square.
