@@ -47,29 +47,31 @@ def model_table() -> str:
     fit = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
     prior = ", ".join(f"{x:.4g}" for x in p.prior)
     n = [round(s * t.requests_per_window) for s in p.stages]
+    # D77: a "Source" column (fitted, documented, assumed) replaces the internal decision numbers.
     rows = [
-        ("Hidden health $h$", "healthy, mild bug (regression), critical, silent", "D8, D17"),
-        ("Observed stage $c$", "1, 5, 10, 25, 50\\% live; 100\\% and rolled back absorbing", "D8"),
+        ("Hidden health $h$", "healthy, mild bug (regression), critical, silent", "design"),
+        ("Observed stage $c$", "1, 5, 10, 25, 50\\% live; 100\\% and rolled back absorbing", "industry stage sets"),
         ("$|\\mathcal{S}|$, $|\\mathcal{A}|$", f"{len(cm.HEALTH)} $\\times$ {cm.n_stages(p)} = "
          f"{len(cm.HEALTH) * cm.n_stages(p)}; 3 (progress, hold, roll back)", ""),
-        ("$|\\mathcal{O}|$", f"{t.n_symbols + 1} (default) or 17 (tuned), incl.\\ terminal", "D35"),
-        ("Transitions", "stage deterministic; health fixed in a rollout", "D16"),
+        ("$|\\mathcal{O}|$", f"{t.n_symbols + 1} (default) or 17 (tuned), incl.\\ terminal", "tuned per scenario"),
+        ("Transitions", "stage deterministic; health fixed in a rollout", "assumed"),
         ("Window", f"{p.step_minutes:g} min; {t.requests_per_window:,.0f} requests at 100\\%; "
-         f"canary $n$ = {', '.join(f'{x:,}' for x in n)}", ""),
-        ("Error rate $p_h$", ", ".join(pct(x) for x in t.error_rate), "D18"),
-        ("Latency increase", ", ".join(f"+{100 * x:.0f}\\%" for x in t.latency_increase), ""),
-        ("Latency drift $\\tau$", f"{MAIN_DRIFTS[0]:g} (fit), {MAIN_DRIFTS[1]:g} (2$\\times$)", "D54, D58"),
-        ("Error wobble $s$", f"{fit['s_main']:g}", "D54"),
+         f"canary $n$ = {', '.join(f'{x:,}' for x in n)}", "assumed"),
+        ("Error rate $p_h$", ", ".join(pct(x) for x in t.error_rate), "assumed, swept"),
+        ("Latency increase", ", ".join(f"+{100 * x:.0f}\\%" for x in t.latency_increase), "assumed, swept"),
+        ("Latency drift $\\tau$", f"{MAIN_DRIFTS[0]:g} (fit), {MAIN_DRIFTS[1]:g} (2$\\times$)", "fitted, public data"),
+        ("Error wobble $s$", f"{fit['s_main']:g}", "fitted, public data"),
         ("Prior $b_0(h)$", f"({prior}); P(bad) {pct(MAIN['p_bad'], 0)}, silent {pct(MAIN['silent_share'], 0)} of bad",
-         "D54"),
-        ("Cost unit", f"critical bug at 100\\% = $-1$ = {p.critical_outage_minutes:.2f} outage-min", "D9, D36"),
+         "assumed, swept"),
+        ("Cost unit", f"critical bug at 100\\% = $-1$ = {p.critical_outage_minutes:.2f} outage-min",
+         "documented (1 h recovery)"),
         ("Rewards", f"ship healthy $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
-         f"per step $-${p.time_cost:g}, bad deployed $-${MAIN['inflight']:g}", "D9, D15"),
-        ("Discount $\\gamma$", f"{p.gamma:g}", "D9"),
+         f"per step $-${p.time_cost:g}, bad deployed $-${MAIN['inflight']:g}", "assumed, swept"),
+        ("Discount $\\gamma$", f"{p.gamma:g}", "assumed"),
     ]
     body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
     return ("\\begin{tabular}{@{}p{0.2\\linewidth}p{0.6\\linewidth}l@{}}\n\\toprule\n"
-            "Element & Value & Decision \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+            "Element & Value & Source \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
 
 
 STAGE_RULES = {"per-stage threshold": "belief threshold per stage, no hold$^*$",
@@ -129,7 +131,10 @@ def _tabular(rows) -> str:
 
 
 def realdata_main_table() -> str:
-    """D75 P3: the main-text real-data table, six rows; every other row is in realdata_appendix.tex."""
+    """The main-text real-data table: the rows no figure shows (D75 P3; D77 drops the rows the forest shows).
+
+    Every row is in realdata_appendix.tex.
+    """
     d0 = MAIN_DRIFTS[0]
     every = realdata_rows()
     full = {r[0]: r for r in every}
@@ -141,34 +146,7 @@ def realdata_main_table() -> str:
     onset = full.get("T2 post hoc: onset-aware SARSOP")
     rows.append(("T2 IBM incidents (25 $\\times$ 7 runs)", ibm[1],
                  ibm[2] + (f"; onset model (post hoc): {onset[2].split(';')[0].replace('SARSOP ', '')}" if onset else "")))
-    pooled = CAL_RESULTS / "pooled_real_decisions.csv"
-    if pooled.exists():
-        dec = pd.read_csv(pooled)
-        rates = pd.read_csv(CAL_RESULTS / "pooled_real_rates.csv")
-        sel = lambda d: d[np.isclose(d.main_drift, d0) & (d.test == "pooled (cases)")]
-        dec, rates = sel(dec), sel(rates)
-        cells = []
-        for v, name in (("static", "static"), ("onset q 0.002", "onset")):
-            r = dec[(dec.variant == v) & dec.rule.str.startswith("B6 SPRT (")].iloc[0]
-            cells.append(f"{name} {100 * r.detected_diff:+.1f} ({100 * r.detected_diff_lo:+.1f} to "
-                         f"{100 * r.detected_diff_hi:+.1f}), {100 * r.wrong_flag_diff:+.1f}")
-        n = rates[(rates.variant == "static") & (rates.policy == "SARSOP")].iloc[0]
-        rows.append(("T6--T8 pooled: Mozilla, Nightly, Rust (post hoc)",
-                     f"SARSOP minus tuned SPRT, points: detection, wrong flags ({n.n_bad:.0f} real, {n.n_noise:.0f} noise)",
-                     "; ".join(cells)))
-    held = {v: CAL_RESULTS / f"heldout_t6h_{v}_decisions.csv" for v in ("static", "onset")}
-    if all(f.exists() for f in held.values()):
-        cells = []
-        for v, f in held.items():
-            r = pd.read_csv(f)
-            r = r[np.isclose(r.main_drift, d0) & r.rule.str.startswith("B6 SPRT (")].iloc[0]
-            cells.append(f"{v} {100 * r.detected_diff:+.1f} ({100 * r.detected_diff_lo:+.1f} to "
-                         f"{100 * r.detected_diff_hi:+.1f}), {100 * r.wrong_flag_diff:+.1f}")
-        n = pd.read_csv(CAL_RESULTS / "heldout_t6h_runs.csv")
-        n = n[np.isclose(n.main_drift, d0) & (n.policy == "SARSOP")].label.value_counts()
-        rows.append(("T6h Mozilla 2023--24, held out (pre-registered)",
-                     (f"SARSOP minus tuned SPRT, points: detection, wrong flags ({n.get('bad', 0)} real, "
-                      f"{n.get('noise', 0)} noise)"), "; ".join(cells)))
+    # D77: the pooled T6-T8 and held-out T6h rows are in the real-data forest figure, not repeated here
     auc = CAL_RESULTS / "evidence_auc_auc.csv"
     if auc.exists():
         a = pd.read_csv(auc)
@@ -205,8 +183,9 @@ def realdata_rows() -> list[tuple[str, str, str]]:
     rules = pre[(pre.policy != "SARSOP") & (pre.false_alarms_per_100_pre_windows <= s.false_alarms_per_100_pre_windows)]
     best = rules.loc[rules.detected_share.idxmax()]
     rows.append(("T2 IBM incidents (25 $\\times$ 7 runs)", "detected; false alarms / 100 calm windows",
-                 f"SARSOP {pct(s.detected_share)}, {s.false_alarms_per_100_pre_windows:.2f}; best rule "
-                 f"{pct(best.detected_share)}, {best.false_alarms_per_100_pre_windows:.2f}"))
+                 f"SARSOP {pct(s.detected_share)}, {half_up(s.false_alarms_per_100_pre_windows)}; best rule "
+                 f"({best.policy.split(' (')[0]}) {pct(best.detected_share)}, "
+                 f"{half_up(best.false_alarms_per_100_pre_windows)}"))
     fair = CAL_RESULTS / "fair_tests_summary.csv"  # D68, post hoc; same measures and best-rule rule as T2
     if fair.exists():
         fs = pd.read_csv(fair)
