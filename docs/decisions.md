@@ -88,6 +88,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D74 | 2026-11-26 | Onset-aware SARSOP on the real labelled tests (T6, T6b, T7, T8), a pooled real-data analysis with a forest figure, matched operating curves on the Mozilla data, and a related-work check; post hoc, plan written first | User | Active |
 | D75 | 2026-11-26 | Final batch before the freeze: experiments stop Sun 29 Nov noon, freeze Mon 30 Nov morning (amends D59's dates); held-out Mozilla test on Zenodo 14642239 (1.1 GB approved); AUC audit, reference rows, leave-one-out, SARSOP curve, worked example, GLR-CUSUM, cross-fit, offset+onset trial; paper package P1-P9; disclosure names Opus 5.5, Sonnet subagents and Gemini | User | Active |
 | D76 | 2026-11-26 | Six more post hoc items before the stop: raw-number filtering with SARSOP's plan (plus a fine alphabet), offset+onset SARSOP on the Mozilla and Rust tests, a threshold dial and wider price sweep, injected regressions in real calm data, a claims hierarchy, repeatable solves | User | Active |
+| D77 | 2026-11-30 | Figure relabelling for skimming reviewers (report items 1-10) and three post hoc additions: a solver bounds-and-returns figure, a per-stage belief-threshold ladder rung, a held-out matched-budget real-data table; the freeze moves to after them | User | Active |
 
 ## Entries
 
@@ -703,3 +704,20 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **#5:** `paper/CLAIMS.md`.
   - **#6:** `results/iter5r/solution_manifest.csv` (712 policies: 601 repeatable, 111 stopped by their time limit), a determinism test, and a freeze-check step.
   - **IBM (#1, #3):** raw numbers double or triple false alarms on the pre-registered segments. The 12-level onset policy halves them at equal detection (11.4%, 0.74 per 100 calm windows; better than 3 tuned rules, worse than none). The dial cannot reach 1 false alarm per 100 calm windows except with offset+onset.
+
+### D77. Figure relabelling and three additions on freeze day (2026-11-30, User)
+- **Why:** four role-played readers misread the same figures (`reports/Paper figures for skimming reviewers.md`): the forest-plot sign, undefined jargon, an overview panel that contradicts its neighbour without saying so, an injection figure that overclaims, units that never become concrete, and status shown in one figure only. The two PhD readers also asked for three things the paper lacks: a solver certificate, a check on whether the ladder's lookahead gap is really stage-dependent thresholds, and a real-data comparison with thresholds chosen on data the score never sees.
+- **Decision (30 Nov, user, via `/goal`):** do the report's relabelling items 1-10 and its three additions (items 11-13). Item 14 (a classmate staff test) is the student's.
+- **Plan, fixed before any run:**
+  1. **Bounds and returns (item 11):** for both main scenarios, plot on one value axis the BAWS lower bound, SARSOP's final lower and upper bounds, FIB and QMDP upper bounds, the blind, visible-oracle and full-information references (`value_ceiling.csv`), and the simulated return ± 2 SE of SARSOP and the tuned rules. No new solve. Prediction: the simulated SARSOP return lies within 2 SE of its bound interval, and the order BAWS <= SARSOP lower <= upper <= FIB <= QMDP holds (as checked in `sweep_checks.json`).
+  2. **Per-stage belief thresholds (item 12):** three new belief rules, each tracking the exact belief and never looking ahead:
+     - per-stage roll-back threshold, no hold (B7 with one threshold per stage);
+     - per-stage two thresholds with hold (progress below the lower, roll back above the upper, hold between), on the rules' default 9 symbols; compared with SARSOP on the same 9 symbols;
+     - the same two-threshold rule on SARSOP's tuned alphabet; compared with SARSOP.
+     Tuned by coordinate descent (start from the tuned B7, 3 sweeps over stages, thresholds on 25 values evenly spaced in log-odds from 0.001 to 0.999) on the tuning seed with 1,000 releases per health, 5 times the rules' usual 200: generous to the rules, so a remaining gap is a conservative estimate of lookahead's value. Reported on the evaluation seed (1,500 per health), paired with SARSOP, as share of attainable gain and outage-min/100. Prediction (from CLAIMS S1): SARSOP keeps a gap over every per-stage rule. If the two-threshold rule closes it, the ladder takeaway becomes "a stage-aware belief rule captures the gain; SARSOP finds its thresholds without tuning", and S1 is softened.
+  3. **Held-out matched budget (item 13):** each family's setting is chosen on Mozilla T6 + T6b (fitted drift; the best detection with wrong flags at most 10% or 15%, as D75) and scored on T6h (May 2023 to May 2024, disjoint in time). Families: SPRT, CUSUM, GLR on raw values, the dial on static and onset P(bad) (symbols and raw), and static and onset SARSOP as solved. The bootstrap resamples both the selection cases and the T6h cases (alert summaries, the incident unit) and redoes the selection inside each resample (2,000 resamples, seed 79). Verdicts use the D68 rule. Prediction: none; this is descriptive.
+- **Status:** all three are post hoc and labelled so in every figure and table.
+- **Alternatives:** freeze this morning with the figures as they are (rejected by the user's goal); cut the three additions and only soften captions (the report's fallbacks; kept for any item that fails).
+- **Freeze:** moves from Mon 30 Nov morning to after this work (code review, clean regeneration, `paper-freeze` tag, merge and push as D59/D75). The paper deadline (Fri 4 Dec) is unchanged.
+- **Reopen if:** a run cannot finish today; the report's fallback for that item is used instead.
+
