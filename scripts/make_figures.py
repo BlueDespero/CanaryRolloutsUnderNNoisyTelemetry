@@ -1136,31 +1136,48 @@ def worked_example() -> None:
 
 
 def curves_mozilla() -> None:
-    """D74 part C and D75 #2/#5: every setting on the Mozilla cases (T6 corrected + T6b), fitted drift."""
+    """D74 part C, D75 #2/#5 and D76 #3: every setting on the Mozilla cases (T6 corrected + T6b), fitted drift.
+
+    D77 relabelling: plain names with a one-clause definition, the threshold on SARSOP's
+    belief (the dial) added, one 10% budget line, and the in-sample caveat in the title.
+    """
     pts = pd.read_csv(CAL_RESULTS / "curves2_mozilla_points.csv")
-    style = {"SPRT": (AQUA, "^", "SPRT (B6 grid)"), "CUSUM": (CONTEXT, "v", "CUSUM (B8 grid)"),
-             "GLR": (MUTED, "D", "GLR on raw values"), "SARSOP static": (BLUE, "o", "SARSOP, static health"),
-             "SARSOP onset": (ORANGE, "s", "SARSOP, onset model")}
-    fig, ax = plt.subplots(figsize=(3.5, 2.7))
+    dial = pd.read_csv(CAL_RESULTS / "d76_dial_mozilla_points.csv")
+    pts = pd.concat([pts, dial[dial.family == "dial static / symbols"]], ignore_index=True)
+    n = {f: int((pts.family == f).sum()) for f in pts.family.unique()}
+    style = {"SPRT": (AQUA, "^", f"SPRT: adds up evidence until a limit ({n['SPRT']} settings)"),
+             "CUSUM": (CONTEXT, "v", f"CUSUM: SPRT whose sum never drops below 0 ({n['CUSUM']})"),
+             "GLR": (MUTED, "D", f"GLR: fits a step change to raw values ({n['GLR']})"),
+             "SARSOP static": (BLUE, "o", f"SARSOP, static model, by cost and prior ({n['SARSOP static']})"),
+             "SARSOP onset": (ORANGE, "s", f"SARSOP, onset model, by cost and prior ({n['SARSOP onset']})"),
+             "dial static / symbols": (BLUE, None, f"threshold on SARSOP's P(bad), static model "
+                                                   f"({n['dial static / symbols']})")}
+    fig, ax = plt.subplots(figsize=(3.5, 3.7))
     for fam, (color, marker, label) in style.items():
-        g = pts[pts.family == fam].sort_values("wrong")
+        g = pts[(pts.family == fam) & ((pts.detected > 0) | (pts.wrong > 0))].sort_values("wrong")
+        best = np.maximum.accumulate(g.detected.to_numpy())  # best detection within each wrong-flag level
+        if marker is None:  # the dial: a curve, no markers
+            ax.step(100 * g.wrong, 100 * best, where="post", color=color, lw=1.1, ls="--", zorder=4, label=label)
+            continue
         size = 14 if fam.startswith("SARSOP") else 7
         ax.scatter(100 * g.wrong, 100 * g.detected, s=size, marker=marker, color=color, label=label,
-                   zorder=4 if fam.startswith("SARSOP") else 3, edgecolors="white", linewidths=0.3)
-        best = np.maximum.accumulate(g.detected.to_numpy())  # best detection within each wrong-flag level
-        ax.step(100 * g.wrong, 100 * best, where="post", color=color, lw=0.8, alpha=0.9, zorder=2)
-    for b in (5, 10, 15):
-        ax.axvline(b, color=GRID, lw=0.8, ls="--", zorder=1)
-        ax.text(b, 2, f" {b}%", fontsize=6.5, color=MUTED, va="bottom")
+                   zorder=5 if fam.startswith("SARSOP") else 3, edgecolors="white", linewidths=0.3)
+        if not fam.startswith("SARSOP"):
+            ax.step(100 * g.wrong, 100 * best, where="post", color=color, lw=0.8, alpha=0.9, zorder=2)
+    ax.axvline(10, color=GRID, lw=0.9, ls="--", zorder=1)
+    ax.text(10.3, 78, "10% of noise flagged", fontsize=6, color=MUTED, va="top")
     ax.scatter([0], [0], marker="x", color=INK, s=14, zorder=5)
-    ax.annotate("never flag", (0, 0), xytext=(1.5, 6), fontsize=6.5, color=MUTED)
+    ax.annotate("never flag", (0, 0), xytext=(1.0, 2.5), fontsize=6, color=MUTED)
     ax.set_xlim(-1, 40)
     ax.set_ylim(0, 80)
-    ax.set_xlabel("Noise alerts flagged (%)")
+    ax.set_xlabel("Noise alerts flagged (%)  (lower is better)")
     ax.set_ylabel("Real regressions flagged (%)")
-    ax.legend(fontsize=6.5, loc="lower right", frameon=False)
-    ax.set_title("Mozilla perf alerts (T6 + T6b), every setting; always flag = (100, 100)", fontsize=6.5, loc="left")
-    fig.tight_layout()
+    fig.legend(*ax.get_legend_handles_labels(), fontsize=5.8, loc="lower left", bbox_to_anchor=(0.02, 0.0),
+               frameon=False, ncol=1)
+    ax.set_title("Mozilla perf alerts (T6 + T6b; 115 real, 450 noise). Every setting;\nlines: best setting so far, "
+                 "chosen on these same cases (in-sample)", fontsize=6.3, loc="left")
+    status_tag(fig, "real data; post hoc")
+    fig.subplots_adjust(left=0.14, right=0.97, top=0.88, bottom=0.37)
     save(fig, "curves_mozilla")
 
 
