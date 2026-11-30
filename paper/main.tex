@@ -34,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-\note{Plan: Abstract (170 words). Decision; POMDP + SARSOP vs tuned rules; one simulation number (+1.42 outage-min/100, 95\% 1.23--1.61; mild bugs shipped 1.9\% vs 5.2\%); real data in one clause (no clear win); cause in one clause (observation model)}
+\note{Plan: Abstract (150 words, at most two numbers). Decision; POMDP + SARSOP vs tuned rules; +1.42 outage-equivalent min per 100 releases and mild bugs shipped 1.9\% vs 5.2\%; real data in one clause; cause in one clause; practical takeaway}
 \end{abstract}
 
 % Full-width floats go one section before their discussion: IEEE places a figure* at the top of
@@ -49,7 +49,7 @@
 
 % ---------------------------------------------------------------- 1. Introduction (about 350 words)
 \section{Introduction}
-\note{Plan §1: one concrete bad release; why thresholds struggle; research question; three contributions, each pointing to §2, §5 (Fig.~1a), §6 (Fig.~1b); novelty hedged, nearest work named only (comparison in §8). No numbers, no rule definitions}
+\note{Plan §1: hook = share of alerts that are noise (four named projects); define canary and noise alert; why thresholds struggle; research question; why holding and stage dependence could beat a posterior threshold; three contributions = what was built or tested (not found), pointing to §2, §5, §6; novelty hedged. No result numbers}
 
 
 % Fig. 2 (model diagram, discussed in §2)
@@ -60,9 +60,9 @@
   \label{fig:model}
 \end{figure*}
 
-% ---------------------------------------------------------------- 2. Formulation (about 500 words)
+% ---------------------------------------------------------------- 2. Formulation (about 450 words)
 \section{Problem Formulation}
-\note{Plan §2: the tuple in textbook notation; why health is hidden and fixed; the silent state; the reward and the unit (defined only here: outage-min/100, 1 unit = 2.94 outage-min); observation model in two sentences; Table~I's Source column answers "how realistic"}
+\note{Plan §2: tuple in textbook notation; why health is hidden and fixed; silent state; reward and the unit (defined only here); discount in one clause; observation model in two sentences and the symbols in two more; point to Table~I's Source column}
 
 
 \begin{table}[t]
@@ -74,11 +74,11 @@
 
 % ---------------------------------------------------------------- 3. Solver and baselines (about 300 words)
 \section{Solution Method and Baselines}
-\note{Plan §3: why SARSOP~\cite{kurniawati2008sarsop} (small, offline, bounds; cite it and the binary); validity in 1--2 sentences (Tiger; 0.05\% gap; simulated return within 0.1 of the bounds); define each rule once (SPRT, CUSUM, belief threshold, static gates, GLR on real data only); tuned on a separate seed, defaults shown. QMDP/FIB results go to §5}
+\note{Plan §3: why SARSOP~\cite{kurniawati2008sarsop} (small, offline, bounds); validity in one sentence without numbers; one clause per rule (SPRT, CUSUM, belief threshold, static gates, GLR); tuned on separate simulated releases, defaults shown. No grids, no Tiger numbers}
 
-% ---------------------------------------------------------------- 4. Calibration and protocol (about 300 words)
+% ---------------------------------------------------------------- 4. Protocol (about 250 words)
 \section{Calibration and Experimental Protocol}
-\note{Plan §4: calibration on public data, pre-registered split, post hoc refit (same headline); seeds and sample sizes; common random numbers; define every metric once; ± = standard error, [ ] = 95\%; Holm; the strict real-data rule; the three status labels. Repository link only for regeneration}
+\note{Plan §4: calibration (pre-registered split; refit post hoc, same result); tuned and scored on separate simulated releases, paired; every metric once; [ ] = 95\% intervals; corrected for many comparisons; strict rule (conservative); status labels. No seeds or counts; repository link once}
 
 % ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
 \section{Results in Simulation}
@@ -90,9 +90,10 @@
   \caption{\note{caption: each labelled test against the tuned SPRT; status per row}}
   \label{fig:realforest}
 \end{figure*}
-\note{Plan §5.1 headline: Table~II; reconcile harm-only vs total cost in one sentence; name the Argo exception}
-\note{Plan §5.2 where the gain comes from: Fig.~1a ladder, incl.\ the per-stage belief rules (post hoc); QMDP/FIB mechanism in one clause; points table optional, one sentence}
-\note{Plan §5.3 robustness: Fig.~3, 69 of 72 (about 36 settings x 2 drifts), 67 after Holm; two ties; the one loss and the offset remedy (post hoc); tuning seeds}
+\note{Plan §5.1 headline (Table~\ref{tab:per1000}): say the gain is mostly speed and fewer wrong rollbacks, not harm; the Argo exception}
+\note{Plan §5.2 fair comparison: SARSOP on the rules' 9 symbols, 91\% vs 82\%}
+\note{Plan §5.3 where the gain comes from: ladder (Fig.~\ref{fig:overview}a, per-stage belief rules post hoc), then Fig.~\ref{fig:policy}: holding and per-stage thresholds; QMDP/FIB in one clause}
+\note{Plan §5.4 robustness (Fig.~\ref{fig:forest}): 69 of 72 = 36 settings at 2 drifts; two ties; the loss and why; the offset remedy (post hoc)}
 
 \begin{table}[t]
   \centering\footnotesize
@@ -103,36 +104,33 @@
 
 \begin{figure}[t]
   \centering
+  \includegraphics[width=\columnwidth]{policy_bands.pdf}
+  \caption{\note{caption: how to read the bands; what the dashed line is}}
+  \label{fig:policy}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
   \includegraphics[width=\columnwidth]{margins_forest.pdf}
-  \caption{\note{caption: all 72 margins}}
+  \caption{\note{caption: what one dot is; what the rows are}}
   \label{fig:forest}
 \end{figure}
 
-% ---------------------------------------------------------------- 6. Real-data tests (about 450 words)
+% ---------------------------------------------------------------- 6. Real-data tests (about 400 words)
 \section{Tests on Real Data}
-\note{Plan §6.1 calibration check and §6.2 IBM (Table~III): errors match, latency flags 3--5x; IBM equal detection, three times the false alarms}
-\note{Plan §6.3 labelled regressions vs noise (Fig.~4): pooled and held-out; define the onset model here; strict rule: no clear difference except IBM onset}
-\note{Plan §6.4 matched budgets chosen on other data (Fig.~1b, post hoc): every method about twice its noise budget; ties; GLR 68\% to 38\%}
-
-\begin{table}[t]
-  \centering\footnotesize
-  \caption{\note{caption: real-data checks not shown in a figure}}
-  \label{tab:realdata}
-  \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
-\end{table}
-
+\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise (Fig.~\ref{fig:realforest}); define the onset model; (4) chosen on one period, scored on another (Fig.~\ref{fig:overview}b); (5) the verdict, once. No test codes, no AUC}
 
 % ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}
-\note{Plan §7: why the lead shrinks on real data (single-stage replay, noisier latency, symbols lose evidence); prices and prior barely move the operating point, a belief threshold is the dial (post hoc); limitations one line each. Refer to §5/§6 numbers, do not repeat them; no future work here}
+\note{Plan §7: why the lead does not carry over (single-stage replays; noisier latency); the evidence (GLR ranks best; raw numbers rank better, exploratory); prices barely move the operating point, a belief threshold is the dial (post hoc); limitations one line each; end on a limitation}
 
 % ---------------------------------------------------------------- 8. Related work (about 220 words)
 \section{Related Work}
-\note{Plan §8: sequential tests and change detection; staged-rollout research; production systems; performance change-point practice and the Mozilla dataset; POMDP stopping and inspection; one sentence each on how this work differs. No definitions (§3)}
+\note{Plan §8: five groups, one or two sentences each; end with the precise gap. No definitions, no novelty claim}
 
-% ---------------------------------------------------------------- 9. Conclusion (about 80 words)
+% ---------------------------------------------------------------- 9. Conclusion (about 100 words)
 \section{Conclusion}
-\note{Plan §9: the answer in words, the main limit, one next step. No numbers}
+\note{Plan §9: the answer in words; the main limit; two sentences of future work. No numbers}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
@@ -141,6 +139,8 @@
 % Appendix (plan, "Floats"): keep only if staff allow appendices (staff question 6).
 % \appendix
 % \section{Supplementary Results}
+% \begin{table}[t]\centering\footnotesize\caption{\note{caption: real-data checks}}\label{tab:realdata}
+%   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}\end{table}
 % \begin{table}[t]\centering\footnotesize\caption{\note{caption: the ladder at both drifts}}\label{tab:ladder}
 %   \resizebox{\columnwidth}{!}{\input{tables/ladder.tex}}\end{table}
 % \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{bounds.pdf}
@@ -159,9 +159,9 @@
 %   \caption{\note{caption: scorecard}}\label{fig:scorecard}\end{figure*}
 % \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{belief_traces_vs_sprt.pdf}
 %   \caption{\note{caption: belief traces}}\label{fig:traces}\end{figure}
-% key_results.pdf is not used: each of its rows is in Fig. 1, Table II, Fig. 3 or Fig. 4.
+% key_results.pdf is not used: each of its rows is in a body float.
 
 \section*{AI Use Disclosure}
-\note{required at the end (syllabus); facts in paper/AI-DISCLOSURE-FACTS.md: tools (Claude Opus 5.5 main sessions, a Sonnet-class Claude model for subagents, Gemini for three data-search rounds), uses (research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique), prose and captions your own, audit trail}
+\note{required at the end (syllabus); short; facts in paper/AI-DISCLOSURE-FACTS.md: tools (Claude Opus 5.5 main sessions, a Sonnet-class Claude model for subagents, Gemini for three data-search rounds), uses (research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique), prose and captions your own, audit trail}
 
 \end{document}

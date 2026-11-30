@@ -324,7 +324,7 @@ def d76_rows() -> list[tuple[str, str, str]]:
 
 FIGURES = ("model_diagram", "scorecard", "pareto_simple", "margins_forest", "policy_map_row", "value_ceiling",
            "belief_traces_vs_sprt", "realdata_forest", "worked_example", "curves_mozilla", "overview",
-           "injection", "key_results", "bounds")  # main-text candidates (D59); PDFs copied into paper/figures
+           "injection", "key_results", "bounds", "policy_bands")  # main-text candidates (D59); PDFs copied into paper/figures
 
 
 def main() -> None:

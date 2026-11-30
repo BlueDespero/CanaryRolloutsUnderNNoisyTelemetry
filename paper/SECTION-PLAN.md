@@ -1,126 +1,158 @@
-# Section plan for the final paper (updated 30 Nov, D77)
+# Section plan for the final paper (version 3, 30 Nov; D77)
 
 This is the plan you fill in. For each section of `paper/main.tex` it gives:
 - **who** the section is for;
 - **what** to cover;
 - **where** the numbers are;
-- **what to leave out**, either because another section already says it or because it is detail a grader does not need.
+- **what to leave out**.
 
-It replaces `reports/Canary POMDP paper template.md` (18 Nov). That file used the old calibration (drift 0.0373) and an older figure set; keep it only for its notes on the course rubric and writing habits.
+It replaces `reports/Canary POMDP paper template.md` (18 Nov).
 
-Everything here is notes, not paper text. The prose, captions included, must be yours (course rule, D7). Every number below was checked against the file named next to it. File paths are relative to `results/iter5r/` unless another folder is given.
+**How it was tested.** Version 2 was tried out on 30 Nov:
+- A private trial draft was written from it (never shown, never committed).
+- It was compiled in IEEE format: about 3,250 words plus captions filled exactly 6 pages, references and AI disclosure included.
+- Three role-played readers graded it from the PDF alone: a senior CS undergraduate, a POMDP-literate PhD student and a TA using the course rubric. The TA scored it 71/100.
+- Their findings, and what this version changes, are at the end ("What the trial review found").
 
-## The paper in one sentence, and who reads it
+Everything here is notes, not paper text. The prose, captions included, must be yours (course rule, D7). Every number below was checked against the file named next to it. Paths are relative to `results/iter5r/` unless another folder is given.
 
-**The message:**
-- In a simulator calibrated to public production data, planning over a belief (SARSOP) beats every tuned industry rule. The gain comes from lookahead.
+## The message, and who reads it
+
+**The message, in three parts:**
+- In a simulator calibrated to public production data, planning over a belief (SARSOP) beats every tuned industry rule. The gain comes from deciding by stage when to wait for more evidence.
 - On real alerts and incidents there is no clear win.
-- The observation model, not the POMDP framing, is what limits the real-data results.
+- The observation model, not the POMDP framing, limits the real-data results.
 
-Every section serves one of these three parts. A result that does not serve one goes to the appendix or is left out.
+Every section serves one of these parts. Anything that does not goes to the appendix or is left out.
 
 **Four readers, in order of weight:**
 
-| Reader | What they need | Where the paper gives it |
+| Reader | Needs | Gets it from |
 |---|---|---|
-| Grader (course staff, AA228 rubric: 10 criteria of 10 points, six about communication) | Problem and approach clearly stated, justified method, metrics defined, figures that make the point, limitations and future work | §1, §2, §3, §4, §7 |
-| Peer reviewers (classmates who know the textbook, not canary rollouts; they skim figures first) | Plain terms, one unit, a figure that tells the story at a glance | Fig. 1, §1, units fixed in §2 |
-| A POMDP-literate reader | The model once in textbook notation, why SARSOP, evidence the solve is right, what lookahead adds | §2, §3, Fig. 1a |
-| A release engineer | Practitioner units, honest real-data results | Table II (per 1,000 releases), §6 |
+| Grader (course staff, 10 rubric criteria; six are about communication) | problem and approach stated clearly, justified method, defined metrics, readable figures, limitations and future work | §1, §2, §3, §4, §7, §9 |
+| Peer reviewers (classmates who know the textbook, not software releases; they skim figures first) | plain words, one unit, figures that make their point in 30 seconds | Fig. 1, the glossary below |
+| A POMDP-literate reader | the model in textbook notation, why SARSOP, why planning wins (mechanism, not just bars), a fair comparison | §2, §3, the policy figure, §5 |
+| A release engineer | practitioner units; honest real-data results | Table II, §6 |
 
-## Say each thing once: where every result lives
+## Plain words: define each term once, where it first matters
 
-Each result has **one home**. Other sections may refer to it ("§5", "Fig. 1") but do not restate its numbers.
+All three trial readers got lost on undefined terms. Define each term in one clause at its home, and use it the same way afterwards.
 
-| Result | Its only home | Other sections may only... |
+| Term | Plain definition (facts; word it yourself) | Home |
 |---|---|---|
-| The unit (outage-equivalent minutes per 100 releases; 1 unit = 2.94 outage-min) | §2, defined with the reward | use the short form "outage-min/100" |
-| Definitions of SPRT, CUSUM, belief threshold, GLR, tool defaults | §3 | use the names |
-| Metrics, the strict decision rule, status labels (pre-registered / planned / post hoc), "±" = standard error | §4 | use them |
-| Solver validity (Tiger, bounds, simulated return) | §3 (one or two sentences) | — |
-| Headline margin and the four practitioner measures | Abstract (one number), §5 (full) | §1 forward-references §5; §9 states the answer without numbers |
-| Ladder: where the gain comes from | §5, Fig. 1a | §7 interprets it in one sentence |
-| Robustness: 72 margins, the one loss and its fix | §5, Fig. 3 | §7 lists the post hoc fix as a limitation, without numbers |
-| Real-data results | §6, Fig. 1b, Fig. 4, Table III | Abstract: one clause; §7: the cause |
-| Why real data differ from the simulation | §7 | — |
-| Future work | §9 (one sentence) | §7 ends on the limitation, not on future work |
+| canary / staged rollout | a new version is given to a growing share of users (1%, 5% ... 50%) before everyone | §1 |
+| noise alert | an alert that engineers later judged invalid | §1 |
+| outage-equivalent minutes (outage-min/100) | harm, waiting and wrong rollbacks priced in minutes of full outage, per 100 releases; 1 model unit = 2.94 outage-min | §2 (the abstract glosses it in a few words) |
+| symbols (the observation alphabet) | each 5-minute window is reduced to a few levels per signal (normal / slight / elevated / severe); SARSOP's cut-offs between levels are tuned the way the rules' thresholds are | §2, two sentences |
+| silent bug | a bad release whose telemetry looks healthy | §2 |
+| SPRT, CUSUM, belief threshold, static gates | one clause each | §3 |
+| GLR | a detector that fits a step change to the raw values | §3 |
+| pre-registered / post hoc | planned and committed before the data were seen / chosen after | §4 |
+| strict rule | "better" needs one measure's interval past zero and the other no worse; conservative by design | §4 |
+| attainable gain, visible-bug oracle | 0% = ignore telemetry; 100% = told which releases have a visible bug | §5, in the Fig. 1a discussion |
+| onset model | a variant in which a release may turn bad mid-rollout | §6 (only used there) |
+| AUC | the chance a real regression scores higher than a noise alert | §7 (only used there) |
 
-## Floats: seven in the body, the rest in the appendix
+**Never use in the paper:**
+- test codes (T1, T2, T6, T6b, T6h, T8) and baseline codes (B1, B6, B7);
+- decision numbers and iteration names;
+- "Wald sum", "case-weighted", "headline drift", "3-simplex", "Holm" (say "corrected for many comparisons");
+- "drift" without the gloss "slow wander of the baseline latency".
 
-Each float carries one result, and no two show the same numbers. Figures already carry plain names, a status tag and units (D77). LaTeX numbers floats in the order they are placed, so refer to them with `\ref{label}`, never a typed number; the numbers below are what a draft following "Placement in LaTeX" produced.
+## Keep out of the body
 
-| # | Float | Generated file | Carries | Section |
+The readers marked these as detail a reader does not need. Put one plain clause in the text; the rest goes to the appendix or the repository.
+
+| Detail | Instead, write |
+|---|---|
+| seeds 1001/2002, 200 and 1,500 releases per health | "tuned on one set of simulated releases and scored on a separate set of 1,500 per health" |
+| Tiger values 1.933 and 19.371; "0.05% gap" | "the solver reproduces a textbook problem's value, and its bounds on our model differ by less than 0.1%" |
+| 111 of 712 solves stopped at a time limit | "some robustness and real-data solves stopped at a time limit; the headline solves converged" |
+| tuning seeds +1.42 to +1.94 | "the result holds when the rules are tuned on three other random sets" |
+| exact parameters (prior vector, wobble, request counts per stage) | Table I (now trimmed to what a reader needs) |
+| the D76 exploratory items (raw numbers, fine alphabet, dial, price sweep, injection) | §7 uses one of them as evidence (see §7); the rest are not mentioned |
+
+## Say each thing once
+
+Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but do not restate it. The trial draft repeated the real-data verdict five times; that was the TA's main complaint after jargon.
+
+| Result | Only home | Elsewhere at most |
+|---|---|---|
+| Simulation headline (+1.42 outage-min/100; mild bugs shipped) | §5 | Abstract: the same two numbers; nowhere else |
+| How SARSOP decides (holding, per-stage thresholds) | §5 with the policy figure | §9: one clause, no numbers |
+| Robustness (69 of 72, the loss) | §5 with Fig. "margins" | §7: the loss's cause, no numbers |
+| Real-data verdict ("no clear win") | §6 | Abstract: one clause. §9: one clause. Not in §1, §7 or a caption |
+| Why real data differ (the observation model) | §7 | Abstract: one clause |
+| Status of each result | §4 defines the labels | One word in parentheses where the result appears; captions do not repeat it (the figures carry a tag) |
+| Contributions | §1 says what was **built and tested** | Not what was **found**: the abstract says that |
+
+## Floats: seven in the body
+
+Figures carry plain names, a status tag and units. LaTeX numbers floats in the order they are placed, so refer to them with `\ref{label}`. Put each full-width float one section before its discussion (IEEE places it at the top of the next page at the earliest).
+
+| Label | Float | File | Carries | Discussed in |
 |---|---|---|---|---|
-| Fig. 1 | Overview (full width) | `figures/overview.pdf` | (a) the ladder in outage-min/100; (b) held-out real-data matched budget | cited in §1; discussed in §5 (a) and §6 (b) |
-| Fig. 2 | Model diagram (full width) | `figures/model_diagram.pdf` | states, actions, observations and the loop | §2 |
-| Table I | Model elements and parameters, with a source for each | `tables/model.tex` | numbers of the model | §2 |
-| Table II | Per 1,000 releases | `tables/per1000.tex` | the practitioner view of the headline | §5 |
-| Fig. 3 (`fig:realforest`) | Real-data forest (full width) | `figures/realdata_forest.pdf` | each labelled test vs the tuned SPRT | §6 |
-| Fig. 4 (`fig:forest`) | All 72 margins | `figures/margins_forest.pdf` | robustness | §5 |
-| Table III | Real-data checks no figure shows | `tables/realdata.tex` | calibration check, IBM, AUC, alert noise | §6 |
+| `fig:overview` | Overview (full width) | `figures/overview.pdf` | (a) the ladder in outage-min/100; (b) each method chosen on one period and scored on another | (a) §5, (b) §6 |
+| `fig:model` | Model diagram (full width) | `figures/model_diagram.pdf` | states, actions, the monitoring loop | §2 |
+| `tab:model` | Model in brief | `tables/model.tex` | what each part of the model is and where its value comes from | §2 |
+| `tab:per1000` | Per 1,000 releases | `tables/per1000.tex` | the headline in practitioner units | §5 |
+| `fig:policy` | SARSOP's action by stage (new) | `figures/policy_bands.pdf` | the mechanism: rolls back above about 35% P(bad) at every stage, and from 10% traffic on holds for one more window when unsure; the belief threshold has one line at 70% and never holds | §5 |
+| `fig:forest` | All 72 comparisons | `figures/margins_forest.pdf` | robustness | §5 |
+| `fig:realforest` | Real data vs the tuned SPRT (full width) | `figures/realdata_forest.pdf` | pooled alerts, the held-out set, IBM | §6 |
 
-**Appendix** (commented out in `main.tex` until staff say whether appendices count; staff question 6):
-- `tables/ladder.tex` (the ladder at both drifts, with mild bugs shipped, minutes and the per-stage rules);
-- `figures/bounds.pdf`, `figures/value_ceiling.pdf`, `figures/curves_mozilla.pdf`, `figures/injection.pdf`, `figures/worked_example.pdf`;
-- `tables/realdata_appendix.tex`;
-- `figures/scorecard.pdf` and `figures/belief_traces_vs_sprt.pdf`.
+**Appendix** (commented out until staff say whether appendices count; staff question 6):
+- `tables/realdata_appendix.tex` (every real-data row) and `tables/realdata.tex` (calibration check, IBM, AUC, alert noise);
+- `tables/ladder.tex`;
+- `figures/bounds.pdf`, `figures/value_ceiling.pdf`, `figures/curves_mozilla.pdf`, `figures/injection.pdf`, `figures/worked_example.pdf`, `figures/scorecard.pdf`, `figures/belief_traces_vs_sprt.pdf`.
 
-**Not in the paper:** `figures/key_results.pdf`. Every row of it is already in Fig. 1, Table II, Fig. 3 or Fig. 4. Use it for a talk, a poster or the repository README.
+The body has no Table III: all three readers found the mixed real-data table unreadable. Its few numbers now live in the text, once each.
 
 **If over six pages, cut in this order:**
-1. Move Table III to the appendix and keep its IBM sentence in the text.
-2. Shrink Fig. 2 to one column.
-3. Move Fig. 3 to the appendix and keep "69 of 72" in the text.
-
-## Placement in LaTeX
-
-IEEE puts a full-width float (`figure*`) at the top of the next page at the earliest. So put each `figure*` in the source one section **before** the one that discusses it: Fig. 1 right after the abstract, Fig. 2 at the end of §1, Fig. 4 at the start of §5. Column-width floats go just after their first mention.
-
-## Leave out everywhere
-
-- **Internal labels:** decision numbers (D58), iteration names (iter5r), test codes on their own (write "held-out Mozilla alerts", not "T6h"), baseline codes (B6, B7).
-- **Process detail:** the alphabet search (one clause: "SARSOP's symbol cut-offs are tuned like the rules' thresholds"), the tuning grids (they are in the code), run times and cache hashes (one line pointing to the repository).
-- **The D76 exploratory items** (raw-number filter, fine alphabet, offset+onset on Mozilla, price sweep). §7 takes at most one sentence on them, and none goes in the abstract. The injection test favours the model by construction: appendix only.
-- **Data-search history:** dropped sources, T9 Chromium, fetch logs. At most one clause: "a seventh source was dropped because too few alerts passed the filters".
+1. Shrink the model diagram to one column.
+2. Move the margins figure to the appendix and keep "69 of 72" in the text.
+3. Move the policy figure to the appendix (this loses the mechanism; avoid it).
 
 ## Section by section
 
-### Abstract (about 170 words)
+### Abstract (about 150 words; at most two numbers)
 
-**For:** everyone; the grader scores "a reasonable abstract".
+**For:** everyone. The trial abstract had about ten numbers, and all three readers found it too dense.
 
 **Cover:**
-1. The decision: progress, hold or roll back a staged release under noisy telemetry.
-2. The model: a POMDP solved with SARSOP, compared with tuned industry rules.
-3. The simulation result as one number in practitioner units, plus one rate. +1.42 outage-min/100 over the tuned SPRT (95% interval 1.23 to 1.61); mild bugs shipped 1.9% against 5.2%. The unit is defined in §2, so gloss it here in a few words ("outage-equivalent minutes per 100 releases").
-4. The real-data result in one clause: no clear win on held-out alerts or IBM incidents.
-5. The cause in one clause: the observation model.
+1. The decision: progress, hold or roll back a staged release when telemetry is noisy.
+2. The approach: a POMDP solved with SARSOP, compared with industry rules tuned for the same problem.
+3. The simulation result: +1.42 outage-equivalent minutes per 100 releases over the best tuned rule, gloss the unit in a few words. Plus one practitioner number: mild bugs shipped 1.9% against 5.2%.
+4. Real data in one clause: no clear win.
+5. The cause in one clause: real latency is noisier than the model assumes.
+6. The practical takeaway in one clause, for example that a planner pays off once its observation model fits.
 
-**Where:** `stats.md` §0 and §3; `stats_margins.csv`, row "main"; `heldout_budget_points.csv`.
+**Where:** `stats.md` §0 and §3.
 
-**Leave out:** the ladder shares, the 72 margins, every exploratory result.
+**Leave out:** the interval (give it in §5), the ladder, the 72 comparisons, tool names (Flagger, Argo: §3), and every exploratory result.
 
-### §1 Introduction (about 350 words; cites Fig. 1)
+### §1 Introduction (about 350 words; cites the overview figure)
 
 **For:** the grader ("problem clearly stated") and peer reviewers.
 
 **Cover:**
-- **The hook: real numbers on why release alerts are hard.** Define a "noise alert" here (an alert that engineers later judged invalid); §4 and §6 then use the term. Between 23% and 67% of performance alerts in four public projects were noise (GitLab, MongoDB, Rust, .NET; Table III, last row). This is the only place that row is discussed.
-  - Do not tell a single-incident story: no project file has the details (date, service, impact) one would need, and the worked example is a result, not motivation (appendix).
-- Why thresholds struggle:
+- **The hook:** release alerts are mostly noise. Between 23% and 67% of performance alerts in four public projects (GitLab, MongoDB, Rust, .NET) were judged invalid. Define a "noise alert" and a canary here.
+  - Where: `tables/realdata.tex`, last row, which is in the appendix. Name the four projects, since the range only makes sense with them.
+- **Why a fixed threshold struggles:**
   - a small canary sees few requests;
   - noise looks like a regression;
-  - wrong rollbacks cost engineer time.
-- The research question.
-- Three contributions, each pointing forward to its evidence:
+  - a wrong rollback costs engineer time;
+  - the same doubtful reading means something different at 1% traffic than at 50%.
+- **The research question:** a single sentence.
+- **The idea:** keep a belief about the release's health and plan when to wait. A static health makes a posterior threshold the obvious alternative; say briefly why holding and stage dependence could beat it (the trial TA wanted this early, not in §7).
+- **Three contributions, each saying what was built or tested, each pointing forward:**
   1. a POMDP formulation with the reward in outage-minutes (§2);
-  2. a simulation comparison against tuned rules, with a ladder that locates the gain (§5, Fig. 1a);
-  3. real-data tests, including a pre-registered held-out set (§6, Fig. 1b).
-- The novelty claim, hedged ("to our knowledge"). Name the nearest work in one clause; the comparison itself belongs in §8.
+  2. a simulation comparison against tuned rules, with a ladder and a policy figure that locate the gain (§5);
+  3. real-data tests, including a pre-registered held-out set (§6).
+- **Novelty, hedged:** "to our knowledge", scoped to staged rollout under noisy telemetry. Cite the nearest work by reference only; the comparison is in §8.
 
-**Leave out:** the results' numbers (they live in §5 and §6) and the definitions of the rules (§3). Cite the nearest work by reference only; the comparison is in §8.
+**Leave out:** result numbers and rule definitions.
 
-### §2 Problem formulation (about 500 words; Fig. 2, Table I)
+### §2 Problem formulation (about 450 words; model figure, Table I)
 
 **For:** the POMDP reader and the grader ("approach clearly stated").
 
@@ -129,194 +161,197 @@ IEEE puts a full-width float (`figure*`) at the top of the next page at the earl
   - hidden health: healthy, mild bug, critical, silent;
   - observed stage;
   - actions: progress, hold, roll back;
-  - observations: symbols from each 5-minute window.
-- **Why health is hidden and fixed within a rollout.**
-- **Why a silent state:** some bugs never show in telemetry, so no quiet window clears a release completely.
-- **The reward:** in outage-equivalent minutes. Define the unit once here: a critical bug at 100% = 2.94 outage-min, and all margins are in outage-min/100.
-- **The observation model in two sentences:**
-  - errors are Binomial with a per-window rate wobble;
-  - latency is a log-normal shift with drift;
-  - both are reduced to symbols whose cut-offs are tuned.
-- **Table I's Source column** says which values are fitted, documented, or assumed and swept. Point to it in one clause; do not list the sources again in the text.
+  - observations: one symbol per 5-minute window.
+- **Why health is hidden and fixed within a rollout,** and why a silent state matters: no quiet window clears a release completely.
+- **The reward and the unit,** defined only here. The discount in one clause: γ = 0.995, so waiting costs a little.
+- **The observation model in two sentences:** errors are counts with a window-to-window wobble; latency shifts with a slow drift; both are reduced to symbols. Two more sentences on the symbols: what the levels are, and that SARSOP's cut-offs are tuned like the rules' thresholds. The trial TA and PhD both asked for this.
+- **Table I's Source column** answers "how realistic is this?": point to it, do not list the sources.
 
-**Where:** `tables/model.tex`; `noise_fit.json` (drift 0.0344, wobble 0.4628); `reports/Canary POMDP parameters and risks.md` (the reasons behind each assumed value).
+**Where:** `tables/model.tex`; `noise_fit.json`; `reports/Canary POMDP parameters and risks.md` (the reasons behind the assumed values, for you, not the paper).
 
-**Leave out:** the parameter derivations (one sentence plus the Source column), and the onset and offset model variants (§6 and §7 name them where they are used).
+**Leave out:** derivations of the prices, request counts, the exact prior, and the onset and offset variants (§6 and §5 name them where they appear).
 
 ### §3 Solution method and baselines (about 300 words)
 
-**For:** the grader ("appropriateness of approach", "references for algorithms not developed here") and the POMDP reader.
+**For:** the grader ("appropriateness", "references") and the POMDP reader.
 
 **Cover:**
-- **Why SARSOP:**
-  - the model is small (28 states, 3 actions, up to 17 symbols);
-  - the policy is computed offline;
-  - it returns bounds on its own value.
-  - Cite Kurniawati et al. 2008 and the SARSOP_jll build.
-- **Solver validity, in one or two sentences:**
-  - Tiger is reproduced: 1.933 at γ = 0.75 and 19.371 at 0.95 (`tests/test_tiger.py`).
-  - The final bound gap is 0.05%.
-  - The simulated return lands within 0.1 outage-min/100 of the bounds (appendix bounds figure; `iter5r_findings.md` §12).
-- **The rules:**
-  - Define in one clause each: SPRT (adds up evidence until a limit), CUSUM (an SPRT whose sum never drops below 0), belief threshold (rolls back when P(bad) passes one threshold, never holds), and the static gates of Flagger, Argo, CodeDeploy, SLO burn rate and Kayenta.
-  - All are tuned on a separate seed; documented tool defaults are also shown.
-  - GLR (fits a step change to raw values) is used on real data only.
-- **QMDP and FIB:** upper-bound methods; their failure as policies is a result for §5.
+- **Why SARSOP:** a small model (28 states, 3 actions), a policy computed offline, and bounds on its own value. Cite it and the binary.
+- **Validity, in one sentence without numbers:** "reproduces the textbook Tiger value; its bounds on our model are within 0.1%; simulated returns land on them" (appendix bounds figure).
+- **The rules, one clause each:**
+  - SPRT: adds up evidence window by window until it crosses a limit;
+  - CUSUM: an SPRT whose sum never drops below zero;
+  - belief threshold: the same exact belief as SARSOP, but it rolls back above one fixed P(bad) and never holds;
+  - static gates: Flagger, Argo, CodeDeploy and SLO burn rate;
+  - GLR (real data only).
+  - All are tuned on separate simulated releases, and their documented defaults are also shown.
+- **QMDP and FIB:** upper-bound methods; their failure is a §5 result.
 
-**Leave out:** the tuning grids and the alphabet candidates.
+**Leave out:** tuning grids, alphabet candidates, Tiger numbers.
 
-### §4 Calibration and experimental protocol (about 300 words)
+### §4 Experimental protocol (about 250 words)
 
-**For:** the grader ("clearly described metrics", reproducibility) and the sceptical peer reviewer.
+**For:** the grader ("clearly described metrics") and the sceptical reader.
 
 **Cover:**
-- **Calibration:**
-  - healthy noise fitted to public production data, with a pre-registered fit/test split;
-  - the drift refitted after a code review, which is post hoc; say it once, and that the pre-registered fit gives the same headline within 0.01 (no number here: the headline belongs to §5).
-- **Evaluation:**
-  - tuning seed 1001 with 200 releases per health; evaluation seed 2002 with 1,500 per health;
-  - common random numbers, so differences are paired.
-- **The metrics, defined once:**
+- **Calibration:** healthy noise fitted to public production data, with a pre-registered split; the drift refit was post hoc, and the pre-registered fit gives the same result within 0.01 (no number).
+- **Evaluation:** tuned on one set of simulated releases, scored on a separate set of 1,500 per health, with the same random draws for every policy (paired comparisons).
+- **Metrics,** defined once:
   - healthy releases wrongly rolled back;
   - mild bugs shipped to everyone;
   - minutes to ship a healthy release;
   - harm in outage-minutes;
-  - the total score in outage-min/100;
-  - on real data: share of real regressions flagged, share of noise flagged, and false alarms per 100 calm windows.
-- **Conventions:**
-  - "±" is one standard error; brackets are 95% intervals.
-  - Holm correction across margins.
-  - The strict rule for real data: "better" needs one measure's interval past 0 and the other measure no worse.
-- **Status labels**, defined once: pre-registered, planned, post hoc. Then tag each result with one word where it appears.
+  - total cost in outage-min/100;
+  - on real data: real regressions flagged, noise alerts flagged, false alarms per 100 calm windows.
+- **Conventions:** brackets are 95% intervals; the 72 comparisons are corrected for many comparisons; the strict rule, saying it is conservative; "no clear difference" is not "equal".
+- **Status labels:** define them once here.
 
-**Where:** `docs/analysis-registry.md` (status and commit for every analysis); `paper/REPRODUCE.md` (one line on regenerating).
+**Leave out:** seeds, sample counts per tuning run, commands. Give the repository link once.
 
-**Leave out:** the regeneration commands themselves (give the repository link only).
+### §5 Results in simulation (about 550 words; overview (a), Table II, policy figure, margins figure)
 
-### §5 Results in simulation (about 550 words; Fig. 1a, Table II, Fig. 3)
-
-**For:** all four readers; it carries the primary claim.
+**For:** all four readers; this section carries the main claim.
 
 **Cover, in this order:**
 1. **Headline** (Table II):
-   - SARSOP costs +1.42 outage-min/100 less than the tuned SPRT (95% 1.23 to 1.61; +1.71 at twice the drift).
+   - SARSOP costs 1.42 outage-min/100 less than the tuned SPRT [1.23, 1.61].
    - Per 1,000 releases:
      - healthy releases rolled back: 0.0 against 1.9;
      - mild bugs shipped: 0.5 against 1.3;
      - minutes to ship: 26 against 33.
-   - **Reconcile the units in one sentence:** harm alone differs little (46 against 48 per 1,000). Most of the +14.2 per 1,000 is speed and fewer wrong rollbacks, valued at the model's prices.
-   - **Name the honest exception:** the tuned Argo gate ships fewer mild bugs (0.2 per 1,000) but rolls back 5.1 healthy releases per 1,000 and takes 45 minutes.
-2. **Where the gain comes from** (Fig. 1a):
-   - Shares of the attainable gain:
+   - **Say plainly** that harm alone barely differs (46 against 48 per 1,000). The gain is mostly speed and fewer wrong rollbacks, valued at the model's prices, which are swept in the appendix. All three trial readers had to work this out themselves.
+   - **Name the honest exception:** the tuned Argo gate ships fewer mild bugs (0.2 per 1,000) but rolls back 5.1 healthy releases and takes 45 minutes.
+2. **The fair comparison:**
+   - On the rules' own 9 symbols, SARSOP still captures 91% of the attainable gain against the SPRT's 82%, about 0.9 outage-min/100 better.
+   - The rest of its lead comes from tuning its symbol cut-offs.
+   - The PhD reader asked for this to be stated as the like-for-like comparison.
+3. **Where the gain comes from** (overview (a), then the policy figure):
+   - Shares of the attainable gain (define it here):
      - belief threshold 71%;
      - SPRT and CUSUM 82%;
-     - SARSOP on the rules' 9 symbols 91%;
-     - SARSOP on its tuned symbols 95%.
-   - The per-stage belief rules (post hoc, D77) separate lookahead from stage-dependent thresholds:
-     - one roll-back threshold per stage, no hold: 80% at the fitted drift, 71% at twice the drift (up from 71% and 69% for one threshold overall);
+     - SARSOP 91% on the rules' symbols and 95% on its tuned symbols.
+   - The per-stage belief rules (post hoc) separate lookahead from stage-dependent thresholds:
+     - one roll-back threshold per stage, no hold: 80% (71% at twice the drift);
      - two thresholds per stage with a hold: **[filled in once the run ends]**.
-   - QMDP and FIB never ship. One clause gives the mechanism: they assume the health is revealed after one step, so waiting looks free.
-   - Optional, one sentence: SARSOP's policy compresses into a per-stage points table that loses 0.03 outage-min/100.
-3. **Robustness** (Fig. 3):
-   - SARSOP wins 69 of 72 margins, and 67 survive Holm. The 72 are 36 settings at 2 drifts: 12 one-setting changes, 14 wrong-model worlds, 9 prices and the CUSUM comparison. Say so: they are not 72 independent tests.
-   - There are two ties.
-   - The one loss is a canary steadily 5.3% slower (−3.66; post hoc world).
-   - Name the remedy: the offset-aware model turns it into +2.39 and costs 0.12 when there is no offset.
-   - Results hold across four tuning seeds: +1.42 to +1.94.
+   - Then the policy figure: SARSOP rolls back above about 35% at every stage and holds for one more window in a band that widens with traffic. The belief threshold's single 70% line ships many mild bugs.
+   - QMDP and FIB never ship. One clause: they assume the health is revealed after one step, so waiting looks free.
+4. **Robustness** (margins figure):
+   - SARSOP wins 69 of 72 comparisons. The 72 are 36 settings at two drifts (12 one-setting changes, 14 wrong-model worlds, 9 prices and the CUSUM comparison), so not 72 independent tests.
+   - Two ties.
+   - The one loss is a canary that is steadily 5.3% slower (post hoc world): the model reads a constant offset as a mild bug and rolls back. An offset-aware model fixes it: +2.39, and it costs 0.12 when there is no offset.
+   - One clause on tuning: "holds when the rules are tuned on other random sets".
 
-**Where:** `stats.md` §0 to §3; `tables/per1000.tex`; `value_ceiling.csv`; `stage_thresholds.csv`; `stats_margins.csv`; `tuning_seeds_log.txt`; `paper/CLAIMS.md` P, S1 to S3.
+**Where:** `stats.md` §0 to §3; `tables/per1000.tex`; `value_ceiling.csv`; `stage_thresholds.csv`; `stats_margins.csv`; `policy_structure.csv` (the policy figure); `paper/CLAIMS.md` P and S1 to S3.
 
-**Leave out:** the Pareto plot (one clause at most), the price sweep and policy maps (appendix), and the per-scenario lists (Fig. 3 shows them).
+**Leave out:** the Pareto plot, the points table (optional: one clause), per-scenario lists, the tuning-seed range.
 
-### §6 Tests on real data (about 450 words; Fig. 1b, Fig. 4, Table III)
+### §6 Tests on real data (about 400 words; overview (b), real-data figure)
 
-**For:** the sceptical reviewer and the release engineer; the rubric's "salient aspects".
+**For:** the sceptical reader and the release engineer.
 
 **Cover, in this order:**
-1. **Calibration check** (Table III; the AUC row of Table III is discussed in §7, the alert-noise row in §1):
-   - The error channel matches real healthy windows: 1.13 and 0.98 times the simulated flag rate.
-   - Latency flags real windows 2.95 and 4.76 times as often. This is the first sign of the observation-model limit.
-2. **IBM incidents** (pre-registered; Table III):
+1. **Does the simulator's noise look real?**
+   - Error flags on real healthy windows match the simulation (1.13 and 0.98 times).
+   - Latency flags real windows 3 to 5 times as often (2.95 and 4.76). This is the observation-model limit, stated once here and explained in §7.
+2. **IBM incidents** (pre-registered):
    - SARSOP detects 8.0% with 1.36 false alarms per 100 calm windows.
    - Flagger's untuned default detects 7.4% with 0.46.
-   - Give only the reading (equal detection, about three times the false alarms) and point to Table III; do not restate its numbers.
-3. **Labelled regressions against noise alerts** (Fig. 4):
-   - Mozilla, Rust and Firefox crashes, pooled, post hoc: the onset model flags +13.0 points more real regressions and +3.2 more noise.
-   - Held-out Mozilla 2023 to 2024, pre-registered: +19.3 detection and +9.4 noise.
-   - The strict rule gives "no clear difference" everywhere except IBM onset.
-   - Define the onset model in one clause here (a release may turn bad mid-rollout), since it appears only in this section.
-4. **Matched budgets, settings chosen on other data** (Fig. 1b; post hoc):
-   - Settings are chosen on Nov 2025 to Nov 2026 alerts at no more than 15% noise flagged, then scored on the held-out alerts.
-   - Every method flags about twice its noise budget.
-   - SARSOP, SPRT and CUSUM tie.
-   - The GLR, best when tuned on the same data, falls from 68% to 38% detected.
+   - Equal detection, about three times the false alarms.
+3. **Labelled regressions against noise alerts** (real-data figure):
+   - Define the onset model here.
+   - Pooled Mozilla, Rust and Firefox alerts (post hoc): the onset model flags 13 points more real regressions and 3 more noise.
+   - Held-out Mozilla 2023-24 (pre-registered): +19 and +9.
+   - Strict rule: no clear difference, except IBM with the onset model.
+4. **Settings chosen on one period, scored on another** (overview (b), post hoc):
+   - Every method lands at about twice its noise budget.
+   - None separates from the tuned rules.
+   - The GLR, best when tuned on the same data, drops from 68% to 38% detected.
+5. **The verdict, once:** no clear win on real data.
 
-**Where:**
-- `tables/realdata.tex`;
-- `pooled_real_decisions.csv`;
-- `heldout_t6h_{static,onset}_decisions.csv`;
-- `heldout_budget_points.csv` and `heldout_budget_decisions.csv`;
-- `stats.md` §4;
-- `iter5r_findings.md` §8 to §10 and §12.
+**Where:** `tables/realdata.tex` (T1 and IBM rows); `pooled_real_decisions.csv`; `heldout_t6h_{static,onset}_decisions.csv`; `heldout_budget_points.csv`; `stats.md` §4; `iter5r_findings.md` §8 to §10 and §12.
 
-**Leave out:**
-- the per-test tables (appendix table);
-- AUC beyond one sentence (it is in Table III);
-- E4 to E10;
-- the injection test (appendix, labelled "favourable by construction").
+**Leave out:** test codes, per-test rows (appendix table), AUC (§7), and the injection test.
 
 ### §7 Discussion and limitations (about 300 words)
 
-**For:** the grader ("conclusions follow logically", "limitations, assumptions"). This is the section where the paper explains *why* the two halves of the results differ.
+**For:** the grader ("conclusions follow logically", "limitations, assumptions") and the PhD reader ("why").
 
 **Cover:**
-- **Why the simulated lead shrinks on real data:**
-  - on a single-stage replay, a two-hypothesis belief is close to a threshold on the posterior, which is close to a tuned SPRT;
-  - real latency is noisier than the model's, so the symbols lose evidence: the GLR on raw values ranks real regressions best (the AUC row of Table III; refer to it, do not repeat the numbers).
-- **SARSOP's operating point barely moves with its prices or prior** (41-44% detected across a 40-fold range of the prior). So the usable dial for a practitioner is a threshold on the belief, not the reward. Tag it post hoc and give it one sentence; source `curves2_mozilla_*` and `d76_dial_*`.
-- **Limitations, each in one line with its cause:**
-  - the simulator is the author's own model;
-  - the prices are assumed (swept in the appendix);
+- **Why the simulated lead does not carry over:**
+  - The real replays are single-stage before-and-after series, so the planner's per-stage choices cannot help. With one stage, a belief is close to a threshold on the posterior, which is close to a tuned SPRT.
+  - Real latency is noisier than the model's, so the symbols throw evidence away.
+- **Evidence for the second point** (the PhD reader said it was only asserted):
+  - A detector on the raw values (the GLR) ranks real regressions best: AUC 0.695 against 0.655, pooled.
+  - Giving the same SARSOP plan the raw numbers instead of symbols ranks held-out regressions better: AUC +0.050 [0.014, 0.089] (exploratory, post hoc).
+  - Where: `d76_auc_contrasts.csv`; `paper/CLAIMS.md` E5.
+- **The planner's operating point barely moves with its prices or prior:** 41-44% detected across a 40-fold range of the prior; a threshold on the belief is the usable dial (post hoc). Source: `curves2_mozilla_points.csv`, `d76_dial_*`.
+- **Limitations, one line each with its cause:**
+  - the simulator is our own model (the wrong-model worlds test only the deviations we thought of);
+  - the prices are assumed;
   - the headline drift is a post hoc refit (the pre-registered fit agrees);
   - the offset remedy was designed on the world it fixes;
-  - 111 of 712 cached solves stopped at their time limit rather than at the target gap; the two headline solves converged (0.05% gap). `solution_manifest.csv` lists which;
-  - the real samples are small (25 IBM incidents; 88 held-out regressions).
+  - the real samples are small (25 IBM incidents; 88 held-out regressions);
+  - some solves stopped at a time limit (the headline solves converged).
 
-**Where:** `paper/CLAIMS.md` ("Not claimed", E3, E7); `solution_manifest.csv`; `iter5r_findings.md` §10 and §11.
-
-**Leave out:** a second retelling of the numbers from §5 and §6. Refer to them.
+**Leave out:** restating the §5 and §6 numbers. End on a limitation; future work is in §9.
 
 ### §8 Related work (about 220 words)
 
 **For:** the grader ("adequacy of references").
 
-**Cover:**
+**Cover, one or two sentences per group, ending with the gap:**
 - sequential tests and change detection (Wald, Page, Lorden, Shiryaev, GLR);
 - staged-rollout research (Zhao et al., Li et al., Pritchard et al.);
 - production systems (Meta, Google);
 - performance change-point practice and the Mozilla dataset (Besbes et al.);
 - POMDPs for stopping and inspection.
 
-For each group, one sentence on how this work differs.
+Finish with one sentence on what none of them do: plan over stages with a belief, tested against tuned rules and on held-out real data. The TA asked for the gap to be stated precisely.
 
-**Where:** `paper/refs.bib` (verify the entries marked UNVERIFIED); `research_notes/` (related-work notes).
+**Where:** `paper/refs.bib`; verify the entries marked UNVERIFIED.
 
-**Leave out:** definitions already given in §3.
+**Leave out:** definitions (§3) and the novelty claim (§1).
 
-### §9 Conclusion (about 80 words)
+### §9 Conclusion and future work (about 100 words)
 
-**Cover:** the answer to the research question in words, the main limit, and one next step: fit the observation model to real latency, or let the planner act on raw values.
+**Cover:**
+- the answer in words;
+- the main limit;
+- two sentences of future work: fit the latency channel or let the planner act on raw values, then test on a real staged rollout with several stages.
 
-**Leave out:** numbers. They are in the abstract, §5 and §6.
+The trial TA and the undergraduate both asked for more than one sentence of future work.
+
+**Leave out:** numbers.
 
 ### After the body
 
-- **References:** IEEE style; cite the software (SARSOP, its binary build) and the datasets.
-- **AI-use disclosure:** required. The facts are in `paper/AI-DISCLOSURE-FACTS.md`. Keep it short enough to fit whether or not it counts toward the limit.
-- **Appendix:** as listed under "Floats" above, if staff allow one.
+- **References:** IEEE style; cite the software and the datasets.
+- **AI disclosure:** required; facts in `paper/AI-DISCLOSURE-FACTS.md`. Keep it short. Readers found detail such as "subagents role-played readers" unnecessary; tools, purposes and the statement that the prose is yours are enough.
+- **Author block:** your name, as the course expects.
 
 ## Before you submit
 
-- Check every quoted number against `paper/NUMBERS.md` and the file named here.
-- Set `\finaltrue` in `main.tex`; the build then fails on any `\note` left in.
-- Tag each result once with its status: pre-registered, planned or post hoc.
+- Check every number against `paper/NUMBERS.md`.
+- Set `\finaltrue` (the build then fails on any leftover `\note`).
+- Rebuild, and confirm the page count after every edit: the trial draft filled exactly 6 pages, with no slack.
+
+## What the trial review found (30 Nov), and what changed
+
+| Finding | Readers | Change in this plan or the figures |
+|---|---|---|
+| Undefined jargon and internal labels (T-codes, onset, drift, symbols, AUC, Holm, oracle) | all three | Glossary with one home per term; "never use" list |
+| Execution detail (seeds, Tiger values, gap %, 111/712, prior vector) | all three | "Keep out of the body" table; Table I trimmed |
+| Abstract too number-heavy | all three | At most two numbers; a practical takeaway |
+| Real-data verdict repeated five times | TA, undergraduate | It has one home (§6) |
+| Contributions repeat the abstract | TA | Contributions say what was built or tested, not found |
+| Mechanism told, not shown | PhD | New policy figure; §5 explains holding and per-stage thresholds |
+| Fair comparison unclear (tuned symbols) | PhD | §5 names SARSOP on the rules' 9 symbols as the like-for-like comparison |
+| "Gain is mostly efficiency" left to the reader | all three | §5 says it plainly |
+| Real-data diagnosis only asserted | PhD | §7 cites the raw-number ranking evidence |
+| Figure 1b's point not visible | undergraduate, PhD | Redrawn: arrows from the chosen setting to its held-out result |
+| Margins figure too dense | all three | One strip per kind of change; only ties and the loss labelled |
+| Real-data figure too many rows, tiny text, codes | all three | Three rows, plain labels, larger text |
+| Table III unreadable | all three | Removed from the body; numbers in the text once each |
+| Model diagram arrow and codes confusing | undergraduate, PhD | Arrow points at the current stage; codes removed |
+| One sentence of future work | TA, undergraduate | §9 has two sentences |
+| "[X%]" placeholder visible | all three | Filled when the per-stage run ends |
