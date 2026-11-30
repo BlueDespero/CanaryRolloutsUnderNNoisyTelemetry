@@ -10,6 +10,8 @@ from canary.policies import (
     FixedSchedule,
     FlaggerThreshold,
     SprtPolicy,
+    StageBeliefBand,
+    StageBeliefThreshold,
 )
 from canary import simulate
 from canary.solvers.qmdp import qmdp
@@ -231,3 +233,24 @@ def test_additive_points_are_error_points_plus_latency_points():
     err = grid[:, :, 0] - grid[:, 0, 0][:, None]
     lat = grid[:, 0, :]
     assert np.allclose(grid, err[:, :, None] + lat[:, None, :])
+
+
+def test_stage_threshold_with_equal_thresholds_is_b7():
+    """D77: one threshold per stage, all equal, acts exactly as B7 on the same episodes."""
+    n = len(P.stages)
+    a = simulate.run(M, P, BeliefThreshold(theta=0.3), 30, 5)
+    b = simulate.run(M, P, StageBeliefThreshold(thetas=(0.3,) * n), 30, 5)
+    assert [e.ret for e in a] == [e.ret for e in b]
+
+
+def test_stage_band_holds_between_its_thresholds():
+    n = len(P.stages)
+    pol = StageBeliefBand(progress_below=(0.01,) * n, rollback_above=(0.9,) * n)
+    pol.reset(M)
+    assert pol.act(0) == cm.HOLD  # the prior P(bad) is above 0.01 and below 0.9
+    pol = StageBeliefBand(progress_below=(0.5,) * n, rollback_above=(0.9,) * n)
+    pol.reset(M)
+    assert pol.act(0) == cm.PROGRESS
+    pol = StageBeliefBand(progress_below=(0.0,) * n, rollback_above=(0.001,) * n)
+    pol.reset(M)
+    assert pol.act(0) == cm.ROLLBACK

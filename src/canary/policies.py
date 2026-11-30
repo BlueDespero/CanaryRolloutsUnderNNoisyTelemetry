@@ -97,6 +97,45 @@ class BeliefThreshold(_BeliefTracking):
 
 
 @dataclass
+class StageBeliefThreshold(_BeliefTracking):
+    """B7 with one threshold per stage (decision D77): roll back when P(bad) > ``thetas[stage]``.
+
+    Like B7 it tracks the exact belief, never holds and never looks ahead; only the
+    threshold may differ by stage. It tests whether stage-dependent thresholds, rather
+    than lookahead, explain SARSOP's lead over B7 in the ladder.
+    """
+
+    thetas: tuple[float, ...] = ()
+    name: str = "B7 per-stage threshold"
+
+    def act(self, stage: int) -> int:
+        return ROLLBACK if p_bad(self.b) > self.thetas[stage] else PROGRESS
+
+
+@dataclass
+class StageBeliefBand(_BeliefTracking):
+    """Two thresholds per stage on the exact belief, with hold (decision D77).
+
+    Roll back when P(bad) > ``rollback_above[stage]``, progress when P(bad) is at most
+    ``progress_below[stage]``, hold otherwise. This is the shape SARSOP's policy takes on
+    the belief (its distilled table, D57), but with thresholds tuned directly by search
+    instead of found by planning: the strongest no-lookahead rule on the belief.
+    """
+
+    progress_below: tuple[float, ...] = ()
+    rollback_above: tuple[float, ...] = ()
+    name: str = "belief band per stage"
+
+    def act(self, stage: int) -> int:
+        pb = p_bad(self.b)
+        if pb > self.rollback_above[stage]:
+            return ROLLBACK
+        if pb <= self.progress_below[stage]:
+            return PROGRESS
+        return HOLD
+
+
+@dataclass
 class FixedSchedule(Policy):
     """B0: bake ``windows`` analysis windows per stage, then progress; never roll back.
 
