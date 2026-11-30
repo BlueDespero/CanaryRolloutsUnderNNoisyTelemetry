@@ -1,8 +1,9 @@
 % Skeleton for the AA228/CS238 final paper (decision D59: IEEE two-column conference).
 % It contains structure only: headings, page budgets, keyword placeholders (\note), and
 % figure/table environments. Every sentence of the paper, captions included, is the
-% student's own (course rule, decision D7). The plan behind each \note is in
-% reports/Canary POMDP paper template.md (cited below as "T§n").
+% student's own (course rule, decision D7). The plan behind each \note is
+% paper/SECTION-PLAN.md (30 Nov, D77): audience, topics, data sources and what to leave
+% out, per section. Each result has one home section; the others only refer to it.
 %
 % Overleaf: upload this folder (main.tex, refs.bib, tables/, figures/). Figures are copied
 % from figures/paper/iter5r/ at the freeze. Set \finaltrue before submitting: any \note
@@ -32,116 +33,76 @@
 \maketitle
 
 \begin{abstract}
-\note{T§Abstract, about 170 words: problem; method; headline numbers in practitioner units (min to ship, \% wrong rollbacks, \% mild bugs shipped, outage-min/100); real-data result incl.\ the held-out Mozilla test (T6h); one limitation}
+\note{Plan: Abstract (170 words). Decision; POMDP + SARSOP vs tuned rules; one simulation number (+1.42 outage-min/100, 95\% 1.23--1.61; mild bugs shipped 1.9\% vs 5.2\%); real data in one clause (no clear win); cause in one clause (observation model)}
 \end{abstract}
 
 % ---------------------------------------------------------------- 1. Introduction (about 350 words)
 \section{Introduction}
-\note{T§1: concrete release example (candidate: the worked-example regression, Mozilla alert 46547); why thresholds struggle (noise, small canary, false alarms); research question}
-\note{contribution bullets, each with its evidence section; novelty hedged ("to our knowledge", staff question 17 answered): closest work Pritchard et al.\ (RL), Li et al.\ (batched bandit), Zhao et al.\ and Lindon et al.\ (sequential tests)}
+\note{Plan §1: one concrete bad release; why thresholds struggle; research question; three contributions, each pointing to §2, §5 (Fig.~1a), §6 (Fig.~1b); novelty hedged, nearest work named only (comparison in §8). No numbers, no rule definitions}
 
-% D77: Figure 1, the one figure a skimming reviewer must read right (headline + two panels, status per panel).
+% Figure 1: discussed in §5 (panel a) and §6 (panel b); cited here.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{overview.pdf}
-  \caption{\note{caption: overview; (a) ladder in outage-min per 100 releases, (b) held-out matched budget, settings chosen on Nov 2025--26 alerts; define SARSOP, SPRT, CUSUM, GLR in one clause each}}
+  \caption{\note{caption: (a) where the simulated gain comes from; (b) held-out real alerts, settings chosen on other data}}
   \label{fig:overview}
 \end{figure*}
 
 % ---------------------------------------------------------------- 2. Formulation (about 550 words)
 \section{Problem Formulation}
-\note{T§2: POMDP tuple; why hidden health and observed stage; silent bugs; reward in outage-minutes; observation model; tuned symbols}
+\note{Plan §2: the tuple in textbook notation; why health is hidden and fixed; the silent state; the reward and the unit (defined only here: outage-min/100, 1 unit = 2.94 outage-min); observation model in two sentences; Table~I's Source column answers "how realistic"}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{model_diagram.pdf}
-  \caption{\note{caption: model diagram, your words}}
+  \caption{\note{caption: model diagram}}
   \label{fig:model}
 \end{figure*}
 
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: model elements and parameters}}
+  \caption{\note{caption: model elements, values and where each comes from}}
   \label{tab:model}
   \input{tables/model.tex}
 \end{table}
 
 % ---------------------------------------------------------------- 3. Solver and baselines (about 300 words)
 \section{Solution Method and Baselines}
-\note{T§3: SARSOP and why; validation (Tiger 19.371 at 0.95, solver bounds within 0.05\% gap, simulated return within 0.1 min of them: appendix bounds figure, D77); QMDP/FIB failure mechanism; baseline families B0--B8 tuned on a separate seed; documented defaults; GLR-CUSUM (Siegmund--Venkatraman) only in the real-data curves, not tuned in simulation}
+\note{Plan §3: why SARSOP (small, offline, bounds; cite it and the binary); validity in 1--2 sentences (Tiger; 0.05\% gap; simulated return within 0.1 of the bounds); define each rule once (SPRT, CUSUM, belief threshold, static gates, GLR on real data only); tuned on a separate seed, defaults shown. QMDP/FIB results go to §5}
 
 % ---------------------------------------------------------------- 4. Calibration and protocol (about 250 words)
 \section{Calibration and Experimental Protocol}
-\note{T§4: pre-registered fit/test split; refit after code review (D58, post hoc); seeds 1001/2002, 200 tune and 1500 eval per health; common random numbers; paired 95\% intervals; Holm, TOST; reproducibility: commands, seeds, SARSOP build and hash, run times (paper/REPRODUCE or run\_all)}
+\note{Plan §4: calibration on public data, pre-registered split, post hoc refit (same headline); seeds and sample sizes; common random numbers; define every metric once; ± = standard error, [ ] = 95\%; Holm; the strict real-data rule; the three status labels. Repository link only for regeneration}
 
 % ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
 \section{Results in Simulation}
-\note{T§5: headline margins (+1.42, 95\% interval 1.23--1.61; the "± 0.10" in older notes is one standard error); per-1,000 table (replaces the scorecard, D75; harm-only column vs total cost column reconciles +1.42); ablation ladder (Figure 1a) with the D77 per-stage belief rules (post hoc) to separate lookahead from stage-dependent thresholds; Pareto in one sentence (figure cut, D75); all margins (forest); robustness (tuning seeds, P(bad) 1\% and 15\%, pre-registered drift)}
+\note{Plan §5.1 headline: Table~II; reconcile harm-only vs total cost in one sentence; name the Argo exception}
+\note{Plan §5.2 where the gain comes from: Fig.~1a ladder, incl.\ the per-stage belief rules (post hoc); QMDP/FIB mechanism in one clause; points table optional, one sentence}
+\note{Plan §5.3 robustness: Fig.~3, 69 of 72 (about 36 settings x 2 drifts), 67 after Holm; two ties; the one loss and the offset remedy (post hoc); tuning seeds}
 
-% D75: the per-1,000-releases table replaces the scorecard figure (practitioner units, smaller).
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: per 1,000 releases, headline scenario}}
+  \caption{\note{caption: per 1,000 releases; say that harm only and total cost differ}}
   \label{tab:per1000}
   \resizebox{\columnwidth}{!}{\input{tables/per1000.tex}}
 \end{table}
 
-% Replaced by Table per1000 (D75); kept for the appendix or if space allows.
-% \begin{figure*}[t]
-%   \centering
-%   \includegraphics[width=\textwidth]{scorecard.pdf}
-%   \caption{\note{caption: scorecard}}
-%   \label{fig:scorecard}
-% \end{figure*}
-
-\begin{table}[t]
-  \centering\footnotesize
-  \caption{\note{caption: ablation ladder}}
-  \label{tab:ladder}
-  \resizebox{\columnwidth}{!}{\input{tables/ladder.tex}}
-\end{table}
-
-% Cut to one sentence in the text (D75); kept for the appendix (D77 item 9).
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{pareto_simple.pdf}
-%   \caption{\note{caption: speed vs harm}}
-%   \label{fig:pareto}
-% \end{figure}
-
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{margins_forest.pdf}
-  \caption{\note{caption: all margins}}
+  \caption{\note{caption: all 72 margins}}
   \label{fig:forest}
 \end{figure}
 
-% Optional, first to cut if over 6 pages (D59):
-% \begin{figure*}[t]
-%   \centering
-%   \includegraphics[width=\textwidth]{policy_map_row.pdf}
-%   \caption{\note{caption: policy maps}}
-%   \label{fig:policymap}
-% \end{figure*}
-
-% Optional, second to cut (D66): a real bad change through noisy repeated measurements.
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{k8s_regression.pdf}
-%   \caption{\note{caption: Kubernetes regression, post hoc}}
-%   \label{fig:k8s}
-% \end{figure}
-
 % ---------------------------------------------------------------- 6. Real-data tests (about 450 words)
 \section{Tests on Real Data}
-\note{T§6a: T1--T5 as assumption checks (error channel calibrated; latency needs an offset); label post hoc parts}
-\note{T§6b: labelled tests T6--T8 (Mozilla perf, Nightly crashes, Rust); the T6 latency-only correction (D71, a deviation); per test "no clear difference" against SPRT/CUSUM/B7; T9 dropped (8 of 150 alerts passed the per-class minimum); measures: detection share, wrong-flag share; never/always-flag reference rows}
-\note{T§6c: onset model (post hoc, D74): pooled 208 real / 496 noise, +13.0 detection, +3.2 wrong flags vs SPRT; leave-one-test-out +10 to +16; held-out T6h (May 2023--May 2024, pre-registered, D75): onset +19.3 detection, +9.4 wrong flags, verdict still "no clear difference"; static +12.5 / +1.0; threshold-free AUC and cross-fitted budgets: see findings section 10}
-\note{T§6d: verdicts are descriptive (own D68 rule, no multiplicity correction); all but T6h post hoc}
+\note{Plan §6.1 calibration check and §6.2 IBM (Table~III): errors match, latency flags 3--5x; IBM equal detection, three times the false alarms}
+\note{Plan §6.3 labelled regressions vs noise (Fig.~4): pooled and held-out; define the onset model here; strict rule: no clear difference except IBM onset}
+\note{Plan §6.4 matched budgets chosen on other data (Fig.~1b, post hoc): every method about twice its noise budget; ties; GLR 68\% to 38\%}
 
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: real-data tests, six main rows (all rows: appendix table); never-flag and always-flag references: 0\%/0\% and 100\%/100\%}}
+  \caption{\note{caption: real-data checks not shown in a figure}}
   \label{tab:realdata}
   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}
 \end{table}
@@ -150,51 +111,37 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{realdata_forest.pdf}
-  \caption{\note{caption: real-data forest, SARSOP minus tuned SPRT; T6--T8 and pooled post hoc, T6h pre-registered}}
+  \caption{\note{caption: each labelled test against the tuned SPRT; status per row}}
   \label{fig:realforest}
-\end{figure*}
-
-% D75 #4: one real regression and one noise alert, cases chosen by a fixed rule (post hoc).
-% D77 item 9: moved to the appendix (two hand-picked alerts; the selection rule must be stated).
-
-% D77: the results at a glance, grouped into same-world, real-data and favourable-by-construction rows.
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{key_results.pdf}
-  \caption{\note{caption: key results; say what each band means}}
-  \label{fig:keyresults}
 \end{figure*}
 
 % ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}
-\note{T§7: where the simulated lead comes from (lookahead, exposure, prices) and why it shrinks on single-stage replays (Bayes with two hypotheses $\approx$ a threshold on the posterior, close to a tuned SPRT); static health builds calm-window confidence (worked example) and the onset prior (Shiryaev) removes it at a wrong-flag cost; latency offset; synthetic evaluation; assumed prices; the hazard is not fitted; future work: hazard per setting, semi-synthetic injection, human reports of silent bugs (D31)}
+\note{Plan §7: why the lead shrinks on real data (single-stage replay, noisier latency, symbols lose evidence); prices and prior barely move the operating point, a belief threshold is the dial (post hoc); limitations one line each. Refer to §5/§6 numbers, do not repeat them; no future work here}
 
 % ---------------------------------------------------------------- 8. Related work (about 220 words)
 \section{Related Work}
-\note{T§8: sequential testing and change detection (Wald, Page, Lorden, Shiryaev, Siegmund--Venkatraman GLR, mSPRT, Netflix/Lindon); staged rollout (Zhao et al., Li et al., Pritchard et al.); production systems (Meta SHC, Google CAS); performance change-point practice (Daly et al., Hunter, TCPDBench) and the Mozilla dataset (Besbes et al.); POMDP stopping and inspection}
+\note{Plan §8: sequential tests and change detection; staged-rollout research; production systems; performance change-point practice and the Mozilla dataset; POMDP stopping and inspection; one sentence each on how this work differs. No definitions (§3)}
 
 % ---------------------------------------------------------------- 9. Conclusion (about 80 words)
 \section{Conclusion}
-\note{T§9: answer; limit; next step}
+\note{Plan §9: the answer in words, the main limit, one next step. No numbers}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
 % ---------------------------------------------------------------- After the references
-% Optional appendix (D75 P3): every real-data row; keep only if appendices are allowed (staff question 6).
+% Appendix (plan, "Floats"): keep only if staff allow appendices (staff question 6).
 % \appendix
-% \section{All Real-Data Tests}
-% \begin{table*}[t]
-%   \centering\footnotesize
-%   \caption{\note{caption: all real-data rows}}
-%   \label{tab:realdata-all}
-%   \input{tables/realdata_appendix.tex}
-% \end{table*}
-% D77 item 9: appendix figures (uncomment the ones that fit):
+% \section{Supplementary Results}
+% \begin{table}[t]\centering\footnotesize\caption{\note{caption: the ladder at both drifts}}\label{tab:ladder}
+%   \resizebox{\columnwidth}{!}{\input{tables/ladder.tex}}\end{table}
 % \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{bounds.pdf}
 %   \caption{\note{caption: solver bounds and simulated returns}}\label{fig:bounds}\end{figure*}
 % \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{value_ceiling.pdf}
-%   \caption{\note{caption: full ladder, both drifts, with the per-stage belief rules}}\label{fig:ladder}\end{figure*}
+%   \caption{\note{caption: full ladder, both drifts}}\label{fig:ladder}\end{figure*}
+% \begin{table*}[t]\centering\footnotesize\caption{\note{caption: all real-data rows}}\label{tab:realdata-all}
+%   \input{tables/realdata_appendix.tex}\end{table*}
 % \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{curves_mozilla.pdf}
 %   \caption{\note{caption: every setting on Mozilla; in-sample}}\label{fig:curves}\end{figure}
 % \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{injection.pdf}
@@ -205,8 +152,9 @@
 %   \caption{\note{caption: scorecard}}\label{fig:scorecard}\end{figure*}
 % \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{belief_traces_vs_sprt.pdf}
 %   \caption{\note{caption: belief traces}}\label{fig:traces}\end{figure}
+% key_results.pdf is not used: each of its rows is in Fig. 1, Table II, Fig. 3 or Fig. 4.
 
 \section*{AI Use Disclosure}
-\note{required at the end (syllabus): tools: Claude Opus 5.5 (main sessions), a Sonnet-class Claude model (research and search subagents), Gemini (three data-search rounds) (D75, amends D59); uses: research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique; prose and captions your own; audit trail: commit trailers, exported transcripts}
+\note{required at the end (syllabus); facts in paper/AI-DISCLOSURE-FACTS.md: tools (Claude Opus 5.5 main sessions, a Sonnet-class Claude model for subagents, Gemini for three data-search rounds), uses (research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique), prose and captions your own, audit trail}
 
 \end{document}

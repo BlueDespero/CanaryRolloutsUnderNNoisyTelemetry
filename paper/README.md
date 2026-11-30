@@ -4,5 +4,4 @@ Upload this folder to Overleaf as a new project. `main.tex` is a skeleton only: 
 
 - `tables/*.tex` and `figures/*.pdf` are generated: `CANARY_CALIBRATION=iter5r uv run python scripts/paper_tables.py` (after `scripts/make_figures.py`). Don't edit them by hand; regenerate.
 - `refs.bib`: entries marked UNVERIFIED, and the standard references marked "from memory", need a check against the publisher before submission.
-- The section plan with the numbers for each section: `reports/Canary POMDP paper template.md`.
-- Until the iter5r rerun finishes (D58), tables and figures here come from the pre-registered iter5 results.
+- The section plan (audience, topics, where each number is, what to leave out): `SECTION-PLAN.md`. Facts: `CLAIMS.md` (what each result supports), `NUMBERS.md` (where each number comes from).
