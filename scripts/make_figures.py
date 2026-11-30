@@ -694,14 +694,28 @@ def value_ceiling() -> None:
     save(fig, "value_ceiling")
 
 
-FOREST_FAMILY = {"sweep": "one knob changed\n(24 scenarios)", "wrong-model world": "wrong model\n(28 worlds)",
-                 "price": "different prices\n(18 settings)", "CUSUM (D57)": "vs CUSUM\n(2 mains)"}
+FOREST_FAMILY = {"sweep": "one setting changed\n(12 settings x 2 drifts)",
+                 "wrong-model world": "wrong model\n(14 worlds x 2 drifts)",
+                 "price": "different prices\n(9 settings x 2 drifts)", "CUSUM (D57)": "against CUSUM\n(2 drifts)"}
+FOREST_NOTE = {"post-hoc: canary 5.3% slower for every release": "canary steadily 5.3% slower\n(post hoc world)",
+               "healthy errors 0.15% (monitoring assumes 0.1%)": "healthy errors 0.15%,\nmodel assumes 0.1%",
+               "error_cv = 0.0": "no error-rate wobble"}
+
+
+def status_tag(fig, text: str) -> None:
+    """The result's status in the figure's top-right corner (D77: every figure carries one)."""
+    fig.text(0.995, 0.998, text, ha="right", va="top", fontsize=5.8, color=MUTED)
 
 
 def margins_forest() -> None:
-    """Every SARSOP-minus-best-rule margin the paper reports, with 95% intervals (results/iter5/stats_margins.csv)."""
+    """Every SARSOP-minus-best-rule margin the paper reports, with 95% intervals (results/<cal>/stats_margins.csv).
+
+    D77 relabelling: the axis says "SARSOP advantage" with arrows for the direction, the
+    tie and loss rows carry direct labels, and the shape gives the status (circle
+    pre-registered, square post hoc) while the fill gives the verdict.
+    """
     m = pd.read_csv(D57 / "stats_margins.csv")
-    fig, ax = plt.subplots(figsize=(2.9, 3.6))
+    fig, ax = plt.subplots(figsize=(3.3, 3.9))
     y, ticks, row = [], [], 0
     for fam, label in FOREST_FAMILY.items():
         g = m[m.family == fam].sort_values("margin_min_per_100")
@@ -712,9 +726,22 @@ def margins_forest() -> None:
             lo, hi = r.margin_min_per_100 - 1.96 * r.se_min_per_100, r.margin_min_per_100 + 1.96 * r.se_min_per_100
             tie, loss = r.verdict_95 == "tie", r.verdict_95 == "loss"
             ax.plot([lo, hi], [row, row], color=INK if (tie or loss) else CONTEXT, lw=0.8, zorder=2)
-            ax.scatter(r.margin_min_per_100, row, s=9, marker="s" if r.post_hoc else "o",
+            ax.scatter(r.margin_min_per_100, row, s=11, marker="s" if r.post_hoc else "o",
                        facecolors=INK if loss else ("white" if tie else color),
                        edgecolors=INK if (tie or loss) else color, linewidths=0.7, zorder=3)
+            if tie or loss:
+                note = FOREST_NOTE.get(r.case, r.case)
+                verdict = "loss" if loss else "tie"
+                text = f"{verdict}: {note},\n{r.margin_min_per_100:+.2f} \u00b1 {1.96 * r.se_min_per_100:.2f}"
+                if fam == "sweep":  # top row: room on the right
+                    ax.annotate(text.replace(",\n", ", "), (hi, row), xytext=(4, 0), textcoords="offset points",
+                                fontsize=5.6, color=INK, va="center", ha="left")
+                elif loss:  # above the loss, where the left half is empty
+                    ax.annotate(text, (lo, row), xytext=(0, 5), textcoords="offset points", fontsize=5.6,
+                                color=INK, va="bottom", ha="left")
+                else:  # left of the point
+                    ax.annotate(text, (lo, row), xytext=(-4, -1), textcoords="offset points", fontsize=5.6,
+                                color=INK, va="top", ha="right")
             row += 1
         ticks.append(((start + row - 1) / 2, label))
         ax.axhline(row + 0.5, color=GRID, lw=0.8)
@@ -723,25 +750,30 @@ def margins_forest() -> None:
     ax.set_yticks([t for t, _ in ticks], [lab for _, lab in ticks], fontsize=6.5)
     ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("SARSOP minus the best rule, tuned or default\n(outage-minutes per 100 releases, 95% interval)")
+    ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 100 releases, 95% interval)")
+    lo_x, hi_x = ax.get_xlim()
+    ax.text(lo_x, -2.2, "\u2190 SARSOP worse", ha="left", va="bottom", fontsize=6.2, color=MUTED)
+    ax.text(hi_x, -2.2, "SARSOP better \u2192", ha="right", va="bottom", fontsize=6.2, color=MUTED)
     n = len(m)
     wins, ties, losses = (int((m.verdict_95 == v).sum()) for v in ("win", "tie", "loss"))
     n_post = int(m.post_hoc.sum())
     lost = f"{losses} loss{'es' if losses != 1 else ''}" if losses else "no losses"
-    ax.set_title(f"{wins} of {n} margins favour SARSOP, {ties} tie{'s' if ties != 1 else ''}, {lost}\n"
-                 f"({int(m.win_after_holm.sum())} wins survive a Holm correction; {n_post} worlds post hoc)",
-                 loc="left", fontsize=7.2)
+    ax.set_title(f"SARSOP wins {wins} of {n} margins (about 36 settings x 2 drifts):\n"
+                 f"{ties} tie{'s' if ties != 1 else ''}, {lost}; {int(m.win_after_holm.sum())} wins survive a Holm "
+                 f"correction", loc="left", fontsize=7.0, pad=12)
     handles = [plt.Line2D([], [], marker="o", color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS] + \
               [plt.Line2D([], [], marker="o", color=MUTED, ls="", ms=3.5),
                plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5)]
-    labels = [DRIFT_STYLE[d][2] for d in MAINS] + ["drift sweep point (both mains)", "tie (interval includes 0)"]
+    labels = [f"win, {DRIFT_STYLE[d][2]}" for d in MAINS] + ["win, drift-sweep point", "tie (interval includes 0)"]
     if losses:
         handles.append(plt.Line2D([], [], marker="o", color=INK, ls="", ms=3.5))
         labels.append("loss (interval below 0)")
-    handles.append(plt.Line2D([], [], marker="s", color=MUTED, ls="", ms=3.5))
-    labels.append("post-hoc world (square)")
-    fig.legend(handles, labels, loc="upper center", ncol=1, fontsize=6.5, bbox_to_anchor=(0.55, -0.02))
-    fig.subplots_adjust(bottom=0.2)
+    handles += [plt.Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=MUTED, ls="", ms=3.5),
+                plt.Line2D([], [], marker="s", markerfacecolor="none", markeredgecolor=MUTED, ls="", ms=3.5)]
+    labels += ["circle: pre-registered world or setting", f"square: post hoc world ({n_post} margins)"]
+    fig.legend(handles, labels, loc="upper center", ncol=2, fontsize=6.0, bbox_to_anchor=(0.45, 0.0))
+    status_tag(fig, "simulation; pre-registered except the squares")
+    fig.subplots_adjust(bottom=0.12, top=0.86)
     save(fig, "margins_forest")
 
 
