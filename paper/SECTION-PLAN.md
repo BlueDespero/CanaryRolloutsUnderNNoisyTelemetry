@@ -72,6 +72,10 @@ Each float carries one result, and no two show the same numbers. Figures already
 2. Shrink Fig. 2 to one column.
 3. Move Fig. 3 to the appendix and keep "69 of 72" in the text.
 
+## Placement in LaTeX
+
+IEEE puts a full-width float (`figure*`) at the top of the next page at the earliest. So put each `figure*` in the source one section **before** the one that discusses it: Fig. 1 right after the abstract, Fig. 2 at the end of §1, Fig. 4 at the start of §5. Column-width floats go just after their first mention.
+
 ## Leave out everywhere
 
 - **Internal labels:** decision numbers (D58), iteration names (iter5r), test codes on their own (write "held-out Mozilla alerts", not "T6h"), baseline codes (B6, B7).
@@ -88,7 +92,7 @@ Each float carries one result, and no two show the same numbers. Figures already
 **Cover:**
 1. The decision: progress, hold or roll back a staged release under noisy telemetry.
 2. The model: a POMDP solved with SARSOP, compared with tuned industry rules.
-3. The simulation result as one number in practitioner units, plus one rate. +1.42 outage-min/100 over the tuned SPRT (95% interval 1.23 to 1.61); mild bugs shipped 1.9% against 5.2%.
+3. The simulation result as one number in practitioner units, plus one rate. +1.42 outage-min/100 over the tuned SPRT (95% interval 1.23 to 1.61); mild bugs shipped 1.9% against 5.2%. The unit is defined in §2, so gloss it here in a few words ("outage-equivalent minutes per 100 releases").
 4. The real-data result in one clause: no clear win on held-out alerts or IBM incidents.
 5. The cause in one clause: the observation model.
 
@@ -101,7 +105,8 @@ Each float carries one result, and no two show the same numbers. Figures already
 **For:** the grader ("problem clearly stated") and peer reviewers.
 
 **Cover:**
-- One concrete bad release that crept through a canary. Candidate: Mozilla alert 46547, from `worked_example_cases.json`; cite it as an example, not as a result.
+- **The hook: real numbers on why release alerts are hard.** Between 23% and 67% of performance alerts in four public projects were noise (GitLab, MongoDB, Rust, .NET; Table III, last row). This is the only place that row is discussed.
+  - Do not tell a single-incident story: no project file has the details (date, service, impact) one would need, and the worked example is a result, not motivation (appendix).
 - Why thresholds struggle:
   - a small canary sees few requests;
   - noise looks like a regression;
@@ -113,7 +118,7 @@ Each float carries one result, and no two show the same numbers. Figures already
   3. real-data tests, including a pre-registered held-out set (§6, Fig. 1b).
 - The novelty claim, hedged ("to our knowledge"). Name the nearest work in one clause; the comparison itself belongs in §8.
 
-**Leave out:** the numbers (they live in §5 and §6) and the definitions of the rules (§3).
+**Leave out:** the results' numbers (they live in §5 and §6) and the definitions of the rules (§3). Cite the nearest work by reference only; the comparison is in §8.
 
 ### §2 Problem formulation (about 550 words; Fig. 2, Table I)
 
@@ -167,7 +172,7 @@ Each float carries one result, and no two show the same numbers. Figures already
 **Cover:**
 - **Calibration:**
   - healthy noise fitted to public production data, with a pre-registered fit/test split;
-  - the drift refitted after a code review, which is post hoc; say it once, and that the pre-registered fit gives the same headline (+1.43).
+  - the drift refitted after a code review, which is post hoc; say it once, and that the pre-registered fit gives the same headline within 0.01 (no number here: the headline belongs to §5).
 - **Evaluation:**
   - tuning seed 1001 with 200 releases per health; evaluation seed 2002 with 1,500 per health;
   - common random numbers, so differences are paired.
@@ -208,7 +213,7 @@ Each float carries one result, and no two show the same numbers. Figures already
      - SARSOP on the rules' 9 symbols 91%;
      - SARSOP on its tuned symbols 95%.
    - The per-stage belief rules (post hoc, D77) separate lookahead from stage-dependent thresholds:
-     - per-stage thresholds without a hold reach 80% (71% at twice the drift);
+     - one roll-back threshold per stage, no hold: 80% at the fitted drift, 71% at twice the drift (up from 71% and 69% for one threshold overall);
      - two thresholds per stage with a hold: **[filled in once the run ends]**.
    - QMDP and FIB never ship. One clause gives the mechanism: they assume the health is revealed after one step, so waiting looks free.
    - Optional, one sentence: SARSOP's policy compresses into a per-stage points table that loses 0.03 outage-min/100.
@@ -228,7 +233,7 @@ Each float carries one result, and no two show the same numbers. Figures already
 **For:** the sceptical reviewer and the release engineer; the rubric's "salient aspects".
 
 **Cover, in this order:**
-1. **Calibration check** (Table III):
+1. **Calibration check** (Table III; the AUC row of Table III is discussed in §7, the alert-noise row in §1):
    - The error channel matches real healthy windows: 1.13 and 0.98 times the simulated flag rate.
    - Latency flags real windows 2.95 and 4.76 times as often. This is the first sign of the observation-model limit.
 2. **IBM incidents** (pre-registered; Table III):
@@ -267,7 +272,7 @@ Each float carries one result, and no two show the same numbers. Figures already
 **Cover:**
 - **Why the simulated lead shrinks on real data:**
   - on a single-stage replay, a two-hypothesis belief is close to a threshold on the posterior, which is close to a tuned SPRT;
-  - real latency is noisier than the model's, so the symbols lose evidence (the GLR on raw values ranks real regressions best, AUC 0.695).
+  - real latency is noisier than the model's, so the symbols lose evidence: the GLR on raw values ranks real regressions best (the AUC row of Table III; refer to it, do not repeat the numbers).
 - **SARSOP's operating point barely moves with its prices or prior** (41-44% detected across a 40-fold range of the prior). So the usable dial for a practitioner is a threshold on the belief, not the reward. Tag it post hoc and give it one sentence; source `curves2_mozilla_*` and `d76_dial_*`.
 - **Limitations, each in one line with its cause:**
   - the simulator is the author's own model;
