@@ -80,7 +80,7 @@ Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but
 |---|---|---|
 | Simulation headline (+1.42 outage-min/100; mild bugs shipped) | §5 | Abstract: the same two numbers; nowhere else |
 | How SARSOP decides (holding, per-stage thresholds) | §5 with the policy figure | §9: one clause, no numbers |
-| Robustness (69 of 72, the loss) | §5 with Fig. "margins" | §7: the loss's cause, no numbers |
+| Robustness (69 of 72, the loss and its cause) | §5 with the margins figure | §7: "the remedy was designed on the world it fixes", one line |
 | Real-data verdict ("no clear win") | §6 | Abstract: one clause. §9: one clause. Not in §1, §7 or a caption |
 | Why real data differ (the observation model) | §7 | Abstract: one clause |
 | Status of each result | §4 defines the labels | One word in parentheses where the result appears; captions do not repeat it (the figures carry a tag) |
@@ -88,7 +88,7 @@ Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but
 
 ## Floats: seven in the body
 
-Figures carry plain names, a status tag and units. LaTeX numbers floats in the order they are placed, so refer to them with `\ref{label}`. Put each full-width float one section before its discussion (IEEE places it at the top of the next page at the earliest).
+Figures carry plain names, a status tag and units. LaTeX numbers floats in the order they are placed, so refer to them with `\ref{label}`. Put each full-width float one section before its discussion (IEEE places it at the top of the next page at the earliest). Put each column-width float right after the paragraph that first mentions it.
 
 | Label | Float | File | Carries | Discussed in |
 |---|---|---|---|---|
@@ -144,7 +144,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
   - the same doubtful reading means something different at 1% traffic than at 50%.
 - **The research question:** a single sentence.
 - **The idea:** keep a belief about the release's health and plan when to wait. A static health makes a posterior threshold the obvious alternative; say briefly why holding and stage dependence could beat it (the trial TA wanted this early, not in §7).
-- **Three contributions, each saying what was built or tested, each pointing forward:**
+- **Three contributions, each saying what was built or tested, each pointing forward** (the section pointers go here only, not also in "the idea"):
   1. a POMDP formulation with the reward in outage-minutes (§2);
   2. a simulation comparison against tuned rules, with a ladder and a policy figure that locate the gain (§5);
   3. real-data tests, including a pre-registered held-out set (§6).
@@ -163,7 +163,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
   - actions: progress, hold, roll back;
   - observations: one symbol per 5-minute window.
 - **Why health is hidden and fixed within a rollout,** and why a silent state matters: no quiet window clears a release completely.
-- **The reward and the unit,** defined only here. The discount in one clause: γ = 0.995, so waiting costs a little.
+- **The reward and the unit,** defined only here. The discount in one clause: γ = 0.995, so waiting costs a little. Define "drift" here as the slow wander of baseline latency; later sections may say "twice the drift" without a new gloss.
 - **The observation model in two sentences:** errors are counts with a window-to-window wobble; latency shifts with a slow drift; both are reduced to symbols. Two more sentences on the symbols: what the levels are, and that SARSOP's cut-offs are tuned like the rules' thresholds. The trial TA and PhD both asked for this.
 - **Table I's Source column** answers "how realistic is this?": point to it, do not list the sources.
 
@@ -177,7 +177,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
 
 **Cover:**
 - **Why SARSOP:** a small model (28 states, 3 actions), a policy computed offline, and bounds on its own value. Cite it and the binary.
-- **Validity, in one sentence without numbers:** "reproduces the textbook Tiger value; its bounds on our model are within 0.1%; simulated returns land on them" (appendix bounds figure).
+- **Validity, in one sentence with at most one number:** "reproduces the textbook Tiger value; its bounds on our model are within 0.1%; simulated returns land on them" (appendix bounds figure).
 - **The rules, one clause each:**
   - SPRT: adds up evidence window by window until it crosses a limit;
   - CUSUM: an SPRT whose sum never drops below zero;
@@ -201,7 +201,7 @@ The body has no Table III: all three readers found the mixed real-data table unr
   - mild bugs shipped to everyone;
   - minutes to ship a healthy release;
   - harm in outage-minutes;
-  - total cost in outage-min/100;
+  - total cost (the unit from §2; do not define it again);
   - on real data: real regressions flagged, noise alerts flagged, false alarms per 100 calm windows.
 - **Conventions:** brackets are 95% intervals; the 72 comparisons are corrected for many comparisons; the strict rule, saying it is conservative; "no clear difference" is not "equal".
 - **Status labels:** define them once here.
@@ -221,21 +221,18 @@ The body has no Table III: all three readers found the mixed real-data table unr
      - minutes to ship: 26 against 33.
    - **Say plainly** that harm alone barely differs (46 against 48 per 1,000). The gain is mostly speed and fewer wrong rollbacks, valued at the model's prices, which are swept in the appendix. All three trial readers had to work this out themselves.
    - **Name the honest exception:** the tuned Argo gate ships fewer mild bugs (0.2 per 1,000) but rolls back 5.1 healthy releases and takes 45 minutes.
-2. **The fair comparison:**
-   - On the rules' own 9 symbols, SARSOP still captures 91% of the attainable gain against the SPRT's 82%, about 0.9 outage-min/100 better.
-   - The rest of its lead comes from tuning its symbol cut-offs.
-   - The PhD reader asked for this to be stated as the like-for-like comparison.
-3. **Where the gain comes from** (overview (a), then the policy figure):
+2. **Where the gain comes from** (overview (a), then the policy figure):
    - Shares of the attainable gain (define it here):
      - belief threshold 71%;
      - SPRT and CUSUM 82%;
      - SARSOP 91% on the rules' symbols and 95% on its tuned symbols.
+   - **Call the 91% row the like-for-like comparison:** on the rules' own symbols SARSOP is still about 0.9 outage-min/100 better than the SPRT; tuning its symbol cut-offs adds the rest. The PhD reader asked for this. Give these percentages once, here, not in a separate paragraph.
    - The per-stage belief rules (post hoc) separate lookahead from stage-dependent thresholds:
      - one roll-back threshold per stage, no hold: 80% (71% at twice the drift);
      - two thresholds per stage with a hold: **[filled in once the run ends]**.
    - Then the policy figure: SARSOP rolls back above about 35% at every stage and holds for one more window in a band that widens with traffic. The belief threshold's single 70% line ships many mild bugs.
    - QMDP and FIB never ship. One clause: they assume the health is revealed after one step, so waiting looks free.
-4. **Robustness** (margins figure):
+3. **Robustness** (margins figure):
    - SARSOP wins 69 of 72 comparisons. The 72 are 36 settings at two drifts (12 one-setting changes, 14 wrong-model worlds, 9 prices and the CUSUM comparison), so not 72 independent tests.
    - Two ties.
    - The one loss is a canary that is steadily 5.3% slower (post hoc world): the model reads a constant offset as a mild bug and rolls back. An offset-aware model fixes it: +2.39, and it costs 0.12 when there is no offset.
@@ -261,12 +258,11 @@ The body has no Table III: all three readers found the mixed real-data table unr
    - Define the onset model here.
    - Pooled Mozilla, Rust and Firefox alerts (post hoc): the onset model flags 13 points more real regressions and 3 more noise.
    - Held-out Mozilla 2023-24 (pre-registered): +19 and +9.
-   - Strict rule: no clear difference, except IBM with the onset model.
 4. **Settings chosen on one period, scored on another** (overview (b), post hoc):
    - Every method lands at about twice its noise budget.
    - None separates from the tuned rules.
    - The GLR, best when tuned on the same data, drops from 68% to 38% detected.
-5. **The verdict, once:** no clear win on real data.
+5. **The verdict, in one sentence that closes the section:** under the strict rule no real test shows a clear difference, except IBM with the onset model (fewer false alarms). Do not also state the strict-rule result in point 3.
 
 **Where:** `tables/realdata.tex` (T1 and IBM rows); `pooled_real_decisions.csv`; `heldout_t6h_{static,onset}_decisions.csv`; `heldout_budget_points.csv`; `stats.md` §4; `iter5r_findings.md` §8 to §10 and §12.
 
@@ -328,6 +324,10 @@ The trial TA and the undergraduate both asked for more than one sentence of futu
 - **References:** IEEE style; cite the software and the datasets.
 - **AI disclosure:** required; facts in `paper/AI-DISCLOSURE-FACTS.md`. Keep it short. Readers found detail such as "subagents role-played readers" unnecessary; tools, purposes and the statement that the prose is yours are enough.
 - **Author block:** your name, as the course expects.
+
+## Space
+
+Trial draft 2 (about 3,000 words of text, 450 of captions, the seven body floats) ended with three quarters of page 6 free, references and disclosure included. That slack is for your own wording, which will differ from a draft. Do not fill it with more results.
 
 ## Before you submit
 
