@@ -1252,6 +1252,89 @@ def key_results() -> None:
     save(fig, "key_results")
 
 
+# ----------------------------------------------------------------------------- D77 additions
+
+def bounds() -> None:
+    """D77 item 11: solver bounds, exact references and simulated returns on one value axis (post hoc figure).
+
+    Every value is relative to the visible-bug oracle, in outage-equivalent minutes per 100
+    releases. Bounds and references are exact (``sweep_checks.json``, ``value_ceiling.csv``);
+    returns are Monte Carlo on raw telemetry (1,500 releases per health) with 95% intervals.
+    """
+    checks = {r["drift"]: r for r in json.loads((R3 / "sweep_checks.json").read_text()) if r["varied"] == "main"}
+    vc = pd.read_csv(D57 / "value_ceiling.csv")
+    rows = [("Full information\n(health known at the start)", "full"),
+            ("QMDP = FIB upper bound", "qmdp"),
+            ("Visible-bug oracle", "oracle"),
+            ("SARSOP (tuned symbols)", "sarsop"),
+            ("SARSOP, 9 fixed symbols", "fixed"),
+            ("Tuned SPRT (best rule)", "sprt"),
+            ("Belief threshold\n(one threshold, no lookahead)", "b7"),
+            ("Ignore telemetry", "blind")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.7), gridspec_kw={"width_ratios": [1.15, 1]}, sharey=True)
+    y = {key: i for i, (_, key) in enumerate(rows)}
+    for k, d in enumerate(MAINS):
+        color, marker, _ = DRIFT_STYLE[d]
+        off = -0.13 if k == 0 else 0.13
+        c = checks[min(checks, key=lambda x: abs(x - d))]
+        v = vc[np.isclose(vc.main_drift, d)]
+        ref = v[v.kind == "reference"].set_index("row")["return"]
+        pol = v[v.kind == "policy"].set_index("row")
+        o = ref["visible_oracle"]
+
+        def m(x):
+            return (x - o) * MIN100
+
+        def ret(name):
+            r = pol.loc[name] if name in pol.index else pol[pol.index.map(lambda s: _is_tuned(s, name))].iloc[0]
+            return m(r["return"]), 1.96 * r["return_se"] * MIN100
+
+        exact = {"full": m(ref["full_information"]), "qmdp": m(c["qmdp"]), "oracle": 0.0, "blind": m(ref["blind"])}
+        sims = {"sarsop": ret("SARSOP"), "fixed": ret("SARSOP [fixed 9 symbols]"), "sprt": ret("B6 SPRT"),
+                "b7": ret("B7 belief")}
+        bnds = {"sarsop": (m(c["sarsop_lower"]), m(c["sarsop_upper"])),
+                "fixed": (m(c["fixed_sarsop_lower"]), m(c["fixed_sarsop_upper"]))}
+        for ax in axes:
+            for key, x in exact.items():
+                ax.scatter(x, y[key] + off, marker="D", s=12, facecolors="white", edgecolors=color, lw=0.9, zorder=3)
+            for key, (lo, hi) in bnds.items():
+                ax.fill_betweenx([y[key] + off - 0.12, y[key] + off + 0.12], lo, hi, color=color, alpha=0.35,
+                                 lw=0.6, edgecolor=color, zorder=2)
+            for key, (x, e) in sims.items():
+                ax.errorbar(x, y[key] + off, xerr=e, fmt=marker, color=color, ms=3.2, lw=0.8, zorder=4)
+        if k == 0:
+            lo, hi = bnds["sarsop"]
+            x, e = sims["sarsop"]
+            axes[1].annotate(f"solver bounds {lo:.2f} to {hi:.2f}\nsimulated {x:.2f} ± {e:.2f}",
+                             (lo, y["sarsop"] - 0.2), xytext=(-2.55, y["sarsop"] - 0.55), fontsize=6.2, color=INK,
+                             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
+    axes[0].set_xlim(-12, 6)
+    axes[1].set_xlim(-2.7, 0.35)
+    for ax in axes:
+        zero_line(ax)
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=6.6)
+    axes[0].invert_yaxis()
+    axes[0].set_xlabel("Value at the start, relative to the visible-bug oracle\n"
+                       "(outage-equivalent minutes per 100 releases; higher is better)")
+    axes[1].set_xlabel("Zoom on the top policies (same units)")
+    axes[0].set_title("(a) Exact references, solver bounds and simulated returns", loc="left", fontsize=7.2)
+    axes[1].set_title("(b) Simulated SARSOP is within 0.1 min of its bounds", loc="left", fontsize=7.2)
+    axes[0].text(0.4, y["sprt"] + 0.5, "Off scale: QMDP and FIB as policies\nnever ship (-125); the BAWS\n"
+                 "lower bound is -2,511", fontsize=6, color=MUTED, va="center")
+    handles = [plt.Line2D([], [], marker="D", markerfacecolor="white", markeredgecolor=INK, ls="", ms=3.5),
+               plt.Line2D([], [], color=INK, lw=4, alpha=0.35),
+               plt.Line2D([], [], marker="o", color=INK, ls="-", lw=0.8, ms=3)]
+    handles += [plt.Line2D([], [], marker=DRIFT_STYLE[d][1], color=DRIFT_STYLE[d][0], ls="", ms=3.5) for d in MAINS]
+    labels = ["exact value", "SARSOP solver bounds (lower to upper)", "simulated return, 95% interval"] + \
+             [DRIFT_STYLE[d][2] for d in MAINS]
+    fig.legend(handles, labels, loc="lower center", ncol=5, fontsize=6.3, bbox_to_anchor=(0.55, -0.06))
+    fig.text(0.99, 0.995, "simulation; post hoc figure of pre-registered runs", ha="right", va="top", fontsize=6,
+             color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.97), w_pad=1.0)
+    save(fig, "bounds")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
@@ -1260,7 +1343,7 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
                     "worked_example": worked_example, "curves_mozilla": curves_mozilla, "overview": overview,
-                    "injection": injection, "key_results": key_results})
+                    "injection": injection, "key_results": key_results, "bounds": bounds})
 
 
 def main() -> None:
