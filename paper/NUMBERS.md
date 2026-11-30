@@ -17,6 +17,7 @@ Unless stated otherwise:
 | `compute.tex` | `scripts/reviewer_tables.py` | solve logs and timing runs |
 | `realdata.tex` (main, 6 rows) | `scripts/paper_tables.py` | below |
 | `realdata_appendix.tex` (all rows) | `scripts/paper_tables.py` | below |
+| `realdata_verdicts.tex` (body, D77) | `scripts/paper_tables.py` | `pooled_real_decisions.csv`, `heldout_t6h_{static,onset}_decisions.csv`, `fair_tests_decisions.csv`, `onset_ibm_decisions.csv` (SARSOP minus the tuned SPRT) |
 
 ## Figures
 
@@ -28,7 +29,10 @@ Unless stated otherwise:
 | `realdata_forest.pdf` | `pooled_real_{decisions,rates}.csv`, `heldout_t6h_{static,onset}_decisions.csv`, `fair_tests_decisions.csv` (IBM static), `onset_ibm_decisions.csv` (IBM onset) |
 | `worked_example.pdf` | `worked_example_{traces.csv,cases.json}` |
 | `curves_mozilla.pdf` | `curves2_mozilla_points.csv` (includes D74's rows), `d76_dial_mozilla_points.csv` (the dial) |
-| `overview.pdf` (Figure 1, D77) | (a) `value_ceiling.csv`, `stage_thresholds.csv`; (b) `heldout_budget_points.csv` (15% budget) |
+| `overview.pdf` (Figure 1, D77) | `value_ceiling.csv`; gains per 1,000 releases (ten times the per-100 values in `stats.md`) |
+| `heldout_shift.pdf` (D77) | `heldout_budget_points.csv` (15% budget) |
+| `policy_bands.pdf` (D77) | SARSOP's alpha vectors at drift 0.0344 (solution cache), evaluated along P(bad) at each stage |
+| `margins_forest.pdf` | `stats_margins.csv`, per 1,000 releases (ten times `margin_min_per_100`) |
 | `key_results.pdf` (D77) | `heldout_t6h_onset_summary.csv`, `d76_inject_selected.csv`, `stats.md` §0, §3, §4 |
 | `bounds.pdf` (D77, appendix) | `sweep_checks.json` (main rows), `value_ceiling.csv` |
 | `injection.pdf` (appendix) | `d76_inject_selected.csv`, `d76_inject_contrasts.csv` |

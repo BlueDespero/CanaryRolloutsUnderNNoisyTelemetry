@@ -38,17 +38,18 @@
 \end{abstract}
 
 % Full-width floats go one section before their discussion: IEEE places a figure* at the top of
-% the next page at the earliest (SECTION-PLAN.md, "Placement in LaTeX"). Refer to floats with \ref.
-% Figure 1: discussed in §5 (panel a) and §6 (panel b); cited here.
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{overview.pdf}
-  \caption{\note{caption: (a) where the simulated gain comes from; (b) held-out real alerts, settings chosen on other data}}
-  \label{fig:overview}
-\end{figure*}
+% the next page at the earliest. Column floats go right after their first mention (SECTION-PLAN.md).
 
 % ---------------------------------------------------------------- 1. Introduction (about 350 words)
 \section{Introduction}
+% Fig. 1 (column width): the simulation ladder, cited here and discussed in §5.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{overview.pdf}
+  \caption{\note{caption: what the bars and the dashed line are; per 1,000 releases}}
+  \label{fig:overview}
+\end{figure}
+
 \note{Plan §1: hook = share of alerts that are noise (four named projects); define canary and noise alert; why thresholds struggle; research question; why holding and stage dependence could beat a posterior threshold; three contributions = what was built or tested (not found), pointing to §2, §5, §6; novelty hedged. No result numbers}
 
 
@@ -84,7 +85,7 @@
 \section{Results in Simulation}
 \note{Plan §5.1 headline (Table~\ref{tab:per1000}): say the gain is mostly speed and fewer wrong rollbacks, not harm; the Argo exception}
 \note{Plan §5.2 fair comparison: SARSOP on the rules' 9 symbols, 91\% vs 82\%}
-\note{Plan §5.3 where the gain comes from: ladder (Fig.~\ref{fig:overview}a, per-stage belief rules post hoc), then Fig.~\ref{fig:policy}: holding and per-stage thresholds; QMDP/FIB in one clause}
+\note{Plan §5.3 where the gain comes from: ladder (Fig.~\ref{fig:overview}, per-stage belief rules post hoc), then Fig.~\ref{fig:policy}: holding and per-stage thresholds; QMDP/FIB in one clause}
 \note{Plan §5.4 robustness (Fig.~\ref{fig:forest}): 69 of 72 = 36 settings at 2 drifts; two ties; the loss and why; the offset remedy (post hoc)}
 
 \begin{table}[t]
@@ -117,7 +118,14 @@
   \resizebox{\columnwidth}{!}{\input{tables/realdata_verdicts.tex}}
 \end{table}
 
-\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise and IBM vs the SPRT (Table~\ref{tab:realverdict}); define the onset model; say the tests have low power and single-stage replays cannot test planning; (4) chosen on one period, scored on another (Fig.~\ref{fig:overview}b); (5) the verdict, once. No test codes, no AUC}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{heldout_shift.pdf}
+  \caption{\note{caption: hollow = chosen, filled = held out; what moving right means}}
+  \label{fig:heldout}
+\end{figure}
+
+\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise and IBM vs the SPRT (Table~\ref{tab:realverdict}); define the onset model; say the tests have low power and single-stage replays cannot test planning; (4) chosen on one period, scored on another (Fig.~\ref{fig:heldout}); (5) the verdict, once. No test codes, no AUC}
 
 % ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}

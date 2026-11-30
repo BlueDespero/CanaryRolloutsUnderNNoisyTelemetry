@@ -134,6 +134,7 @@ def md_table(df: pd.DataFrame) -> str:
 def latex_per_1000(df: pd.DataFrame) -> str:
     """Per 1,000 releases at the fitted drift; each header states its denominator; the best value per column in bold."""
     d = df[np.isclose(df.main_drift, MAIN_DRIFTS[0])].copy()
+    d = d[~d.policy.str.contains("points table")]  # D77 round 3: readers took it for a separate method
     cols = [("healthy_rolled_back_per_1000", "{:.1f}"), ("mild_bugs_shipped_per_1000", "{:.1f}"),
             ("minutes_to_ship", "{:.0f}"), ("outage_minutes_per_1000", "{:.0f}"),
             ("behind_sarsop_outage_min_per_1000", "{:+.1f}")]

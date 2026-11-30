@@ -82,7 +82,7 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; pre-registered except one world", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation pre-registered; real data post hoc",
+          "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc",
           "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
 
 
@@ -751,55 +751,48 @@ def status_tag(fig, text: str) -> None:
 
 
 def margins_forest() -> None:
-    """Every SARSOP-minus-best-rule margin the paper reports (results/<cal>/stats_margins.csv).
+    """Every SARSOP-minus-best-rule margin the paper reports (results/<cal>/stats_margins.csv), per 1,000 releases.
 
-    D77 review round: a reader-tested redesign. One row per kind of change, one dot per
-    margin, colour only for the verdict (win, tie, loss); intervals are drawn only for the
-    tie and loss rows, which carry direct labels. Status: the one post hoc world is named in
-    its label.
+    D77 review rounds: one row per kind of change, one dot per comparison, colour only for the
+    verdict; the two ties and the loss carry a letter and an in-figure key instead of long inline
+    notes (round 3 found the notes cluttered), and the unit is per 1,000 releases like Table II.
     """
     m = pd.read_csv(D57 / "stats_margins.csv")
     fams = [("sweep", "one setting\nchanged (12)"), ("wrong-model world", "wrong model\n(14 worlds)"),
             ("price", "different\nprices (9)"), ("CUSUM (D57)", "against\nCUSUM (1)")]
     color = {"win": BLUE, "tie": "white", "loss": INK}
-    fig, ax = plt.subplots(figsize=(3.4, 3.0))
+    fig, ax = plt.subplots(figsize=(3.4, 3.5))
     rng = np.random.default_rng(0)
+    keys = []
     for i, (fam, _) in enumerate(fams):
         g = m[m.family == fam]
         y = i + rng.uniform(-0.22, 0.22, len(g))
         for (r, yy) in zip(g.itertuples(), y):
             v = r.verdict_95
-            if v == "loss":
-                yy = i - 0.1
-            elif v == "tie":
-                yy = i + (0.25 if fam == "wrong-model world" else 0.0)
-            ax.scatter(r.margin_min_per_100, yy, s=14, facecolors=color[v], edgecolors=INK if v != "win" else BLUE,
-                       linewidths=0.7, zorder=3 if v == "win" else 4)
-            if v == "win":
-                continue
-            lo, hi = r.margin_min_per_100 - 1.96 * r.se_min_per_100, r.margin_min_per_100 + 1.96 * r.se_min_per_100
-            ax.plot([lo, hi], [yy, yy], color=INK, lw=0.8, zorder=2)
-            note = FOREST_NOTE.get(r.case, r.case)
-            if v == "loss":  # above the line, in the empty left half
-                ax.annotate("loss: canary steadily\n5.3% slower (post hoc)", (lo, yy), xytext=(0, 4),
-                            textcoords="offset points", fontsize=7, ha="left", va="bottom", color=INK)
-            else:  # left of the point, in the empty left half
-                ax.annotate("tie: " + note.replace(", ", ",\n"), (lo, yy), xytext=(-4, 0), textcoords="offset points",
-                            fontsize=7, ha="right", va="center", color=INK)
+            x, half = 10 * r.margin_min_per_100, 10 * 1.96 * r.se_min_per_100
+            if v != "win":
+                yy = i + (0.22 if v == "tie" and fam == "wrong-model world" else 0.0) - (0.1 if v == "loss" else 0.0)
+                ax.plot([x - half, x + half], [yy, yy], color=INK, lw=0.8, zorder=2)
+                letter = "ABC"[len(keys)]
+                keys.append(f"{letter}  {v}: {FOREST_NOTE.get(r.case, r.case).replace(chr(10), ' ')}")
+                ax.annotate(letter, (x, yy), xytext=(0, 5), textcoords="offset points", ha="center", va="bottom",
+                            fontsize=7.5, weight="bold", color=INK)
+            ax.scatter(x, yy, s=14, facecolors=color[v], edgecolors=INK if v != "win" else BLUE, linewidths=0.7,
+                       zorder=3 if v == "win" else 4)
     zero_line(ax)
-    ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=7.8)
+    ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=7.5)
     ax.set_ylim(len(fams) - 0.5, -0.8)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 100 releases)")
+    ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 1,000 releases)")
     lo_x, hi_x = ax.get_xlim()
-    ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7.2, color=MUTED)
-    ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7.2, color=MUTED)
+    ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7, color=MUTED)
+    ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7, color=MUTED)
+    fig.text(0.02, 0.01, "\n".join(keys + ["one dot = one comparison"]), ha="left", va="bottom", fontsize=7,
+             color=INK, linespacing=1.3)
     wins, ties, losses = (int((m.verdict_95 == v).sum()) for v in ("win", "tie", "loss"))
-    ax.text(0.99, 0.02, "one dot = one comparison", transform=ax.transAxes, ha="right", va="bottom", fontsize=7,
-            color=MUTED)
     ax.set_title(f"SARSOP wins {wins} of {len(m)} comparisons: {ties} ties, {losses} loss", loc="left",
                  fontsize=8, pad=12)
-    fig.subplots_adjust(left=0.2, right=0.97, top=0.84, bottom=0.2)
+    fig.subplots_adjust(left=0.2, right=0.97, top=0.87, bottom=0.36)
     save(fig, "margins_forest")
 
 
@@ -1214,35 +1207,45 @@ RULE_GREY = "#8c8b86"  # every tuned rule: one neutral family, so SARSOP (blue) 
 
 
 def overview() -> None:
-    """Figure 1: the simulation ladder and the held-out real-data comparison (D76 presentation work, D77 redesign).
+    """Figure 1: where the simulated gain comes from (the ladder), per 1,000 releases (D77 review rounds).
 
-    (a) the ladder in absolute units (gain over ignoring telemetry) with the share as a label;
-    (b) each family's setting chosen on Mozilla T6 + T6b at <= 15% wrong flags and scored on
-    the held-out T6h alerts (``heldout_budget.py``), so no family is tuned on the cases scored.
+    The third trial review asked for one message per figure and one scale for the whole paper,
+    so the real-data panel became its own figure (:func:`heldout_shift`) and every body figure
+    uses outage-equivalent minutes per 1,000 releases, the unit of the per-1,000 table.
     """
     rows, oracle = ladder_rows(MEASURED, full=False)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.75), gridspec_kw={"width_ratios": [1, 1.05]})
+    oracle *= 10
+    fig, a = plt.subplots(figsize=(3.5, 2.3))
     for i, r in enumerate(rows):
-        a.barh(i, r["gain"], color=r["color"], height=0.62, zorder=3)
-        a.errorbar(r["gain"], i, xerr=r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
-        a.text(oracle + 0.3, i, f"{r['gain']:.1f}  ({100 * r['share']:.0f}% of max)", va="center", fontsize=7.5,
-               color=INK)
+        g, h = 10 * r["gain"], 10 * r["half"]
+        a.barh(i, g, color=r["color"], height=0.62, zorder=3)
+        a.errorbar(g, i, xerr=h, fmt="none", ecolor=INK, lw=0.7, zorder=4)
+        a.text(oracle + 3, i, f"{g:.0f}  ({100 * r['share']:.0f}% of max)", va="center", fontsize=7.5, color=INK)
     a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=7.3)
     a.axvline(oracle, color=MUTED, lw=0.8, ls="--")
-    a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.1f}", ha="right", va="bottom", fontsize=7,
+    a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.0f}", ha="right", va="bottom", fontsize=7,
            color=MUTED)
-    a.set_xlim(0, oracle * 1.65)
+    a.set_xlim(0, oracle * 1.7)
     a.set_ylim(-0.6, len(rows) + 0.2)
-    a.set_xlabel("Gain over ignoring telemetry (outage-equivalent\nminutes per 100 releases; share of attainable gain)")
-    a.set_title("(a) Simulator calibrated to public data (pre-registered)", loc="left", fontsize=8)
+    a.set_xlabel("Gain over ignoring telemetry\n(outage-equivalent minutes per 1,000 releases)")
     a.grid(axis="y", visible=False)
+    fig.tight_layout()
+    save(fig, "overview")
+
+
+def heldout_shift() -> None:
+    """Real data: each method's setting chosen on Nov 2025-26 Mozilla alerts, scored on held-out 2023-24 ones.
+
+    Split out of Figure 1 after the third trial review (``heldout_budget.py``; post hoc).
+    """
+    fig, b = plt.subplots(figsize=(3.5, 2.9))
     pts = pd.read_csv(CAL_RESULTS / "heldout_budget_points.csv")
     pts = pts[np.isclose(pts.budget, 0.15)].set_index("family")
     # D77 review round: arrows from the operating point on the selection data (hollow) to the held-out
     # one (filled), so the shift right (twice the noise) is visible, not only stated.
     fams = [("SARSOP onset", "SARSOP, onset model", ORANGE, (4, 5)),
             ("SARSOP static", "SARSOP, static model", BLUE, (-1, 9)),
-            ("SPRT", "SPRT = CUSUM", RULE_GREY, (5, -6)),
+            ("SPRT", "SPRT (= CUSUM)", RULE_GREY, (-6, -9)),
             ("GLR", "GLR on raw values", MUTED, (3, -9))]
     b.axvline(15, color=MUTED, lw=0.8, ls="--", zorder=1)
     b.text(15.4, 2, "noise budget\nused to choose", fontsize=7, color=MUTED, va="bottom")
@@ -1264,11 +1267,10 @@ def overview() -> None:
     b.scatter([], [], s=18, facecolors="white", edgecolors=INK, label="setting chosen on Nov 2025-26 alerts")
     b.scatter([], [], s=20, color=INK, label="the same setting on held-out 2023-24 alerts")
     b.legend(fontsize=7, loc="upper left")
-    b.set_title("(b) Real Mozilla alerts: each method chosen on one period,\n     scored on another (post hoc)",
-                loc="left", fontsize=8)
-    # D77 review round 2: no banner headline; the paper's text states the verdict once
-    fig.tight_layout(rect=(0, 0, 1, 0.95), w_pad=1.5)
-    save(fig, "overview")
+    b.set_title("Real Mozilla alerts: each method's setting chosen on\none period, scored on another", loc="left",
+                fontsize=8)
+    fig.tight_layout()
+    save(fig, "heldout_shift")
 
 
 def injection() -> None:
@@ -1542,7 +1544,8 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
                     "model_diagram": model_diagram, "pareto_simple": pareto_simple,
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
                     "worked_example": worked_example, "curves_mozilla": curves_mozilla, "overview": overview,
-                    "injection": injection, "key_results": key_results, "bounds": bounds, "policy_bands": policy_bands})
+                    "injection": injection, "key_results": key_results, "bounds": bounds, "policy_bands": policy_bands,
+                    "heldout_shift": heldout_shift})
 
 
 def main() -> None:
