@@ -70,7 +70,7 @@ def model_table() -> str:
         ("Discount $\\gamma$", f"{p.gamma:g}", "assumed"),
     ]
     body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
-    return ("\\begin{tabular}{@{}p{0.2\\linewidth}p{0.6\\linewidth}l@{}}\n\\toprule\n"
+    return ("\\begin{tabular}{@{}p{0.19\\linewidth}p{0.5\\linewidth}p{0.21\\linewidth}@{}}\n\\toprule\n"
             "Element & Value & Source \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
 
 
