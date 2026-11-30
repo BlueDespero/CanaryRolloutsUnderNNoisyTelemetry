@@ -72,6 +72,32 @@ def model_table() -> str:
             "Element & Value & Decision \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
 
 
+STAGE_RULES = {"per-stage threshold": "belief threshold per stage, no hold$^*$",
+               "per-stage band": "belief rule per stage, with hold$^*$",
+               "per-stage band, SARSOP's symbols": "the same on SARSOP's symbols$^*$"}
+
+
+def stage_rule_lines() -> list[str]:
+    """D77 item 12 (post hoc, marked *): the per-stage belief rules, from stage_thresholds.csv if it exists."""
+    path = CAL_RESULTS / "stage_thresholds.csv"
+    if not path.exists():
+        return []
+    st = pd.read_csv(path)
+    d0, d1 = MAIN_DRIFTS
+    out = []
+    for v, label in STAGE_RULES.items():
+        a = st[(st.variant == v) & np.isclose(st.main_drift, d0)]
+        b = st[(st.variant == v) & np.isclose(st.main_drift, d1)]
+        if not len(a) or not len(b):
+            continue
+        a, b = a.iloc[0], b.iloc[0]
+        cells = [f"{100 * a.share_of_attainable_gain:.0f}\\%", f"{100 * b.share_of_attainable_gain:.0f}\\%",
+                 f"{a.sarsop_minus_rule_min_per_100:+.2f}", f"{b.sarsop_minus_rule_min_per_100:+.2f}",
+                 pct(a.mild_shipped), f"{a.minutes_to_ship:.0f}"]
+        out.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    return out
+
+
 def ladder_table() -> str:
     lad = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
     d0, d1 = MAIN_DRIFTS
@@ -86,7 +112,10 @@ def ladder_table() -> str:
             cells = [f"{100 * a.share_of_attainable_gain:.0f}\\%", f"{100 * b.share_of_attainable_gain:.0f}\\%",
                      f"{a.behind_sarsop_min_per_100:+.2f}", f"{b.behind_sarsop_min_per_100:+.2f}",
                      pct(a.mild_shipped), f"{a.minutes_to_ship:.0f}"]
-        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+        lines.append(f"{label.replace('belief threshold B7', 'belief threshold (one threshold)')} & "
+                     + " & ".join(cells) + " \\\\")
+        if step.startswith("SPRT"):
+            lines += stage_rule_lines()
     return ("\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
             f" & \\multicolumn{{2}}{{c}}{{share of gain}} & \\multicolumn{{2}}{{c}}{{behind SARSOP}} & mild & min \\\\\n"
             f"Policy & {d0:g} & {d1:g} & {d0:g} & {d1:g} & shipped & to ship \\\\\n\\midrule\n"
