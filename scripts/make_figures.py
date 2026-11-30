@@ -1005,16 +1005,18 @@ def d57_policy_pictures() -> None:
     belief_traces_vs_sprt(sols)
 
 
-REALDATA_ROWS = {"T6": "Mozilla perf (T6)", "T6b": "Mozilla, 4 more suites (T6b)", "T7": "Nightly crashes (T7)",
-                 "T8": "Rust compiler (T8)", "pooled (cases)": "Pooled, case-weighted", "pooled (tests)":
-                 "Pooled, equal test weights"}
+REALDATA_ROWS = {"T6": "Mozilla perf alerts (T6; post hoc)", "T6b": "Mozilla, 4 more suites (T6b; post hoc)",
+                 "T8": "Rust compiler (T8; post hoc)", "pooled (cases)": "Pooled T6-T8, case-weighted\n(incl. 13+13 "
+                 "Firefox crash cases)"}
 
 
 def realdata_forest() -> None:
     """D74 part B and D75: SARSOP minus the tuned SPRT on the real labelled tests (fitted drift).
 
-    Rows: T6-T8 and their pooled row (post hoc), the held-out T6h (pre-registered, D75) and IBM
-    (detection only, not pooled).
+    D77 relabelling: both panels read "SARSOP better" to the right (the noise panel shows
+    noise flags avoided), T7 (13+13 cases, interval ending at 0) and the equal-weights pooled
+    row are dropped from the figure (kept in the tables), the held-out row has a legend
+    entry, and each row says its status.
     """
     dec = pd.read_csv(CAL_RESULTS / "pooled_real_decisions.csv")
     rates = pd.read_csv(CAL_RESULTS / "pooled_real_rates.csv")
@@ -1027,59 +1029,65 @@ def realdata_forest() -> None:
     ibm = {k: v[v.rule.str.startswith("B6 SPRT")].iloc[0] for k, v in ibm.items()}
     held = {}
     for variant, f in (("static", "static"), ("onset q 0.002", "onset")):
-        path = CAL_RESULTS / f"heldout_t6h_{f}_decisions.csv"
-        if path.exists():
-            h = pd.read_csv(path)
-            held[variant] = h[np.isclose(h.main_drift, MEASURED) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
-    style = {"static": (BLUE, "o", "SARSOP (static health)"), "onset q 0.002": (ORANGE, "s", "SARSOP (onset, q 0.002)")}
+        h = pd.read_csv(CAL_RESULTS / f"heldout_t6h_{f}_decisions.csv")
+        held[variant] = h[np.isclose(h.main_drift, MEASURED) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
+    style = {"static": (BLUE, "o", "SARSOP, static model (health fixed for the rollout)"),
+             "onset q 0.002": (ORANGE, "s", "SARSOP, onset model (a release may turn bad mid-rollout)")}
     tests = list(REALDATA_ROWS)
     ylabels = []
     for t in tests:
         n = rates[(rates.test == t) & (rates.variant == "static")].iloc[0]
         ylabels.append(f"{REALDATA_ROWS[t]}\n{int(n.n_bad)} real, {int(n.n_noise)} noise")
     rows = {t: i for i, t in enumerate(tests)}
-    if held:
-        n = pd.read_csv(CAL_RESULTS / "heldout_t6h_runs.csv")
-        n = n[np.isclose(n.main_drift, MEASURED) & (n.policy == "SARSOP")].label.value_counts()
-        rows["T6h"] = len(ylabels)
-        ylabels.append(f"Mozilla 2023-24, held out (T6h;\npre-registered) {n.get('bad', 0)} real, {n.get('noise', 0)} noise")
+    n = pd.read_csv(CAL_RESULTS / "heldout_t6h_runs.csv")
+    n = n[np.isclose(n.main_drift, MEASURED) & (n.policy == "SARSOP")].label.value_counts()
+    rows["T6h"] = len(ylabels)
+    ylabels.append(f"Mozilla 2023-24, held out\n(T6h; pre-registered) {n.get('bad', 0)} real, {n.get('noise', 0)} noise")
     rows["IBM"] = len(ylabels)
-    ylabels.append("IBM incidents (T2; not pooled)\n25 incidents x 7 data centres")
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.8), sharey=True)
-    for ax, (col, xlabel) in zip(axes, (("detected", "Real regressions flagged"), ("wrong_flag", "Noise cases flagged"))):
+    ylabels.append("IBM incidents (T2; pre-registered)\n25 incidents x 7 data centres")
+    names = {"static": "static", "onset q 0.002": "onset"}
+    other = [f"{lab} {names[v]}: {r.verdict}" for lab, rs in (("IBM", ibm), ("held-out", held)) for v, r in rs.items()
+             if r.verdict != "no clear difference"]
+    other += [f"{t} {names[r.variant]}: {r.verdict}" for r in dec[dec.test.isin(tests)].itertuples()
+              if r.verdict != "no clear difference" for t in [r.test]]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.9), sharey=True)
+    panels = (("detected", 1, "Extra real regressions flagged"), ("wrong_flag", -1, "Noise flags avoided"))
+    for ax, (col, sign, xlabel) in zip(axes, panels):
         for variant, (color, marker, _) in style.items():
             off = -0.15 if variant == "static" else 0.15
-            for t in tests:
-                r = dec[(dec.test == t) & (dec.variant == variant)].iloc[0]
-                pt, lo, hi = (100 * r[f"{col}_diff{s}"] for s in ("", "_lo", "_hi"))
-                ax.plot([lo, hi], [rows[t] + off] * 2, color=color, lw=0.9, zorder=2)
-                ax.scatter(pt, rows[t] + off, s=11, marker=marker, color=color, zorder=3)
-            if variant in held:
-                r = held[variant]
-                pt, lo, hi = (100 * r[f"{col}_diff{s}"] for s in ("", "_lo", "_hi"))
-                ax.plot([lo, hi], [rows["T6h"] + off] * 2, color=color, lw=0.9, zorder=2)
-                ax.scatter(pt, rows["T6h"] + off, s=14, marker=marker, color=color, zorder=3,
-                           edgecolors=INK, linewidths=0.5)
+            series = [(rows[t], dec[(dec.test == t) & (dec.variant == variant)].iloc[0], 11, None) for t in tests]
+            series.append((rows["T6h"], held[variant], 16, INK))
             if col == "detected":
-                r = ibm[variant]
-                pt, lo, hi = (100 * r[f"detected_diff{s}"] for s in ("", "_lo", "_hi"))
-                ax.plot([lo, hi], [rows["IBM"] + off] * 2, color=color, lw=0.9, zorder=2)
-                ax.scatter(pt, rows["IBM"] + off, s=11, marker=marker, color=color, zorder=3)
+                series.append((rows["IBM"], ibm[variant], 11, None))
+            for yy, r, size, edge in series:
+                pt, lo, hi = (sign * 100 * r[f"{col}_diff{s}"] for s in ("", "_lo", "_hi"))
+                ax.plot([lo, hi], [yy + off] * 2, color=color, lw=0.9, zorder=2)
+                ax.scatter(pt, yy + off, s=size, marker=marker, color=color, zorder=3,
+                           edgecolors=edge or color, linewidths=0.6 if edge else 0)
         if col == "wrong_flag":
-            ax.text(0, rows["IBM"], "no noise class", ha="center", va="center", fontsize=6.5, color=MUTED)
-        for y in (3.5, len(tests) - 0.5) + ((rows["T6h"] + 0.5,) if held else ()):  # after T8, pooled, T6h
+            f0, f1 = (ibm[v] for v in style)
+            ax.text(0, rows["IBM"], "no noise class; false alarms per 100 calm windows,\n"
+                    f"SARSOP minus SPRT: static {f0.fa_diff:+.2f}, onset {f1.fa_diff:+.2f}", ha="center",
+                    va="center", fontsize=5.8, color=MUTED)
+        for y in (len(tests) - 1.5, len(tests) - 0.5, rows["T6h"] + 0.5):  # before pooled, after pooled, after T6h
             ax.axhline(y, color=GRID, lw=0.8)
         zero_line(ax)
         ax.grid(axis="y", visible=False)
-        ax.set_xlabel(f"{xlabel}: SARSOP minus tuned SPRT\n(percentage points, 95% interval)")
-    axes[0].set_yticks(range(len(ylabels)), ylabels, fontsize=6.5)
-    axes[0].invert_yaxis()
-    axes[0].set_title("More detection is better", loc="left", fontsize=7.2)
-    axes[1].set_title("Fewer wrong flags is better (left)", loc="left", fontsize=7.2)
+        ax.set_xlabel(f"{xlabel}, SARSOP vs tuned SPRT\n(percentage points, 95% interval)")
+        lo_x, hi_x = ax.get_xlim()
+        ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="bottom", fontsize=6.2, color=MUTED)
+        ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="bottom", fontsize=6.2, color=MUTED)
+    axes[0].set_yticks(range(len(ylabels)), ylabels, fontsize=6.3)
+    axes[0].set_ylim(len(ylabels) - 0.5, -0.9)
+    verdict = ("Strict-rule verdict: no clear difference in every row" + (f" except {'; '.join(other)}" if other else "")
+               + "\n(better = one measure's interval past 0 and the other measure no worse)")
+    fig.suptitle(verdict, x=0.01, ha="left", fontsize=6.8, y=1.03)
     handles = [plt.Line2D([], [], marker=m, color=c, ls="-", lw=0.9, ms=3.5) for c, m, _ in style.values()]
-    fig.legend(handles, [lab for *_, lab in style.values()], loc="upper center", ncol=2, fontsize=6.5,
-               bbox_to_anchor=(0.6, 0.0))
-    fig.subplots_adjust(bottom=0.22, wspace=0.08)
+    handles.append(plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK, ls="", ms=4))
+    fig.legend(handles, [lab for *_, lab in style.values()] + ["black outline: held-out test"], loc="upper center",
+               ncol=3, fontsize=6.2, bbox_to_anchor=(0.55, 0.0))
+    status_tag(fig, "real data; status per row")
+    fig.subplots_adjust(bottom=0.24, top=0.9, wspace=0.08)
     save(fig, "realdata_forest")
 
 
