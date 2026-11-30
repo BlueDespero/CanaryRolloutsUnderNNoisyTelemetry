@@ -21,7 +21,7 @@ Everything here is notes, not paper text. The prose, captions included, must be 
 ## The message, and who reads it
 
 **The message, in three parts:**
-- In a simulator calibrated to public production data, planning over a belief (SARSOP) beats every tuned industry rule. The gain comes from deciding by stage when to wait for more evidence.
+- In a simulator calibrated to public production data, planning over a belief (SARSOP) beats every tuned industry rule. Most of the gain comes from waiting for more evidence when unsure, with a bar that depends on the stage; a rule given that same structure and tuned by search comes close, and SARSOP finds it without the search.
 - On real alerts and incidents there is no clear win.
 - The observation model, not the POMDP framing, limits the real-data results.
 
@@ -237,7 +237,9 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
    - **Call the 91% row the like-for-like comparison:** on the rules' own symbols SARSOP is still about 9 outage-equivalent minutes per 1,000 releases better than the SPRT; tuning its symbol cut-offs adds the rest. The PhD reader asked for this. Give these percentages once, here, not in a separate paragraph.
    - The per-stage belief rules (post hoc) separate lookahead from stage-dependent thresholds:
      - one roll-back threshold per stage, no hold: 80% (71% at twice the drift);
-     - two thresholds per stage with a hold: **[filled in once the run ends]**.
+     - two thresholds per stage with a hold: 88% (85% at twice the drift). On the same 9 symbols SARSOP still leads it by about 3 outage-equivalent minutes per 1,000 releases at both drifts (+0.27 ± 0.12 and ± 0.13 per 100), so planning adds a small but real amount;
+     - the same two-threshold rule on SARSOP's tuned symbols: 94% (89%), not significantly behind SARSOP at the fitted drift (+0.15 ± 0.09 per 100), behind by 5 per 1,000 at twice the drift (+0.51 ± 0.15). Say it plainly: most of SARSOP's simulated lead comes from holding when unsure with thresholds that depend on the stage, plus its tuned symbols; lookahead beyond that adds little at the measured noise and more when the noise doubles. SARSOP's advantage is that it finds these thresholds by planning instead of by a 10-parameter search on simulated releases.
+     - Source: `stage_thresholds.csv` (post hoc, D77); `tables/ladder.tex` (appendix) has all rows.
    - Then the policy figure: SARSOP rolls back above about 35% at every stage and holds for one more window in a band that widens with traffic. The belief threshold's single 70% line ships many mild bugs.
    - **Say why holding helps, in plain words** (round 2's PhD reader: "never explains why a hold option has value"). A window at 50% traffic carries 50 times the requests of a window at 1%. So one more window later in the rollout settles a doubt that a rule must otherwise gamble on, and it costs only a few minutes. A rule that cannot hold must pick one roll-back bar for every situation; a high bar avoids wrong rollbacks but ships mild bugs. Present the last point as your reading of the figure, not as a measured fact.
    - QMDP and FIB never ship. One clause: they assume the health is revealed after one step, so waiting looks free.
@@ -367,7 +369,7 @@ Trial draft 2 (about 3,000 words of text, 450 of captions, the seven body floats
 | Table III unreadable | all three | Removed from the body; numbers in the text once each |
 | Model diagram arrow and codes confusing | undergraduate, PhD | Arrow points at the current stage; codes removed |
 | One sentence of future work | TA, undergraduate | §9 has two sentences |
-| "[X%]" placeholder visible | all three | Filled when the per-stage run ends |
+| "[X%]" placeholder visible | all three | Filled (§5 point 2) |
 
 ### Round 2 (trial draft 2 from version 3; TA 75/100)
 

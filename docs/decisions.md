@@ -722,3 +722,9 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Reopen if:** a run cannot finish today; the report's fallback for that item is used instead.
 
 - **Paper plan (30 Nov, user asked for an up-to-date, non-repeating template):** `paper/SECTION-PLAN.md` replaces the 18 Nov template. Each result has one home section. The body has seven floats: Fig. 1 overview, model diagram, Table I model, Table II per 1,000, the 72-margin forest, the real-data forest, and Table III (the real-data checks that no figure shows). The ladder table, bounds, full ladder, Mozilla curves, injection, worked example, scorecard and belief traces go to the appendix. `key_results.pdf` is not used, because every row repeats a body float. The model table gets a Source column instead of decision numbers. Reopen if staff say appendices are not read; the cut order is in the plan.
+- **Outcome (30 Nov):** `results/iter5r_findings.md` section 12.
+  - **Bounds (item 11):** the final SARSOP gap is 0.05%; the simulated return lies within 0.1 outage-min/100 of the bounds (figure `bounds.pdf`, appendix).
+  - **Held-out matched budgets (item 13):** chosen on Nov 2025-26 alerts, every method flags about twice its noise budget on the 2023-24 alerts; SARSOP, SPRT and CUSUM tie; the in-sample GLR lead disappears (68% to 38% detected).
+  - **Per-stage rules (item 12):** a tuned two-threshold rule with hold reaches 88% on the rules' symbols (SARSOP 91%, still +0.27 ± 0.12 ahead) and 94% on SARSOP's symbols (SARSOP 95%, +0.15 ± 0.09, not significant; +0.51 ± 0.15 at 2× drift). The prediction held only in part; CLAIMS S1 now says most of the gain is holding with stage-dependent thresholds, which planning finds without a search.
+  - **Presentation:** three rounds of trial drafts and role-played reviews (TA scores 71, 75, 72) shaped plan version 5 and the figure set.
+

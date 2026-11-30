@@ -70,3 +70,14 @@ Unless stated otherwise:
 ## Simulation numbers
 
 The headline margins, Holm and TOST results, the ladder and the value ceiling are in `results/iter5r/stats.md` (written by `scripts/paper_stats.py`) and `results/iter5r_findings.md` sections 1-5. Quote them from `stats.md`, which is the generated file.
+
+## Per-stage belief rules (D77, post hoc; `stage_thresholds.csv`)
+
+| Quantity | Value (fitted / 2× drift) | Column |
+|---|---|---|
+| One threshold per stage, no hold: share | 80% / 71% | `share_of_attainable_gain` |
+| Two thresholds with hold, 9 symbols: share | 88% / 85% | same |
+| SARSOP on 9 symbols minus that rule | +0.27 ± 0.12 / +0.27 ± 0.13 per 100 (± SE) | `sarsop_fixed9_minus_rule_*` |
+| Two thresholds with hold, SARSOP's symbols: share | 94% / 89% | `share_of_attainable_gain` |
+| SARSOP minus that rule | +0.15 ± 0.09 / +0.51 ± 0.15 per 100 (± SE) | `sarsop_minus_rule_*` |
+

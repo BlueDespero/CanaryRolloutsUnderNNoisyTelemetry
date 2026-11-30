@@ -237,3 +237,18 @@ The user asked (26 Nov, `/goal`) for every "highest value" and "solid, smaller g
 - tag, merge and push;
 - the `/export` reminder.
 - **Freeze-day risk found on 27 Nov:** scripts that write run files as parallel jobs finish (`fair_tests.py curves`, `d75_curves.py replay`, `onset_model.py ibm`) may write rows in a different order on a fresh run, which would make `git status` dirty with no real change. Compare such files ignoring row order (`sort a.csv | cmp - <(sort b.csv)`), or sort them before writing, as D76 now does.
+
+## 30 Nov evening: D77 done; the freeze is next
+
+The user asked (30 Nov, two `/goal`s) for the skimming-reviewer report's relabelling and its three additions, then for an up-to-date paper template tested by trial drafts and role-played reviewers.
+
+- **D77 analyses** (`results/iter5r_findings.md` §12):
+  - bounds figure (appendix);
+  - held-out matched budgets: no method separates from the tuned rules once settings are chosen on other data;
+  - per-stage belief rules: a tuned two-threshold rule with hold reaches 88% (rules' symbols) and 94% (SARSOP's symbols) of the attainable gain against SARSOP's 91% and 95%. CLAIMS S1 is reworded.
+- **Paper plan:** `paper/SECTION-PLAN.md` version 5, after three trial-draft and review rounds. The trial drafts stayed in the session scratchpad and were never committed or shown to the user (course rule D7).
+- **Figures:** a Times-like serif at 7 pt or more; one unit (outage-equivalent minutes per 1,000 releases) in the body; Figure 1 is the ladder; new `policy_bands`, `heldout_shift` figures and `realdata_verdicts` table.
+- **TeX Live** is installed in this container (apt, `texlive-publishers` for IEEEtran); `paper/main.tex` builds cleanly. A container restart keeps it, but a fresh session will not have it.
+- **Run lesson:** a container restart killed a 2-hour job. `stage_thresholds.py` now checkpoints each finished job and can resume from its log.
+
+**Still to do:** the freeze (code review, `run_all.py --fresh --analysis-only --posthoc` with a clean `git status`, tag, merge, push, `/export` reminder). The D77 steps add about 2.5 hours (`d77_stage_thresholds`). `reviewer_tables.py` writes timing numbers into `compute.tex`, so expect that file to differ after a rerun.

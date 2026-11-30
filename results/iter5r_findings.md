@@ -818,3 +818,20 @@ Each family's setting is chosen on Mozilla T6 + T6b (Nov 2025 to Nov 2026; 115 r
 - **Verdicts (D68):** every contrast against SPRT and CUSUM is "no clear difference". Static SARSOP is "better" than the GLR (wrong flags −13.3 [−20.2, −1.0], detection +3.4). Onset SARSOP detects more than SPRT and CUSUM (+10.2 [+2.3, +25.0]) at more noise (+9.4 [+0.5, +13.8]).
 - **10% budget:** SARSOP as solved and CUSUM have no setting within 10% on the selection set. The static dial ties SPRT and GLR on T6h.
 - **Reading:** chosen on one period and scored on another, no method separates from the tuned rules. The in-sample GLR lead (D75 #5) does not carry over.
+
+### Item 12. Per-stage belief rules: is the ladder's gap lookahead? (`stage_thresholds*`)
+
+Three belief rules with no lookahead, tuned by coordinate descent on the tuning seed (1,000 releases per health, 3 sweeps over 25 thresholds), scored on the evaluation seed. Shares of the attainable gain (fitted drift / 2× drift), and SARSOP's paired lead in outage-min/100 (± standard error):
+
+| Rule | Share | SARSOP (tuned symbols) minus rule | SARSOP (9 symbols) minus rule |
+|---|---|---|---|
+| One threshold, no hold (B7, for reference) | 71% / 69% | +2.57 / +2.67 | — |
+| One threshold per stage, no hold | 80% / 71% | +1.65 ± 0.20 / +2.48 ± 0.19 | +1.17 ± 0.19 / +1.79 ± 0.17 |
+| Two thresholds per stage with hold, 9 symbols | 88% / 85% | +0.75 ± 0.14 / +0.96 ± 0.15 | +0.27 ± 0.12 / +0.27 ± 0.13 |
+| The same on SARSOP's tuned symbols | 94% / 89% | +0.15 ± 0.09 / +0.51 ± 0.15 | −0.33 ± 0.10 / −0.19 ± 0.15 |
+
+- **The prediction (SARSOP keeps a gap over every per-stage rule) holds in part.** On the same 9 symbols SARSOP still beats the best tuned two-threshold rule at both drifts (about 2 standard errors). On SARSOP's own symbols the tuned rule is level with SARSOP at the fitted drift and behind at 2× drift.
+- **Where the ladder's gap comes from:** per-stage thresholds alone add 9 points (71% to 80%); the hold option adds 8 more (to 88%); SARSOP's tuned symbols add 6 more (to 94%). Lookahead beyond a tuned two-threshold rule adds 1 to 5 points (3 on the 9 symbols at both drifts; 1 and 5 on the tuned symbols).
+- **Reading:** SARSOP's simulated lead comes mostly from the structure of its policy (hold when unsure, a bar that depends on the stage), which a search over 10 thresholds can find given the same symbols and 4,000 simulated releases. SARSOP finds that structure by planning, with no search and with a certified bound. CLAIMS S1 is reworded accordingly.
+- **Run note:** a container restart stopped the run after most jobs had finished two sweeps; it was resumed from its log (`--resume-log`), and the three jobs that had finished reproduced their numbers exactly.
+

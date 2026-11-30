@@ -713,20 +713,21 @@ def value_ceiling() -> None:
     Bars: gain over ignoring telemetry in outage-equivalent minutes per 100 releases, with
     the share of the attainable gain as a label; the dashed line is the visible-bug oracle.
     """
-    fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.9), sharey=True)
     for ax, d in zip(axes, MAINS):
         rows, oracle = ladder_rows(d, full=True)
+        oracle *= 10  # per 1,000 releases, as every body figure
         for i, r in enumerate(rows):
-            ax.barh(i, r["gain"], color=r["color"], height=0.62, zorder=3)
-            ax.errorbar(r["gain"], i, xerr=r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
-            ax.text(oracle + 0.3, i, f"{r['gain']:.1f} ({100 * r['share']:.0f}%)", va="center", fontsize=6.2,
+            ax.barh(i, 10 * r["gain"], color=r["color"], height=0.62, zorder=3)
+            ax.errorbar(10 * r["gain"], i, xerr=10 * r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
+            ax.text(oracle + 3, i, f"{10 * r['gain']:.0f} ({100 * r['share']:.0f}%)", va="center", fontsize=7,
                     color=INK)
         ax.axvline(oracle, color=MUTED, lw=0.8, ls="--")
-        ax.text(oracle, len(rows) - 0.35, f"visible-bug oracle {oracle:.1f}", ha="right", va="bottom", fontsize=6,
+        ax.text(oracle, len(rows) - 0.35, f"visible-bug oracle {oracle:.0f}", ha="right", va="bottom", fontsize=6,
                 color=MUTED)
         ax.set_xlim(0, oracle * 1.35)
         ax.set_title(f"{DRIFT_STYLE[d][2]}", loc="left", fontsize=7)
-        ax.set_xlabel("Gain over ignoring telemetry\n(outage-equivalent minutes per 100 releases)")
+        ax.set_xlabel("Gain over ignoring telemetry\n(outage-equivalent minutes per 1,000 releases)")
         ax.grid(axis="y", visible=False)
         axes[0].set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=6.2)
     axes[0].set_ylim(-0.6, len(rows) + 0.3)
