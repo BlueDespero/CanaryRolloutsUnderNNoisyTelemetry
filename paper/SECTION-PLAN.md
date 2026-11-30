@@ -48,7 +48,7 @@ All three trial readers got lost on undefined terms. Define each term in one cla
 | silent bug | a bad release whose telemetry looks healthy | §2 |
 | SPRT, CUSUM, belief threshold, static gates | one clause each | §3 |
 | GLR | a detector that fits a step change to the raw values | §3 |
-| pre-registered / post hoc | planned and committed before the data were seen / chosen after | §4 |
+| pre-registered / post hoc | planned and committed before the data were seen / chosen after; only "post hoc" is then marked in the text (do not define "planned": it is never used) | §4 |
 | strict rule | "better" needs one measure's interval past zero and the other no worse; conservative by design | §4 |
 | attainable gain, visible-bug oracle | 0% = ignore telemetry; 100% = told which releases have a visible bug | §5, in the Fig. 1a discussion |
 | onset model | a variant in which a release may turn bad mid-rollout | §6 (only used there) |
@@ -81,7 +81,7 @@ Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but
 |---|---|---|
 | Simulation headline (+1.42 outage-min/100; mild bugs shipped) | §5 | Abstract: the same two numbers; nowhere else |
 | How SARSOP decides (holding, per-stage thresholds) | §5 with the policy figure | §9: one clause, no numbers |
-| Robustness (69 of 72, the loss and its cause) | §5 with the margins figure | §7: "the remedy was designed on the world it fixes", one line |
+| Robustness (69 of 72, the loss, its cause and its post hoc remedy) | §5 with the margins figure | nowhere else |
 | Real-data verdict ("no clear win") | §6, its last sentence | Abstract: one clause. §9: one clause. Not in §1, §5, §7 or any caption (both trial drafts repeated it five or six times; Figure 1 no longer carries a banner) |
 | Why real data differ (the observation model) | §7 | Abstract: one clause |
 | Status of each result | §4 defines the labels and says that unmarked results are pre-registered or planned | Mark only post hoc results, with "(post hoc)" once where each first appears. Round 2 readers found a label on every result defensive. Captions do not repeat it (the figures carry a small tag) |
@@ -123,10 +123,10 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 **Cover:**
 1. The decision: progress, hold or roll back a staged release when telemetry is noisy.
 2. The approach: a POMDP solved with SARSOP, compared with industry rules tuned for the same problem.
-3. The simulation result: +1.42 outage-equivalent minutes per 100 releases over the best tuned rule, gloss the unit in a few words. Plus one practitioner number: mild bugs shipped 1.9% against 5.2%.
+3. The simulation result: +1.42 outage-equivalent minutes per 100 releases over the best tuned rule, gloss the unit in a few words, the same way §2 defines it ("cost equal to that many minutes of full outage"). Plus one practitioner number: mild bugs shipped 1.9% against 5.2%.
 4. Real data in one clause: no clear win.
 5. The cause in one clause: real latency is noisier than the model assumes.
-6. The practical takeaway in one clause, for example that a planner pays off once its observation model fits.
+6. The practical takeaway in one clause, for example that a planner pays off once its observation model fits. It appears only here.
 
 **Where:** `stats.md` §0 and §3.
 
@@ -150,7 +150,7 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
   1. a POMDP formulation with the reward in outage-minutes (§2);
   2. a simulation comparison against tuned rules, with a ladder and a policy figure that locate the gain (§5);
   3. real-data tests, including a pre-registered held-out set (§6).
-- **Novelty, hedged:** "to our knowledge", scoped to staged rollout under noisy telemetry. Cite the nearest work by reference only; the comparison is in §8.
+- **Positioning, one clause:** cite the nearest work by reference only and say §8 compares. The novelty claim itself lives at the end of §8, so it is made once.
 
 **Leave out:** result numbers and rule definitions.
 
@@ -257,10 +257,9 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
    - SARSOP detects 8.0% with 1.36 false alarms per 100 calm windows.
    - Flagger's untuned default detects 7.4% with 0.46.
    - Equal detection, about three times the false alarms.
-3. **Labelled regressions against noise alerts** (real-data figure):
+3. **Labelled regressions against noise alerts** (the verdict table):
    - Define the onset model here.
-   - Pooled Mozilla, Rust and Firefox alerts (post hoc): the onset model flags 13 points more real regressions and 3 more noise.
-   - Held-out Mozilla 2023-24 (pre-registered): +19 and +9.
+   - The numbers are in the table; give only the reading, do not restate them: on alerts, the onset model catches more real regressions but also flags more noise, so the strict rule calls it no clear difference.
 4. **Settings chosen on one period, scored on another** (overview (b), post hoc):
    - Every method lands at about twice its noise budget.
    - None separates from the tuned rules.
@@ -269,8 +268,8 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 
 **Where:** `tables/realdata.tex` (T1 and IBM rows); `pooled_real_decisions.csv`; `heldout_t6h_{static,onset}_decisions.csv`; `heldout_budget_points.csv`; `stats.md` §4; `iter5r_findings.md` §8 to §10 and §12.
 
-- **IBM, two comparisons that look contradictory but are not:** against the tuned SPRT (Table `tab:realverdict`) SARSOP raises fewer false alarms at equal detection. Against Flagger's untuned default it raises about three times as many at equal detection. Say which comparison each number is.
-- **Power** (round 2's PhD reader): with these sample sizes and the strict rule, "no clear difference" is the likely outcome even if a small effect exists. The real replays are single-stage before-and-after series, so they cannot test the planner's per-stage choices at all. Say both in one sentence each.
+- **IBM, two comparisons that look contradictory but are not:** against the tuned SPRT (the table) SARSOP raises fewer false alarms at about equal detection. But the best rule with no more false alarms than SARSOP is Flagger's untuned default, which matches SARSOP's detection (7.4% against 8.0%) with a third of its false alarms (0.46 against 1.36 per 100 calm windows). Name the comparator before each number; round 3's draft writer found the two easy to confuse.
+- **Power** (round 2's PhD reader): with these sample sizes and the strict rule, "no clear difference" is the likely outcome even if a small effect exists. One sentence here; why single-stage replays cannot test planning is explained in §7 only.
 
 **Leave out:** test codes, per-test rows (appendix table), AUC (§7), and the injection test.
 
@@ -291,7 +290,6 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
   - the simulator is our own model (the wrong-model worlds test only the deviations we thought of);
   - the prices are assumed;
   - the headline drift is a post hoc refit (the pre-registered fit agrees);
-  - the offset remedy was designed on the world it fixes;
   - the real samples are small (25 IBM incidents; 88 held-out regressions);
   - some solves stopped at a time limit (the headline solves converged).
 
@@ -308,17 +306,17 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 - performance change-point practice and the Mozilla dataset (Besbes et al.);
 - POMDPs for stopping and inspection.
 
-Finish with one sentence on what none of them do: plan over stages with a belief, tested against tuned rules and on held-out real data. The TA asked for the gap to be stated precisely.
+Finish with the novelty claim, hedged ("to our knowledge") and stated once here: none of them plans over stages with a belief, tested against tuned rules and on held-out real data. The TA asked for the gap to be stated precisely.
 
 **Where:** `paper/refs.bib`; verify the entries marked UNVERIFIED.
 
-**Leave out:** definitions (§3) and the novelty claim (§1).
+**Leave out:** definitions (§3).
 
 ### §9 Conclusion and future work (about 100 words)
 
 **Cover:**
-- the answer in words;
-- the main limit;
+- the answer in words (not the abstract's takeaway sentence again);
+- the main limit, as a pointer to §7, not a second explanation;
 - two sentences of future work: re-solve with a latency model fitted to the real series (or let the planner act on raw values) to test whether the lead returns, then test on a real staged rollout with several stages.
 
 The trial TA and the undergraduate both asked for more than one sentence of future work.
