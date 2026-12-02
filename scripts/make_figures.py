@@ -87,6 +87,14 @@ STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulati
 
 
 def save(fig, name: str) -> None:
+    # STIX has tall line metrics: wrapped tick labels drift apart and collide (3 Dec), so tighten them
+    for ax in fig.axes:
+        for t in ax.get_yticklabels() + ax.get_xticklabels():
+            if "\n" in t.get_text():
+                t.set_linespacing(0.95)
+        for t in [ax.title, ax._left_title, ax._right_title, ax.xaxis.label, ax.yaxis.label, *ax.texts]:
+            if "\n" in t.get_text():
+                t.set_linespacing(1.0)
     if ITER5_FAMILY and name in STATUS:
         fig.text(0.995, 0.998, STATUS[name], ha="right", va="top", fontsize=5.8, color=MUTED)
     OUT.mkdir(parents=True, exist_ok=True)
