@@ -745,3 +745,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Alternatives:** keep the composite as the headline (rejected: every trial reader asked what the unit means); the share of the attainable gain (95% against 82%), kept for the ladder in §5; per-1,000 counts for mild bugs (0.5 against 1.3), rejected as looking trivially small.
 - **Caveat to state:** harm to users barely differs (46 against 48 per 1,000), so the claim is "more mild bugs caught and faster shipping", not "fewer outages"; the speed result holds at the simulated traffic per check.
 - **Reopen if:** the course staff ask for a single score in the abstract.
+
+### D80. The paper moves to its own repository (2026-12-02, User)
+
+- **Decision:** the student writes in a new Overleaf project synced to its own private repository, `BlueDespero/pomdp-canary-paper`, created from a zip of `paper/` at `master` `fe1b274`. Amends D78's process: drafts no longer arrive on this repository's `master`.
+- **Why:** the first Overleaf project, synced to this repository, never held the whole repository. Its push (branch `overleaf-2026-12-02-0335`) deleted 276 files and reverted 12 code files; only its `paper/main.tex` was merged (`fe1b274`). A further push without a conflict would have landed those deletions on `master` directly.
+- **Process:** Claude reads drafts from the paper repository to review them, and pushes regenerated tables or figures there when they change, telling the student to pull in Overleaf. `paper/` in this repository stays the source of the generated files; the prose lives only in the paper repository.
+- **Reopen if:** the student wants the final `main.tex` copied back here for the archive at the end.
