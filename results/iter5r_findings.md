@@ -818,6 +818,7 @@ Each family's setting is chosen on Mozilla T6 + T6b (Nov 2025 to Nov 2026; 115 r
 - **Verdicts (D68):** every contrast against SPRT and CUSUM is "no clear difference". Static SARSOP is "better" than the GLR (wrong flags −13.3 [−20.2, −1.0], detection +3.4). Onset SARSOP detects more than SPRT and CUSUM (+10.2 [+2.3, +25.0]) at more noise (+9.4 [+0.5, +13.8]).
 - **10% budget:** SARSOP as solved and CUSUM have no setting within 10% on the selection set. The static dial ties SPRT and GLR on T6h.
 - **Reading:** chosen on one period and scored on another, no method separates from the tuned rules. The in-sample GLR lead (D75 #5) does not carry over.
+- **Interval caveat (freeze review, 2 Dec):** a bootstrap resample counts only if both families have a setting within the budget on the resampled selection set (`resamples_used`). At 15% that is 1,971 of 2,000 for static SARSOP and 1,377 for onset SARSOP, whose one setting sits near the budget (14.2%); at 10% the dial-against-SPRT rows use 1,636. The intervals are therefore conditional on the method qualifying and may be slightly narrow. The paper uses only this analysis's point estimates (Figure `fig:heldout`), so no paper number depends on these intervals.
 
 ### Item 12. Per-stage belief rules: is the ladder's gap lookahead? (`stage_thresholds*`)
 
