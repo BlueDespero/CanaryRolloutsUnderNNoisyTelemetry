@@ -153,13 +153,18 @@ def main() -> None:
     jobs = [(d, who, (fam, s), seed) for d in MAIN_DRIFTS for who in INPUTS for fam in ("SPRT", "CUSUM")
             for s in settings(fam) for seed in ("tune", "eval")]
     jobs += [(d, who, w, seed) for d in MAIN_DRIFTS for who in SARSOPS for w in HARM_WEIGHTS for seed in ("tune", "eval")]
-    print(f"{len(jobs)} grid runs", flush=True)
+    part = Path(__file__).resolve().parent.parent / ".cache" / "frontier" / f"{os.environ['CANARY_CALIBRATION']}_grid.csv"
+    part.parent.mkdir(parents=True, exist_ok=True)
+    rows = pd.read_csv(part, dtype={"key": str}).to_dict("records") if part.exists() else []  # checkpoint: a restart resumes here
+    done = {(round(r["main_drift"], 6), r["who"], r["key"], r["seed"]) for r in rows}
+    todo = [j for j in jobs if (round(j[0], 6), j[1], repr(j[2]), j[3]) not in done]
+    print(f"{len(jobs)} grid runs, {len(todo)} to do", flush=True)
     with ProcessPoolExecutor(3) as pool:
-        rows = []
-        for i, r in enumerate(pool.map(grid_job, jobs, chunksize=6)):
+        for i, r in enumerate(pool.map(grid_job, todo, chunksize=6)):
             rows.append(r)
-            if i % 200 == 0:
-                print(f"  {i} / {len(jobs)}", flush=True)
+            if i % 60 == 59 or i == len(todo) - 1:
+                pd.DataFrame(rows).to_csv(part, index=False)
+                print(f"  {len(rows)} / {len(jobs)}", flush=True)
     grid = pd.DataFrame(rows)
     grid.to_csv(CAL_RESULTS / "frontier_grid.csv", index=False, float_format="%.6g")
     rng = np.random.default_rng(SEED_BOOT)
