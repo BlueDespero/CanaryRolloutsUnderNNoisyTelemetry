@@ -789,3 +789,10 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Primary outcome:** (b) at 15%: calibrated SARSOP dial minus the best calibrated rule family, detection and wrong flags on T6h, with the D68 verdict.
 - **Prediction (honest):** calibration lowers every method's noise flags; whether SARSOP gains relative to the rules is open. A "SARSOP better" held-out verdict would be reported as post hoc but held-out; a tie or loss is reported the same way.
 - **Reopen if:** too few cases fall on some grid values to solve for (then merge neighbouring values and say so).
+
+### D84. The headline after D81: speed at equal safety (2026-12-03; the student's choice of 2 Dec, applied to the results)
+
+- **Decision:** the paper's simulation headline becomes "at equal mild-bug rates, SARSOP ships healthy releases about 20% faster than the best tuned rule, whatever the rule reads" (D81, figure `tradeoff`), with the pre-registered overall score (+1.42 [1.23, 1.61] outage-min/100 over the SPRT) as the formal test. It **supersedes D79's abstract numbers** ("mild bugs shipped 1.9% vs 5.2%"; "no wrong rollbacks").
+- **Why:** D81 showed that the mild-bug gap depends on the rules' input (the SPRT on 16 symbols or raw numbers ships fewer mild bugs than SARSOP) and the wrong-rollback gap is not significant (0 vs 3 of 1,500), while the speed advantage holds at every matched mild-bug budget, both drifts and all three inputs (+5 to +15 minutes, intervals far from zero), and SARSOP keeps an overall lead over the strongest rule found (CUSUM on raw numbers, +0.70 [+0.57, +0.87]).
+- **Status:** the frontier comparison is post hoc and is labelled so; the pre-registered overall comparison is unchanged.
+- **Open for the student:** whether the trade-off figure replaces Table `tab:per1000` in the body or joins it (space).
