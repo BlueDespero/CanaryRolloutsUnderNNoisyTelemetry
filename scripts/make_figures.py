@@ -1578,7 +1578,7 @@ def tradeoff(drift: float = 0.0344, name: str = "tradeoff") -> None:
     ax.set_xlabel("Minutes to ship a healthy release (lower is better)")
     ax.set_ylabel("Mild-bug releases shipped (%)")
     ax.legend(fontsize=6.5, loc="upper right", frameon=False)
-    ax.set_title("Speed against mild bugs shipped, wrong rollbacks <= 0.2%", loc="left", fontsize=8)
+    ax.set_title("Speed against mild bugs shipped (wrong rollbacks \u2264 0.2%)", loc="left", fontsize=8)
     fig.tight_layout()
     save(fig, name)
 
