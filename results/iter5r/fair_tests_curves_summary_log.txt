@@ -1,6 +1,0 @@
-budget 0.5: None nan/nan vs B6 SPRT (alpha=0.0001, beta=0.95) 0.086/0.50: no setting within the budget
-budget 0.5: None nan/nan vs B8 CUSUM (h=8, bake 1, clear 0) 0.080/0.26: no setting within the budget
-budget 1: SARSOP (false rollback 0.3) 0.051/0.70 vs B6 SPRT (alpha=0.01, beta=0.2) 0.120/0.71: no clear difference
-budget 1: SARSOP (false rollback 0.3) 0.051/0.70 vs B8 CUSUM (h=4, bake 1, clear 0) 0.109/0.96: no clear difference
-budget 2: SARSOP (false rollback 0.3) 0.051/0.70 vs B6 SPRT (alpha=0.01, beta=0.2) 0.120/0.71: no clear difference
-budget 2: SARSOP (false rollback 0.3) 0.051/0.70 vs B8 CUSUM (h=4, bake 1, clear 0) 0.109/0.96: no clear difference

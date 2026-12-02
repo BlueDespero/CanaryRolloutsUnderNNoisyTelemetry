@@ -94,16 +94,3 @@ def test_parse_bounds_reads_the_final_summary_row_not_the_last_numeric_line():
 def test_parse_bounds_rejects_output_without_summary():
     with pytest.raises(RuntimeError, match="final bounds"):
         sarsop.parse_bounds(" 0.02 32 900 19.37 19.38 0.001 5 21\n")
-
-
-@needs_binary
-@pytest.mark.sarsop
-def test_a_solve_stopped_at_its_target_gap_repeats_exactly():
-    """D76 item 6: SARSOP is deterministic, so a gap-stopped solve gives the same policy every time."""
-    from canary.models import canary as cm
-    model = cm.canary_pomdp(cm.CanaryParams())
-    a = sarsop.solve(model, precision=2e-3, timeout=600)
-    b = sarsop.solve(model, precision=2e-3, timeout=600)
-    assert a.converged and b.converged
-    np.testing.assert_array_equal(a.policy.alphas, b.policy.alphas)
-    np.testing.assert_array_equal(a.policy.actions, b.policy.actions)

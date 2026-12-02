@@ -1,9 +1,0 @@
-main_drift,policy,segments,rolled_back,share
-0.0344,SARSOP (28 states),89,66,0.7416
-0.0344,SARSOP-offset (56 states),89,18,0.2022
-0.0344,"B6 SPRT (alpha=0.001, beta=0.8)",89,63,0.7079
-0.0344,"B8 CUSUM (h=5, bake 1, clear 0.25)",89,64,0.7191
-0.0688,SARSOP (28 states),89,21,0.236
-0.0688,SARSOP-offset (56 states),89,2,0.02247
-0.0688,"B6 SPRT (alpha=0.001, beta=0.8)",89,14,0.1573
-0.0688,"B8 CUSUM (h=5, bake 1, clear 0)",89,15,0.1685

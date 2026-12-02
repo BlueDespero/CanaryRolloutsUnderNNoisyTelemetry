@@ -28,13 +28,16 @@
 
 \begin{document}
 
-\title{\note{title}}
-\author{\IEEEauthorblockN{\note{author}}
-\IEEEauthorblockA{\note{affiliation, email}}}
+\title{POMDP compared to static thresholds in canary rollouts management}
+\author{\IEEEauthorblockN{Cezary Troska}
+\IEEEauthorblockA{cezarytroska@gmail.com}}
 \maketitle
 
 \begin{abstract}
 \note{Plan: Abstract (150 words, at most two numbers). Decision; POMDP + SARSOP vs tuned rules; +1.42 outage-equivalent min per 100 releases and mild bugs shipped 1.9\% vs 5.2\%; real data in one clause; cause in one clause; practical takeaway}
+
+%This paper compares the results of decision making during a canary rollout - progressing to the next stage, staying at current stage or rolling back the change - between a Partially Observable Markov Decision Process (POMDP) and best tuned static thresholds under conditions of noisy telemetry. I do it by measuring the performance of both approaches on historical, publicly available rollouts data and simulations that reflect industry error rates, latencies, and bug frequency. The results favor POMDP -  it led to less non-critical bugs reaching 100\% of users (1.9\% vs 5.2\% of the best static threshold) and faster shipping (22\% speed increase). 
+
 \end{abstract}
 
 % Full-width floats go one section before their discussion: IEEE places a figure* at the top of

@@ -1,8 +1,0 @@
-drift 0.0344  SARSOP (28 states)                            rolled back in 66 of 89 healthy 2-h segments
-drift 0.0344  SARSOP-offset (56 states)                     rolled back in 18 of 89 healthy 2-h segments
-drift 0.0344  B6 SPRT (alpha=0.001, beta=0.8)               rolled back in 63 of 89 healthy 2-h segments
-drift 0.0344  B8 CUSUM (h=5, bake 1, clear 0.25)            rolled back in 64 of 89 healthy 2-h segments
-drift 0.0688  SARSOP (28 states)                            rolled back in 21 of 89 healthy 2-h segments
-drift 0.0688  SARSOP-offset (56 states)                     rolled back in 2 of 89 healthy 2-h segments
-drift 0.0688  B6 SPRT (alpha=0.001, beta=0.8)               rolled back in 14 of 89 healthy 2-h segments
-drift 0.0688  B8 CUSUM (h=5, bake 1, clear 0)               rolled back in 15 of 89 healthy 2-h segments

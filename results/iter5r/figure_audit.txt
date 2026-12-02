@@ -1,8 +1,0 @@
-belief_traces_vs_sprt  pdf 7.08 in -> printed 7.16 in (x1.01); smallest text  6.5 pt ->  6.6 pt WARN
-k8s_regression         pdf 3.79 in -> printed 3.50 in (x0.92); smallest text  6.5 pt ->  6.0 pt WARN
-margins_forest         pdf 3.67 in -> printed 3.50 in (x0.95); smallest text  6.5 pt ->  6.2 pt WARN
-model_diagram          pdf 6.00 in -> printed 7.16 in (x1.19); smallest text  6.2 pt ->  7.4 pt OK
-pareto_simple          pdf 3.38 in -> printed 3.50 in (x1.04); smallest text  6.5 pt ->  6.7 pt WARN
-policy_map_row         pdf 7.25 in -> printed 7.16 in (x0.99); smallest text  6.5 pt ->  6.4 pt WARN
-scorecard              pdf 6.82 in -> printed 7.16 in (x1.05); smallest text  6.8 pt ->  7.1 pt OK
-value_ceiling          pdf 3.62 in -> printed 3.50 in (x0.97); smallest text  6.5 pt ->  6.3 pt WARN

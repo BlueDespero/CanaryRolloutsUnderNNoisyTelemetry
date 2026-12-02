@@ -1,4 +1,0 @@
-E3 stage 25%   post hoc: from start   SARSOP 22.3%, nan: better than 2, rule better 6, no clear difference 2 (of 10 tuned rules)
-E3 stage 25%   preregistered          SARSOP 8.0%, 1.35: better than 2, rule better 0, no clear difference 8 (of 10 tuned rules)
-E3 stage 5%    post hoc: from start   SARSOP 23.4%, nan: better than 2, rule better 6, no clear difference 2 (of 10 tuned rules)
-E3 stage 5%    preregistered          SARSOP 8.0%, 1.36: better than 2, rule better 0, no clear difference 8 (of 10 tuned rules)

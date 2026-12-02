@@ -212,22 +212,6 @@ class Calibration:
     llr: np.ndarray  # log P(symbol | bad) - log P(symbol | healthy), shape (9,)
 
 
-def calibrated_telemetry(tel: obs.TelemetryParams, share: float, n: int, rate: float) -> obs.TelemetryParams:
-    """``tel`` with a stage of ``share`` serving ``n`` requests at healthy error rate ``rate``.
-
-    The healthy and silent error rates become ``rate``; the regression and critical rates
-    keep their ratios to healthy (decision D39, capped at 1). Used by the real false-alarm
-    check (:func:`calibrate`) and the replay (:mod:`canary.replay`).
-    """
-    p = tel.error_rate
-    scale = rate / p[0]
-    out = replace(tel, requests_per_window=n / share,
-                  error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
-    if out.n_requests(share) != n:  # pragma: no cover - float round-trip guard
-        raise ValueError(f"calibration gives {out.n_requests(share)} requests, not {n}")
-    return out
-
-
 def calibrate(base: cm.CanaryParams, n: int, rate: float) -> Calibration:
     """The base scenario's monitoring, with its first stage serving n requests at ``rate``.
 
@@ -239,7 +223,12 @@ def calibrate(base: cm.CanaryParams, n: int, rate: float) -> Calibration:
     parameters, i.e. the floored observation table the planning model would use.
     """
     share = base.stages[0]
-    tel = calibrated_telemetry(base.telemetry, share, n, rate)
+    p = base.telemetry.error_rate
+    scale = rate / p[0]
+    tel = replace(base.telemetry, requests_per_window=n / share,
+                  error_rate=(rate, min(p[1] * scale, 1.0), min(p[2] * scale, 1.0), rate))
+    if tel.n_requests(share) != n:  # pragma: no cover - float round-trip guard
+        raise ValueError(f"calibration gives {tel.n_requests(share)} requests, not {n}")
     model = cm.canary_pomdp(replace(base, telemetry=tel, stages=(share,)))
     sprt = SprtPolicy()
     sprt.reset(model)
@@ -411,46 +400,11 @@ def _rate(fired: np.ndarray) -> tuple[float, float]:
     return r, float(np.sqrt(r * (1 - r) / len(fired)))
 
 
-BLOCK_WINDOWS, BOOT_REPS = 12, 2000  # one hour of 5-minute windows (decision D57)
-
-
-def block_bootstrap_means(fired: np.ndarray, block: int = BLOCK_WINDOWS, reps: int = BOOT_REPS,
-                          seed: int = 57) -> np.ndarray:
-    """Moving-block bootstrap of the firing rate (Kunsch 1989).
-
-    Neighbouring real windows are correlated (a slow drift or a steady offset fires
-    many windows in a row), so the binomial standard error is too small. Resampling
-    runs of ``block`` consecutive windows keeps that correlation. Returns ``reps``
-    resampled rates; fewer than two blocks' worth of windows returns the plain rate.
-    """
-    x = np.asarray(fired, float)
-    n = len(x)
-    if n < 2 * block:
-        return np.full(reps, x.mean() if n else np.nan)
-    k = int(np.ceil(n / block))
-    sums = np.convolve(x, np.ones(block), "valid")  # sum of each run of `block` windows
-    starts = np.random.default_rng(seed).integers(0, len(sums), size=(reps, k))
-    return sums[starts].sum(axis=1) / (k * block)
-
-
-def _with_bootstrap(row: dict, fired_real: np.ndarray) -> dict:
-    """Add the block-bootstrap standard error and a 95% interval for the real/simulated ratio."""
-    boot = block_bootstrap_means(fired_real)
-    s = row["sim_rate"]
-    lo, hi = np.percentile(boot, [2.5, 97.5])
-    row["real_se_block"] = float(boot.std(ddof=1))
-    row["ratio_lo"] = lo / s if s > 0 else np.nan
-    row["ratio_hi"] = hi / s if s > 0 else np.nan
-    return row
-
-
 def false_alarm_rates(windows: pd.DataFrame, base: cm.CanaryParams, draws: int, rng: np.random.Generator,
                       has_latency: bool = True, cache: dict | None = None) -> pd.DataFrame:
     """Real and simulated firing rate of every window test, healthy and incident windows apart.
 
-    Standard errors are binomial, treating windows (and draws) as independent; the real
-    rate also gets a block-bootstrap standard error and the ratio a 95% interval
-    (:func:`block_bootstrap_means`), which allow for neighbouring windows being correlated.
+    Standard errors are binomial, treating windows (and draws) as independent.
     """
     real, sim = window_features(windows, base, draws, rng, has_latency, cache)
     incident = windows.incident.to_numpy(bool)
@@ -462,14 +416,12 @@ def false_alarm_rates(windows: pd.DataFrame, base: cm.CanaryParams, draws: int, 
         for t in window_tests():
             if not has_latency and not t.uses_errors:
                 continue
-            fired = np.asarray(t.fires(real), bool)[mask]
-            r, r_se = _rate(fired)
+            r, r_se = _rate(np.asarray(t.fires(real), bool)[mask])
             s, s_se = _rate(np.asarray(t.fires(sim), bool)[sim_mask])
-            rows.append(_with_bootstrap(
-                {"window_kind": kind, "family": t.family, "setting": t.setting,
-                 "is_default": t.is_default, "test": t.test, "n_windows": int(mask.sum()),
-                 "real_rate": r, "real_se": r_se, "sim_rate": s, "sim_se": s_se,
-                 "ratio": r / s if s > 0 else (np.inf if r > 0 else np.nan)}, fired))
+            rows.append({"window_kind": kind, "family": t.family, "setting": t.setting,
+                         "is_default": t.is_default, "test": t.test, "n_windows": int(mask.sum()),
+                         "real_rate": r, "real_se": r_se, "sim_rate": s, "sim_se": s_se,
+                         "ratio": r / s if s > 0 else (np.inf if r > 0 else np.nan)})
     return pd.DataFrame(rows)
 
 
@@ -509,12 +461,10 @@ def alphabet_rates(windows: pd.DataFrame, base: cm.CanaryParams, flag_alphas: tu
         for name, fires in tests.items():
             if name.startswith("latency") and not has_latency:
                 continue
-            fired = fires(levels["real"])[mask]
-            r, r_se = _rate(fired)
+            r, r_se = _rate(fires(levels["real"])[mask])
             s, s_se = _rate(fires(levels["sim"])[sim_mask])
-            rows.append(_with_bootstrap(
-                {"window_kind": kind, "family": "SARSOP tuned alphabet", "setting": f"flag_alphas={flag_alphas}",
-                 "is_default": False, "test": name, "n_windows": int(mask.sum()),
-                 "real_rate": r, "real_se": r_se, "sim_rate": s, "sim_se": s_se,
-                 "ratio": r / s if s > 0 else (np.inf if r > 0 else np.nan)}, fired))
+            rows.append({"window_kind": kind, "family": "SARSOP tuned alphabet", "setting": f"flag_alphas={flag_alphas}",
+                         "is_default": False, "test": name, "n_windows": int(mask.sum()),
+                         "real_rate": r, "real_se": r_se, "sim_rate": s, "sim_se": s_se,
+                         "ratio": r / s if s > 0 else (np.inf if r > 0 else np.nan)})
     return pd.DataFrame(rows)
