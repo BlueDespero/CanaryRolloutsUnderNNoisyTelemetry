@@ -252,3 +252,16 @@ The user asked (30 Nov, two `/goal`s) for the skimming-reviewer report's relabel
 - **Run lesson:** a container restart killed a 2-hour job. `stage_thresholds.py` now checkpoints each finished job and can resume from its log.
 
 **Still to do:** the freeze (code review, `run_all.py --fresh --analysis-only --posthoc` with a clean `git status`, tag, merge, push, `/export` reminder). The D77 steps add about 2.5 hours (`d77_stage_thresholds`). `reviewer_tables.py` writes timing numbers into `compute.tex`, so expect that file to differ after a rerun.
+
+## 2-3 Dec: freeze partly done; the student writes; D78-D84
+
+- **Merged:** `iter-4` into `master` on 2 Dec before the regeneration check finished (D78); the `paper-freeze` tag waits for a clean check.
+- **Paper repository (D80):** the student writes in a separate Overleaf-synced repository, `BlueDespero/pomdp-canary-paper` (cloned at `/home/user/pomdp-canary-paper` in this session). Prose lives only there. Claude fixes pure formatting directly, pushes generated tables/figures and section packs (`notes/packs/`), and never pushes while the student may be editing. The first Overleaf project, synced to this repository, pushed a partial copy that deleted 276 files; only its `main.tex` was merged.
+- **How the student wants help:** `CLAUDE.md` "Paper section packs and reviews": paragraph-by-paragraph packs, three-line review comments, plain words with numbers.
+- **Headline changed (D79, then D81/D84):** the simulation headline is now **speed at equal safety**: at every mild-bug budget SARSOP ships healthy releases 5-9 minutes (about 20%) faster than the fastest tuned rule, whatever the rule reads (9 symbols, 16 symbols, raw numbers); the pre-registered overall score stays the formal test. "1.9% vs 5.2% mild bugs" depends on the rule's input; "no wrong rollbacks" is not significant. Figure `tradeoff`, table `tradeoff.tex`, `results/iter5r/frontier_summary.md`, findings §15.
+- **Real data (D82, D83; findings §13-14):** equivalence within 10 points cannot be shown on the held-out alerts (SARSOP static is at most ~6 points worse than the SPRT at equal noise); per-series calibration of the drift makes every method more sensitive and noisier and does not change the verdict (the problem is the shape of real noise).
+- **New code:** `RawSprt`/`RawCusum` (`src/canary/rawfilter.py`), `scripts/rules_tuned_symbols.py`, `frontier.py` (checkpoints in `.cache/frontier`), `frontier_tables.py`, `calibrated_real.py`; all in `run_all.py`'s post hoc list.
+- **Run lesson (2 Dec):** the container restarts after roughly 15-60 minutes of an idle session, killing running jobs. Long jobs must checkpoint (frontier and stage_thresholds do) and the session must stay active, or be resumed on wake-up.
+- **Regeneration check:** steps through `d62_low_prior` reproduced (order and timings only); `d61_offset` was skipped because it re-solves without a cache for over an hour and kept being killed; the rest is running from `d68_ibm` (2 Dec, 19:00 UTC).
+
+**Still to do:** finish the regeneration check (then tag `paper-freeze` and merge again); review the student's sections as they come; `/export` before the session ends.
