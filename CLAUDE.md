@@ -103,6 +103,7 @@ The student writes the paper section by section (prose in `BlueDespero/pomdp-can
 - Give the reason for every suggestion; respect the student's authorial choices when they have one (signpost sentences, "In this project" to mark modelling assumptions, deliberate repetition).
 - State uncertainty and fairness caveats up front for every number they will quote; they check whether differences could be chance.
 - Don't push to the paper repository while they may be editing; ask them to push first (two Overleaf merge conflicts on 2 Dec).
+- Fix pure formatting errors in the paper (dashes, braces, math notation, LaTeX markup) directly, without listing them in reviews; pull first, push right away, and tell them to pull. Wording stays theirs.
 
 ## Decisions log
 
