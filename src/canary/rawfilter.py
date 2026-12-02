@@ -150,7 +150,7 @@ class _RawRatioMixin:
     The window's log likelihood ratio is log p(errors, shift | bad) - log p(errors, shift | healthy),
     with "bad" the prior mix of regression and critical as in :class:`~canary.policies.SprtPolicy`,
     and the densities of :func:`log_likelihood` (no floor). The error part depends only on the
-    integer count, so it is cached per (stage, count). Without raw telemetry (the terminal
+    integer count, so it is cached per (stage, count, calibration). Without raw telemetry (the terminal
     symbol) the symbol rule's behaviour is kept.
     """
 
@@ -164,9 +164,10 @@ class _RawRatioMixin:
         self.tel = telemetry
 
     def _error_ll(self, stage: int, errors: int) -> np.ndarray:
-        key = (stage, int(errors))
+        tel = self.params.telemetry
+        # the key includes the calibration, so a replay that changes params per window stays correct
+        key = (stage, int(errors), tel.requests_per_window, tuple(tel.error_rate), tel.error_rate_cv)
         if key not in self._err_cache:
-            tel = self.params.telemetry
             self._err_cache[key] = log_likelihood(tel, self.params.stages[stage], int(errors), 0.0,
                                                   channels=("errors",))[:, 0]
         return self._err_cache[key]
