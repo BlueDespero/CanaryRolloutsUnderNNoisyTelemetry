@@ -752,3 +752,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Why:** the first Overleaf project, synced to this repository, never held the whole repository. Its push (branch `overleaf-2026-12-02-0335`) deleted 276 files and reverted 12 code files; only its `paper/main.tex` was merged (`fe1b274`). A further push without a conflict would have landed those deletions on `master` directly.
 - **Process:** Claude reads drafts from the paper repository to review them, and pushes regenerated tables or figures there when they change, telling the student to pull in Overleaf. `paper/` in this repository stays the source of the generated files; the prose lives only in the paper repository.
 - **Reopen if:** the student wants the final `main.tex` copied back here for the archive at the end.
+
+### D81. The best rules on SARSOP's tuned symbols (2026-12-02, User; post hoc)
+
+- **Question (the student's):** the headline compares SARSOP on its tuned 16-symbol alphabet with the SPRT and CUSUM on the default 9, so the rules play at a lower resolution. How much of the headline is the alphabet?
+- **Plan, fixed before the run (`scripts/rules_tuned_symbols.py`):** tune the SPRT and CUSUM on SARSOP's alphabet with the headline protocol unchanged (the same grids, 200 releases per health on the tuning seed), score them on the evaluation seed (1,500 per health) paired with SARSOP, at both drifts. Report share of the attainable gain, mild-bug releases shipped, minutes to ship, healthy releases rolled back, and SARSOP's paired lead.
+- **Prediction:** the rules improve on 16 symbols, mostly in mild bugs shipped (D77: a tuned per-stage belief rule on these symbols reaches 94%); SARSOP keeps a lead of about the size of its like-for-like lead on 9 symbols (+0.94 outage-min/100 over the SPRT).
+- **Status:** post hoc; it does not replace the pre-registered headline, but the paper should report it next to the like-for-like row.
