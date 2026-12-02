@@ -1,0 +1,65 @@
+          test                  policy  detected_share  wrong_flag_share  n_bad  n_noise
+pooled (cases)                  SARSOP        0.460870          0.140000    115      450
+pooled (cases)  calibrated tuned CUSUM        0.608696          0.157778    115      450
+pooled (cases)   calibrated tuned SPRT        0.608696          0.155556    115      450
+pooled (cases) uncalibrated tuned SPRT        0.391304          0.106667    115      450
+           t6h                  SARSOP        0.397727          0.241379     88      203
+           t6h  calibrated tuned CUSUM        0.477273          0.295567     88      203
+           t6h   calibrated tuned SPRT        0.488636          0.295567     88      203
+           t6h uncalibrated tuned SPRT        0.284091          0.192118     88      203
+          test                    rule  detected_diff  detected_diff_lo  detected_diff_hi  wrong_flag_diff  wrong_flag_diff_lo  wrong_flag_diff_hi             verdict
+pooled (cases)  calibrated tuned CUSUM         -0.148            -0.235            -0.061           -0.018              -0.058               0.022 no clear difference
+pooled (cases)   calibrated tuned SPRT         -0.148            -0.235            -0.061           -0.016              -0.053               0.022 no clear difference
+pooled (cases) uncalibrated tuned SPRT          0.070            -0.017             0.165            0.033              -0.002               0.067 no clear difference
+           t6h  calibrated tuned CUSUM         -0.080            -0.216             0.045           -0.054              -0.123               0.010 no clear difference
+           t6h   calibrated tuned SPRT         -0.091            -0.216             0.034           -0.054              -0.123               0.010 no clear difference
+           t6h uncalibrated tuned SPRT          0.114            -0.011             0.227            0.049              -0.015               0.113 no clear difference
+selection 115 real, 450 noise; held out 88, 203; 664 settings
+ budget                 family                                     chosen  selection_detected  selection_wrong  heldout_detected  heldout_wrong
+   0.10                  CUSUM                                        NaN                 NaN              NaN               NaN            NaN
+   0.10                    GLR                              GLR (h=83.77)               0.339            0.091             0.261          0.123
+   0.10          SARSOP static                                        NaN                 NaN              NaN               NaN            NaN
+   0.10                   SPRT            B6 SPRT (alpha=0.05, beta=0.05)               0.383            0.100             0.307          0.187
+   0.10       calibrated CUSUM                                        NaN                 NaN              NaN               NaN            NaN
+   0.10      calibrated SARSOP                                        NaN                 NaN              NaN               NaN            NaN
+   0.10        calibrated SPRT                                        NaN                 NaN              NaN               NaN            NaN
+   0.10 dial calibrated SARSOP         calibrated SARSOP P(bad) > 0.09658               0.426            0.100             0.352          0.207
+   0.10  dial static / symbols           static / symbols P(bad) > 0.1256               0.452            0.080             0.318          0.177
+   0.15                  CUSUM            B8 CUSUM (h=3, bake 1, clear 0)               0.426            0.111             0.375          0.192
+   0.15                    GLR                              GLR (h=2.894)               0.678            0.144             0.375          0.335
+   0.15          SARSOP static                              SARSOP static               0.426            0.116             0.409          0.202
+   0.15                   SPRT             B6 SPRT (alpha=0.01, beta=0.8)               0.426            0.111             0.375          0.192
+   0.15       calibrated CUSUM calibrated B8 CUSUM (h=8, bake 1, clear 0)               0.609            0.144             0.443          0.296
+   0.15      calibrated SARSOP                          calibrated SARSOP               0.461            0.140             0.398          0.241
+   0.15        calibrated SPRT  calibrated B6 SPRT (alpha=0.01, beta=0.2)               0.617            0.149             0.477          0.291
+   0.15 dial calibrated SARSOP          calibrated SARSOP P(bad) > 0.7327               0.470            0.140             0.398          0.227
+   0.15  dial static / symbols           static / symbols P(bad) > 0.1256               0.452            0.080             0.318          0.177
+ budget           model_family           rule_family  detected_diff  detected_diff_lo  detected_diff_hi  wrong_diff             verdict
+   0.10 dial calibrated SARSOP                   GLR          0.091            -0.307             0.193       0.084 no clear difference
+   0.10 dial calibrated SARSOP                  SPRT          0.045            -0.352             0.159       0.020 no clear difference
+   0.10 dial calibrated SARSOP dial static / symbols          0.034            -0.341             0.102       0.030 no clear difference
+   0.15          SARSOP static                 CUSUM          0.034            -0.091             0.193       0.010 no clear difference
+   0.15          SARSOP static                   GLR          0.034            -0.182             0.193      -0.133       SARSOP better
+   0.15          SARSOP static                  SPRT          0.034            -0.080             0.193       0.010 no clear difference
+   0.15          SARSOP static      calibrated CUSUM         -0.034            -0.182             0.102      -0.094 no clear difference
+   0.15          SARSOP static       calibrated SPRT         -0.068            -0.205             0.080      -0.089 no clear difference
+   0.15          SARSOP static dial static / symbols          0.091            -0.023             0.182       0.025 no clear difference
+   0.15      calibrated SARSOP                 CUSUM          0.023            -0.102             0.182       0.049 no clear difference
+   0.15      calibrated SARSOP                   GLR          0.023            -0.182             0.159      -0.094 no clear difference
+   0.15      calibrated SARSOP                  SPRT          0.023            -0.102             0.182       0.049 no clear difference
+   0.15      calibrated SARSOP      calibrated CUSUM         -0.045            -0.193             0.068      -0.054 no clear difference
+   0.15      calibrated SARSOP       calibrated SPRT         -0.080            -0.216             0.045      -0.049 no clear difference
+   0.15      calibrated SARSOP dial static / symbols          0.080            -0.057             0.159       0.064 no clear difference
+   0.15 dial calibrated SARSOP                 CUSUM          0.023            -0.114             0.170       0.034 no clear difference
+   0.15 dial calibrated SARSOP                   GLR          0.023            -0.193             0.148      -0.108 no clear difference
+   0.15 dial calibrated SARSOP                  SPRT          0.023            -0.102             0.170       0.034 no clear difference
+   0.15 dial calibrated SARSOP      calibrated CUSUM         -0.045            -0.193             0.057      -0.069 no clear difference
+   0.15 dial calibrated SARSOP       calibrated SPRT         -0.080            -0.227             0.045      -0.064 no clear difference
+   0.15 dial calibrated SARSOP dial static / symbols          0.080            -0.068             0.148       0.049 no clear difference
+cases per tau: {0.0086: 309, 0.0172: 187, 0.0344: 175, 0.0688: 96, 0.1376: 43, 0.2752: 46}
+tau 0.0086: converged True, relative gap 4.43e-04
+tau 0.0172: converged True, relative gap 4.45e-04
+tau 0.0344: converged True, relative gap 4.80e-04
+tau 0.0688: converged False, relative gap 2.54e-03
+tau 0.1376: converged True, relative gap 5.13e-04
+tau 0.2752: converged True, relative gap 5.37e-04

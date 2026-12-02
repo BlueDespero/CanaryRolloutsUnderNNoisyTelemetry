@@ -1,0 +1,7 @@
+variant,main_drift,test,rule,detected_diff,detected_diff_lo,detected_diff_hi,wrong_flag_diff,wrong_flag_diff_lo,wrong_flag_diff_hi,verdict
+calibrated,0.0344,pooled (cases),calibrated tuned CUSUM,-0.1478,-0.2348,-0.06087,-0.01778,-0.05778,0.02222,no clear difference
+calibrated,0.0344,pooled (cases),calibrated tuned SPRT,-0.1478,-0.2348,-0.06087,-0.01556,-0.05333,0.02222,no clear difference
+calibrated,0.0344,pooled (cases),uncalibrated tuned SPRT,0.06957,-0.01739,0.1654,0.03333,-0.002222,0.06667,no clear difference
+calibrated,0.0344,t6h,calibrated tuned CUSUM,-0.07955,-0.2159,0.04545,-0.05419,-0.1232,0.009852,no clear difference
+calibrated,0.0344,t6h,calibrated tuned SPRT,-0.09091,-0.2159,0.03409,-0.05419,-0.1232,0.009852,no clear difference
+calibrated,0.0344,t6h,uncalibrated tuned SPRT,0.1136,-0.01136,0.2273,0.04926,-0.01478,0.1133,no clear difference
