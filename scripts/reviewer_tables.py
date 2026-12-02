@@ -56,6 +56,7 @@ def per_1000() -> pd.DataFrame:
         if not any(k in r.step for k in LADDER_ROWS):
             continue
         rows.append({"main_drift": r.main_drift, "policy": r.step.split(" (")[0],
+                     "healthy_rolled_back_share": r.healthy_rolled_back, "mild_bugs_shipped_share": r.mild_shipped,
                      "healthy_rolled_back_per_1000": 1000 * prior[0] * r.healthy_rolled_back,
                      "mild_bugs_shipped_per_1000": 1000 * prior[1] * r.mild_shipped,
                      "minutes_to_ship": r.minutes_to_ship,
@@ -67,12 +68,17 @@ def per_1000() -> pd.DataFrame:
         sar = m[m.policy == "SARSOP"].iloc[0]
         a = m[m.policy.str.startswith("Argo static (")].iloc[0]
         rows.append({"main_drift": d, "policy": "Argo static",
+                     "healthy_rolled_back_share": a.false_rollback_rate, "mild_bugs_shipped_share": a.escape_rate_regression,
                      "healthy_rolled_back_per_1000": 1000 * prior[0] * a.false_rollback_rate,
                      "mild_bugs_shipped_per_1000": 1000 * prior[1] * a.escape_rate_regression,
                      "minutes_to_ship": 5 * a.healthy_mean_steps,
                      "outage_minutes_per_1000": 10 * a.harm_minutes_per_100,
                      "behind_sarsop_outage_min_per_1000": 10 * OUTAGE_MIN_PER_100 * (sar["return"] - a["return"])})
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    # D79: time saved by SARSOP (tuned symbols), as a share of each policy's own time to ship a healthy release
+    sar_t = df[df.policy == "SARSOP on its tuned symbols"].set_index("main_drift").minutes_to_ship
+    df["sarsop_time_saving"] = 1 - df.main_drift.map(sar_t) / df.minutes_to_ship
+    return df
 
 
 def _time_per_decision(pol, model, stage, n=2000) -> float:
@@ -133,27 +139,34 @@ def md_table(df: pd.DataFrame) -> str:
 
 
 def latex_per_1000(df: pd.DataFrame) -> str:
-    """Per 1,000 releases at the fitted drift; each header states its denominator; the best value per column in bold."""
+    """The body's outcome table at the fitted drift (D79): rates per kind of release, time to ship and SARSOP's
+    time saving, harm and the overall score per 1,000 releases; each header states its denominator; the best
+    value per outcome column in bold (the two gap-to-SARSOP columns have no "best")."""
     d = df[np.isclose(df.main_drift, MAIN_DRIFTS[0])].copy()
     d = d[~d.policy.str.contains("points table")]  # D77 round 3: readers took it for a separate method
-    cols = [("healthy_rolled_back_per_1000", "{:.1f}"), ("mild_bugs_shipped_per_1000", "{:.1f}"),
-            ("minutes_to_ship", "{:.0f}"), ("outage_minutes_per_1000", "{:.0f}"),
-            ("behind_sarsop_outage_min_per_1000", "{:+.1f}")]
-    best = {c: f.format(d[c].min()) for c, f in cols[:-1]}  # the last column is a gap to SARSOP: no "best"
+    pc = lambda v: f"{100 * v:.1f}\\%"
+    cols = [("healthy_rolled_back_share", pc), ("mild_bugs_shipped_share", pc),
+            ("minutes_to_ship", "{:.0f}".format), ("sarsop_time_saving", lambda v: f"{100 * v:+.0f}\\%".replace("-", "$-$")),
+            ("outage_minutes_per_1000", "{:.0f}".format), ("behind_sarsop_outage_min_per_1000", "{:+.1f}".format)]
+    gaps = ("sarsop_time_saving", "behind_sarsop_outage_min_per_1000")
+    best = {c: f(d[c].min()) for c, f in cols if c not in gaps}
 
-    def cell(c, f, v):
-        t = f.format(v)
-        if c == "behind_sarsop_outage_min_per_1000" and abs(v) < 0.05:
-            t = "0.0"
-        return f"\\textbf{{{t}}}" if c in best and f.format(v) == best[c] else t
+    def cell(c, f, v, sarsop):
+        if c in gaps and sarsop:
+            return "---"
+        t = f(v)
+        return f"\\textbf{{{t}}}" if c in best and t == best[c] else t
 
-    body = "\n".join(f"{PLAIN.get(r.policy, r.policy)} & " + " & ".join(cell(c, f, getattr(r, c)) for c, f in cols)
+    short = {**PLAIN, "belief threshold B7": "Belief threshold", "SPRT, tuned": "SPRT, tuned (best rule)",
+             "Argo static": "Argo gate, tuned"}  # short labels: the table is scaled to the column width
+    body = "\n".join(f"{short.get(r.policy, r.policy)} & "
+                      + " & ".join(cell(c, f, getattr(r, c), r.policy == "SARSOP on its tuned symbols") for c, f in cols)
                       + " \\\\" for r in d.itertuples())
-    return ("\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\n"
-            " & Healthy & Mild bugs & Minutes & Harm only & Total cost \\\\\n"
-            "Policy & rolled back & shipped & to ship & (outage- & vs SARSOP \\\\\n"
-            " & per 1,000 & per 1,000 & (healthy & minutes per & (outage-eq.\\ min \\\\\n"
-            " & releases & releases & release) & 1,000) & per 1,000) \\\\\n\\midrule\n"
+    return ("\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
+            " & Healthy & Mild-bug & Minutes & Time & Harm & Overall \\\\\n"
+            "Policy & releases & releases & to ship & saved & (outage- & score \\\\\n"
+            " & rolled & shipped & a healthy & by & min per & vs SARSOP \\\\\n"
+            " & back & & release & SARSOP & 1,000) & (per 1,000) \\\\\n\\midrule\n"
             + body + "\n\\bottomrule\n\\end{tabular}\n")
 
 

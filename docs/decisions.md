@@ -737,3 +737,11 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Process from now on:** the student's prose arrives on `master` from Overleaf. Claude does not edit `paper/main.tex` (no merge conflicts with Overleaf); fixes found by the check go on `iter-4` and are merged again, and the student is told which numbers changed. Claude may critique drafts the student pushes (numbers against `paper/NUMBERS.md` and `CLAIMS.md`, compile warnings, page fit, the section plan), but does not write the prose.
 - **Freeze-review outcome:** no bug changing a reported number; three small fixes (`6d7dbed`) and one recorded caveat (`b6730ff`).
 - **Reopen if:** the regeneration check finds a difference in a reported number.
+
+### D79. Lead with concrete outcomes, not the composite score (2026-12-02, User)
+
+- **Decision:** the abstract reports two outcomes an engineer already measures: mild-bug releases shipped (1.9% against 5.2% for the tuned SPRT) and time to ship a healthy release as a relative saving (about 22% less: 25.7 against 33.0 minutes). The composite score (outage-equivalent minutes per 1,000 releases, 14.2 better) moves to §5, after the concrete outcomes, as the pre-registered formal test. Table II (`per1000.tex`) now shows rates per kind of release and a "Time saved by SARSOP" column.
+- **Why:** the student found the composite unintuitive for a software engineer deciding whether to use the approach, and minutes alone do not carry over to rollouts with other check lengths. SARSOP is at least as good as the SPRT on every component, so showing the parts needs no trade-off explanation.
+- **Alternatives:** keep the composite as the headline (rejected: every trial reader asked what the unit means); the share of the attainable gain (95% against 82%), kept for the ladder in §5; per-1,000 counts for mild bugs (0.5 against 1.3), rejected as looking trivially small.
+- **Caveat to state:** harm to users barely differs (46 against 48 per 1,000), so the claim is "more mild bugs caught and faster shipping", not "fewer outages"; the speed result holds at the simulated traffic per check.
+- **Reopen if:** the course staff ask for a single score in the abstract.
