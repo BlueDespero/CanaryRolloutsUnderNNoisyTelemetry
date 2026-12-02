@@ -35,7 +35,13 @@ from scipy.special import logsumexp
 
 from canary.models import canary as cm
 from canary.models import observation as obs
-from canary.policies import AlphaVectorPolicy, BeliefThreshold, terminal_index
+from canary.policies import (
+    AlphaVectorPolicy,
+    BeliefThreshold,
+    CusumPolicy,
+    SprtPolicy,
+    terminal_index,
+)
 
 CHANNELS = {"full": ("errors", "latency"), "latency": ("latency",), "error": ("errors",)}
 _LOG_ZW = np.log(obs._Z_W)
@@ -136,3 +142,57 @@ class RawBeliefThreshold(_RawMixin, BeliefThreshold):
     view: str = "full"
     offsets: tuple = field(default=(0.0,))
     tail: str = "normal"
+
+
+class _RawRatioMixin:
+    """SPRT/CUSUM evidence from a window's raw numbers instead of its symbol (decision D81, item 4).
+
+    The window's log likelihood ratio is log p(errors, shift | bad) - log p(errors, shift | healthy),
+    with "bad" the prior mix of regression and critical as in :class:`~canary.policies.SprtPolicy`,
+    and the densities of :func:`log_likelihood` (no floor). The error part depends only on the
+    integer count, so it is cached per (stage, count). Without raw telemetry (the terminal
+    symbol) the symbol rule's behaviour is kept.
+    """
+
+    def reset(self, model) -> None:
+        super().reset(model)
+        self.tel = None
+        if not hasattr(self, "_err_cache"):
+            self._err_cache = {}
+
+    def see_telemetry(self, telemetry) -> None:
+        self.tel = telemetry
+
+    def _error_ll(self, stage: int, errors: int) -> np.ndarray:
+        key = (stage, int(errors))
+        if key not in self._err_cache:
+            tel = self.params.telemetry
+            self._err_cache[key] = log_likelihood(tel, self.params.stages[stage], int(errors), 0.0,
+                                                  channels=("errors",))[:, 0]
+        return self._err_cache[key]
+
+    def log_ratio(self, action: int, observation: int) -> float:
+        if self.tel is None:
+            return super().log_ratio(action, observation)
+        tel, t = self.params.telemetry, self.tel
+        self.tel = None
+        se = tel.latency_se(tel.n_requests(self.params.stages[self.stage]))
+        ll = self._error_ll(self.stage, t.errors) + stats.norm.logpdf(t.latency_shift, tel.delta, se)
+        bad = [cm.HEALTH.index("regression"), cm.HEALTH.index("critical")]
+        with np.errstate(divide="ignore"):
+            lw = np.log(self.bad_weights)
+        return float(logsumexp(ll[bad] + lw) - ll[cm.HEALTH.index("healthy")])
+
+
+@dataclass
+class RawSprt(_RawRatioMixin, SprtPolicy):
+    """B6 on raw numbers (D81 item 4)."""
+
+    params: cm.CanaryParams | None = None
+
+
+@dataclass
+class RawCusum(_RawRatioMixin, CusumPolicy):
+    """B8 on raw numbers (D81 item 4)."""
+
+    params: cm.CanaryParams | None = None
