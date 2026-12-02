@@ -1,0 +1,13 @@
+drift 0.0344 SPRT   9 (default)            share 81.8%  mild shipped 5.2%  minutes 33.0  healthy rolled back 0.20%  SARSOP minus it +1.42 ± 0.10 outage-min/100  (B6 SPRT (alpha=0.001, beta=0.8))
+drift 0.0344 SPRT   16 (SARSOP's tuned)    share 81.6%  mild shipped 1.1%  minutes 34.3  healthy rolled back 0.53%  SARSOP minus it +1.43 ± 0.14 outage-min/100  (B6 SPRT (alpha=0.001, beta=0.95))
+drift 0.0344 SARSOP 16 (SARSOP's tuned)    share 95.2%  mild shipped 1.9%  minutes 25.7  healthy rolled back 0.00%  SARSOP minus it +0.00 ± 0.00 outage-min/100  (SARSOP)
+drift 0.0688 SPRT   9 (default)            share 78.1%  mild shipped 10.9%  minutes 32.6  healthy rolled back 0.20%  SARSOP minus it +1.71 ± 0.10 outage-min/100  (B6 SPRT (alpha=0.001, beta=0.8))
+drift 0.0688 SPRT   16 (SARSOP's tuned)    share 78.8%  mild shipped 1.3%  minutes 37.2  healthy rolled back 0.20%  SARSOP minus it +1.64 ± 0.09 outage-min/100  (B6 SPRT (alpha=0.001, beta=0.8))
+drift 0.0688 SARSOP 16 (SARSOP's tuned)    share 94.3%  mild shipped 1.9%  minutes 26.1  healthy rolled back 0.00%  SARSOP minus it +0.00 ± 0.00 outage-min/100  (SARSOP)
+drift 0.0344 CUSUM  9 (default)            share 82.1%  mild shipped 8.5%  minutes 31.4  healthy rolled back 0.20%  SARSOP minus it +1.38 ± 0.10 outage-min/100  (B8 CUSUM (h=5, bake 1, clear 0.25))
+drift 0.0344 CUSUM  16 (SARSOP's tuned)    share 86.1%  mild shipped 2.1%  minutes 31.4  healthy rolled back 0.40%  SARSOP minus it +0.96 ± 0.12 outage-min/100  (B8 CUSUM (h=4, bake 1, clear 0.25))
+drift 0.0344 SARSOP 16 (SARSOP's tuned)    share 95.2%  mild shipped 1.9%  minutes 25.7  healthy rolled back 0.00%  SARSOP minus it +0.00 ± 0.00 outage-min/100  (SARSOP)
+drift 0.0688 CUSUM  9 (default)            share 78.4%  mild shipped 11.3%  minutes 32.3  healthy rolled back 0.20%  SARSOP minus it +1.67 ± 0.10 outage-min/100  (B8 CUSUM (h=5, bake 1, clear 0))
+drift 0.0688 CUSUM  16 (SARSOP's tuned)    share 82.6%  mild shipped 8.8%  minutes 30.9  healthy rolled back 0.13%  SARSOP minus it +1.23 ± 0.09 outage-min/100  (B8 CUSUM (h=6, bake 1, clear 0.25))
+drift 0.0688 SARSOP 16 (SARSOP's tuned)    share 94.3%  mild shipped 1.9%  minutes 26.1  healthy rolled back 0.00%  SARSOP minus it +0.00 ± 0.00 outage-min/100  (SARSOP)
+wrote /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5r/rules_tuned_symbols.csv

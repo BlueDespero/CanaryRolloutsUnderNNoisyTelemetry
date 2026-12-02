@@ -836,3 +836,18 @@ Three belief rules with no lookahead, tuned by coordinate descent on the tuning 
 - **Reading:** SARSOP's simulated lead comes mostly from the structure of its policy (hold when unsure, a bar that depends on the stage), which a search over 10 thresholds can find given the same symbols and 4,000 simulated releases. SARSOP finds that structure by planning, with no search and with a certified bound. CLAIMS S1 is reworded accordingly.
 - **Run note:** a container restart stopped the run after most jobs had finished two sweeps; it was resumed from its log (`--resume-log`), and the three jobs that had finished reproduced their numbers exactly.
 
+
+### D81. The best rules on SARSOP's tuned symbols (post hoc; `rules_tuned_symbols*`)
+
+The SPRT and CUSUM tuned and scored on SARSOP's 16-symbol alphabet with the headline protocol (fitted drift / 2× drift):
+
+| Rule | Symbols | Share of attainable gain | Mild-bug releases shipped | Minutes to ship | Healthy rolled back | SARSOP's lead (outage-min/100) |
+|---|---|---|---|---|---|---|
+| SPRT | 9 (headline) | 81.8% / 78.1% | 5.2% / 10.9% | 33.0 / 32.6 | 0.20% / 0.20% | +1.42 ± 0.10 / +1.71 ± 0.10 |
+| SPRT | 16 | 81.6% / 78.8% | 1.1% / 1.3% | 34.3 / 37.2 | 0.53% / 0.20% | +1.43 ± 0.14 / +1.64 ± 0.09 |
+| CUSUM | 9 | 82.1% / 78.4% | 8.5% / 11.3% | 31.4 / 32.3 | 0.20% / 0.20% | +1.38 ± 0.10 / +1.67 ± 0.10 |
+| CUSUM | 16 | 86.1% / 82.6% | 2.1% / 8.8% | 31.4 / 30.9 | 0.40% / 0.13% | +0.96 ± 0.12 / +1.23 ± 0.09 |
+| SARSOP | 16 | 95.2% / 94.3% | 1.9% / 1.9% | 25.7 / 26.1 | 0.00% / 0.00% | — |
+
+- **The prediction held:** on SARSOP's own symbols the best rule (CUSUM) trails SARSOP by +0.96 ± 0.12 outage-min/100, about SARSOP's like-for-like lead on the 9 symbols (+0.94). SARSOP's overall lead does not come from the alphabet.
+- **But the mild-bug comparison does depend on it:** given the 16 symbols, the SPRT ships fewer mild bugs than SARSOP (1.1% against 1.9%), paying with slower shipping (34 against 26 minutes) and more wrong rollbacks (0.53% against 0%). So "1.9% against 5.2% of mild bugs shipped" is a comparison of different inputs; SARSOP's robust advantages are speed and no wrong rollbacks, at an overall lead of about 10-14 outage-min per 1,000 releases whichever symbols the rules read.
