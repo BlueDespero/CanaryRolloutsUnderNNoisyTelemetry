@@ -13,7 +13,8 @@ for the static and onset beliefs from symbols and from raw numbers; and static a
 SARSOP as solved (one setting each). The bootstrap resamples both the selection cases
 (within test and class) and the T6h cases (alert summaries, the incident unit), and redoes
 the selection in every resample, so the interval includes the selection's own noise.
-Verdicts use the D68 rule.
+Verdicts use the D68 rule. D82 adds 90% intervals and equivalence within 10 and 5 points of detection
+(two one-sided tests at 5%: the 90% interval inside the margin; margins chosen after seeing the interval widths).
 
 Writes results/<cal>/heldout_budget_{points,decisions}.csv.
 Usage: OMP_NUM_THREADS=1 CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/heldout_budget.py
@@ -32,6 +33,7 @@ from fair_tests import _verdict
 from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
 
 BUDGETS = (0.10, 0.15)
+EQUIV_MARGINS = (10, 5)  # D82: equivalence margins in points of detection (primary 10)
 REPS, SEED = 2000, 79
 D0 = MAIN_DRIFTS[0]
 DIALS = ("static / symbols", "static / raw", "onset / symbols", "onset / raw")
@@ -145,11 +147,16 @@ def main() -> None:
             bw = np.array([b[sf][1] - b[rf][1] for b in ok])
             d_lo, d_hi = np.quantile(bd, [0.025, 0.975])
             w_lo, w_hi = np.quantile(bw, [0.025, 0.975])
+            d90, w90 = np.quantile(bd, [0.05, 0.95]), np.quantile(bw, [0.05, 0.95])  # D82: TOST at 5% per side
             rows.append({**row, "model_detected": held[sf][0], "model_wrong": held[sf][1],
                          "rule_detected": held[rf][0], "rule_wrong": held[rf][1],
                          "detected_diff": dd, "detected_diff_lo": d_lo, "detected_diff_hi": d_hi,
                          "wrong_diff": dw, "wrong_diff_lo": w_lo, "wrong_diff_hi": w_hi,
-                         "verdict": _verdict(d_lo, d_hi, w_lo, w_hi, dd, dw), "resamples_used": len(ok)})
+                         "verdict": _verdict(d_lo, d_hi, w_lo, w_hi, dd, dw), "resamples_used": len(ok),
+                         "detected_diff_lo90": d90[0], "detected_diff_hi90": d90[1],
+                         "wrong_diff_lo90": w90[0], "wrong_diff_hi90": w90[1],
+                         **{f"detection_equivalent_within_{m}pts": bool(-m / 100 < d90[0] and d90[1] < m / 100)
+                            for m in EQUIV_MARGINS}})
     pts, dec = pd.DataFrame(points), pd.DataFrame(rows)
     pts.to_csv(CAL_RESULTS / "heldout_budget_points.csv", index=False, float_format="%.4g")
     dec.to_csv(CAL_RESULTS / "heldout_budget_decisions.csv", index=False, float_format="%.4g")

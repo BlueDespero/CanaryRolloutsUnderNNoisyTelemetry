@@ -865,3 +865,11 @@ The SPRT and CUSUM tuned and scored on SARSOP's 16-symbol alphabet with the head
 - **Reading:** SARSOP is not "worse but faster". At the headline prices it picks speed because those prices value five minutes on every healthy release above an occasional mild bug; priced otherwise, it catches as many mild bugs as the best rule setting at about 10 minutes less per healthy release. No rule setting matches it on speed, mild bugs and wrong rollbacks together.
 - **Wrong rollbacks alone are not evidence:** 0 of 1,500 healthy releases against 3 (0.2%) is not significant (Fisher p ≈ 0.25); against 8 (0.53%) it is (p ≈ 0.008).
 - Caveats: post hoc, fitted drift only; SARSOP's points are each re-solved for their harm weight, the rules' settings are a fixed grid.
+
+## 13. D82: equivalence bounds on the held-out matched budgets (post hoc; `heldout_budget_decisions.csv`)
+
+Two one-sided tests at 5% (90% bootstrap intervals) on the D77 held-out comparisons (settings chosen on Mozilla T6+T6b, scored on T6h; 88 real regressions, 203 noise alerts):
+
+- **No pair is equivalent within 10 points of detection, let alone 5.** The prediction (equivalence within 10 points at the 15% budget) failed: the 90% intervals span about 20-30 points (for example SARSOP static minus the tuned SPRT, +3.4 [-5.7, +18.2] points).
+- **One one-sided bound holds:** SARSOP as solved (static model) is not worse than the tuned SPRT or CUSUM by more than 10 points of detection at the 15% budget (lower 90% bounds -5.7 and -6.8), at a similar noise rate (+1.0 [-7.4, +5.4] points). Against the GLR the bound is -13.6.
+- **Reading for the paper:** with these samples the data cannot show the methods equal; they can say SARSOP is at most a few points worse and possibly much better at equal noise. "No clear difference" stays the verdict; the bound is the most the data support.
