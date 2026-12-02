@@ -39,6 +39,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
 
+import d75_stats
 import numpy as np
 import pandas as pd
 from cusum import GRID as CUSUM_GRID
@@ -363,12 +364,8 @@ def cmd_curves() -> None:
 
 
 def _verdict(d_lo, d_hi, f_lo, f_hi, ddet, dfa) -> str:
-    """The D68 decision rule (SARSOP minus the rule; detection up and false alarms down are good)."""
-    if (d_lo > 0 and dfa <= 0) or (f_hi < 0 and ddet >= 0):
-        return "SARSOP better"
-    if (d_hi < 0 and dfa >= 0) or (f_lo > 0 and ddet <= 0):
-        return "rule better"
-    return "no clear difference"
+    """The D68 decision rule; one tested copy lives in d75_stats.verdict."""
+    return d75_stats.verdict(d_lo, d_hi, f_lo, f_hi, ddet, dfa)
 
 
 def cmd_curves_summary() -> None:

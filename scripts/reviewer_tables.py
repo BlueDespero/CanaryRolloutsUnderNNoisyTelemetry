@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 from fair_tests import ibm_solution, main_solution
 from run_iter2 import CAL_RESULTS, MAIN, MAIN_DRIFTS, realistic_params
+from value_ceiling import OUTAGE_MIN_PER_100
 
 from canary.models import canary as cm
 from canary.policies import AlphaVectorPolicy
@@ -70,7 +71,7 @@ def per_1000() -> pd.DataFrame:
                      "mild_bugs_shipped_per_1000": 1000 * prior[1] * a.escape_rate_regression,
                      "minutes_to_ship": 5 * a.healthy_mean_steps,
                      "outage_minutes_per_1000": 10 * a.harm_minutes_per_100,
-                     "behind_sarsop_outage_min_per_1000": 10 * 294.0 * (sar["return"] - a["return"])})
+                     "behind_sarsop_outage_min_per_1000": 10 * OUTAGE_MIN_PER_100 * (sar["return"] - a["return"])})
     return pd.DataFrame(rows)
 
 
@@ -138,13 +139,13 @@ def latex_per_1000(df: pd.DataFrame) -> str:
     cols = [("healthy_rolled_back_per_1000", "{:.1f}"), ("mild_bugs_shipped_per_1000", "{:.1f}"),
             ("minutes_to_ship", "{:.0f}"), ("outage_minutes_per_1000", "{:.0f}"),
             ("behind_sarsop_outage_min_per_1000", "{:+.1f}")]
-    best = {c: f.format(d[c].min()) for c, f in cols}
+    best = {c: f.format(d[c].min()) for c, f in cols[:-1]}  # the last column is a gap to SARSOP: no "best"
 
     def cell(c, f, v):
         t = f.format(v)
         if c == "behind_sarsop_outage_min_per_1000" and abs(v) < 0.05:
             t = "0.0"
-        return f"\\textbf{{{t}}}" if f.format(v) == best[c] else t
+        return f"\\textbf{{{t}}}" if c in best and f.format(v) == best[c] else t
 
     body = "\n".join(f"{PLAIN.get(r.policy, r.policy)} & " + " & ".join(cell(c, f, getattr(r, c)) for c, f in cols)
                       + " \\\\" for r in d.itertuples())
