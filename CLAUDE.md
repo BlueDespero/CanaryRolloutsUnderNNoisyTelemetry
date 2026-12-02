@@ -94,6 +94,16 @@ The user asked (13 Nov) for plans, findings and replies that need little domain 
 - Report comparisons in measurable units: % of bad releases shipped, % of healthy releases wrongly rolled back, minutes to ship, outage-minutes. A bare score difference is not enough.
 - When asking the user to decide something, explain the trade-off in plain words first, with a concrete example from the project.
 
+### Paper section packs and reviews (the user's preferences, 2 Dec)
+
+The student writes the paper section by section (prose in `BlueDespero/pomdp-canary-paper`, D80). What helps them understand and write fast:
+- **Section packs go paragraph by paragraph, in reading order.** For each paragraph: what it does (the reader's question), the formal piece it is (S, A, O, T, R, a result, ...), the facts with source files, a plain-words explanation with one concrete number or example, why it is there, its strength (pre-registered / planned / post hoc, with uncertainty), and the pitfalls. End with ready-to-paste LaTeX for tables, the choices (with a recommendation and its reason, asked as clickable questions), and 2-3 self-check questions.
+- **Reviews use the same paragraph numbers;** each comment is three short lines (you wrote, the issue, what is true), marked must fix / should fix / optional. Quote the student's own text instead of naming things ("the rule"), and refer to tables and figures by label, since numbers move.
+- Explain every term in plain words with a concrete number the first time; never assume jargon (they asked about "one-sided tail probability", "per-request spread of log-latency", "16 symbols").
+- Give the reason for every suggestion; respect the student's authorial choices when they have one (signpost sentences, "In this project" to mark modelling assumptions, deliberate repetition).
+- State uncertainty and fairness caveats up front for every number they will quote; they check whether differences could be chance.
+- Don't push to the paper repository while they may be editing; ask them to push first (two Overleaf merge conflicts on 2 Dec).
+
 ## Decisions log
 
 Record every decision that shapes the project in `docs/decisions.md`: modelling, evaluation, data, process, and the user's choices. Give the date, who decided, the alternatives, the reason and evidence, and what would reopen it. Add the entry when the decision is made, not later. When a decision changes, mark the old entry superseded and add a new one; never delete. Undecided questions go in as **Open**.
