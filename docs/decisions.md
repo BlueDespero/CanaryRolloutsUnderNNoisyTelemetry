@@ -728,3 +728,20 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **Per-stage rules (item 12):** a tuned two-threshold rule with hold reaches 88% on the rules' symbols (SARSOP 91%, still +0.27 ± 0.12 ahead) and 94% on SARSOP's symbols (SARSOP 95%, +0.15 ± 0.09, not significant; +0.51 ± 0.15 at 2× drift). The prediction held only in part; CLAIMS S1 now says most of the gain is holding with stage-dependent thresholds, which planning finds without a search.
   - **Presentation:** three rounds of trial drafts and role-played reviews (TA scores 71, 75, 72) shaped plan version 5 and the figure set.
 
+
+### D78. Merge before the regeneration check; the student writes in Overleaf on master (2026-12-02, User)
+
+- **Decision:** merge `iter-4` into `master` (merge commit `06f8707`) right after the freeze code review, without waiting for the full regeneration check (`run_all.py --fresh --analysis-only --posthoc`), which takes most of a night. The `paper-freeze` tag still waits for a clean check. Amends D59's order (review, regenerate, then merge).
+- **Why:** the student writes in an Overleaf project synced by GitHub to the default branch only (`master`), and the deadline is Fri 4 Dec. The paper's source files do not depend on the check; the only expected differences are run times (`compute.tex`, `sweep_checks.json`) and the per-1,000 table's bold, changed by the review.
+- **Alternatives:** wait for the check (loses an evening of writing); upload `paper/` to an unsynced Overleaf project (loses the history used for the AI-use audit trail).
+- **Process from now on:** the student's prose arrives on `master` from Overleaf. Claude does not edit `paper/main.tex` (no merge conflicts with Overleaf); fixes found by the check go on `iter-4` and are merged again, and the student is told which numbers changed. Claude may critique drafts the student pushes (numbers against `paper/NUMBERS.md` and `CLAIMS.md`, compile warnings, page fit, the section plan), but does not write the prose.
+- **Freeze-review outcome:** no bug changing a reported number; three small fixes (`6d7dbed`) and one recorded caveat (`b6730ff`).
+- **Reopen if:** the regeneration check finds a difference in a reported number.
+
+### D79. Lead with concrete outcomes, not the composite score (2026-12-02, User)
+
+- **Decision:** the abstract reports two outcomes an engineer already measures: mild-bug releases shipped (1.9% against 5.2% for the tuned SPRT) and time to ship a healthy release as a relative saving (about 22% less: 25.7 against 33.0 minutes). The composite score (outage-equivalent minutes per 1,000 releases, 14.2 better) moves to §5, after the concrete outcomes, as the pre-registered formal test. Table II (`per1000.tex`) now shows rates per kind of release and a "Time saved by SARSOP" column.
+- **Why:** the student found the composite unintuitive for a software engineer deciding whether to use the approach, and minutes alone do not carry over to rollouts with other check lengths. SARSOP is at least as good as the SPRT on every component, so showing the parts needs no trade-off explanation.
+- **Alternatives:** keep the composite as the headline (rejected: every trial reader asked what the unit means); the share of the attainable gain (95% against 82%), kept for the ladder in §5; per-1,000 counts for mild bugs (0.5 against 1.3), rejected as looking trivially small.
+- **Caveat to state:** harm to users barely differs (46 against 48 per 1,000), so the claim is "more mild bugs caught and faster shipping", not "fewer outages"; the speed result holds at the simulated traffic per check.
+- **Reopen if:** the course staff ask for a single score in the abstract.

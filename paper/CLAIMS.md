@@ -13,7 +13,7 @@ Numbers are at the fitted drift (0.0344) unless stated. "Outage-min/100" is outa
 
 | # | Claim | Evidence | Status | Source |
 |---|---|---|---|---|
-| P | In a simulator calibrated to public production data, SARSOP's policy costs less than every tuned industry rule. | +1.42 ± 0.10 outage-min/100 over the tuned SPRT (+1.71 at 2× drift); 69 of 72 margins are wins and 67 survive Holm; 95% of the attainable gain against 82% for the SPRT; mild bugs shipped 1.9% (1.3-2.8) against 5.2%, with no healthy release rolled back. | Pre-registered (the iteration 5 fit gives the same headline: +1.43); iter5r is the post hoc refit (D58) | `results/iter5r/stats.md`, `results/iter5r_findings.md` §1-2 |
+| P | In a simulator calibrated to public production data, SARSOP's policy costs less than every tuned industry rule. | +1.42 ± 0.10 outage-min/100 over the tuned SPRT (+1.71 at 2× drift); 69 of 72 margins are wins and 67 survive Holm; 95% of the attainable gain against 82% for the SPRT; mild bugs shipped 1.9% (1.3-2.8) against 5.2%, with no healthy release rolled back. Concrete framing for the abstract (D79): a healthy release ships in 25.7 against 33.0 minutes (22% less time; the floor is 25 minutes, one 5-minute check per stage); harm to users barely differs (4.63 against 4.84 outage-min/100), so the claim is "catches more mild bugs and ships faster", not "fewer outages". Against the visible-bug oracle SARSOP leaves 0.51 outage-min/100 of avoidable cost and the SPRT 1.93 (74% less). | Pre-registered (the iteration 5 fit gives the same headline: +1.43); iter5r is the post hoc refit (D58) | `results/iter5r/stats.md`, `results/iter5r_findings.md` §1-2 |
 
 ## Secondary claims
 

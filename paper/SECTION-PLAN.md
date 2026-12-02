@@ -44,7 +44,7 @@ All three trial readers got lost on undefined terms. Define each term in one cla
 |---|---|---|
 | canary / staged rollout | a new version is given to a growing share of users (1%, 5% ... 50%) before everyone | §1 |
 | noise alert | an alert that engineers later judged invalid | §1 |
-| outage-equivalent minutes per 1,000 releases | harm, waiting and wrong rollbacks priced in minutes of full outage; one unit of the model's reward = 2.94 such minutes. **Use per 1,000 releases everywhere in the body** (Table II and every body figure use it; round 3's undergraduate tripped over per 100 in the text against per 1,000 in the table) | §2 (the abstract glosses it in a few words) |
+| outage-equivalent minutes per 1,000 releases ("the overall score") | harm, waiting and wrong rollbacks priced in minutes of full outage; one unit of the model's reward = 2.94 such minutes. It is what the solver optimises and what the pre-registered test compares, but engineers find it hard to relate to (the student, 2 Dec, D79), so it comes **after** the concrete outcomes (mild-bug releases shipped, time to ship, healthy releases rolled back) and never in the abstract. **Use per 1,000 releases for it everywhere in the body** (Table II and every body figure use it; round 3's undergraduate tripped over per 100 in the text against per 1,000 in the table) | §2 (the abstract leaves it out) |
 | symbols (the observation alphabet) | each 5-minute window is reduced to a few levels per signal (normal / slight / elevated / severe); SARSOP's cut-offs between levels are tuned the way the rules' thresholds are | §2, two sentences |
 | silent bug | a bad release whose telemetry looks healthy | §2 |
 | SPRT, CUSUM, belief threshold, static gates | one clause each | §3 |
@@ -80,7 +80,7 @@ Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but
 
 | Result | Only home | Elsewhere at most |
 |---|---|---|
-| Simulation headline (14 outage-equivalent minutes per 1,000 releases; mild bugs shipped) | §5 | Abstract: the same two numbers; nowhere else |
+| Simulation headline (mild-bug releases shipped 1.9% vs 5.2%; about 22% less time to ship a healthy release; then the overall score, 14 per 1,000) | §5 | Abstract: the first two numbers only; nowhere else |
 | How SARSOP decides (holding, per-stage thresholds) | §5 with the policy figure | §9: one clause, no numbers |
 | Robustness (69 of 72, the loss, its cause and its post hoc remedy) | §5 with the margins figure | nowhere else |
 | Real-data verdict ("no clear win") | §6, its last sentence | Abstract: one clause. §9: one clause. Not in §1, §5, §7 or any caption (both trial drafts repeated it five or six times; Figure 1 no longer carries a banner) |
@@ -120,12 +120,12 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 
 ### Abstract (about 150 words; at most two numbers)
 
-**For:** everyone. The first trial abstract had about ten numbers, and all three readers found it too dense. Even two numbers drew "what is an outage-equivalent minute?" in round 2, so gloss the unit concretely.
+**For:** everyone. The first trial abstract had about ten numbers, and all three readers found it too dense. Even two numbers drew "what is an outage-equivalent minute?" in round 2, so the abstract uses two outcomes an engineer already measures instead (D79).
 
 **Cover:**
 1. The decision: progress, hold or roll back a staged release when telemetry is noisy.
 2. The approach: a POMDP solved with SARSOP, compared with industry rules tuned for the same problem.
-3. The simulation result: 14 outage-equivalent minutes per 1,000 releases less than the best tuned rule; gloss the unit in a few words, the same way §2 defines it ("cost equal to that many minutes of full outage"). Say what it is made of (mostly faster shipping and fewer wrong rollbacks), since round 3's undergraduate could not tell whether 14 minutes matters. Plus one practitioner number: mild bugs shipped 1.9% against 5.2%.
+3. The simulation result, as two outcomes against the best tuned rule (the SPRT): of releases with a mild bug, 1.9% reach every user against 5.2%; and a healthy release ships in about 22% less time (26 against 33 minutes with 5-minute checks). No healthy release is wrongly rolled back. Leave the overall score (outage-equivalent minutes) for §5: it needs a definition the abstract has no room for. Do not imply fewer outages: harm to users barely differs (46 against 48 per 1,000).
 4. Real data in one clause: no clear win.
 5. The cause in one clause: real latency is noisier than the model assumes.
 6. The practical takeaway in one clause, for example that a planner pays off once its observation model fits. It appears only here.
@@ -222,11 +222,11 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 
 **Cover, in this order:**
 1. **Headline** (Table II):
-   - SARSOP costs 14.2 outage-equivalent minutes per 1,000 releases less than the tuned SPRT [12.3, 16.1] (Table II's last column; `stats.md` gives it per 100 as +1.42 [1.23, 1.61]). Say in plain words whether that matters: it is about a quarter of an hour of full outage per thousand releases, mostly from shipping healthy releases 7 minutes sooner and rolling none back by mistake.
-   - Per 1,000 releases:
-     - healthy releases rolled back: 0.0 against 1.9;
-     - mild bugs shipped: 0.5 against 1.3;
-     - minutes to ship: 26 against 33.
+   - **Lead with the concrete outcomes** (Table II's first four columns, D79), SARSOP against the tuned SPRT:
+     - releases with a mild bug that reach every user: 1.9% against 5.2% (2.7 times fewer);
+     - healthy releases wrongly rolled back: 0.0% against 0.2%;
+     - time to ship a healthy release: 26 against 33 minutes, so SARSOP saves 22% ("Time saved by SARSOP"). The fastest possible rollout is one 5-minute check per stage, 25 minutes: SARSOP almost never holds a healthy release, the SPRT holds it about 1.5 extra checks. Percentages carry over to other check lengths; note in §7 that they hold at our traffic per check.
+   - **Then the overall score**, as the formal test: 14.2 outage-equivalent minutes per 1,000 releases less than the SPRT [12.3, 16.1] (Table II's last column; `stats.md` gives it per 100 as +1.42 [1.23, 1.61]). One sentence on what it is (everything above, priced in minutes of full outage) and that it is what was pre-registered and corrected for many comparisons (69 of 72 wins).
    - **Say plainly** that harm alone barely differs (46 against 48 per 1,000). The gain is mostly speed and fewer wrong rollbacks, valued at the model's prices, which are swept in the appendix. All three trial readers had to work this out themselves.
    - **Name the honest exception:** the tuned Argo gate ships fewer mild bugs (0.2 per 1,000) but rolls back 5.1 healthy releases and takes 45 minutes.
 2. **Where the gain comes from** (Figure 1, then the policy figure):

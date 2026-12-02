@@ -12,7 +12,7 @@ Unless stated otherwise:
 | Table (`paper/tables/`) | Written by | Reads |
 |---|---|---|
 | `model.tex` | `scripts/paper_tables.py` | `noise_fit.json`, the model parameters |
-| `per1000.tex` | `scripts/reviewer_tables.py` | `stats_ladder.csv`, `sweep_table.csv` (Argo row); "Harm only" is harm to users; "Total cost vs SARSOP" is the whole score gap, ten times the per-100 margin (SPRT +14.2 per 1,000 = +1.42 per 100) |
+| `per1000.tex` | `scripts/reviewer_tables.py` | `stats_ladder.csv`, `sweep_table.csv` (Argo row). D79 layout: healthy releases rolled back and mild-bug releases shipped as % of that kind of release (`healthy_rolled_back`, `mild_shipped`); minutes to ship a healthy release; "Time saved by SARSOP" = 1 − SARSOP's minutes / the row's minutes (SPRT +22%, the belief threshold −3% because it never holds); "Harm" is harm to users per 1,000 releases; "Overall score vs SARSOP" is the whole score gap per 1,000, ten times the per-100 margin (SPRT +14.2 per 1,000 = +1.42 per 100) |
 | `ladder.tex` | `scripts/paper_tables.py` | `stats_ladder.csv` |
 | `compute.tex` | `scripts/reviewer_tables.py` | solve logs and timing runs |
 | `realdata.tex` (main, 6 rows) | `scripts/paper_tables.py` | below |
