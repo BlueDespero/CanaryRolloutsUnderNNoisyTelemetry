@@ -39,6 +39,9 @@ Numbers are at the fitted drift (0.0344) unless stated. "Outage-min/100" is outa
 | E9 | The offset+onset model is not a general fix. | Mozilla pooled: offset+onset minus onset wrong flags +6.2 [+2.8, +9.7] (on IBM it halves false alarms, E2). | `d76_pooled_*` (D76 #2) |
 | E10 | A finer alphabet helps on IBM, where it can be solved; raw numbers and the dial do not. | IBM fitted drift: 12-level onset 11.4% detected, 0.74 false alarms per 100 calm windows against onset's 10.9%, 1.60 (minus onset −0.86 [−1.12, −0.61]); better than 3 tuned rules, worse than none. Raw numbers: false alarms ×2-3. Dial: no setting within 1 false alarm except offset+onset. On Mozilla the fine alphabet adds little (latency-only solves end at 3-9% gaps). | `d76_ibm_*`, `d76_pooled_*`, `d76_solves.csv` (D76 #1, #3) |
 
+| E11 | At equal noise on held-out real alerts, SARSOP is not much worse than the tuned rules, but equivalence cannot be shown. | D82: no pair equivalent within 10 points (90% intervals span 20-30 points); SARSOP static minus tuned SPRT +3.4 [−5.7, +18.2] (90%), so not more than 10 points worse. | `heldout_budget_decisions.csv` (D82) |
+| E12 | Calibrating the drift per series does not rescue the real-data comparison. | D83: every method becomes more sensitive and noisier; held-out at 15%: calibrated SARSOP dial minus calibrated SPRT −8.0 [−22.7, +4.5] detection, −6.4 noise flags; noise budgets overshoot to 23-30%. | `calibrated_*` (D83) |
+
 ## Not claimed
 
 - **Real-data superiority:** no real test shows SARSOP better than the best tuned rule on both detection and false alarms at once. The closest are post hoc: static SARSOP with raw numbers on pooled T6-T8 (fewer wrong flags at equal detection; not replicated on T6h) and the belief dials (E7, E8).
