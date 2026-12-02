@@ -82,7 +82,7 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; pre-registered except one world", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc",
+          "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
           "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
 
 
@@ -1537,6 +1537,56 @@ def bounds() -> None:
     save(fig, "bounds")
 
 
+def _lower_frontier(df: pd.DataFrame) -> pd.DataFrame:
+    """Points no other point beats on both minutes and mild bugs shipped (lower-left frontier)."""
+    df = df.sort_values(["minutes", "mild"])
+    keep, best = [], np.inf
+    for i, r in df.iterrows():
+        if r.mild < best - 1e-12:
+            keep.append(i)
+            best = r.mild
+    return df.loc[keep]
+
+
+def tradeoff(drift: float = 0.0344, name: str = "tradeoff") -> None:
+    """D81: minutes to ship a healthy release against mild bugs shipped, SARSOP's harm-weight curve vs every rule.
+
+    Evaluation releases (1,500 per health); rule settings with at most 0.2% wrong rollbacks, on three inputs.
+    Lines are each input's lower-left frontier (no setting of that input is both faster and safer).
+    """
+    g = pd.read_csv(CAL_RESULTS / "frontier_grid.csv")
+    g = g[np.isclose(g.main_drift, drift) & (g.seed == "eval") & (g.fr <= 0.002 + 1e-12) & (g.truncated == 0)]
+    fig, ax = plt.subplots(figsize=(3.5, 3.0))
+    rules = [("9 symbols", "rules on the 9 symbols", RULE_GREY, "o"),
+             ("16 symbols", "rules on the 16 symbols", "#b8b7b1", "^"),
+             ("raw numbers", "rules on raw numbers", INK, "s")]
+    for who, label, color, marker in rules:
+        r = g[g.who == who]
+        ax.scatter(r.minutes, 100 * r.mild, s=6, color=color, marker=marker, alpha=0.35, lw=0, zorder=2)
+        f = _lower_frontier(r)
+        ax.step(f.minutes, 100 * f.mild, where="post", color=color, lw=1.1, zorder=3, label=label)
+    for who, label, color in (("SARSOP, tuned symbols", "SARSOP, 16 symbols", BLUE),
+                              ("SARSOP, 9 symbols", "SARSOP, 9 symbols", "#8fb6e8")):
+        r = g[g.who == who].assign(w=lambda d: d.setting.str.extract(r"([0-9.]+)$")[0].astype(float)).sort_values("w")
+        ax.plot(r.minutes, 100 * r.mild, color=color, lw=1.4, marker="o", ms=3, zorder=5, label=label)
+        if who == "SARSOP, tuned symbols":
+            for _, x in r[r.w.isin([1.0, 8.0])].iterrows():
+                ax.annotate(f"harm x{x.w:g}", (x.minutes, 100 * x.mild), xytext=(4, 4), textcoords="offset points",
+                            fontsize=6.5, color=BLUE)
+    ax.set_xlim(24, 46)
+    ax.set_ylim(0, 12)
+    ax.set_xlabel("Minutes to ship a healthy release (lower is better)")
+    ax.set_ylabel("Mild-bug releases shipped (%)")
+    ax.legend(fontsize=6.5, loc="upper right", frameon=False)
+    ax.set_title("Speed against mild bugs shipped, wrong rollbacks <= 0.2%", loc="left", fontsize=8)
+    fig.tight_layout()
+    save(fig, name)
+
+
+def tradeoff_2x() -> None:
+    tradeoff(MAIN_DRIFTS[1] if len(MAIN_DRIFTS) > 1 else 0.0688, "tradeoff_2x")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
@@ -1546,7 +1596,7 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
                     "worked_example": worked_example, "curves_mozilla": curves_mozilla, "overview": overview,
                     "injection": injection, "key_results": key_results, "bounds": bounds, "policy_bands": policy_bands,
-                    "heldout_shift": heldout_shift})
+                    "heldout_shift": heldout_shift, "tradeoff": tradeoff, "tradeoff_2x": tradeoff_2x})
 
 
 def main() -> None:
