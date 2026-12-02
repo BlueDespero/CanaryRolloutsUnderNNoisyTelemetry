@@ -728,3 +728,12 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
   - **Per-stage rules (item 12):** a tuned two-threshold rule with hold reaches 88% on the rules' symbols (SARSOP 91%, still +0.27 ± 0.12 ahead) and 94% on SARSOP's symbols (SARSOP 95%, +0.15 ± 0.09, not significant; +0.51 ± 0.15 at 2× drift). The prediction held only in part; CLAIMS S1 now says most of the gain is holding with stage-dependent thresholds, which planning finds without a search.
   - **Presentation:** three rounds of trial drafts and role-played reviews (TA scores 71, 75, 72) shaped plan version 5 and the figure set.
 
+
+### D78. Merge before the regeneration check; the student writes in Overleaf on master (2026-12-02, User)
+
+- **Decision:** merge `iter-4` into `master` (merge commit `06f8707`) right after the freeze code review, without waiting for the full regeneration check (`run_all.py --fresh --analysis-only --posthoc`), which takes most of a night. The `paper-freeze` tag still waits for a clean check. Amends D59's order (review, regenerate, then merge).
+- **Why:** the student writes in an Overleaf project synced by GitHub to the default branch only (`master`), and the deadline is Fri 4 Dec. The paper's source files do not depend on the check; the only expected differences are run times (`compute.tex`, `sweep_checks.json`) and the per-1,000 table's bold, changed by the review.
+- **Alternatives:** wait for the check (loses an evening of writing); upload `paper/` to an unsynced Overleaf project (loses the history used for the AI-use audit trail).
+- **Process from now on:** the student's prose arrives on `master` from Overleaf. Claude does not edit `paper/main.tex` (no merge conflicts with Overleaf); fixes found by the check go on `iter-4` and are merged again, and the student is told which numbers changed. Claude may critique drafts the student pushes (numbers against `paper/NUMBERS.md` and `CLAIMS.md`, compile warnings, page fit, the section plan), but does not write the prose.
+- **Freeze-review outcome:** no bug changing a reported number; three small fixes (`6d7dbed`) and one recorded caveat (`b6730ff`).
+- **Reopen if:** the regeneration check finds a difference in a reported number.
