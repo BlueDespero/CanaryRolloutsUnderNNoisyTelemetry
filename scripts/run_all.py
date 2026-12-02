@@ -11,7 +11,7 @@ is saved to ``results/<calibration>/<log name>_log.txt``.
   so its tables and figures must come out as committed.
 * ``--fresh``: ignore the markers and run every step again.
 * ``--only NAME ...`` / ``--skip NAME ...``: run a subset (names below).
-* ``--posthoc``: also run the post hoc analyses D61-D77 (``POSTHOC``, before the stats,
+* ``--posthoc``: also run the post hoc analyses D61-D83 (``POSTHOC``, before the stats,
   tables and figures). They read the solution caches (.cache/offset, .cache/onset,
   .cache/onset_real, .cache/latency_only, .cache/offset_onset, ...) and the data in data/.
   A resumable step's checkpoint file is set aside first, so the step regenerates it rather
@@ -59,7 +59,7 @@ STEPS = [
     ("figures", ["scripts/make_figures.py"], "figures", False),
     ("paper_tables", ["scripts/paper_tables.py"], "paper_tables", False),
 ]
-# Post hoc analyses (D61-D77), in dependency order. Log name None: the step's committed log is
+# Post hoc analyses (D61-D83), in dependency order. Log name None: the step's committed log is
 # left alone (the scripts write their own CSVs); checkpoints are set aside before the step.
 POSTHOC = [
     ("d64_common_practice", ["scripts/common_practice.py"], None, False),
@@ -111,6 +111,12 @@ POSTHOC = [
     ("d76_inject", ["scripts/d76_inject.py"], None, False),
     ("d77_heldout_budget", ["scripts/heldout_budget.py"], "heldout_budget", False),
     ("d77_stage_thresholds", ["scripts/stage_thresholds.py"], "stage_thresholds", False),
+    ("d81_rules_tuned_symbols", ["scripts/rules_tuned_symbols.py"], "rules_tuned_symbols", False),
+    ("d81_frontier", ["scripts/frontier.py"], None, False),  # resumes from .cache/frontier; delete it for a fresh run
+    ("d81_frontier_tables", ["scripts/frontier_tables.py"], None, False),
+    ("d83_calibrated_solve", ["scripts/calibrated_real.py", "solve"], None, False),
+    ("d83_calibrated_run", ["scripts/calibrated_real.py", "run"], None, False),
+    ("d83_calibrated_analyse", ["scripts/calibrated_real.py", "analyse"], None, False),
     ("d76_manifest_check", ["scripts/solution_manifest.py", "--check"], None, False),
 ]
 NOISE = ("UV_NATIVE_TLS", "RuntimeWarning", "np.nanmedian(")
@@ -124,7 +130,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--analysis-only", action="store_true", help="skip steps that re-solve outside the cache")
     parser.add_argument("--fresh", action="store_true", help="ignore the done-markers")
-    parser.add_argument("--posthoc", action="store_true", help="also run the post hoc analyses D61-D77")
+    parser.add_argument("--posthoc", action="store_true", help="also run the post hoc analyses D61-D83")
     parser.add_argument("--only", nargs="*", choices=names)
     parser.add_argument("--skip", nargs="*", choices=names, default=[])
     args = parser.parse_args()
