@@ -18,6 +18,7 @@ Usage: OMP_NUM_THREADS=1 CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/
 from __future__ import annotations
 
 import itertools
+import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -84,10 +85,8 @@ def job(args) -> list[dict]:
 
 
 def _headline_cusum(drift: float) -> str:
-    """The CUSUM setting tuned on the default symbols for the ladder (stats_ladder.csv, D57)."""
-    lad = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
-    lad = lad[np.isclose(lad.main_drift, drift) & lad.policy.str.startswith("B8 CUSUM")]
-    return lad.policy.iloc[0]
+    """The CUSUM setting tuned on the default symbols (cusum_tuned.json, written by the 'cusum' step, D57)."""
+    return json.loads((CAL_RESULTS / "cusum_tuned.json").read_text())[f"{drift:g}"]["name"]
 
 
 def main() -> None:

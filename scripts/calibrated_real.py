@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import itertools
+import json
 import os
 import pickle
 import sys
@@ -57,6 +58,14 @@ D0 = MAIN_DRIFTS[0]
 TAUS = (0.0086, 0.0172, 0.0344, 0.0688, 0.1376, 0.2752)
 TESTS = ("t6", "t6b", "t6h")
 BUDGETS, BOOT_REPS, BOOT_SEED = (0.10, 0.15), 2000, 83
+# model (SARSOP-based) families; everything else is a rule family (code review, 3 Dec)
+MODEL_FAMILIES = ("dial static / symbols", "SARSOP static", "calibrated SARSOP", "dial calibrated SARSOP")
+
+
+def tuned_cusum_name(drift: float = D0) -> str:
+    """The tuned CUSUM setting from cusum_tuned.json, written by the 'cusum' step before any post hoc step."""
+    c = json.loads((CAL_RESULTS / "cusum_tuned.json").read_text())[f"{drift:g}"]
+    return c["name"]
 
 
 def tau_hat(w: pd.DataFrame, t0: float) -> float:
@@ -217,8 +226,7 @@ def cmd_analyse() -> None:
     runs = runs.rename(columns={"case": "summary_id"})
     tuned = main_solution(D0).tuned["B6 SPRT"]
     tuned_cal = f"calibrated B6 SPRT (alpha={tuned.alpha}, beta={tuned.beta})"
-    cus_name = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
-    cus_name = cus_name[np.isclose(cus_name.main_drift, D0) & cus_name.step.str.startswith("CUSUM")].policy.iloc[0]
+    cus_name = tuned_cusum_name()
     unc = pd.concat([d75_curves.all_runs(), unc_t6h()], ignore_index=True)
     unc = unc[unc.policy == tuned.name]
     rows_rates, rows_dec = [], []
@@ -306,8 +314,8 @@ def budget(runs: pd.DataFrame) -> None:
     draws = [(np.concatenate([rng.choice(g, len(g)) for g in gb]), np.concatenate([rng.choice(g, len(g)) for g in gn]),
               rng.choice(len(Tb), len(Tb)), rng.choice(len(Tn), len(Tn))) for _ in range(BOOT_REPS)]
     pts, dec = [], []
-    model_fams = [f for f in families if "SARSOP" in f]
-    rule_fams = [f for f in families if "SARSOP" not in f]
+    model_fams = [f for f in families if f in MODEL_FAMILIES]
+    rule_fams = [f for f in families if f not in MODEL_FAMILIES]
     for b in BUDGETS:
         pick = {f: choose(Sb.mean(0), Sn.mean(0), f, b) for f in families}
         held = {f: None if c is None else (Tb[:, c].mean(), Tn[:, c].mean()) for f, c in pick.items()}

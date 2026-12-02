@@ -37,7 +37,7 @@ LADDER_ROWS = ("B7", "CUSUM", "SPRT", "SARSOP on the default", "SARSOP on its tu
 
 
 PLAIN = {"belief threshold B7": "Belief threshold (one threshold)", "CUSUM, tuned": "CUSUM, tuned",
-         "SPRT, tuned": "SPRT, tuned (best rule)", "SARSOP on the default 9 symbols": "SARSOP, 9 fixed symbols",
+         "SPRT, tuned": "SPRT, tuned (pre-registered)", "SARSOP on the default 9 symbols": "SARSOP, 9 fixed symbols",
          "SARSOP on its tuned symbols": "SARSOP, tuned symbols", "SARSOP as a points table": "SARSOP as a points table",
          "Argo static": "Argo static gate, tuned"}
 
@@ -157,7 +157,7 @@ def latex_per_1000(df: pd.DataFrame) -> str:
         t = f(v)
         return f"\\textbf{{{t}}}" if c in best and t == best[c] else t
 
-    short = {**PLAIN, "belief threshold B7": "Belief threshold", "SPRT, tuned": "SPRT, tuned (best rule)",
+    short = {**PLAIN, "belief threshold B7": "Belief threshold", "SPRT, tuned": "SPRT, tuned (pre-registered)",
              "Argo static": "Argo gate, tuned"}  # short labels: the table is scaled to the column width
     body = "\n".join(f"{short.get(r.policy, r.policy)} & "
                       + " & ".join(cell(c, f, getattr(r, c), r.policy == "SARSOP on its tuned symbols") for c, f in cols)

@@ -598,7 +598,7 @@ def scorecard_rows(drift: float, default_name: str | None = None) -> list[tuple[
 
     rows = [("SARSOP (POMDP)", m[m.policy == "SARSOP"].iloc[0]),
             ("SARSOP as a points table", t),
-            ("SPRT, tuned (best rule)", pick("B6 SPRT")),
+            ("SPRT, tuned (pre-registered)", pick("B6 SPRT")),
             ("CUSUM, tuned", c),
             ("belief threshold\n(one threshold), tuned", pick("B7 belief")),
             (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '').replace('B1 flagger', 'Flagger counter')}",
@@ -689,7 +689,7 @@ def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
         r = st.loc["per-stage threshold"]
         add("Belief threshold per stage,\nno hold (post hoc)", r["return"], r.return_se, RULE_GREY, "post hoc (D77)")
     add("CUSUM, tuned", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
-    add("SPRT, tuned (best rule)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
+    add("SPRT, tuned (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
     if "per-stage band" in st.index:
         r = st.loc["per-stage band"]
         add("Belief rule per stage, two\nthresholds and hold (post hoc)", r["return"], r.return_se, "#5f5e5a",
@@ -1470,7 +1470,7 @@ def bounds() -> None:
             ("Visible-bug oracle", "oracle"),
             ("SARSOP (tuned symbols)", "sarsop"),
             ("SARSOP, 9 fixed symbols", "fixed"),
-            ("Tuned SPRT (best rule)", "sprt"),
+            ("Tuned SPRT (pre-registered)", "sprt"),
             ("Belief threshold\n(one threshold, no lookahead)", "b7"),
             ("Ignore telemetry", "blind")]
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.7), gridspec_kw={"width_ratios": [1.15, 1]}, sharey=True)
@@ -1548,12 +1548,16 @@ def _lower_frontier(df: pd.DataFrame) -> pd.DataFrame:
     return df.loc[keep]
 
 
-def tradeoff(drift: float = 0.0344, name: str = "tradeoff") -> None:
+def tradeoff(drift: float | None = None, name: str = "tradeoff") -> None:
     """D81: minutes to ship a healthy release against mild bugs shipped, SARSOP's harm-weight curve vs every rule.
 
     Evaluation releases (1,500 per health); rule settings with at most 0.2% wrong rollbacks, on three inputs.
     Lines are each input's lower-left frontier (no setting of that input is both faster and safer).
     """
+    drift = MAIN_DRIFTS[0] if drift is None else drift
+    if not (CAL_RESULTS / "frontier_grid.csv").exists():
+        print(f"  skipped {name}: no frontier_grid.csv for this calibration")
+        return
     g = pd.read_csv(CAL_RESULTS / "frontier_grid.csv")
     g = g[np.isclose(g.main_drift, drift) & (g.seed == "eval") & (g.fr <= 0.002 + 1e-12) & (g.truncated == 0)]
     fig, ax = plt.subplots(figsize=(3.5, 3.0))
@@ -1584,7 +1588,7 @@ def tradeoff(drift: float = 0.0344, name: str = "tradeoff") -> None:
 
 
 def tradeoff_2x() -> None:
-    tradeoff(MAIN_DRIFTS[1] if len(MAIN_DRIFTS) > 1 else 0.0688, "tradeoff_2x")
+    tradeoff(MAIN_DRIFTS[1], "tradeoff_2x")
 
 
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,

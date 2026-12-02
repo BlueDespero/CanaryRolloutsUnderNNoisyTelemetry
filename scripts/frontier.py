@@ -21,6 +21,7 @@ Usage: OMP_NUM_THREADS=1 CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import os
 import sys
@@ -154,7 +155,11 @@ def main() -> None:
     jobs = [(d, who, (fam, s), seed) for d in MAIN_DRIFTS for who in INPUTS for fam in ("SPRT", "CUSUM")
             for s in settings(fam) for seed in ("tune", "eval")]
     jobs += [(d, who, w, seed) for d in MAIN_DRIFTS for who in SARSOPS for w in HARM_WEIGHTS for seed in ("tune", "eval")]
-    part = Path(__file__).resolve().parent.parent / ".cache" / "frontier" / f"{os.environ['CANARY_CALIBRATION']}_grid.csv"
+    root = Path(__file__).resolve().parent.parent
+    # the checkpoint is keyed on this script's and the raw rules' code, so a code change starts afresh
+    version = hashlib.sha256(Path(__file__).read_bytes() + (root / "src/canary/rawfilter.py").read_bytes()
+                              + repr((N_TUNE, N_EVAL)).encode()).hexdigest()[:12]
+    part = root / ".cache" / "frontier" / f"{os.environ['CANARY_CALIBRATION']}_grid_{version}.csv"
     part.parent.mkdir(parents=True, exist_ok=True)
     rows = pd.read_csv(part, dtype={"key": str}).to_dict("records") if part.exists() else []  # checkpoint: a restart resumes here
     done = {(round(r["main_drift"], 6), r["who"], r["key"], r["seed"]) for r in rows}
