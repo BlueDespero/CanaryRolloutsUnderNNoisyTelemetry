@@ -759,3 +759,14 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Plan, fixed before the run (`scripts/rules_tuned_symbols.py`):** tune the SPRT and CUSUM on SARSOP's alphabet with the headline protocol unchanged (the same grids, 200 releases per health on the tuning seed), score them on the evaluation seed (1,500 per health) paired with SARSOP, at both drifts. Report share of the attainable gain, mild-bug releases shipped, minutes to ship, healthy releases rolled back, and SARSOP's paired lead.
 - **Prediction:** the rules improve on 16 symbols, mostly in mild bugs shipped (D77: a tuned per-stage belief rule on these symbols reaches 94%); SARSOP keeps a lead of about the size of its like-for-like lead on 9 symbols (+0.94 outage-min/100 over the SPRT).
 - **Status:** post hoc; it does not replace the pre-registered headline, but the paper should report it next to the like-for-like row.
+
+### D81 (extension, 2026-12-02, User): the trade-off frontier, fairly (post hoc)
+
+The student asked whether SARSOP is "worse, just faster" and approved four analyses. Fixed before any run (`scripts/frontier.py`):
+
+1. **Matched-budget frontier comparison.** For mild-bug budgets 2%, 1.5%, 1%, 0.75% and 0.5% (share of mild-bug releases shipped), with wrong rollbacks at most 0.2% (the headline SPRT's rate), choose on the *tuning* seed (500 releases per health) the fastest rule setting (SPRT or CUSUM grid) and the fastest SARSOP harm weight (0.25-8, `run_iter4.HARM_WEIGHTS`, cached solves) that meet the budget. Score both on the *evaluation* seed (1,500 per health), paired, with 95% bootstrap intervals (2,000 resamples of release indices within health) on the differences in minutes to ship a healthy release, mild bugs shipped, wrong rollbacks and harm. Both drifts.
+2. **Intervals on the headline's components:** the same paired bootstrap for SARSOP against the headline SPRT and CUSUM (9 symbols), and SARSOP on 9 symbols against them.
+3. **Like-for-like frontier:** item 1 with SARSOP solved on the rules' 9 symbols (the `fixed` solution of each harm-weight solve) against the rules on 9 symbols; and SARSOP's tuned alphabet against the rules on that alphabet.
+4. **Rules on raw numbers:** an SPRT and a CUSUM whose window evidence is the log likelihood ratio of the window's raw error count and latency shift under the model (the D76 raw likelihood, no floor), same grids; in items 1-2 against SARSOP on its tuned symbols.
+
+**Prediction:** at every budget SARSOP (any alphabet) ships healthy releases faster than the best rule on the same input, by several minutes, with intervals excluding zero at the fitted drift; raw-number rules are the strongest rules but stay slower than SARSOP at equal mild-bug budgets. **Reopen if** a rule input matches SARSOP's speed at some budget.
