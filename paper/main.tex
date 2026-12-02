@@ -1,0 +1,176 @@
+% Skeleton for the AA228/CS238 final paper (decision D59: IEEE two-column conference).
+% It contains structure only: headings, page budgets, keyword placeholders (\note), and
+% figure/table environments. Every sentence of the paper, captions included, is the
+% student's own (course rule, decision D7). The plan behind each \note is
+% paper/SECTION-PLAN.md (30 Nov, D77): audience, topics, data sources and what to leave
+% out, per section. Each result has one home section; the others only refer to it.
+%
+% Overleaf: upload this folder (main.tex, refs.bib, tables/, figures/). Figures are copied
+% from figures/paper/iter5r/ at the freeze. Set \finaltrue before submitting: any \note
+% left in the text then stops the build.
+%
+% Word budget: a trial build (30 Nov, D77) with about 3,250 words of text, 480 words of
+% captions, the seven body floats, the references and the AI disclosure filled 6 pages, ending
+% at about 82% of page 6. So the budgets per section (heading comments) fit even if references
+% count toward the limit (staff question 6). Going over them costs about 0.1 page per 100 words.
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newif\iffinal
+\finalfalse
+\newcommand{\note}[1]{\iffinal\PackageError{notes}{Unresolved note: #1}{Remove every note before the final build}\else\textcolor{red}{[#1]}\fi}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{\note{title}}
+\author{\IEEEauthorblockN{\note{author}}
+\IEEEauthorblockA{\note{affiliation, email}}}
+\maketitle
+
+\begin{abstract}
+\note{Plan: Abstract (150 words, at most two numbers). Decision; POMDP + SARSOP vs tuned rules; +1.42 outage-equivalent min per 100 releases and mild bugs shipped 1.9\% vs 5.2\%; real data in one clause; cause in one clause; practical takeaway}
+\end{abstract}
+
+% Full-width floats go one section before their discussion: IEEE places a figure* at the top of
+% the next page at the earliest. Column floats go right after their first mention (SECTION-PLAN.md).
+
+% ---------------------------------------------------------------- 1. Introduction (about 350 words)
+\section{Introduction}
+% Fig. 1 (column width): the simulation ladder, cited here and discussed in §5.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{overview.pdf}
+  \caption{\note{caption: what the bars and the dashed line are; per 1,000 releases}}
+  \label{fig:overview}
+\end{figure}
+
+\note{Plan §1: hook = share of alerts that are noise (four named projects); define canary and noise alert; why thresholds struggle; research question; why holding and stage dependence could beat a posterior threshold; three contributions = what was built or tested (not found), pointing to §2, §5, §6; novelty hedged. No result numbers}
+
+
+% Fig. 2 (model diagram, discussed in §2)
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{model_diagram.pdf}
+  \caption{\note{caption: model diagram}}
+  \label{fig:model}
+\end{figure*}
+
+% ---------------------------------------------------------------- 2. Formulation (about 450 words)
+\section{Problem Formulation}
+\note{Plan §2: tuple in textbook notation; why health is hidden and fixed; silent state; reward and the unit (defined only here); discount in one clause; observation model in two sentences and the symbols in two more; point to Table~I's Source column}
+
+
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: model elements, values and where each comes from}}
+  \label{tab:model}
+  \input{tables/model.tex}
+\end{table}
+
+% ---------------------------------------------------------------- 3. Solver and baselines (about 300 words)
+\section{Solution Method and Baselines}
+\note{Plan §3: why SARSOP~\cite{kurniawati2008sarsop} (small, offline, bounds); validity in one sentence without numbers; one clause per rule (SPRT, CUSUM, belief threshold, static gates, GLR); tuned on separate simulated releases, defaults shown. No grids, no Tiger numbers}
+
+% ---------------------------------------------------------------- 4. Protocol (about 250 words)
+\section{Calibration and Experimental Protocol}
+\note{Plan §4: calibration (pre-registered split; refit post hoc, same result); tuned and scored on separate simulated releases, paired; every metric once; [ ] = 95\% intervals; corrected for many comparisons; strict rule (conservative); status labels. No seeds or counts; repository link once}
+
+% ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
+\section{Results in Simulation}
+\note{Plan §5.1 headline (Table~\ref{tab:per1000}): say the gain is mostly speed and fewer wrong rollbacks, not harm; the Argo exception}
+\note{Plan §5.2 fair comparison: SARSOP on the rules' 9 symbols, 91\% vs 82\%}
+\note{Plan §5.3 where the gain comes from: ladder (Fig.~\ref{fig:overview}, per-stage belief rules post hoc), then Fig.~\ref{fig:policy}: holding and per-stage thresholds; QMDP/FIB in one clause}
+\note{Plan §5.4 robustness (Fig.~\ref{fig:forest}): 69 of 72 = 36 settings at 2 drifts; two ties; the loss and why; the offset remedy (post hoc)}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: per 1,000 releases; say that harm only and total cost differ}}
+  \label{tab:per1000}
+  \resizebox{\columnwidth}{!}{\input{tables/per1000.tex}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{policy_bands.pdf}
+  \caption{\note{caption: how to read the bands; what the dashed line is}}
+  \label{fig:policy}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{margins_forest.pdf}
+  \caption{\note{caption: what one dot is; what the rows are}}
+  \label{fig:forest}
+\end{figure}
+
+% ---------------------------------------------------------------- 6. Real-data tests (about 400 words)
+\section{Tests on Real Data}
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{\note{caption: what each column compares; what the verdict rule is}}
+  \label{tab:realverdict}
+  \resizebox{\columnwidth}{!}{\input{tables/realdata_verdicts.tex}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{heldout_shift.pdf}
+  \caption{\note{caption: hollow = chosen, filled = held out; what moving right means}}
+  \label{fig:heldout}
+\end{figure}
+
+\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise and IBM vs the SPRT (Table~\ref{tab:realverdict}); define the onset model; say the tests have low power and single-stage replays cannot test planning; (4) chosen on one period, scored on another (Fig.~\ref{fig:heldout}); (5) the verdict, once. No test codes, no AUC}
+
+% ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
+\section{Discussion and Limitations}
+\note{Plan §7: why the lead does not carry over (single-stage replays; noisier latency); the evidence (GLR ranks best; raw numbers rank better, exploratory); prices barely move the operating point, a belief threshold is the dial (post hoc); limitations one line each; end on a limitation}
+
+% ---------------------------------------------------------------- 8. Related work (about 220 words)
+\section{Related Work}
+\note{Plan §8: five groups, one or two sentences each; end with the precise gap. No definitions, no novelty claim}
+
+% ---------------------------------------------------------------- 9. Conclusion (about 100 words)
+\section{Conclusion}
+\note{Plan §9: the answer in words; the main limit; two sentences of future work. No numbers}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% ---------------------------------------------------------------- After the references
+% Appendix (plan, "Floats"): keep only if staff allow appendices (staff question 6).
+% \appendix
+% \section{Supplementary Results}
+% \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{realdata_forest.pdf}
+%   \caption{\note{caption: real data vs the tuned SPRT, intervals}}\label{fig:realforest}\end{figure*}
+% \begin{table}[t]\centering\footnotesize\caption{\note{caption: real-data checks}}\label{tab:realdata}
+%   \resizebox{\columnwidth}{!}{\input{tables/realdata.tex}}\end{table}
+% \begin{table}[t]\centering\footnotesize\caption{\note{caption: the ladder at both drifts}}\label{tab:ladder}
+%   \resizebox{\columnwidth}{!}{\input{tables/ladder.tex}}\end{table}
+% \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{bounds.pdf}
+%   \caption{\note{caption: solver bounds and simulated returns}}\label{fig:bounds}\end{figure*}
+% \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{value_ceiling.pdf}
+%   \caption{\note{caption: full ladder, both drifts}}\label{fig:ladder}\end{figure*}
+% \begin{table*}[t]\centering\footnotesize\caption{\note{caption: all real-data rows}}\label{tab:realdata-all}
+%   \input{tables/realdata_appendix.tex}\end{table*}
+% \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{curves_mozilla.pdf}
+%   \caption{\note{caption: every setting on Mozilla; in-sample}}\label{fig:curves}\end{figure}
+% \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{injection.pdf}
+%   \caption{\note{caption: injected slowdowns; favourable by construction}}\label{fig:injection}\end{figure}
+% \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{worked_example.pdf}
+%   \caption{\note{caption: worked example; say how the cases were chosen}}\label{fig:worked}\end{figure}
+% \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{scorecard.pdf}
+%   \caption{\note{caption: scorecard}}\label{fig:scorecard}\end{figure*}
+% \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{belief_traces_vs_sprt.pdf}
+%   \caption{\note{caption: belief traces}}\label{fig:traces}\end{figure}
+% key_results.pdf is not used: each of its rows is in a body float.
+
+\section*{AI Use Disclosure}
+\note{required at the end (syllabus); short; facts in paper/AI-DISCLOSURE-FACTS.md: tools (Claude Opus 5.5 main sessions, a Sonnet-class Claude model for subagents, Gemini for three data-search rounds), uses (research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique), prose and captions your own, audit trail}
+
+\end{document}

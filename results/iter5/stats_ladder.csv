@@ -1,0 +1,17 @@
+main_drift,step,policy,return,share_of_attainable_gain,behind_sarsop_min_per_100,healthy_rolled_back,mild_shipped,healthy_never_shipped,minutes_to_ship,harm_min_per_100
+0.0373,QMDP (assumes the health is revealed after one step),QMDP,-0.21397,-10.8808,124.962,0.00067,0,0.99933,9993.35,15.0512
+0.0373,FIB (looks one observation ahead),FIB,-0.21397,-10.8808,124.962,0.00067,0,0.99933,9993.35,15.0512
+0.0373,"belief threshold B7 (exact belief, no lookahead)",B7 belief-threshold (theta=0.7),0.20216,0.699616,2.61954,0.004,0.36,0,24.9834,7.17847
+0.0373,"CUSUM, tuned (evidence sum that forgets)","B8 CUSUM (h=5, bake 1, clear 0.25)",0.205854,0.802416,1.5335,0.002,0.114,0,31.2466,5.31328
+0.0373,"SPRT, tuned (evidence sum, best rule)","B6 SPRT (alpha=0.001, beta=0.8)",0.20619,0.811766,1.43472,0.002,0.062,0,32.84,4.92126
+0.0373,SARSOP on the default 9 symbols,SARSOP [fixed 9 symbols],0.20957,0.905827,0.441,0,0.05333,0,27.08,4.90694
+0.0373,SARSOP on its tuned symbols,SARSOP,0.21107,0.947571,0,0.00067,0.01667,0,25.7466,4.61419
+0.0373,"SARSOP as a points table (additive, rounded)","SARSOP distilled table (additive, rounded to 0.5)",0.211096,0.948294,-0.007644,0.000666667,0.0153333,0,25.7567,4.60438
+0.0746,QMDP (assumes the health is revealed after one step),QMDP,-0.21413,-10.8852,124.938,0.00067,0,0.99933,9993.35,15.0624
+0.0746,FIB (looks one observation ahead),FIB,-0.21413,-10.8852,124.938,0.00067,0,0.99933,9993.35,15.0624
+0.0746,"belief threshold B7 (exact belief, no lookahead)",B7 belief-threshold (theta=0.5),0.20169,0.686536,2.68716,0.00467,0.372,0,24.98,7.26372
+0.0746,"CUSUM, tuned (evidence sum that forgets)","B8 CUSUM (h=5, bake 1, clear 0)",0.205183,0.783742,1.66022,0.002,0.116,0,32.21,5.33244
+0.0746,"SPRT, tuned (evidence sum, best rule)","B6 SPRT (alpha=0.001, beta=0.8)",0.20507,0.780598,1.69344,0.002,0.112,0,32.4734,5.30284
+0.0746,SARSOP on the default 9 symbols,SARSOP [fixed 9 symbols],0.20847,0.875216,0.69384,0.00067,0.08733,0,27.0767,5.17071
+0.0746,SARSOP on its tuned symbols,SARSOP,0.21083,0.940892,0,0,0.02,0,26.2034,4.64984
+0.0746,"SARSOP as a points table (additive, rounded)","SARSOP distilled table (additive, rounded to 0.5)",0.210648,0.935827,0.053508,0,0.0286667,0,26.03,4.71694

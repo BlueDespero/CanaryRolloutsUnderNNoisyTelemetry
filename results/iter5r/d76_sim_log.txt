@@ -1,0 +1,6 @@
+drift 0.0344 symbols  healthy rolled back  0.00%  mild shipped  1.93%  critical shipped  0.00%  healthy minutes   25.7  cost minus symbols  -0.00 ± 0.00 outage-min/100
+drift 0.0344 raw      healthy rolled back  0.00%  mild shipped  0.80%  critical shipped  0.00%  healthy minutes   25.4  cost minus symbols  -0.19 ± 0.02 outage-min/100
+drift 0.0344 raw t3   healthy rolled back  0.00%  mild shipped  0.93%  critical shipped  0.00%  healthy minutes   25.4  cost minus symbols  -0.16 ± 0.02 outage-min/100
+drift 0.0688 symbols  healthy rolled back  0.00%  mild shipped  1.87%  critical shipped  0.00%  healthy minutes   26.1  cost minus symbols  -0.00 ± 0.00 outage-min/100
+drift 0.0688 raw      healthy rolled back  0.07%  mild shipped  1.47%  critical shipped  0.00%  healthy minutes   25.7  cost minus symbols  -0.11 ± 0.05 outage-min/100
+drift 0.0688 raw t3   healthy rolled back  0.07%  mild shipped  1.53%  critical shipped  0.00%  healthy minutes   25.7  cost minus symbols  -0.09 ± 0.05 outage-min/100

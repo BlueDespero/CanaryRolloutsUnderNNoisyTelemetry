@@ -1,0 +1,49 @@
+selection: 115 regressions, 450 noise (T6 + T6b); held out: 88, 203 (T6h); 473 settings
+
+=== budget 10%: chosen on T6 + T6b, scored on T6h ===
+  dial static / symbols     45.2% /  8.0% -> held out  31.8% / 17.7%   (static / symbols P(bad) > 0.1256)
+  dial static / raw         43.5% /  6.7% -> held out  33.0% / 20.7%   (static / raw P(bad) > 0.7864)
+  dial onset / symbols       0.0% /  0.0% -> held out   0.0% /  0.5%   (onset / symbols P(bad) > 0.01)
+  dial onset / raw           0.0% /  0.0% -> held out   0.0% /  0.5%   (onset / raw P(bad) > 0.01)
+  SARSOP static            no setting within the budget on T6 + T6b
+  SARSOP onset             no setting within the budget on T6 + T6b
+  SPRT                      38.3% / 10.0% -> held out  30.7% / 18.7%   (B6 SPRT (alpha=0.05, beta=0.05))
+  CUSUM                    no setting within the budget on T6 + T6b
+  GLR                       33.9% /  9.1% -> held out  26.1% / 12.3%   (GLR (h=83.77))
+  dial static / symbols    - SPRT  detection +0.011 [-0.148, +0.148], wrong flags -0.010 [-0.108, +0.039]  no clear difference
+  dial static / symbols    - GLR   detection +0.057 [-0.159, +0.205], wrong flags +0.054 [-0.138, +0.113]  no clear difference
+  dial static / raw        - SPRT  detection +0.023 [-0.136, +0.114], wrong flags +0.020 [-0.079, +0.059]  no clear difference
+  dial static / raw        - GLR   detection +0.068 [-0.136, +0.182], wrong flags +0.084 [-0.113, +0.133]  no clear difference
+  dial onset / symbols     - SPRT  detection -0.307 [-0.443, +0.193], wrong flags -0.182 [-0.276, +0.103]  no clear difference
+  dial onset / symbols     - GLR   detection -0.261 [-0.432, +0.228], wrong flags -0.118 [-0.296, +0.163]  no clear difference
+  dial onset / raw         - SPRT  detection -0.307 [-0.443, +0.216], wrong flags -0.182 [-0.271, +0.108]  no clear difference
+  dial onset / raw         - GLR   detection -0.261 [-0.409, +0.273], wrong flags -0.118 [-0.291, +0.172]  no clear difference
+
+=== budget 15%: chosen on T6 + T6b, scored on T6h ===
+  dial static / symbols     45.2% /  8.0% -> held out  31.8% / 17.7%   (static / symbols P(bad) > 0.1256)
+  dial static / raw         43.5% /  6.7% -> held out  33.0% / 20.7%   (static / raw P(bad) > 0.7864)
+  dial onset / symbols      58.3% / 14.0% -> held out  46.6% / 28.6%   (onset / symbols P(bad) > 0.8318)
+  dial onset / raw          57.4% / 12.0% -> held out  46.6% / 27.1%   (onset / raw P(bad) > 0.2057)
+  SARSOP static             42.6% / 11.6% -> held out  40.9% / 20.2%   (SARSOP static)
+  SARSOP onset              58.3% / 14.2% -> held out  47.7% / 28.6%   (SARSOP onset)
+  SPRT                      42.6% / 11.1% -> held out  37.5% / 19.2%   (B6 SPRT (alpha=0.01, beta=0.8))
+  CUSUM                     42.6% / 11.1% -> held out  37.5% / 19.2%   (B8 CUSUM (h=3, bake 1, clear 0))
+  GLR                       67.8% / 14.4% -> held out  37.5% / 33.5%   (GLR (h=2.894))
+  dial static / symbols    - SPRT  detection -0.057 [-0.148, +0.148], wrong flags -0.015 [-0.103, +0.049]  no clear difference
+  dial static / symbols    - CUSUM detection -0.057 [-0.159, +0.148], wrong flags -0.015 [-0.104, +0.049]  no clear difference
+  dial static / symbols    - GLR   detection -0.057 [-0.228, +0.148], wrong flags -0.158 [-0.222, -0.025]  no clear difference
+  dial static / raw        - SPRT  detection -0.045 [-0.148, +0.102], wrong flags +0.015 [-0.079, +0.064]  no clear difference
+  dial static / raw        - CUSUM detection -0.045 [-0.148, +0.091], wrong flags +0.015 [-0.079, +0.064]  no clear difference
+  dial static / raw        - GLR   detection -0.045 [-0.227, +0.091], wrong flags -0.128 [-0.192, -0.010]  no clear difference
+  dial onset / symbols     - SPRT  detection +0.091 [-0.023, +0.227], wrong flags +0.094 [-0.005, +0.143]  no clear difference
+  dial onset / symbols     - CUSUM detection +0.091 [-0.034, +0.227], wrong flags +0.094 [-0.005, +0.138]  no clear difference
+  dial onset / symbols     - GLR   detection +0.091 [-0.102, +0.205], wrong flags -0.049 [-0.123, +0.069]  no clear difference
+  dial onset / raw         - SPRT  detection +0.091 [+0.000, +0.227], wrong flags +0.079 [-0.010, +0.133]  no clear difference
+  dial onset / raw         - CUSUM detection +0.091 [-0.011, +0.227], wrong flags +0.079 [-0.010, +0.133]  no clear difference
+  dial onset / raw         - GLR   detection +0.091 [-0.091, +0.193], wrong flags -0.064 [-0.118, +0.049]  no clear difference
+  SARSOP static            - SPRT  detection +0.034 [-0.080, +0.205], wrong flags +0.010 [-0.084, +0.063]  no clear difference
+  SARSOP static            - CUSUM detection +0.034 [-0.088, +0.193], wrong flags +0.010 [-0.084, +0.064]  no clear difference
+  SARSOP static            - GLR   detection +0.034 [-0.170, +0.193], wrong flags -0.133 [-0.202, -0.010]  SARSOP better
+  SARSOP onset             - SPRT  detection +0.102 [+0.023, +0.250], wrong flags +0.094 [+0.005, +0.138]  no clear difference
+  SARSOP onset             - CUSUM detection +0.102 [+0.011, +0.239], wrong flags +0.094 [+0.005, +0.138]  no clear difference
+  SARSOP onset             - GLR   detection +0.102 [-0.068, +0.227], wrong flags -0.049 [-0.113, +0.069]  no clear difference

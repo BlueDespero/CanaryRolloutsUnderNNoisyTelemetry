@@ -30,7 +30,7 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D16 | 2026-11-12 | No delayed-onset faults, not even as a stress test | User | Active |
 | D17 | 2026-11-12 | Add a 4th health state, "silent" (30% of bad releases) | Accepted | Active |
 | D18 | 2026-11-12 | Binomial errors with per-window rate variation, not Poisson | Accepted | Active |
-| D19 | 2026-11-12 | Latency drift τ = 0.10 per window | Accepted | Active |
+| D19 | 2026-11-12 | Latency drift τ = 0.10 per window | Accepted | Superseded (values by D34, then D54/D58) |
 | D20 | 2026-11-12 | No AR(1) noise | Accepted | Active |
 | D21 | 2026-11-12 | Leave the near-tie non-monotone ray check flagged | Accepted | Active |
 | D22 | 2026-11-13 | Optimise the simulator before rerunning; scenarios in parallel | User | Active |
@@ -42,10 +42,10 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D28 | 2026-11-13 | Misspecification test: both sides prepared in the assumed world; test worlds committed before running | Accepted | Active (iteration 3) |
 | D29 | 2026-11-13 | Report documented defaults *and* tuned rules in every headline | User | Active |
 | D30 | 2026-11-14 | Silent bugs harm users every window they are deployed, like regressions | User | Active (implemented) |
-| D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | Open | Not planned |
+| D31 | 2026-11-13 | Human reports that slowly reveal silent bugs | User, 24 Nov (D59) | Closed: future work |
 | D32 | 2026-11-13 | SPRT's "bad" hypothesis is the prior-weighted mix of regression and critical | Accepted | Active |
 | D33 | 2026-11-13 | Wider tuning grids, a grid-edge warning, oracle tuning for the main scenario | Accepted | Active |
-| D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Active |
+| D34 | 2026-11-14 | Two co-equal main scenarios: drift τ = 0.05 (measured canary-vs-main) and 0.10 (noisy) | User | Superseded for the headline by D54, then D58 (iter3/iter4 results keep it) |
 | D35 | 2026-11-13 | Tune SARSOP's observation cut-offs per scenario, like the baselines' thresholds | User | Active (decided 2026-11-14) |
 | D36 | 2026-11-14 | Misspecified worlds price harm in the assumed world's outage unit | User (confirmed) | Active |
 | D37 | 2026-11-14 | Add a post-hoc "steady canary slowdown" test world, labelled as added after seeing data | User | Active |
@@ -62,8 +62,33 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 | D48 | 2026-11-15 | Iteration 4 plan approved: harm in outage-minutes, cost sweeps, Pareto plot, figures script; Wikimedia hosts allowed | User | Active |
 | D49 | 2026-11-15 | Pareto x-axis: expected minutes until a healthy release ships, a false rollback counting as a retry | Claude; accepted by the user 16 Nov (refines D48) | Active |
 | D50 | 2026-11-15 | Pareto plot: harm below the silent-bug line comes only from blind rollbacks; shown with a SARSOP + coin-flip line, not claimed as a rule advantage | Claude; accepted by the user 16 Nov | Active |
-| D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active |
-| D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Active |
+| D51 | 2026-11-16 | Keep running and refining the bad-release search agent until it finds a canary-only window of a real bad release | User | Superseded by D53 |
+| D52 | 2026-11-16 | Merge `iter-4` into `master` now and again at the 29 Nov freeze; until then freeze prep only | User | Active (freeze date moved to 29 Nov by D57) |
+| D53 | 2026-11-17 | Widen the data search to other production sources: GitLab.com canary, Firefox staged rollouts, other public dashboards, published incident statistics | User | Active |
+| D54 | 2026-11-17 | Iteration 5 approved: main scenario at 5% bad releases, pre-registered refit of healthy noise, three real-data tests, freeze by 30 Nov | User | Active (freeze date superseded by D57; drift by D58) |
+| D55 | 2026-11-17 | IBM replay: add a post-hoc variant that starts at each incident's start, beside the pre-registered 90-minute warm-up | Claude (post hoc, user to review) | Active |
+| D56 | 2026-11-18 | Code review: keep the pre-registered drift fit (0.0373) although differences across removed windows inflate it; report the adjacent-only value (0.034) as a sensitivity; fix and rerun T2/T3 alarm dating | Claude; superseded by D58 (user, 24 Nov) | Superseded by D58 |
+| D57 | 2026-11-18 | Paper-improvement plan: analyses from committed results, plus three new experiments (CUSUM baseline, distilled per-stage table, extra tuning seeds); no new experiments after Fri 27 Nov, freeze by Sun 29 Nov | User | Active |
+| D58 | 2026-11-24 | Refit the latency drift from adjacent windows only (0.0344, noisy main 0.0688) as the paper's headline; the pre-registered 0.0373 results become robustness; rerun everything, most important first, until Sat 28 Nov noon | User | Active |
+| D59 | 2026-11-24 | Paper and freeze: IEEE two-column; figures keep their text, disclosed; disclosure names Opus 5.5 and Fable 5.2; repo private; no Ed post (6 pages incl. references assumed); keep the IBM from-start variant; D31 closed as future work; merge and push at the freeze | User | Active (dates and disclosure list amended by D75) |
+| D60 | 2026-11-24 | MongoDB CI performance data (Zenodo 5138516, 3.07 GB) approved; test T5 = share of automated change-point alerts triaged as noise, pre-registered before the labels are read | User | Active |
+| D61 | 2026-11-24 | Offset-aware model (post hoc): a hidden canary latency offset {0, +5.3%}, prior 50/50, static per rollout (56 states), tested in worlds with and without the offset at both mains | User | Active |
+| D62 | 2026-11-24 | Add a post-hoc P(bad) = 1% scenario at both mains, beside 5% (main) and 15% | User | Active |
+| D63 | 2026-11-24 | T3: keep as registered, state the flaw, and add a post-hoc relabel with 153.0, 154.0, 155.0, 158.0 counted as bad | User | Active |
+| D64 | 2026-11-24 | Add a post-hoc 'common practice' Flagger default row: documented default with threshold 5 | User | Active |
+| D65 | 2026-11-24 | Real-data table gains post-hoc rows: Rust perf triage (2025) and .NET auto-filed perf issues (closed, 2023-25; definitions committed before extraction) | User | Active |
+| D66 | 2026-11-24 | Kubernetes #144231 before/after figure: built, optional in main.tex, second to cut | User | Active |
+| D67 | 2026-11-24 | Blocked hosts and the 200 MB canary benchmark: approve all, but only when the user signals they are at a computer; the background data search stays continuous until Sat 28 Nov noon; order of work: D61, D62, D63, D64, D65, D66 | User | Active |
+| D68 | 2026-11-25 | Fair real-data tests after T2 (post hoc, written first): offset model on IBM (V1); calibrate everyone to IBM's quiet days and re-tune the rules (V2); both (V3); optional operating curves; Wikimedia consistency check | User | Active |
+| D69 | 2026-11-25 | Reviewer batch: five tables from existing results; onset model (E1), independent Kayenta-benchmark simulator (E2), IBM at 5% and 25% stages (E3), pre-registered in docs/plans/reviewer-batch-preregistration.md; blocked hosts allowed | User | Active |
+| D70 | 2026-11-25 | T6: Mozilla Perfherder alerts (backed out / fixed vs invalid) as a real labelled before/after test, pre-registered in docs/plans/t6-perfherder-preregistration.md | User | Active |
+| D71 | 2026-11-25 | Correct T6 and E2 for latency-only data: drop the error channel (it was fed as healthy, which reads as evidence against a bug); re-solve SARSOP; report original and corrected (deviation after seeing results) | User | Active |
+| D72 | 2026-11-26 | T6b: four more Perfherder suites (build_metrics, awsy, devtools, mozperftest) with the latency-only mapping; and T7: Nightly crash regressions (bug-to-build mapping, raw crash counts), both post hoc, plans written first | User | Active |
+| D73 | 2026-11-26 | T8 Rust compiler (triage-labelled regressions, wall-time series) and T9 Chromium (bug-filed vs ignored alerts, 2024), latency-only mapping, post hoc, plans written first | User | Active |
+| D74 | 2026-11-26 | Onset-aware SARSOP on the real labelled tests (T6, T6b, T7, T8), a pooled real-data analysis with a forest figure, matched operating curves on the Mozilla data, and a related-work check; post hoc, plan written first | User | Active |
+| D75 | 2026-11-26 | Final batch before the freeze: experiments stop Sun 29 Nov noon, freeze Mon 30 Nov morning (amends D59's dates); held-out Mozilla test on Zenodo 14642239 (1.1 GB approved); AUC audit, reference rows, leave-one-out, SARSOP curve, worked example, GLR-CUSUM, cross-fit, offset+onset trial; paper package P1-P9; disclosure names Opus 5.5, Sonnet subagents and Gemini | User | Active |
+| D76 | 2026-11-26 | Six more post hoc items before the stop: raw-number filtering with SARSOP's plan (plus a fine alphabet), offset+onset SARSOP on the Mozilla and Rust tests, a threshold dial and wider price sweep, injected regressions in real calm data, a claims hierarchy, repeatable solves | User | Active |
+| D77 | 2026-11-30 | Figure relabelling for skimming reviewers (report items 1-10) and three post hoc additions: a solver bounds-and-returns figure, a per-stage belief-threshold ladder rung, a held-out matched-budget real-data table; the freeze moves to after them | User | Active |
 
 ## Entries
 
@@ -395,4 +420,311 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Also decided 16 Nov:**
   - Iteration 4 keywords, a harm column and the timeline go into the status update notes. The student writes the prose (D7).
   - Which figures go in the paper's main text is left for later.
+
+### D53. Search for more production data (2026-11-17, User)
+- **Decision:** after the status update, focus on finding more production data to improve the model and test the policies. This replaces D51's narrow target, the Wikimedia canary-only window. Round 1 showed it lasts only 1–3 minutes, with almost no traffic.
+- **Four parallel search agents** (a small model, low effort, as before):
+  1. GitLab.com's canary stage: public dashboards and the production issue tracker.
+  2. Firefox staged rollouts, with public crash counts per version.
+  3. Other organisations' public production monitoring with deploy or canary information.
+  4. Published production statistics on bad deploys: change failure rate, severity mix, detection, mitigation time and canary practice. These calibrate the prior and the costs.
+- **Scope, as in D44:** web search and reading. Small polite queries only to allowed hosts. Each agent lists the hosts it would need; new hosts are proposed to the user for approval, never worked around.
+- **Freeze:** findings that would change the model or rerun experiments go to the user first (D52 says no new experiments before the freeze unless agreed).
+
+### D54. Iteration 5 plan approved (2026-11-17, User)
+- **Share of bad releases:** 5% becomes the main scenario (was 15%). Production sources put about 2–5% of deploys at causing an incident: Prime Video about 5%, a bank 2.4%, DORA elite 5%, Meta 5.4%. Claude recommended keeping 15% (one release bundles many changes) and adding 5% beside it. The user chose to switch. The 15% results stay as a robustness check.
+- **Refit with a split written down first:**
+  - Only the healthy noise is refitted (latency drift, error wobble).
+  - Main values come from Wikimedia weeks A+B (the only real canary data); the IBM quiet days and the IPFS gateway logs set the sweep's range.
+  - Bug sizes, the silent share and costs keep their sourced values, so the bad-event tests stay out-of-sample.
+  - Tests use only data the fit never sees: Wikimedia weeks C+D, the IBM incidents, Firefox 151.0 and the GitLab alerts.
+- **Mains:** the fitted drift and twice it. The wrong-model worlds keep their definitions relative to the new main.
+- **Real-data tests:** all three, run on the refitted model:
+  - IBM incidents: detection, speed and false alarms;
+  - Firefox 151.0 replay;
+  - GitLab's real canary false-alarm share.
+- **IPFS:** the 3.9 GB download is approved over the 100 MB limit, streamed once and condensed to per-minute summaries.
+- **Also decided:**
+  - no online solver in iteration 5 (named as future work);
+  - the data search continues until the freeze;
+  - the freeze moves to Mon 30 Nov at the latest (supersedes the 29 Nov date in D48 and D52).
+  - Hosts allowed on 17 Nov: github.com, raw.githubusercontent.com, lists.ubuntu.com, thevoid.community, www.githubstatus.com and status.atlassian.com, in addition to the Ubuntu, Mozilla, GitLab and paper hosts allowed earlier that day.
+- **Revisit if:** the rerun or a test is not done and checked by the freeze. The paper then keeps the existing results as its headline and reports the finished parts as extra checks.
+
+### D55. IBM replay also from the incident's start (2026-11-17, Claude; post hoc, user to review)
+- **Found while testing the replay** (before any IBM test data was run): the model holds health fixed for a whole rollout, as a bad release is bad from its first canary window. After many calm windows, a belief policy (SARSOP, B7) almost rules a bug out, so a failure that starts later takes about as many windows to show. SPRT recovers faster, because it restarts its sum after each "progress". The finding is recorded in `tests/test_replay.py`.
+- **Consequence for T2:** the pre-registered run starts 90 minutes before each IBM incident, so it measures detection of a failure that begins mid-rollout. That is a case the model does not plan for and that favours rules that forget.
+- **Decision:** keep the pre-registered run unchanged and report it, and add a variant labelled **post hoc** that starts at the incident's start. That variant matches a bad release, which is bad from the start of its canary. The variant's false alarms are not measured (no healthy windows before the start); false alarms come from the pre-registered run only.
+- **Revisit if:** the user prefers reporting only the pre-registered run.
+
+### D56. Code review of iteration 5: keep the fitted drift, fix T2/T3 (2026-11-18, Claude; user to review)
+- **Finding:** `noise_fit.detrended_sd` takes differences between consecutive *remaining* rows. In the Wikimedia fit, the incident windows (top 5% of main's error rate) were removed first, so 56 (week A) and 67 (week B) of about 1,880 differences span a gap. Counting only adjacent 5-minute windows gives τ = 0.044 instead of 0.049 (week A) and 0.020 instead of 0.021 (week B); pooled, **0.034 instead of 0.0373** (8% lower).
+- **Decision:** keep 0.0373. The pre-registration specifies "SD of first differences ... as in `scripts/wikimedia_canary.py`" and the code does exactly that; changing the estimator after seeing results would break the pre-registration and cost about 12 hours of reruns. The difference is small against the range already tested: the sweep runs drift 0, 0.0373, 0.0746 and 0.34, and SARSOP wins at each. The findings report 0.034 as a sensitivity.
+- **Fixed (no result changed):** the estimators' edge cases (a negative log argument, a missing estimate read as 0), the duplicated window calibration in the replay, and the figures' second copy of the main drifts. `noise_fit.json`, T1 and every figure regenerate byte-identical.
+- **Fixed and rerun:** T2 dated an alarm by the end of its triggering window but compared it with the incident's start using "<", so an alarm triggered by the last calm window counted as a 0-minute detection; and an alarm on a segment's last window could count as neither. Now a false alarm is one whose triggering window ended by the start; any later alarm is a detection. T3 reported a rollback before any evidence as hour 1 (now 0) and rebuilt models for every run. Effect of the rerun (18 Nov): SARSOP's pre-registered T2 numbers are unchanged (6.9%/7.4% detected, 1.27/0.68 false alarms per 100 calm windows); some rules gain up to 5 detected incidents in the post-hoc variant; the T2 verdict (a tie) stands. T3's output is identical.
+- **Left as pushed:** two commit subjects of 51 and 52 characters.
+- **Revisit if:** the user prefers refitting with adjacent windows only and rerunning iteration 5 (about 12 hours of computing).
+
+### D57. Paper-improvement plan (2026-11-18, User)
+- **Context:** the user postponed the freeze ("there is no point in freezing this early") and asked what would make the paper more useful and impressive. The research report `reports/Improving the canary POMDP paper.md` found that the rubric gives 60 of 100 quality points to clarity and none to novelty, and that the evaluation is already strong; the weak spots are presentation and explaining where the margin comes from.
+- **Decision (the user agreed to every item proposed):**
+  - **From committed results, no new simulation:** an ablation ladder (QMDP/FIB, B7, SARSOP on fixed and tuned symbols, SPRT); a value ceiling (best telemetry-blind plan, an oracle that sees visible bugs, full information) giving each policy's share of the attainable gain, plus the evidence each alphabet keeps; a statistics package (Holm correction over the reported margins, equivalence tests for ties, block and cluster bootstrap for the real-data tests, Wilson intervals); figures (model diagram, practitioner scorecard, simpler Pareto, one forest plot of margins, one row of policy maps, belief traces with SPRT's decision times); a check of the 50%-stage policy map and of the rollback region's convexity.
+  - **New experiments approved:** (1) a CUSUM baseline (Page 1954: an SPRT whose sum resets at zero, so it forgets earlier calm windows), tuned on the tuning seed like every rule and run on the mains and the IBM replay; its IBM numbers are post hoc. (2) A per-stage decision table distilled from SARSOP's policy, evaluated as a policy on the same seeds. (3) Baseline tuning repeated on extra tuning seeds for the mains.
+  - **Not taken now:** the mid-rollout onset hazard (D16 stays). CUSUM tests the same question more cheaply: if it beats SARSOP on IBM but loses in the static-health simulator, the IBM tie is attributed to the static-health assumption.
+  - **Dates:** no new experiments after Fri 27 Nov; final review, `paper-freeze` tag and figure rerun by Sun 29 Nov (supersedes D54's 30 Nov). Merging into `master` still needs the user's OK (D52).
+- **How:** new code goes into separate scripts that reuse the cached iteration 5 solutions, so the existing results and the solution cache stay valid.
+- **Revisit if:** CUSUM matches SARSOP in simulation (then the "why a POMDP" argument needs rethinking), or the experiments are not done by 27 Nov (report the finished parts only).
+
+### D58. Refit the drift from adjacent windows and make it the headline (2026-11-24, User; supersedes D56)
+- **Question (from the D56 code review):** the pre-registered estimator took differences between consecutive *remaining* windows, so differences across removed incident windows inflated the drift. Keep the pre-registered 0.0373 (D56, Claude's recommendation) or refit?
+- **Decision (user):** refit with differences between windows exactly 5 minutes apart only (`noise_fit.detrended_sd(times, step)`, `scripts/fit_noise.py --adjacent-only`), in every fit source (Wikimedia A+B, IBM quiet days, IPFS). Result: tau 0.0344 (was 0.0373); noisy main 0.0688 (twice the fit, as D54's rule); error wobble 0.4628 and every other value unchanged; sweep drift values 0, 0.0688, 0.3359; wrong-model drift 0 and 0.3626.
+- **New calibration** `CANARY_CALIBRATION=iter5r` writing to `results/iter5r/` and `figures/paper/iter5r/`; `iter5` stays as committed.
+- **Headline:** iter5r. The pre-registered iter5 results are reported as robustness. The paper states that the estimator was changed after a code review found the gap bug, i.e. after results were seen (not pre-registered).
+- **Rerun scope:** everything, most important first: mains and sweep, wrong-model worlds, CUSUM, T1-T4, the D57 analyses (value ceiling, points table, policy structure, statistics, tuning seeds), prices, Pareto. Anything unfinished by **Sat 28 Nov noon** keeps its iter5 result, labelled (this extends D57's Fri 27 Nov cut-off by half a day).
+- **Revisit if:** the rerun changes a qualitative conclusion (then the paper reports both and explains).
+
+### D59. Paper format and freeze process (2026-11-24, User)
+- **Template:** IEEE two-column conference (`IEEEtran`); the proposal's jmlr2e style and its running head are dropped.
+- **Figure text:** titles and in-plot notes written by Claude stay; the AI disclosure says so.
+- **AI disclosure** names Claude Opus 5.5 and Claude Fable 5.2, each with its uses.
+- **Repository:** stays private; the paper gives no code link, so it must be reproducible from its text.
+- **Ed:** no post; defaults: 6 pages include the references, a short disclosure table at the end, captions in the student's words.
+- **Main-text figures:** model diagram, scorecard, zoomed Pareto, forest plot of margins; policy-map row only if it fits; tables: model and parameters, ablation ladder, real-data tests; the rest to an appendix.
+- **D55:** the IBM from-start variant stays, labelled post hoc.
+- **D31:** closed; human reports of silent bugs are future work.
+- **Freeze:** "regenerate on the tag" means rerunning the analysis steps from saved solver outputs (SARSOP re-solves are not byte-identical), through one driver command. After the code review passes and the regeneration check is clean, Claude may merge `iter-4` into `master` and push `master` and the `paper-freeze` tag (by Sun 29 Nov). Stale 13 Nov agent worktrees are removed after checking their commits.
+
+### D60. MongoDB alert-noise test T5 (2026-11-24, User)
+- **Data:** MongoDB Performance Test Result Dataset (ICPE 2022 data challenge, Zenodo 5138516, CC BY 4.0, 3.07 GB): CI performance results with automatically detected change points and engineers' triage decisions. Download approved over the 100 MB limit.
+- **Test:** the share of automated change-point alerts that engineers triaged as not a real regression, beside GitLab's 27-67% (T4) and the simulated wrong-rollback rates. The definitions are written into `docs/plans/t5-mongodb-preregistration.md` and committed before the triage labels are read.
+- **Not done:** replaying our policies on the CI series (benchmarks are not canary traffic).
+- **Revisit if:** the data lacks usable triage labels (then T5 is reported as not possible).
+
+### D61. Offset-aware model as a post-hoc extension (2026-11-24, User)
+- **Why:** under the D58 headline fit, the post-hoc world where the canary is 5.3% slower for every release (the steady healthy offset T1 measured in Wikimedia data) became a loss: SARSOP rolls back 6.5% of healthy releases and is 3.66 outage-min/100 behind Flagger's documented default (`results/iter5r_findings.md`). Re-solved with the offset known, the loss disappears, but a deployer does not know the offset in advance.
+- **Decision:** add a hidden factor "canary offset" taking 0 or +5.3% latency, prior 50/50, fixed within a rollout, so the state becomes health x offset x stage (56 states). Evaluate at both iter5r mains in the true worlds without an offset and with +5.3%.
+- **Alternatives:** assume +5.3% fixed (shows only the cost of a wrong assumption); estimate the offset from an A/A warm-up (needs a warm-up length); three offset values {0, 3, 6%} (84 states).
+- **Status:** a labelled post-hoc extension; the headline model and numbers (D58) do not change. Reported as the answer to the main limitation.
+- **Revisit if:** it costs more than about 0.5 outage-min/100 in the no-offset world, which would mean it is a trade-off rather than a fix.
+
+### D62-D66. Post-hoc additions after the 24 Nov data search (2026-11-24, User)
+- **D62:** P(bad) = 1% at both mains. Sources found on 24 Nov give 0.4-0.9% per single change and far more per bundled release (`reports/data-search-2026-11-24-summary.md`).
+- **D63:** T3 relabel. Mozilla's meeting notes show 4 of T3's 8 good releases were held at 25% (`reports/data-search-2026-11-24-firefox-labels.md`). The pre-registered T3 stays as it is.
+- **D64:** a Flagger row at threshold 5, the median of 23 public configs, against the docs example of 10 (`reports/data-search-2026-11-24-canary-configs.md`).
+- **D65:** Rust (33%, 24.9-42.3%) and .NET noise-share rows. For .NET the unit is a closed regression issue created 2023-2025: noise = labelled "Noise", real = closed without it; "Look Again" and open issues are reported but excluded. The definitions are committed before the extraction.
+- **D66:** a Kubernetes #144231 figure (pods DELETE latency over 32 runs) as an optional figure, second to cut after the policy map.
+- **All:** labelled post hoc in tables and text.
+
+### D67. Network approvals, search pace and order (2026-11-24, User)
+- **Approvals:** every host in `reports/data-search-blocked-hosts.md` plus the 200 MB canary benchmark (Zenodo 24021904); not the 2.3 GB package. The request is sent only after the user says they are at a computer, because the prompt cannot be answered from the phone app.
+- **Search:** continuous background rounds until Sat 28 Nov noon. New data after that is future work only (D58).
+- **Order:** D61, D62, D63, D64, D65, D66. Whatever is unfinished by Sat noon becomes future work.
+
+### D68. Fair real-data tests after T2 (2026-11-25, User)
+- **Why:** SARSOP wins clearly in simulation, but not on the IBM incidents (T2). The user asked how to win fairly.
+- **Decision:** run the variants written in `docs/plans/real-data-fair-tests.md`, committed before any run.
+  - V1: the D61 offset model on IBM, which is held out.
+  - V2: SARSOP and every rule calibrated to IBM's quiet days (tau 0.3359, s 0.6372, the 22 Nov pre-registered fit, disjoint from the incidents), with the rules re-tuned the same way.
+  - V3: both together.
+  - Optional operating curves.
+  - A Wikimedia consistency check, labelled as not independent.
+- **Fairness rules:** written first; the fit data is separate from the test data; the rules get the same calibration; every variant is reported; the pre-registered T2 stays primary; nothing is added after the plan.
+- **Rejected:** tuning SARSOP on the incidents; changing T2 or T3; modelling onset mid-rollout (no time; future work, D31).
+
+- **Outcome (25 Nov):** V1-V3 and the Wikimedia check ran once each (`results/iter5r_findings.md` section 6). No variant makes SARSOP better than most tuned rules on IBM: the usual result is a trade-off (fewer false alarms, fewer detections). Under V2 three re-tuned rules (CUSUM, CodeDeploy, SLO burn rate) are better than SARSOP. The offset model removes most Wikimedia false rollbacks (74% to 20% of healthy 2-hour segments, fitted drift). Step 3 (operating curves, run the same day since V2 and V3 had finished): SARSOP's operating point barely moves with its false-rollback cost (4.6-5.1% detected, 0.70-0.82 false alarms per 100 calm windows); at the same false-alarm rate the best SPRT setting detects 12.0% against 5.1% (interval of the difference -12.0 to -1.7 points), a "no clear difference" under the rule only because its false-alarm point is 0.005 higher.
+- **Analysis detail fixed before the summary ran:** the post-hoc from-start segments have no calm windows, so their verdict uses the detection interval only.
+- **Would reopen:** nothing within the freeze; onset mid-rollout and offset fitting per deployment stay future work.
+
+### D69. Reviewer batch (2026-11-25, User)
+- **Why:** the review analysis (`reports/peer-review-preemption.md`) found that the main weakness reviewers will raise is the IBM result. Other gaps: practical units, a list of what was pre-registered, compute and reproducibility, figure legibility.
+- **Decision:** the user chose all of it.
+  - Five tables from existing results.
+  - E1, an onset model: hazard 0.2% per window as the main value, 0.02% as a check, neither fitted on IBM. Tested on IBM (both calibrations) and in simulation with and without onset.
+  - E2, the published Kayenta-judge generator as an independent synthetic simulator. The user chose it after being told it is synthetic, not real.
+  - E3, IBM at 5% and 25% stages.
+  - Settings are fixed in `docs/plans/reviewer-batch-preregistration.md` before any run.
+- **Also:** the user, now at a computer, approved the 29 blocked hosts (two requests, because the server takes at most 20 hosts per call) and the 200 MB Zenodo 24021904 download, closing the D67 approval.
+- **Rejected:** fitting the onset hazard on the IBM incidents (that would train on the test set); calling E2 real data.
+- **Would reopen:** nothing before the freeze; the outcome is added here.
+
+### D70. T6: Mozilla Perfherder as a real labelled test (2026-11-25, User)
+- **Why:** the D69 searches found no public canary-vs-baseline data with labels. The best real labelled lead is Mozilla's performance alerts: real series around real code changes. Sheriffs triage them as backed out or fixed (a real regression) or invalid (noise). Regression shifts are +1-9%, close to our +5% mild bug.
+- **Decision:** the user chose to add T6, after being told the limits:
+  - before/after data, no canary arm or staged exposure;
+  - the latency channel only;
+  - about 84 positives;
+  - negatives conditional on an alert having fired.
+- **Fixed before the full pull:** `docs/plans/t6-perfherder-preregistration.md`. An agent had looked at 12 example series during the feasibility check; nothing is tuned on them.
+- **Rejected:** a report-only use (it would not test the method); waiting for canary data (none found).
+- **Would reopen:** nothing before the freeze.
+
+### D71. Latency-only correction to T6 and E2 (2026-11-25, User)
+- **Why:** T6 and E2 have no error counts, and their plans fed every window the healthy error count. Our mild bug also raises errors, so this reads as evidence against a bug. SARSOP's belief in a regression collapsed even though 82% of the windows after a real regression were latency-flagged. The flaw is in Claude's plan, not in the data.
+- **Decision:** the user chose to rerun both with latency-only evidence.
+  - The error channel is summed out of the model.
+  - SARSOP is re-solved; B7, SPRT and CUSUM keep their settings.
+  - Policies that read raw latency are reused unchanged.
+  - Written first in `docs/plans/latency-only-correction.md`; the original results stay and are reported first.
+- **Rejected:** reporting only the flawed numbers (they would mislead); dropping T6 (it is the only real labelled test besides IBM).
+- **Would reopen:** nothing before the freeze.
+
+### D72. More real labelled data: T6b and T7 (2026-11-26, User)
+- **Why:** the user wants more real data points. A search found about 41 more labelled real regressions in four more Perfherder suites. It also found about 50-70 Nightly crash regressions: Bugzilla bugs marked topcrash and regression with a regressed_by link and a crash signature.
+- **Decision:** the user chose both.
+  - T6b runs the T6 pipeline on the four suites with the latency-only mapping (`docs/plans/t6b-perfherder-more-frameworks.md`).
+  - T7 tries the Nightly crash regressions; its plan is written before its data is assembled. The user was told it is the riskiest to finish and defend: each bug needs mapping to its first bad build, and there are raw crash counts but no user counts.
+- **Rejected for T6b:** pooling it with T6 (it is reported separately so T6 stays as registered).
+- **Would reopen:** T7 is dropped if its data cannot be assembled by Fri 27 Nov 18:00 UTC.
+- **Outcome of D70-D72 (26 Nov):** all at the fitted drift; real regressions flagged, then noise flagged; findings section 8.
+  - **T6, registered mapping:** SARSOP 3.9% and 3.9%, an artefact of the neutral error channel.
+  - **T6 corrected (D71):** SARSOP 41.6% and 11.5% against the tuned SPRT's 39.0% and 12.3%.
+  - **T6b:** SARSOP 44.7% and 12.0% against 39.5% and 4.3%.
+  - **T7:** 13 cases; SARSOP 61.5% and 23.1% against 69.2% and 30.8%.
+  - **Overall:** no clear difference against the tuned SPRT or CUSUM anywhere. SARSOP flags later.
+
+### D73. T8 Rust and T9 Chromium (2026-11-26, User)
+- **Why:** more real labelled data from projects other than Mozilla, after the newly allowed benchmark hosts (perf.rust-lang.org, chromeperf.appspot.com) turned out to be reachable.
+- **Decision:** the user chose both.
+  - T8 Rust: about 81 real (fixed or accepted) and 33 noise triage entries of 2025; wall-time series.
+  - T9 Chromium: alerts with a filed bug against ignored alerts of 2024, in spite of the warnings: a filed bug is not proof the regression was real, and the series API failed on 2 of 3 tries.
+  - Plans in `docs/plans/t8-t9-rust-chromium-preregistration.md`; T9 is time-boxed to Fri 27 Nov 18:00 UTC.
+- **Rejected:** hand-editing Rust labels (the keyword classifier is used as it stands); Chromium positives restricted to fixed bugs (the issue tracker is not reachable).
+- **Outcome of D69 (26 Nov):** findings section 7.
+  - **E1 simulation:** the onset model costs nothing without onset.
+  - **E1 on IBM, headline calibration:** better than the tuned SPRT, CUSUM, B7 and Kayenta, worse than Argo at the fitted drift (4/1/5); 5/0/5 at 2×.
+  - **E1 on IBM, IBM calibration:** CUSUM and CodeDeploy better (0/2/8).
+  - **E2 (synthetic):** says little either way.
+  - **E3:** the stage does not change T2.
+  - **Tables and figure audit:** done.
+- **Outcome of D73 (26 Nov):**
+  - **T8 (Rust):** SARSOP 16.2% and 6.1% against the tuned SPRT's 11.2% and 3.0%; no clear difference anywhere.
+  - **T9 (Chromium):** not completed. Only 8 of 150 ignored alerts passed the drop rules (under the planned 30 per class), so it is reported descriptively and has no paper row.
+
+### D74. Onset model on the real tests, pooling, operating curves (2026-11-26, User)
+- **Why:** after four search rounds (three with Gemini) found no new usable data, the user asked what would help the paper most. Each real labelled test on its own ends in "no clear difference", and the onset model (D69, E1) is the only SARSOP variant that beat most tuned rules on real data (IBM).
+- **Decision:** the user chose all four proposed items:
+  - A: onset-aware SARSOP (q 0.002, check 0.0002, as in E1) on T6 (corrected), T6b, T7 and T8;
+  - B: a pooled analysis over those four tests (case-weighted primary, equal-weight secondary) with a forest figure;
+  - C: matched operating curves on the Mozilla data (SARSOP at four false-rollback costs, static and onset, against the SPRT and CUSUM grids; wrong-flag budgets of 5%, 10% and 15%);
+  - D: a related-work check of the novelty claim.
+- **Plan:** `docs/plans/d74-onset-real-pooled-curves.md`, committed before any solve or replay.
+- **Rejected:** more data searching (four rounds found nothing new); new simulation scenarios.
+- **Reopen if:** a part cannot finish by Sat 28 Nov noon; it is then reported as not completed.
+- **Outcome (26 Nov):** findings section 9.
+  - **A, onset SARSOP against the tuned SPRT at the fitted drift:**
+    - T6: +15.6 pts detection and +3.4 pts wrong flags.
+    - T6b: +26.3 and +4.3.
+    - T8: +7.5 and +3.0.
+    - T7: -7.7 and -7.7.
+    - Verdict: "no clear difference" against SPRT, CUSUM and B7; better than the Flagger gates on T6/T6b and Argo on T7.
+  - **B, pooled (208 real, 496 noise):**
+    - Onset: +13.0 [8.2, 17.8] detection, +3.2 [0.8, 5.8] wrong flags.
+    - Static: +3.4 and +0.8.
+    - Verdict: "no clear difference".
+  - **C, Mozilla:**
+    - No SPRT or CUSUM setting in the grid flags more than 42.6% of regressions. The onset SARSOP reaches 58.3% at 14.2% wrong flags.
+    - The pre-registered budget verdict at 15% is "no clear difference" (+15.7 detection, +3.1 wrong flags, interval -0.4 to +6.2).
+  - **D:** the related-work check is in `reports/related-work-check-2026-11-26.md`. Hedge the novelty claim.
+
+### D75. Final batch before the freeze (2026-11-26, User)
+- **Question:** what work is left that would still improve the paper, and what is missing? The user set this as the session goal after D74.
+- **Plan:** `docs/plans/final-batch-2026-11-26.md`.
+  - 12 gaps, each checked in the repository.
+  - Three groups of work:
+    - analyses with no new solves, before Sat 28 Nov noon;
+    - the paper package (no prose);
+    - the freeze.
+  - Six decisions for the user.
+- **Key gaps:**
+  - The prose budget is about 3,000-3,300 words if references count, not 4,000-4,500.
+  - 19 post hoc scripts are outside `run_all.py`.
+  - The AI-disclosure list in D59 does not match the record:
+    - Sonnet-class subagents and Gemini search rounds are not named;
+    - no commit shows Fable 5.2.
+  - Nine bibliography entries are unverified.
+  - The forest figure and the per-1,000 table are not wired into the paper.
+- **Recommended:**
+  - a threshold-free evidence audit (case-level AUC) plus reference rows and a leave-one-test-out check;
+  - the paper package P1-P9;
+  - the freeze as in D59.
+- **Decision (26 Nov, user):**
+  - **Calendar** (amends D59's dates; the user starts the prose in about 72 hours):
+    - experiments stop **Sun 29 Nov noon**;
+    - freeze on **Mon 30 Nov morning**.
+  - **Held-out test:** the Besbes et al. Mozilla dataset (Zenodo 14642239, 1.1 GB, CC BY 4.0) is approved.
+    - Why: the live Treeherder API serves alerts only from about Aug 2025. T6 already used 25 Nov 2025 to 25 Nov 2026, leaving too few unused cases (talos, Aug-Nov 2025: 1 backed out, 8 fixed, 17 invalid).
+    - Its own plan is written before any outcome is looked at. If the data cannot be replayed, the test is dropped and reported as such.
+  - **Analyses:**
+    - all three planned analyses (A1-A3);
+    - the extras: #2 SARSOP operating curve, #4 worked example figure, #5 GLR-CUSUM, #7 cross-fitting;
+    - #3 offset+onset model, only if a 1-hour trial solve converges.
+    - Not done: semi-synthetic injection (future work).
+  - **The six plan decisions,** all as recommended:
+    - add the post hoc scripts to `run_all.py`;
+    - the student compiles on Overleaf;
+    - allow api.crossref.org for bibliography checks;
+    - the per-1,000 table replaces the scorecard figure;
+    - the disclosure names Claude Opus 5.5 (main sessions), the Sonnet-class Claude model (subagents) and Gemini (three data-search rounds). This amends D59, which named Opus 5.5 and Fable 5.2; Fable is dropped unless the student used it elsewhere.
+- **Reopen if:** an item cannot finish by Sun 29 Nov noon. It is then reported as not completed.
+- **Outcome (26 Nov):** `results/iter5r_findings.md` section 10. Every item finished before the stop.
+  - **Held-out T6h (pre-registered; 88 real, 203 noise):**
+    - Onset SARSOP minus tuned SPRT: +19.3 [11.4, 28.4] pts detection, +9.4 [5.4, 13.8] pts wrong flags.
+    - The predicted extra detection replicates. The D68 verdict is "no clear difference", and the +5-point non-inferiority margin is not met.
+    - Static SARSOP: +12.5 [2.3, 22.7] detection, +1.0 [-4.4, 6.4] wrong flags; also "no clear difference".
+  - **A1, AUC audit (pooled T6-T8):**
+    - Onset P(bad) 0.655 ranks better than CUSUM (+0.054 [0.027, 0.084]) and the static model.
+    - On T6h every contrast is "no clear difference".
+    - A GLR detector on the raw values ranks best (0.695): the symbol alphabet loses evidence on real benchmark series.
+  - **A2, A3:** reference rows added. Leaving out any one test keeps onset minus SPRT detection between +10.0 and +16.4, each interval above 0.
+  - **#2:** the planning prior barely moves SARSOP's operating point (static 41-44% detected at 9-12% wrong flags), so it is no smooth knob.
+  - **#5, #7:** GLR reaches 68% at 14.4% wrong flags. Under cross-fitting, static SARSOP ties SPRT and CUSUM at 15%, GLR beats it, and onset SARSOP has no qualifying setting.
+  - **#4:** worked example on T6 cases 46547 (regression) and 48878 (noise).
+  - **#3:** the model has 56 states, not the plan's 112: the onset adds transitions, not states. The 1-hour trial passed the gate (relative gap 2.2e-3); the 2× drift solve's gap is 3.2e-3. On IBM's pre-registered segments at the fitted drift it detects 12.6% with 0.70 false alarms per 100 calm windows (onset only: 10.9%, 1.60): better than 4 tuned rules, worse than none. Against onset only: detection +1.7 [-2.3, 6.3], false alarms -0.89 [-1.21, -0.61]. At 2× drift little changes. From the incident start (post hoc) the rules detect more in 8 of 10 comparisons.
+
+### D76. Six more items before the stop (2026-11-26, User)
+- **Why:** asked what would still improve the project regardless of the freeze, Claude proposed six items aimed at three D75 weaknesses: the symbol alphabet loses evidence (the GLR on raw values ranks best), SARSOP's operating point cannot be dialled, and the onset model's extra wrong flags on T6h.
+- **Decision (26 Nov, user, via `/goal`):** do all six:
+  1. raw-number filtering with SARSOP's plan, and a fine 12-level alphabet as the stronger version;
+  2. offset+onset SARSOP on T6, T6b, T8 and T6h;
+  3. a threshold dial on SARSOP's belief, and a wider false-rollback price sweep;
+  4. known regressions injected into real calm series;
+  5. a claims hierarchy for the paper;
+  6. repeatable SARSOP solves (a policy manifest, a determinism test, gap-based stopping for new solves).
+- **Plan:** `docs/plans/d76-analyses.md`, committed before any run. All items are post hoc.
+- **Alternatives:** stop at D75 and freeze (rejected by the user's goal); a per-stage grid solve with continuous observations instead of the fine alphabet (2-3 days to build and check, too long before the stop).
+- **Reopen if:** an item cannot finish by Sun 29 Nov noon; it is then reported as not completed. The freeze date (D75) is unchanged.
+- **Outcome (27 Nov):** `results/iter5r_findings.md` section 11; ranked in `paper/CLAIMS.md` (E4-E10).
+  - **#1 raw numbers:**
+    - Simulation: mild bugs shipped 1.9% to 0.8%, −0.19 ± 0.02 outage-min/100.
+    - Real tests: ranks regressions better (AUC +0.050 on held-out T6h) and cuts pooled noise flags by 4.2 points at equal detection ("better" than the tuned SPRT), but not on T6h. On injected calm series it raises 3-8 points more false alarms.
+    - Fine alphabet: little gain on Mozilla (the latency-only solves end at gaps of 3-9%); on IBM it halves the onset policy's false alarms.
+  - **#2 offset+onset on Mozilla:** the prediction failed: +6.2 [2.8, 9.7] points of wrong flags against onset alone.
+  - **#3 dial:** a threshold on static P(bad) beats the best GLR setting at 10% wrong flags on Mozilla (+11.3 [3.5, 19.1]). The price sweep is flat over costs 0.003-1. No dial works on T6h.
+  - **#4 injection:** at 10% false alarms the offset+onset belief detects 57% of 5% slowdowns against 11% for CUSUM and GLR. 15% and 20% budgets were added post hoc (plan addendum), because most families had no setting within 10%.
+  - **#5:** `paper/CLAIMS.md`.
+  - **#6:** `results/iter5r/solution_manifest.csv` (712 policies: 601 repeatable, 111 stopped by their time limit), a determinism test, and a freeze-check step.
+  - **IBM (#1, #3):** raw numbers double or triple false alarms on the pre-registered segments. The 12-level onset policy halves them at equal detection (11.4%, 0.74 per 100 calm windows; better than 3 tuned rules, worse than none). The dial cannot reach 1 false alarm per 100 calm windows except with offset+onset.
+
+### D77. Figure relabelling and three additions on freeze day (2026-11-30, User)
+- **Why:** four role-played readers misread the same figures (`reports/Paper figures for skimming reviewers.md`): the forest-plot sign, undefined jargon, an overview panel that contradicts its neighbour without saying so, an injection figure that overclaims, units that never become concrete, and status shown in one figure only. The two PhD readers also asked for three things the paper lacks: a solver certificate, a check on whether the ladder's lookahead gap is really stage-dependent thresholds, and a real-data comparison with thresholds chosen on data the score never sees.
+- **Decision (30 Nov, user, via `/goal`):** do the report's relabelling items 1-10 and its three additions (items 11-13). Item 14 (a classmate staff test) is the student's.
+- **Plan, fixed before any run:**
+  1. **Bounds and returns (item 11):** for both main scenarios, plot on one value axis the BAWS lower bound, SARSOP's final lower and upper bounds, FIB and QMDP upper bounds, the blind, visible-oracle and full-information references (`value_ceiling.csv`), and the simulated return ± 2 SE of SARSOP and the tuned rules. No new solve. Prediction: the simulated SARSOP return lies within 2 SE of its bound interval, and the order BAWS <= SARSOP lower <= upper <= FIB <= QMDP holds (as checked in `sweep_checks.json`).
+  2. **Per-stage belief thresholds (item 12):** three new belief rules, each tracking the exact belief and never looking ahead:
+     - per-stage roll-back threshold, no hold (B7 with one threshold per stage);
+     - per-stage two thresholds with hold (progress below the lower, roll back above the upper, hold between), on the rules' default 9 symbols; compared with SARSOP on the same 9 symbols;
+     - the same two-threshold rule on SARSOP's tuned alphabet; compared with SARSOP.
+     Tuned by coordinate descent (start from the tuned B7, 3 sweeps over stages, thresholds on 25 values evenly spaced in log-odds from 0.001 to 0.999) on the tuning seed with 1,000 releases per health, 5 times the rules' usual 200: generous to the rules, so a remaining gap is a conservative estimate of lookahead's value. Reported on the evaluation seed (1,500 per health), paired with SARSOP, as share of attainable gain and outage-min/100. Prediction (from CLAIMS S1): SARSOP keeps a gap over every per-stage rule. If the two-threshold rule closes it, the ladder takeaway becomes "a stage-aware belief rule captures the gain; SARSOP finds its thresholds without tuning", and S1 is softened.
+  3. **Held-out matched budget (item 13):** each family's setting is chosen on Mozilla T6 + T6b (fitted drift; the best detection with wrong flags at most 10% or 15%, as D75) and scored on T6h (May 2023 to May 2024, disjoint in time). Families: SPRT, CUSUM, GLR on raw values, the dial on static and onset P(bad) (symbols and raw), and static and onset SARSOP as solved. The bootstrap resamples both the selection cases and the T6h cases (alert summaries, the incident unit) and redoes the selection inside each resample (2,000 resamples, seed 79). Verdicts use the D68 rule. Prediction: none; this is descriptive.
+- **Status:** all three are post hoc and labelled so in every figure and table.
+- **Alternatives:** freeze this morning with the figures as they are (rejected by the user's goal); cut the three additions and only soften captions (the report's fallbacks; kept for any item that fails).
+- **Freeze:** moves from Mon 30 Nov morning to after this work (code review, clean regeneration, `paper-freeze` tag, merge and push as D59/D75). The paper deadline (Fri 4 Dec) is unchanged.
+- **Reopen if:** a run cannot finish today; the report's fallback for that item is used instead.
+
+- **Paper plan (30 Nov, user asked for an up-to-date, non-repeating template):** `paper/SECTION-PLAN.md` replaces the 18 Nov template. Each result has one home section. The body has seven floats: Fig. 1 overview, model diagram, Table I model, Table II per 1,000, the 72-margin forest, the real-data forest, and Table III (the real-data checks that no figure shows). The ladder table, bounds, full ladder, Mozilla curves, injection, worked example, scorecard and belief traces go to the appendix. `key_results.pdf` is not used, because every row repeats a body float. The model table gets a Source column instead of decision numbers. Reopen if staff say appendices are not read; the cut order is in the plan.
+- **Outcome (30 Nov):** `results/iter5r_findings.md` section 12.
+  - **Bounds (item 11):** the final SARSOP gap is 0.05%; the simulated return lies within 0.1 outage-min/100 of the bounds (figure `bounds.pdf`, appendix).
+  - **Held-out matched budgets (item 13):** chosen on Nov 2025-26 alerts, every method flags about twice its noise budget on the 2023-24 alerts; SARSOP, SPRT and CUSUM tie; the in-sample GLR lead disappears (68% to 38% detected).
+  - **Per-stage rules (item 12):** a tuned two-threshold rule with hold reaches 88% on the rules' symbols (SARSOP 91%, still +0.27 ± 0.12 ahead) and 94% on SARSOP's symbols (SARSOP 95%, +0.15 ± 0.09, not significant; +0.51 ± 0.15 at 2× drift). The prediction held only in part; CLAIMS S1 now says most of the gain is holding with stage-dependent thresholds, which planning finds without a search.
+  - **Presentation:** three rounds of trial drafts and role-played reviews (TA scores 71, 75, 72) shaped plan version 5 and the figure set.
 

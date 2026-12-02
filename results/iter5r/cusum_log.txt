@@ -1,0 +1,12 @@
+
+drift 0.0344: tuned B8 CUSUM (h=5, bake 1, clear 0.25)
+  SARSOP                                        return 0.21122  SARSOP minus it +0.00000 +/- 0.00000  wrong rollbacks 0.0000  healthy steps 5.14
+  B8 CUSUM (h=5, bake 1, clear 0.25)            return 0.20651  SARSOP minus it +0.00470 +/- 0.00067  wrong rollbacks 0.0020  healthy steps 6.28
+  B6 SPRT (alpha=0.001, beta=0.8)               return 0.20640  SARSOP minus it +0.00482 +/- 0.00065  wrong rollbacks 0.0020  healthy steps 6.60
+  B7 belief-threshold (theta=0.7)               return 0.20249  SARSOP minus it +0.00872 +/- 0.00101  wrong rollbacks 0.0040  healthy steps 5.00
+
+drift 0.0688: tuned B8 CUSUM (h=5, bake 1, clear 0)
+  SARSOP                                        return 0.21090  SARSOP minus it +0.00000 +/- 0.00000  wrong rollbacks 0.0000  healthy steps 5.23
+  B8 CUSUM (h=5, bake 1, clear 0)               return 0.20521  SARSOP minus it +0.00569 +/- 0.00068  wrong rollbacks 0.0020  healthy steps 6.46
+  B6 SPRT (alpha=0.001, beta=0.8)               return 0.20507  SARSOP minus it +0.00582 +/- 0.00068  wrong rollbacks 0.0020  healthy steps 6.52
+  B7 belief-threshold (theta=0.5)               return 0.20183  SARSOP minus it +0.00907 +/- 0.00106  wrong rollbacks 0.0047  healthy steps 5.00

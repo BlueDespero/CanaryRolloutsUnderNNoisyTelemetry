@@ -1,0 +1,37 @@
+budget,model_family,rule_family,model_setting,rule_setting,model_detected,model_wrong,rule_detected,rule_wrong,detected_diff,detected_diff_lo,detected_diff_hi,wrong_diff,wrong_diff_lo,wrong_diff_hi,verdict,resamples_used
+0.1,dial static / symbols,SPRT,static / symbols P(bad) > 0.1256,"B6 SPRT (alpha=0.05, beta=0.05)",0.3182,0.1773,0.3068,0.1872,0.01136,-0.1477,0.1477,-0.009852,-0.1084,0.03941,no clear difference,1636
+0.1,dial static / symbols,CUSUM,static / symbols P(bad) > 0.1256,,,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,dial static / symbols,GLR,static / symbols P(bad) > 0.1256,GLR (h=83.77),0.3182,0.1773,0.2614,0.1232,0.05682,-0.1591,0.2045,0.05419,-0.1379,0.1133,no clear difference,2000
+0.1,dial static / raw,SPRT,static / raw P(bad) > 0.7864,"B6 SPRT (alpha=0.05, beta=0.05)",0.3295,0.2069,0.3068,0.1872,0.02273,-0.1364,0.1136,0.0197,-0.07882,0.05911,no clear difference,1636
+0.1,dial static / raw,CUSUM,static / raw P(bad) > 0.7864,,,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,dial static / raw,GLR,static / raw P(bad) > 0.7864,GLR (h=83.77),0.3295,0.2069,0.2614,0.1232,0.06818,-0.1364,0.1818,0.08374,-0.1133,0.1331,no clear difference,2000
+0.1,dial onset / symbols,SPRT,onset / symbols P(bad) > 0.01,"B6 SPRT (alpha=0.05, beta=0.05)",0,0.004926,0.3068,0.1872,-0.3068,-0.4432,0.1932,-0.1823,-0.2759,0.1034,no clear difference,1636
+0.1,dial onset / symbols,CUSUM,onset / symbols P(bad) > 0.01,,,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,dial onset / symbols,GLR,onset / symbols P(bad) > 0.01,GLR (h=83.77),0,0.004926,0.2614,0.1232,-0.2614,-0.4318,0.2276,-0.1182,-0.2956,0.1626,no clear difference,2000
+0.1,dial onset / raw,SPRT,onset / raw P(bad) > 0.01,"B6 SPRT (alpha=0.05, beta=0.05)",0,0.004926,0.3068,0.1872,-0.3068,-0.4432,0.2159,-0.1823,-0.2709,0.1084,no clear difference,1636
+0.1,dial onset / raw,CUSUM,onset / raw P(bad) > 0.01,,,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,dial onset / raw,GLR,onset / raw P(bad) > 0.01,GLR (h=83.77),0,0.004926,0.2614,0.1232,-0.2614,-0.4091,0.2727,-0.1182,-0.2906,0.1724,no clear difference,2000
+0.1,SARSOP static,SPRT,,"B6 SPRT (alpha=0.05, beta=0.05)",,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,SARSOP static,CUSUM,,,,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,SARSOP static,GLR,,GLR (h=83.77),,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,SARSOP onset,SPRT,,"B6 SPRT (alpha=0.05, beta=0.05)",,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,SARSOP onset,CUSUM,,,,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.1,SARSOP onset,GLR,,GLR (h=83.77),,,,,,,,,,,no setting within the budget on T6 + T6b,
+0.15,dial static / symbols,SPRT,static / symbols P(bad) > 0.1256,"B6 SPRT (alpha=0.01, beta=0.8)",0.3182,0.1773,0.375,0.1921,-0.05682,-0.1477,0.148,-0.01478,-0.1034,0.04926,no clear difference,2000
+0.15,dial static / symbols,CUSUM,static / symbols P(bad) > 0.1256,"B8 CUSUM (h=3, bake 1, clear 0)",0.3182,0.1773,0.375,0.1921,-0.05682,-0.1591,0.1477,-0.01478,-0.1036,0.04926,no clear difference,2000
+0.15,dial static / symbols,GLR,static / symbols P(bad) > 0.1256,GLR (h=2.894),0.3182,0.1773,0.375,0.335,-0.05682,-0.2276,0.1477,-0.1576,-0.2217,-0.02463,no clear difference,2000
+0.15,dial static / raw,SPRT,static / raw P(bad) > 0.7864,"B6 SPRT (alpha=0.01, beta=0.8)",0.3295,0.2069,0.375,0.1921,-0.04545,-0.1477,0.1023,0.01478,-0.07882,0.06404,no clear difference,2000
+0.15,dial static / raw,CUSUM,static / raw P(bad) > 0.7864,"B8 CUSUM (h=3, bake 1, clear 0)",0.3295,0.2069,0.375,0.1921,-0.04545,-0.1477,0.09091,0.01478,-0.07894,0.06404,no clear difference,2000
+0.15,dial static / raw,GLR,static / raw P(bad) > 0.7864,GLR (h=2.894),0.3295,0.2069,0.375,0.335,-0.04545,-0.2273,0.09091,-0.1281,-0.1922,-0.009852,no clear difference,2000
+0.15,dial onset / symbols,SPRT,onset / symbols P(bad) > 0.8318,"B6 SPRT (alpha=0.01, beta=0.8)",0.4659,0.2857,0.375,0.1921,0.09091,-0.02273,0.2273,0.0936,-0.004926,0.1429,no clear difference,2000
+0.15,dial onset / symbols,CUSUM,onset / symbols P(bad) > 0.8318,"B8 CUSUM (h=3, bake 1, clear 0)",0.4659,0.2857,0.375,0.1921,0.09091,-0.03409,0.2273,0.0936,-0.005049,0.1379,no clear difference,2000
+0.15,dial onset / symbols,GLR,onset / symbols P(bad) > 0.8318,GLR (h=2.894),0.4659,0.2857,0.375,0.335,0.09091,-0.1023,0.2045,-0.04926,-0.1232,0.06897,no clear difference,2000
+0.15,dial onset / raw,SPRT,onset / raw P(bad) > 0.2057,"B6 SPRT (alpha=0.01, beta=0.8)",0.4659,0.2709,0.375,0.1921,0.09091,0,0.2273,0.07882,-0.009852,0.133,no clear difference,2000
+0.15,dial onset / raw,CUSUM,onset / raw P(bad) > 0.2057,"B8 CUSUM (h=3, bake 1, clear 0)",0.4659,0.2709,0.375,0.1921,0.09091,-0.01136,0.2273,0.07882,-0.009852,0.133,no clear difference,2000
+0.15,dial onset / raw,GLR,onset / raw P(bad) > 0.2057,GLR (h=2.894),0.4659,0.2709,0.375,0.335,0.09091,-0.09091,0.1932,-0.06404,-0.1183,0.04926,no clear difference,2000
+0.15,SARSOP static,SPRT,SARSOP static,"B6 SPRT (alpha=0.01, beta=0.8)",0.4091,0.202,0.375,0.1921,0.03409,-0.07955,0.2045,0.009852,-0.08374,0.06281,no clear difference,1971
+0.15,SARSOP static,CUSUM,SARSOP static,"B8 CUSUM (h=3, bake 1, clear 0)",0.4091,0.202,0.375,0.1921,0.03409,-0.08807,0.1932,0.009852,-0.08374,0.06404,no clear difference,1971
+0.15,SARSOP static,GLR,SARSOP static,GLR (h=2.894),0.4091,0.202,0.375,0.335,0.03409,-0.1705,0.1932,-0.133,-0.202,-0.009852,SARSOP better,1971
+0.15,SARSOP onset,SPRT,SARSOP onset,"B6 SPRT (alpha=0.01, beta=0.8)",0.4773,0.2857,0.375,0.1921,0.1023,0.02273,0.25,0.0936,0.004926,0.1379,no clear difference,1377
+0.15,SARSOP onset,CUSUM,SARSOP onset,"B8 CUSUM (h=3, bake 1, clear 0)",0.4773,0.2857,0.375,0.1921,0.1023,0.01136,0.2386,0.0936,0.004926,0.1379,no clear difference,1377
+0.15,SARSOP onset,GLR,SARSOP onset,GLR (h=2.894),0.4773,0.2857,0.375,0.335,0.1023,-0.06818,0.2273,-0.04926,-0.1133,0.06897,no clear difference,1377

@@ -1,0 +1,7 @@
+drift 0.0344, P(bad) 1%: SARSOP [0.23420, 0.23430]; best baseline B7 belief-threshold (theta=0.5): SARSOP minus it +0.72 ± 0.09 outage-min/100
+  note: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  note: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+drift 0.0688, P(bad) 1%: SARSOP [0.23399, 0.23409]; best baseline B7 belief-threshold (theta=0.2): SARSOP minus it +0.68 ± 0.12 outage-min/100
+  note: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  note: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+wrote /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5r/low_prior_table.csv

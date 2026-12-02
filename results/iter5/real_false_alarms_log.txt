@@ -1,0 +1,37 @@
+wikimedia_week_c: 2005 windows (101 incident)
+wikimedia_week_d: 1998 windows (100 incident)
+SARSOP's tuned alphabets from the sweep: {0.0373: (0.3, 0.0228), 0.0746: (0.3, 0.0228)}
+  drift 0.0373: wikimedia_week_c done (732 new calibrations)
+  drift 0.0746: wikimedia_week_c done (732 new calibrations)
+  drift 0.0373: wikimedia_week_d done (435 new calibrations)
+  drift 0.0746: wikimedia_week_d done (435 new calibrations)
+
+Healthy windows, real vs simulated firing rate (documented defaults and symbol tests):
+source                                                wikimedia_week_c                    wikimedia_week_d                  
+main_drift                                                      0.0373            0.0746            0.0373            0.0746
+rule                                                                                                                        
+Argo static: window fails                               0.00% vs 0.00%    0.00% vs 0.00%    0.00% vs 0.00%    0.00% vs 0.00%
+B1 flagger: window fails                               38.08% vs 3.66%   18.22% vs 3.69%   49.26% vs 3.58%    6.27% vs 3.54%
+B6 SPRT: LLR>=upper (one-window rollback)               0.89% vs 0.04%    0.47% vs 0.32%    1.16% vs 0.03%    0.21% vs 0.09%
+B6 SPRT: SPRT LLR>0                                    38.08% vs 3.66%   18.22% vs 3.69%   49.26% vs 3.58%    6.27% vs 3.54%
+CodeDeploy alarm: window fails                          1.00% vs 0.00%    1.00% vs 0.00%    0.26% vs 0.00%    0.26% vs 0.00%
+Flagger static: window fails                            1.00% vs 0.00%    1.00% vs 0.00%    0.26% vs 0.00%    0.26% vs 0.00%
+Kayenta score: score<fail (rollback)                   38.08% vs 3.66%   18.22% vs 3.69%   49.26% vs 3.58%    6.27% vs 3.54%
+SARSOP tuned alphabet: any channel at loosest flag    69.70% vs 44.74%  60.92% vs 44.85%  97.37% vs 42.44%  90.89% vs 42.42%
+SARSOP tuned alphabet: error at loosest flag          18.28% vs 20.65%  18.28% vs 20.65%  17.39% vs 18.31%  17.39% vs 18.31%
+SARSOP tuned alphabet: latency at loosest flag        63.55% vs 30.17%  53.20% vs 30.27%  97.00% vs 29.51%  89.09% vs 29.52%
+SLO burn rate: burn>=hold                               0.00% vs 0.00%    0.00% vs 0.00%    0.00% vs 0.00%    0.00% vs 0.00%
+SLO burn rate: burn>=rollback                           0.00% vs 0.00%    0.00% vs 0.00%    0.00% vs 0.00%    0.00% vs 0.00%
+symbols (B1, Kayenta, B6 SPRT, B7, SARSOP): any flag   38.08% vs 3.66%   18.22% vs 3.69%   49.26% vs 3.58%    6.27% vs 3.54%
+
+Canary-minus-main noise (Wikimedia):
+          source window_kind  n_windows  mean_log_lat_diff  sd_log_lat_diff  sd_log_lat_diff_robust  sd_log_lat_diff_detrended  n_adjacent_pairs  canary_5xx_rate  canary_5xx_per_window  windows_zero_5xx  dispersion_canary_5xx
+wikimedia_week_c         all       2005             0.0605           0.1173                  0.0845                     0.0644              1994           0.0001                 7.0668            0.3107              5821.3748
+wikimedia_week_c     healthy       1904             0.0594           0.1174                  0.0832                     0.0633              1815           0.0000                 1.5446            0.3157                 7.8183
+wikimedia_week_c    incident        101             0.0805           0.1142                  0.0795                     0.0988                20           0.0010               111.1683            0.2178              7220.3338
+wikimedia_week_d         all       1998             0.0767           0.0440                  0.0288                     0.0245              1980           0.0000                 0.8994            0.4740                 1.5617
+wikimedia_week_d     healthy       1898             0.0771           0.0448                  0.0287                     0.0250              1795           0.0000                 0.8941            0.4768                 1.5780
+wikimedia_week_d    incident        100             0.0702           0.0251                  0.0238                     0.0112                15           0.0000                 1.0000            0.4200                 1.2746
+
+258 of 624 healthy rows have real/sim outside [1/3, 3] (or one rate 0). Runtime 100 s.
+Wrote /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5/real_false_alarms.csv and /home/user/CanaryRolloutsUnderNNoisyTelemetry/results/iter5/real_false_alarms_notes.md

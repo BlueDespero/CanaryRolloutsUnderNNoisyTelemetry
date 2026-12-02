@@ -1,0 +1,5 @@
+onset model, headline drift 0.0344, q 0.0002: [0.21086, 0.21096], converged True, relative gap 4.69e-04
+onset model, headline drift 0.0344, q 0.002: [0.20656, 0.20666], converged True, relative gap 4.84e-04
+onset model, headline drift 0.0688, q 0.002: [0.20589, 0.20603], converged False, relative gap 6.75e-04
+onset model, IBM calibration, q 0.002: [0.20243, 0.20438], converged False, relative gap 9.56e-03
+onset model, IBM calibration, q 0.0002: [0.20789, 0.20843], converged False, relative gap 2.61e-03

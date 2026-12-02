@@ -1,0 +1,19 @@
+budget,family,chosen_on_t6_t6b,selection_detected,selection_wrong,heldout_detected,heldout_wrong,best_on_t6h_itself,t6h_itself_detected,t6h_itself_wrong
+0.1,dial static / symbols,static / symbols P(bad) > 0.1256,0.4522,0.08,0.3182,0.1773,static / symbols P(bad) > 0.01,0,0.004926
+0.1,dial static / raw,static / raw P(bad) > 0.7864,0.4348,0.06667,0.3295,0.2069,static / raw P(bad) > 0.01,0,0.004926
+0.1,dial onset / symbols,onset / symbols P(bad) > 0.01,0,0,0,0.004926,onset / symbols P(bad) > 0.01,0,0.004926
+0.1,dial onset / raw,onset / raw P(bad) > 0.01,0,0,0,0.004926,onset / raw P(bad) > 0.01,0,0.004926
+0.1,SARSOP static,,,,,,,,
+0.1,SARSOP onset,,,,,,,,
+0.1,SPRT,"B6 SPRT (alpha=0.05, beta=0.05)",0.3826,0.1,0.3068,0.1872,,,
+0.1,CUSUM,,,,,,,,
+0.1,GLR,GLR (h=83.77),0.3391,0.09111,0.2614,0.1232,GLR (h=142.5),0.1818,0.08374
+0.15,dial static / symbols,static / symbols P(bad) > 0.1256,0.4522,0.08,0.3182,0.1773,static / symbols P(bad) > 0.01,0,0.004926
+0.15,dial static / raw,static / raw P(bad) > 0.7864,0.4348,0.06667,0.3295,0.2069,static / raw P(bad) > 0.01,0,0.004926
+0.15,dial onset / symbols,onset / symbols P(bad) > 0.8318,0.5826,0.14,0.4659,0.2857,onset / symbols P(bad) > 0.01,0,0.004926
+0.15,dial onset / raw,onset / raw P(bad) > 0.2057,0.5739,0.12,0.4659,0.2709,onset / raw P(bad) > 0.01,0,0.004926
+0.15,SARSOP static,SARSOP static,0.4261,0.1156,0.4091,0.202,,,
+0.15,SARSOP onset,SARSOP onset,0.5826,0.1422,0.4773,0.2857,,,
+0.15,SPRT,"B6 SPRT (alpha=0.01, beta=0.8)",0.4261,0.1111,0.375,0.1921,,,
+0.15,CUSUM,"B8 CUSUM (h=3, bake 1, clear 0)",0.4261,0.1111,0.375,0.1921,,,
+0.15,GLR,GLR (h=2.894),0.6783,0.1444,0.375,0.335,GLR (h=49.24),0.3182,0.133

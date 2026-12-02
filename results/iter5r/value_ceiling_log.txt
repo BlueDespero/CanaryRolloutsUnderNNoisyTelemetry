@@ -1,0 +1,77 @@
+
+drift 0.0344: blind 0.17702  visible oracle 0.21295  full information 0.22807  (QMDP at b0 0.22769, SARSOP lower bound 0.21135)
+  SARSOP                                                         0.21122  share  95.2%  gap to oracle   0.51 outage-min/100
+  SARSOP [fixed 9 symbols]                                       0.20959  share  90.6%  gap to oracle   0.99 outage-min/100
+  B6 SPRT (alpha=0.0001, beta=0.95) [oracle-tuned]               0.20655  share  82.2%  gap to oracle   1.88 outage-min/100
+  B8 CUSUM (h=5, bake 1, clear 0.25)                             0.20651  share  82.1%  gap to oracle   1.89 outage-min/100
+  B6 SPRT (alpha=0.001, beta=0.8)                                0.20640  share  81.8%  gap to oracle   1.93 outage-min/100
+  B7 belief-threshold (theta=0.5) [oracle-tuned]                 0.20395  share  74.9%  gap to oracle   2.65 outage-min/100
+  B1 flagger (k=1, N=3) [oracle-tuned]                           0.20392  share  74.9%  gap to oracle   2.66 outage-min/100
+  B1 flagger (k=1, N=3)                                          0.20392  share  74.9%  gap to oracle   2.66 outage-min/100
+  B7 belief-threshold (theta=0.7)                                0.20249  share  70.9%  gap to oracle   3.08 outage-min/100
+  Argo static (success>=0.999, failureLimit 10) [oracle-tuned]   0.20057  share  65.5%  gap to oracle   3.64 outage-min/100
+  Argo static (success>=0.999, failureLimit 10)                  0.20057  share  65.5%  gap to oracle   3.64 outage-min/100
+  Kayenta score (fail<25.0, pass>=95.0)                          0.20013  share  64.3%  gap to oracle   3.77 outage-min/100
+  Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]           0.20013  share  64.3%  gap to oracle   3.77 outage-min/100
+  Flagger static (success>=0.999, latency<=1.25x, threshold 10) [oracle-tuned] 0.19979  share  63.4%  gap to oracle   3.87 outage-min/100
+  Flagger static (success>=0.995, latency<=1.05x, threshold 5)   0.19782  share  57.9%  gap to oracle   4.45 outage-min/100
+  SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned] 0.19072  share  38.1%  gap to oracle   6.54 outage-min/100
+  CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned] 0.18891  share  33.1%  gap to oracle   7.07 outage-min/100
+  CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)         0.18846  share  31.8%  gap to oracle   7.20 outage-min/100
+  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)            0.18796  share  30.4%  gap to oracle   7.35 outage-min/100
+  B1 flagger default (k=1, N=10)                                 0.18734  share  28.7%  gap to oracle   7.53 outage-min/100
+  B6 SPRT default (alpha=0.05, beta=0.2)                         0.18690  share  27.5%  gap to oracle   7.66 outage-min/100
+  CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)   0.18586  share  24.6%  gap to oracle   7.97 outage-min/100
+  SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)     0.18502  share  22.3%  gap to oracle   8.21 outage-min/100
+  Flagger static default (success>=0.99, latency<=1.5x, threshold 10) 0.18433  share  20.3%  gap to oracle   8.42 outage-min/100
+  Argo static default (success>=0.95, failureLimit 3)            0.17840  share   3.8%  gap to oracle  10.16 outage-min/100
+  B0 fixed-schedule (bake 1)                                     0.17488  share  -6.0%  gap to oracle  11.19 outage-min/100
+  B0 fixed-schedule (bake 1) [oracle-tuned]                      0.17488  share  -6.0%  gap to oracle  11.19 outage-min/100
+  Kayenta score default (fail<75, pass>=95)                      0.16477  share -34.1%  gap to oracle  14.17 outage-min/100
+  QMDP                                                           -0.21408  share -1088.4%  gap to oracle 125.55 outage-min/100
+  FIB                                                            -0.21408  share -1088.4%  gap to oracle 125.55 outage-min/100
+
+drift 0.0688: blind 0.17702  visible oracle 0.21295  full information 0.22807  (QMDP at b0 0.22769, SARSOP lower bound 0.21086)
+  SARSOP                                                         0.21090  share  94.3%  gap to oracle   0.60 outage-min/100
+  SARSOP [fixed 9 symbols]                                       0.20853  share  87.7%  gap to oracle   1.30 outage-min/100
+  B6 SPRT (alpha=0.001, beta=0.95) [oracle-tuned]                0.20547  share  79.2%  gap to oracle   2.20 outage-min/100
+  B8 CUSUM (h=5, bake 1, clear 0)                                0.20521  share  78.4%  gap to oracle   2.28 outage-min/100
+  B6 SPRT (alpha=0.001, beta=0.8)                                0.20507  share  78.1%  gap to oracle   2.32 outage-min/100
+  B7 belief-threshold (theta=0.5)                                0.20183  share  69.0%  gap to oracle   3.27 outage-min/100
+  B7 belief-threshold (theta=0.5) [oracle-tuned]                 0.20183  share  69.0%  gap to oracle   3.27 outage-min/100
+  B1 flagger (k=1, N=3) [oracle-tuned]                           0.20079  share  66.1%  gap to oracle   3.58 outage-min/100
+  Argo static (success>=0.999, failureLimit 10)                  0.20057  share  65.5%  gap to oracle   3.64 outage-min/100
+  Argo static (success>=0.999, failureLimit 10) [oracle-tuned]   0.20057  share  65.5%  gap to oracle   3.64 outage-min/100
+  B1 flagger (k=1, N=2)                                          0.19992  share  63.7%  gap to oracle   3.83 outage-min/100
+  Flagger static (success>=0.999, latency<=1.5x, threshold 10)   0.19979  share  63.4%  gap to oracle   3.87 outage-min/100
+  Flagger static (success>=0.999, latency<=1.5x, threshold 10) [oracle-tuned] 0.19979  share  63.4%  gap to oracle   3.87 outage-min/100
+  Kayenta score (fail<25.0, pass>=95.0)                          0.19156  share  40.5%  gap to oracle   6.29 outage-min/100
+  Kayenta score (fail<25.0, pass>=95.0) [oracle-tuned]           0.19156  share  40.5%  gap to oracle   6.29 outage-min/100
+  SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x) [oracle-tuned] 0.19072  share  38.1%  gap to oracle   6.54 outage-min/100
+  CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x) [oracle-tuned] 0.18891  share  33.1%  gap to oracle   7.07 outage-min/100
+  CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)          0.18891  share  33.1%  gap to oracle   7.07 outage-min/100
+  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)            0.18796  share  30.4%  gap to oracle   7.35 outage-min/100
+  CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)   0.18586  share  24.6%  gap to oracle   7.97 outage-min/100
+  B1 flagger default (k=1, N=10)                                 0.18536  share  23.2%  gap to oracle   8.11 outage-min/100
+  SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)     0.18502  share  22.3%  gap to oracle   8.21 outage-min/100
+  Flagger static default (success>=0.99, latency<=1.5x, threshold 10) 0.18433  share  20.3%  gap to oracle   8.42 outage-min/100
+  Argo static default (success>=0.95, failureLimit 3)            0.17840  share   3.8%  gap to oracle  10.16 outage-min/100
+  B0 fixed-schedule (bake 1)                                     0.17488  share  -6.0%  gap to oracle  11.19 outage-min/100
+  B0 fixed-schedule (bake 1) [oracle-tuned]                      0.17488  share  -6.0%  gap to oracle  11.19 outage-min/100
+  B6 SPRT default (alpha=0.05, beta=0.2)                         0.17445  share  -7.2%  gap to oracle  11.32 outage-min/100
+  Kayenta score default (fail<75, pass>=95)                      0.16620  share -30.1%  gap to oracle  13.75 outage-min/100
+  QMDP                                                           -0.21412  share -1088.5%  gap to oracle 125.56 outage-min/100
+  FIB                                                            -0.21412  share -1088.5%  gap to oracle 125.56 outage-min/100
+
+Evidence per window, mild bug vs healthy (nats):
+ main_drift stage  raw_nats  tuned_nats  fixed_nats  tuned_share_of_raw  fixed_share_of_raw
+      0.034    1%     0.614       0.446       0.219               0.725               0.357
+      0.034    5%     1.844       1.420       0.932               0.770               0.506
+      0.034   10%     2.481       1.947       1.322               0.785               0.533
+      0.034   25%     3.118       2.443       1.798               0.784               0.577
+      0.034   50%     3.448       2.674       2.018               0.776               0.585
+      0.069    1%     0.498       0.410       0.179               0.824               0.359
+      0.069    5%     1.422       1.119       0.733               0.787               0.516
+      0.069   10%     1.931       1.505       1.045               0.779               0.541
+      0.069   25%     2.463       1.887       1.450               0.766               0.589
+      0.069   50%     2.747       2.077       1.639               0.756               0.597

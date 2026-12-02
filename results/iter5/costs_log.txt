@@ -1,0 +1,19 @@
+[0.0373] main = None: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.43 +/- 0.21 outage-min/100 
+[0.0373] false_rollback = 0.01: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.43 +/- 0.20 outage-min/100 
+[0.0373] false_rollback = 0.1: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.45 +/- 0.26 outage-min/100 
+[0.0373] healthy_completion = 0.05: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.01, beta=0.8): SARSOP - it = +0.95 +/- 0.14 outage-min/100 
+[0.0373] regression_cost_ratio = 0.1: SARSOP alphabet (0.3, 0.0228), best tuned B7 belief-threshold (theta=0.9): SARSOP - it = +0.37 +/- 0.14 outage-min/100 
+[0.0373] healthy_completion = 1.0: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +3.34 +/- 0.64 outage-min/100 
+[0.0373] regression_cost_ratio = 3.0: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +2.17 +/- 0.32 outage-min/100 
+[0.0373] time_cost = 0.0: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.03 +/- 0.21 outage-min/100 
+[0.0373] time_cost = 0.005: SARSOP alphabet (0.3, 0.0228), best tuned B7 belief-threshold (theta=0.7): SARSOP - it = +2.45 +/- 0.29 outage-min/100 
+[0.0746] main = None: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.69 +/- 0.20 outage-min/100 
+[0.0746] false_rollback = 0.01: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.69 +/- 0.19 outage-min/100 
+[0.0746] false_rollback = 0.1: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.73 +/- 0.24 outage-min/100 
+[0.0746] regression_cost_ratio = 0.1: SARSOP alphabet (0.3, 0.0228), best tuned B7 belief-threshold (theta=0.9): SARSOP - it = +0.33 +/- 0.10 outage-min/100 
+[0.0746] healthy_completion = 1.0: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +3.41 +/- 0.63 outage-min/100 
+[0.0746] healthy_completion = 0.05: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.95): SARSOP - it = +1.15 +/- 0.13 outage-min/100 
+[0.0746] time_cost = 0.0: SARSOP alphabet (0.3, 0.0228), best tuned B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +1.32 +/- 0.20 outage-min/100 
+[0.0746] regression_cost_ratio = 3.0: SARSOP alphabet (0.3, 0.0228), best tuned Argo static (success>=0.999, failureLimit 10): SARSOP - it = +2.88 +/- 0.32 outage-min/100 
+[0.0746] time_cost = 0.005: SARSOP alphabet (0.3, 0.0228), best tuned B7 belief-threshold (theta=0.5): SARSOP - it = +2.39 +/- 0.31 outage-min/100 
+done in 2253 s

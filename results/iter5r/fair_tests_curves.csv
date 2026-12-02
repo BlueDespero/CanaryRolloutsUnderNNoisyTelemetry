@@ -1,0 +1,7 @@
+budget,rule_family,sarsop,rule,sarsop_detected,sarsop_fa,rule_detected,rule_fa,verdict,detected_diff_lo,detected_diff_hi,fa_diff_lo,fa_diff_hi
+0.5,SPRT,,"B6 SPRT (alpha=0.0001, beta=0.95)",,,0.08571,0.4967,no setting within the budget,,,,
+0.5,CUSUM,,"B8 CUSUM (h=8, bake 1, clear 0)",,,0.08,0.2592,no setting within the budget,,,,
+1,SPRT,SARSOP (false rollback 0.3),"B6 SPRT (alpha=0.01, beta=0.2)",0.05143,0.7047,0.12,0.7104,no clear difference,-0.12,-0.01714,-0.3505,0.3056
+1,CUSUM,SARSOP (false rollback 0.3),"B8 CUSUM (h=4, bake 1, clear 0)",0.05143,0.7047,0.1086,0.9605,no clear difference,-0.12,0,-0.5633,0.03176
+2,SPRT,SARSOP (false rollback 0.3),"B6 SPRT (alpha=0.01, beta=0.2)",0.05143,0.7047,0.12,0.7104,no clear difference,-0.12,-0.01714,-0.3505,0.3056
+2,CUSUM,SARSOP (false rollback 0.3),"B8 CUSUM (h=4, bake 1, clear 0)",0.05143,0.7047,0.1086,0.9605,no clear difference,-0.12,0,-0.5633,0.03176

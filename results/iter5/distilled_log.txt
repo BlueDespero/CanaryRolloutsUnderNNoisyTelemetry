@@ -1,0 +1,18 @@
+
+drift 0.0373 (16 symbols, alphas (0.3, 0.0228))
+  exact points               SARSOP minus it +0.00 +/- 0.01 outage-min/100; it minus tuned SPRT +1.43 +/- 0.21; keeps 100% of SARSOP's lead; agrees with SARSOP on 99.3% of steps; healthy rolled back 0.07%, mild bugs shipped 1.8%, minutes to ship 25.7
+    thresholds (progress <= p, rollback >= r): 1%: p 0.00, r inf, 5%: p 3.69, r 6.41, 10%: p 5.97, r 6.20, 25%: p 1.04, r 5.68, 50%: p -3.34, r 5.05
+  points rounded to 0.5      SARSOP minus it -0.00 +/- 0.02 outage-min/100; it minus tuned SPRT +1.43 +/- 0.21; keeps 100% of SARSOP's lead; agrees with SARSOP on 99.1% of steps; healthy rolled back 0.07%, mild bugs shipped 1.7%, minutes to ship 25.7
+    thresholds (progress <= p, rollback >= r): 1%: p 0.00, r inf, 5%: p 3.50, r 6.50, 10%: p 5.50, r 6.00, 25%: p 1.00, r 6.00, 50%: p -3.50, r 5.00
+  additive, rounded to 0.5   SARSOP minus it -0.01 +/- 0.02 outage-min/100; it minus tuned SPRT +1.44 +/- 0.21; keeps 101% of SARSOP's lead; agrees with SARSOP on 98.1% of steps; healthy rolled back 0.07%, mild bugs shipped 1.5%, minutes to ship 25.8
+    thresholds (progress <= p, rollback >= r): 1%: p 0.00, r inf, 5%: p 5.50, r 14.50, 10%: p 6.00, r 6.50, 25%: p 0.00, r 5.00, 50%: p -5.00, r 4.00
+  reference: SARSOP minus tuned SPRT +1.43 outage-min/100
+
+drift 0.0746 (16 symbols, alphas (0.3, 0.0228))
+  exact points               SARSOP minus it +0.02 +/- 0.02 outage-min/100; it minus tuned SPRT +1.68 +/- 0.20; keeps 99% of SARSOP's lead; agrees with SARSOP on 99.1% of steps; healthy rolled back 0.00%, mild bugs shipped 2.3%, minutes to ship 26.1
+    thresholds (progress <= p, rollback >= r): 1%: p 0.00, r inf, 5%: p 3.16, r 6.41, 10%: p 5.73, r 6.36, 25%: p 1.73, r 5.48, 50%: p -3.28, r 5.18
+  points rounded to 0.5      SARSOP minus it +0.02 +/- 0.03 outage-min/100; it minus tuned SPRT +1.68 +/- 0.20; keeps 99% of SARSOP's lead; agrees with SARSOP on 98.6% of steps; healthy rolled back 0.00%, mild bugs shipped 2.6%, minutes to ship 26.0
+    thresholds (progress <= p, rollback >= r): 1%: p 0.00, r inf, 5%: p 3.00, r 6.50, 10%: p 5.50, r 6.00, 25%: p 1.50, r 5.50, 50%: p -3.50, r 5.00
+  additive, rounded to 0.5   SARSOP minus it +0.05 +/- 0.03 outage-min/100; it minus tuned SPRT +1.64 +/- 0.20; keeps 97% of SARSOP's lead; agrees with SARSOP on 97.4% of steps; healthy rolled back 0.00%, mild bugs shipped 2.9%, minutes to ship 26.0
+    thresholds (progress <= p, rollback >= r): 1%: p 0.00, r inf, 5%: p 6.50, r 14.50, 10%: p 5.00, r 5.50, 25%: p 0.50, r 5.00, 50%: p -4.50, r 4.00
+  reference: SARSOP minus tuned SPRT +1.69 outage-min/100

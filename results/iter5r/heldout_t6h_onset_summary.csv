@@ -1,0 +1,37 @@
+main_drift,policy,kind,detected_share,wrong_flag_share,false_alarms_per_100_calm,median_delay_h_bad
+0.0344,"Argo static (success>=0.999, failureLimit 10)",tuned,0,0,0,
+0.0344,"Argo static default (success>=0.95, failureLimit 3)",default,0,0,0,
+0.0344,B0 fixed-schedule (bake 1),tuned,0,0,0,
+0.0344,"B1 flagger (k=1, N=3)",tuned,0.3636,0.2217,0.7702,4.758
+0.0344,"B1 flagger default (k=1, N=10)",default,0.3523,0.2069,0.3407,5.027
+0.0344,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,0.2841,0.1921,0.7056,4.043
+0.0344,"B6 SPRT default (alpha=0.05, beta=0.2)",default,0.3636,0.1773,0.899,3.814
+0.0344,B7 belief-threshold (theta=0.7),tuned,0.2386,0.1724,0.5949,3.115
+0.0344,"B8 CUSUM (h=5, bake 1, clear 0.25)",tuned,0.2841,0.1921,0.7184,4.043
+0.0344,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",tuned,0.125,0.08374,0.5952,0
+0.0344,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,0.125,0.05419,0.4129,4.534
+0.0344,"Flagger static (success>=0.995, latency<=1.05x, threshold 5)",tuned,0.4545,0.3448,0.8143,3.703
+0.0344,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,0.06818,0.1281,0.1281,3.292
+0.0344,"Kayenta score (fail<25.0, pass>=95.0)",tuned,0,0,0,
+0.0344,"Kayenta score default (fail<75, pass>=95)",default,0.3523,0.2512,1.387,4.035
+0.0344,SARSOP,SARSOP,0.4773,0.2857,0.6664,3.787
+0.0344,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,0,0,0,
+0.0344,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,0,0,0,
+0.0688,"Argo static (success>=0.999, failureLimit 10)",tuned,0,0,0,
+0.0688,"Argo static default (success>=0.95, failureLimit 3)",default,0,0,0,
+0.0688,B0 fixed-schedule (bake 1),tuned,0,0,0,
+0.0688,"B1 flagger (k=1, N=2)",tuned,0.2614,0.1429,0.58,3.979
+0.0688,"B1 flagger default (k=1, N=10)",default,0.1932,0.133,0.2593,5.739
+0.0688,"B6 SPRT (alpha=0.001, beta=0.8)",tuned,0.1705,0.1084,0.446,4.173
+0.0688,"B6 SPRT default (alpha=0.05, beta=0.2)",default,0.2159,0.0936,0.5089,10.23
+0.0688,B7 belief-threshold (theta=0.5),tuned,0.2273,0.1232,0.3277,10.68
+0.0688,"B8 CUSUM (h=5, bake 1, clear 0)",tuned,0.1705,0.1084,0.4471,4.043
+0.0688,"CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)",tuned,0.125,0.05419,0.4129,4.534
+0.0688,"CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)",default,0.125,0.05419,0.4129,4.534
+0.0688,"Flagger static (success>=0.999, latency<=1.5x, threshold 10)",tuned,0.06818,0.1281,0.1281,3.292
+0.0688,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",default,0.06818,0.1281,0.1281,3.292
+0.0688,"Kayenta score (fail<25.0, pass>=95.0)",tuned,0,0,0,
+0.0688,"Kayenta score default (fail<75, pass>=95)",default,0.25,0.1478,0.7647,0.361
+0.0688,SARSOP,SARSOP,0.5114,0.2414,0.5012,4.917
+0.0688,"SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",tuned,0,0,0,
+0.0688,"SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)",default,0,0,0,

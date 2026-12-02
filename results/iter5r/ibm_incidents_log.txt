@@ -1,0 +1,98 @@
+drift 0.0688, incident a4: 252 runs
+drift 0.0688, incident a3: 252 runs
+drift 0.0688, incident a5: 252 runs
+drift 0.0688, incident a6: 252 runs
+drift 0.0688, incident a7: 252 runs
+drift 0.0688, incident a2: 252 runs
+drift 0.0688, incident a8: 252 runs
+drift 0.0688, incident a9: 252 runs
+drift 0.0688, incident a11: 252 runs
+drift 0.0688, incident a10: 252 runs
+drift 0.0688, incident a12: 252 runs
+drift 0.0344, incident a24: 252 runs
+drift 0.0688, incident a13: 252 runs
+drift 0.0688, incident a16: 252 runs
+drift 0.0688, incident a17: 252 runs
+drift 0.0688, incident a15: 252 runs
+drift 0.0688, incident a18: 252 runs
+drift 0.0688, incident a21: 252 runs
+drift 0.0688, incident a20: 252 runs
+drift 0.0688, incident a23: 252 runs
+drift 0.0688, incident a22: 252 runs
+drift 0.0688, incident a14: 252 runs
+drift 0.0688, incident a25: 252 runs
+drift 0.0688, incident a19: 252 runs
+drift 0.0688, incident a24: 252 runs
+    main_drift               variant                                                               policy              kind  runs  detected_share incidents_detected_any_dc  median_delay_min  false_alarms_per_100_pre_windows  false_alarm_runs_share
+0       0.0344  post hoc: from start                        Argo static (success>=0.999, failureLimit 10)             tuned   175        0.297143                     16/25         77.000000                               NaN                0.000000
+1       0.0344  post hoc: from start                  Argo static default (success>=0.95, failureLimit 3)           default   175        0.000000                      0/25               NaN                               NaN                0.000000
+2       0.0344  post hoc: from start                                           B0 fixed-schedule (bake 1)             tuned   175        0.000000                      0/25               NaN                               NaN                0.000000
+3       0.0344  post hoc: from start                                                B1 flagger (k=1, N=3)             tuned   175        0.565714                     25/25         27.600000                               NaN                0.000000
+4       0.0344  post hoc: from start                                       B1 flagger default (k=1, N=10)           default   175        0.274286                     21/25         59.500000                               NaN                0.000000
+5       0.0344  post hoc: from start                                      B6 SPRT (alpha=0.001, beta=0.8)             tuned   175        0.342857                     23/25         40.083333                               NaN                0.000000
+6       0.0344  post hoc: from start                               B6 SPRT default (alpha=0.05, beta=0.2)           default   175        0.405714                     25/25         29.000000                               NaN                0.000000
+7       0.0344  post hoc: from start                                      B7 belief-threshold (theta=0.7)             tuned   175        0.342857                     25/25         31.108333                               NaN                0.000000
+8       0.0344  post hoc: from start                                   B8 CUSUM (h=5, bake 1, clear 0.25)  tuned (post hoc)   175        0.354286                     24/25         40.083333                               NaN                0.000000
+9       0.0344  post hoc: from start               CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)             tuned   175        0.611429                     25/25         18.133333                               NaN                0.000000
+10      0.0344  post hoc: from start         CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)           default   175        0.388571                     22/25         24.625000                               NaN                0.000000
+11      0.0344  post hoc: from start         Flagger static (success>=0.995, latency<=1.05x, threshold 5)             tuned   175        0.468571                     25/25         33.583333                               NaN                0.000000
+12      0.0344  post hoc: from start  Flagger static default (success>=0.99, latency<=1.5x, threshold 10)           default   175        0.102857                     10/25         69.808333                               NaN                0.000000
+13      0.0344  post hoc: from start                                Kayenta score (fail<25.0, pass>=95.0)             tuned   175        0.285714                     23/25         33.600000                               NaN                0.000000
+14      0.0344  post hoc: from start                            Kayenta score default (fail<75, pass>=95)           default   175        0.765714                     25/25         12.750000                               NaN                0.000000
+15      0.0344  post hoc: from start                                                               SARSOP            SARSOP   175        0.234286                     19/25         43.133333                               NaN                0.000000
+16      0.0344  post hoc: from start                  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)             tuned   175        0.074286                      7/25        390.000000                               NaN                0.000000
+17      0.0344  post hoc: from start           SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)           default   175        0.028571                      2/25        413.000000                               NaN                0.000000
+18      0.0344         preregistered                        Argo static (success>=0.999, failureLimit 10)             tuned   175        0.228571                     19/25         38.000000                          1.561439                0.262857
+19      0.0344         preregistered                  Argo static default (success>=0.95, failureLimit 3)           default   175        0.000000                      0/25               NaN                          0.000000                0.000000
+20      0.0344         preregistered                                           B0 fixed-schedule (bake 1)             tuned   175        0.000000                      0/25               NaN                          0.000000                0.000000
+21      0.0344         preregistered                                                B1 flagger (k=1, N=3)             tuned   175        0.211429                     15/25         76.250000                          3.724138                0.462857
+22      0.0344         preregistered                                       B1 flagger default (k=1, N=10)           default   175        0.160000                     18/25         42.000000                          1.764914                0.285714
+23      0.0344         preregistered                                      B6 SPRT (alpha=0.001, beta=0.8)             tuned   175        0.091429                     13/25         96.000000                          2.277113                0.337143
+24      0.0344         preregistered                               B6 SPRT default (alpha=0.05, beta=0.2)           default   175        0.102857                     14/25         49.808333                          2.739149                0.371429
+25      0.0344         preregistered                                      B7 belief-threshold (theta=0.7)             tuned   175        0.080000                     12/25         91.566667                          2.313522                0.331429
+26      0.0344         preregistered                                   B8 CUSUM (h=5, bake 1, clear 0.25)  tuned (post hoc)   175        0.091429                     14/25         93.500000                          2.350176                0.342857
+27      0.0344         preregistered               CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)             tuned   175        0.148571                     17/25         41.000000                          5.631493                0.588571
+28      0.0344         preregistered         CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)           default   175        0.120000                     11/25         84.000000                          2.739726                0.365714
+29      0.0344         preregistered         Flagger static (success>=0.995, latency<=1.05x, threshold 5)             tuned   175        0.182857                     14/25        173.500000                          2.731349                0.382857
+30      0.0344         preregistered  Flagger static default (success>=0.99, latency<=1.5x, threshold 10)           default   175        0.074286                      8/25         65.000000                          0.455878                0.080000
+31      0.0344         preregistered                                Kayenta score (fail<25.0, pass>=95.0)             tuned   175        0.080000                     10/25         37.500000                          1.987768                0.297143
+32      0.0344         preregistered                            Kayenta score default (fail<75, pass>=95)           default   175        0.091429                     11/25         59.900000                         10.526316                0.777143
+33      0.0344         preregistered                                                               SARSOP            SARSOP   175        0.080000                     12/25         54.500000                          1.355207                0.217143
+34      0.0344         preregistered                  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)             tuned   175        0.062857                      6/25        413.000000                          0.259994                0.045714
+35      0.0344         preregistered           SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)           default   175        0.028571                      2/25        413.000000                          0.000000                0.000000
+36      0.0688  post hoc: from start                        Argo static (success>=0.999, failureLimit 10)             tuned   175        0.297143                     16/25         77.000000                               NaN                0.000000
+37      0.0688  post hoc: from start                  Argo static default (success>=0.95, failureLimit 3)           default   175        0.000000                      0/25               NaN                               NaN                0.000000
+38      0.0688  post hoc: from start                                           B0 fixed-schedule (bake 1)             tuned   175        0.000000                      0/25               NaN                               NaN                0.000000
+39      0.0688  post hoc: from start                                                B1 flagger (k=1, N=2)             tuned   175        0.600000                     25/25         24.000000                               NaN                0.000000
+40      0.0688  post hoc: from start                                       B1 flagger default (k=1, N=10)           default   175        0.234286                     17/25         65.000000                               NaN                0.000000
+41      0.0688  post hoc: from start                                      B6 SPRT (alpha=0.001, beta=0.8)             tuned   175        0.205714                     20/25         58.500000                               NaN                0.000000
+42      0.0688  post hoc: from start                               B6 SPRT default (alpha=0.05, beta=0.2)           default   175        0.302857                     24/25         28.000000                               NaN                0.000000
+43      0.0688  post hoc: from start                                      B7 belief-threshold (theta=0.5)             tuned   175        0.245714                     23/25         33.133333                               NaN                0.000000
+44      0.0688  post hoc: from start                                      B8 CUSUM (h=5, bake 1, clear 0)  tuned (post hoc)   175        0.205714                     20/25         58.500000                               NaN                0.000000
+45      0.0688  post hoc: from start                CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)             tuned   175        0.405714                     22/25         20.000000                               NaN                0.000000
+46      0.0688  post hoc: from start         CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)           default   175        0.388571                     22/25         24.625000                               NaN                0.000000
+47      0.0688  post hoc: from start         Flagger static (success>=0.999, latency<=1.5x, threshold 10)             tuned   175        0.348571                     18/25         64.616667                               NaN                0.000000
+48      0.0688  post hoc: from start  Flagger static default (success>=0.99, latency<=1.5x, threshold 10)           default   175        0.102857                     10/25         69.808333                               NaN                0.000000
+49      0.0688  post hoc: from start                                Kayenta score (fail<25.0, pass>=95.0)             tuned   175        0.240000                     20/25         35.000000                               NaN                0.000000
+50      0.0688  post hoc: from start                            Kayenta score default (fail<75, pass>=95)           default   175        0.748571                     25/25         15.550000                               NaN                0.000000
+51      0.0688  post hoc: from start                                                               SARSOP            SARSOP   175        0.120000                     16/25         29.000000                               NaN                0.000000
+52      0.0688  post hoc: from start                  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)             tuned   175        0.074286                      7/25        390.000000                               NaN                0.000000
+53      0.0688  post hoc: from start           SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)           default   175        0.028571                      2/25        413.000000                               NaN                0.000000
+54      0.0688         preregistered                        Argo static (success>=0.999, failureLimit 10)             tuned   175        0.228571                     19/25         38.000000                          1.561439                0.262857
+55      0.0688         preregistered                  Argo static default (success>=0.95, failureLimit 3)           default   175        0.000000                      0/25               NaN                          0.000000                0.000000
+56      0.0688         preregistered                                           B0 fixed-schedule (bake 1)             tuned   175        0.000000                      0/25               NaN                          0.000000                0.000000
+57      0.0688         preregistered                                                B1 flagger (k=1, N=2)             tuned   175        0.182857                     20/25         24.625000                          4.622051                0.548571
+58      0.0688         preregistered                                       B1 flagger default (k=1, N=10)           default   175        0.200000                     19/25         54.000000                          1.382170                0.228571
+59      0.0688         preregistered                                      B6 SPRT (alpha=0.001, beta=0.8)             tuned   175        0.097143                     12/25         65.000000                          1.436580                0.234286
+60      0.0688         preregistered                               B6 SPRT default (alpha=0.05, beta=0.2)           default   175        0.120000                     15/25         43.166667                          2.190066                0.320000
+61      0.0688         preregistered                                      B7 belief-threshold (theta=0.5)             tuned   175        0.068571                     10/25        115.000000                          1.820208                0.280000
+62      0.0688         preregistered                                      B8 CUSUM (h=5, bake 1, clear 0)  tuned (post hoc)   175        0.097143                     12/25         65.000000                          1.451327                0.234286
+63      0.0688         preregistered                CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)             tuned   175        0.102857                     10/25         61.875000                          3.222958                0.417143
+64      0.0688         preregistered         CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x)           default   175        0.120000                     11/25         84.000000                          2.739726                0.365714
+65      0.0688         preregistered         Flagger static (success>=0.999, latency<=1.5x, threshold 10)             tuned   175        0.188571                     20/25         36.750000                          2.244389                0.360000
+66      0.0688         preregistered  Flagger static default (success>=0.99, latency<=1.5x, threshold 10)           default   175        0.074286                      8/25         65.000000                          0.455878                0.080000
+67      0.0688         preregistered                                Kayenta score (fail<25.0, pass>=95.0)             tuned   175        0.085714                      9/25         45.000000                          1.715778                0.262857
+68      0.0688         preregistered                            Kayenta score default (fail<75, pass>=95)           default   175        0.108571                     13/25         37.000000                          9.260589                0.737143
+69      0.0688         preregistered                                                               SARSOP            SARSOP   175        0.074286                     11/25         33.133333                          0.711382                0.120000
+70      0.0688         preregistered                  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)             tuned   175        0.062857                      6/25        413.000000                          0.259994                0.045714
+71      0.0688         preregistered           SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)           default   175        0.028571                      2/25        413.000000                          0.000000                0.000000

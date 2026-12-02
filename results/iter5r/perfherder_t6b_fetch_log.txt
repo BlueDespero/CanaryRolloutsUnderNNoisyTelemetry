@@ -1,0 +1,19 @@
+build_metrics status 8: kept 8
+build_metrics status 7: kept 5
+build_metrics status 3: kept 43
+awsy status 8: kept 0
+awsy status 7: kept 4
+awsy status 3: kept 2
+devtools status 8: kept 7
+devtools status 7: kept 8
+devtools status 3: kept 46
+mozperftest status 8: kept 1
+mozperftest status 7: kept 8
+mozperftest status 3: kept 14
+series 1 of 146
+series 26 of 146
+series 51 of 146
+series 76 of 146
+series 101 of 146
+series 126 of 146
+done: 146 summaries kept, 116 without a usable alert

@@ -1,0 +1,51 @@
+method,family,false_alarm_share,detected_0,detected_0.02,detected_0.05,detected_0.1,detected_0.2,median_delay_0,median_delay_0.02,median_delay_0.05,median_delay_0.1,median_delay_0.2,budget
+"B8 CUSUM (h=16, bake 1, clear 0)",CUSUM,0.09497,0.03538,0.04469,0.1061,0.6034,0.7672,5,6.5,13,9,9,0.1
+GLR > 58.78,GLR,0.09311,0.04469,0.05959,0.1136,0.4134,0.8566,8.5,9,12,16,6,0.1
+dial offset+onset / symbols > 0.7327,dial offset+onset / symbols,0.0987,0.06704,0.1359,0.5717,0.8194,0.8901,11,13,8,4,4,0.1
+"tuned Argo static (success>=0.999, failureLimit 10)","tuned Argo static (success>=0.999, failureLimit 10)",0,0,0,0,0,0,,,,,,0.1
+tuned B0 fixed-schedule (bake 1),tuned B0 fixed-schedule (bake 1),0,0,0,0,0,0,,,,,,0.1
+"tuned Kayenta score (fail<25.0, pass>=95.0)","tuned Kayenta score (fail<25.0, pass>=95.0)",0,0,0,0,0,0,,,,,,0.1
+"tuned SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)","tuned SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,0,0,0,0,,,,,,0.1
+"B8 CUSUM (h=8, bake 1, clear 0)",CUSUM,0.149,0.03724,0.06518,0.1397,0.7169,0.8417,12,12,9,5,5,0.15
+GLR > 34.55,GLR,0.1341,0.04469,0.07821,0.1993,0.5717,0.8492,10,11.5,18,11,4,0.15
+SARSOP fine onset / symbols,SARSOP fine onset / symbols,0.1453,0.06704,0.1341,0.5102,0.7672,0.7765,9.5,11.5,10,6,8,0.15
+SARSOP fine static / symbols,SARSOP fine static / symbols,0.1043,0.02607,0.04842,0.1974,0.4078,0.3631,7,9.5,17.5,13,17,0.15
+SARSOP offset+onset / raw t3,SARSOP offset+onset / raw t3,0.1304,0.08007,0.1825,0.648,0.8156,0.8566,12,11,6,4,5,0.15
+SARSOP offset+onset / symbols,SARSOP offset+onset / symbols,0.1397,0.08939,0.1788,0.6331,0.8007,0.8529,8.5,9,6,3,3,0.15
+SARSOP static / raw t3,SARSOP static / raw t3,0.121,0.03538,0.05773,0.2086,0.3985,0.3557,7,11,17,14,18,0.15
+"B6 SPRT (alpha=0.001, beta=0.2)",SPRT,0.149,0.04097,0.06518,0.1471,0.73,0.8417,11.5,12,9,5,4,0.15
+dial offset+onset / raw > 0.9415,dial offset+onset / raw,0.149,0.05587,0.1266,0.4842,0.7896,0.8492,8.5,11.5,10.5,4,2,0.15
+dial offset+onset / symbols > 0.3855,dial offset+onset / symbols,0.1453,0.08007,0.1601,0.6089,0.8007,0.8492,9,10,7,3,3,0.15
+dial static / raw > 0.9987,dial static / raw,0.1471,0.04097,0.06704,0.2011,0.5009,0.7151,8.5,9,16,10,6,0.15
+dial static / symbols > 0.9415,dial static / symbols,0.149,0.0298,0.054,0.2104,0.527,0.6052,9,10,17,10,10,0.15
+"tuned Argo static (success>=0.999, failureLimit 10)","tuned Argo static (success>=0.999, failureLimit 10)",0,0,0,0,0,0,,,,,,0.15
+tuned B0 fixed-schedule (bake 1),tuned B0 fixed-schedule (bake 1),0,0,0,0,0,0,,,,,,0.15
+"tuned CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)","tuned CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.1341,0.03352,0.03724,0.04469,0.07635,0.3482,8,8.5,8,7,4,0.15
+"tuned Kayenta score (fail<25.0, pass>=95.0)","tuned Kayenta score (fail<25.0, pass>=95.0)",0,0,0,0,0,0,,,,,,0.15
+"tuned SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)","tuned SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,0,0,0,0,,,,,,0.15
+"B8 CUSUM (h=4, bake 1, clear 0)",CUSUM,0.1825,0.05214,0.08007,0.1844,0.7505,0.8138,10,9,7,3,3,0.2
+GLR > 17.01,GLR,0.1993,0.05214,0.08007,0.3296,0.702,0.7989,9,11,16,6,2,0.2
+SARSOP fine onset / symbols,SARSOP fine onset / symbols,0.1453,0.06704,0.1341,0.5102,0.7672,0.7765,9.5,11.5,10,6,8,0.2
+SARSOP fine static / symbols,SARSOP fine static / symbols,0.1043,0.02607,0.04842,0.1974,0.4078,0.3631,7,9.5,17.5,13,17,0.2
+SARSOP offset+onset / raw t3,SARSOP offset+onset / raw t3,0.1304,0.08007,0.1825,0.648,0.8156,0.8566,12,11,6,4,5,0.2
+SARSOP offset+onset / symbols,SARSOP offset+onset / symbols,0.1397,0.08939,0.1788,0.6331,0.8007,0.8529,8.5,9,6,3,3,0.2
+SARSOP onset / raw t3,SARSOP onset / raw t3,0.1564,0.04655,0.1192,0.5214,0.7486,0.7561,11,13,10,6,8,0.2
+SARSOP onset / symbols,SARSOP onset / symbols,0.1862,0.05214,0.1117,0.5028,0.7579,0.8063,8.5,11,10,4,4,0.2
+SARSOP static / raw,SARSOP static / raw,0.1806,0.03538,0.05773,0.2328,0.5009,0.6983,6,9,15,9,5,0.2
+SARSOP static / raw t3,SARSOP static / raw t3,0.121,0.03538,0.05773,0.2086,0.3985,0.3557,7,11,17,14,18,0.2
+SARSOP static / symbols,SARSOP static / symbols,0.1508,0.03166,0.05587,0.2104,0.527,0.6052,7,9.5,16,10,10,0.2
+"B6 SPRT (alpha=0.1, beta=0.05)",SPRT,0.1974,0.05028,0.08752,0.2086,0.7467,0.8007,9,9,6,3,2,0.2
+dial offset+onset / raw > 0.5309,dial offset+onset / raw,0.1974,0.07263,0.1657,0.5922,0.7635,0.8007,8,11,8,3,2,0.2
+dial offset+onset / symbols > 0.2057,dial offset+onset / symbols,0.1899,0.07821,0.1806,0.6238,0.7635,0.8045,7.5,9,6,3,3,0.2
+dial onset / raw > 0.9968,dial onset / raw,0.1955,0.05214,0.0987,0.4209,0.73,0.8007,9,13,12,6,3,0.2
+dial onset / symbols > 0.6712,dial onset / symbols,0.1993,0.06331,0.1285,0.5624,0.7598,0.797,7,10,8,4,4,0.2
+dial static / raw > 0.4573,dial static / raw,0.1993,0.02793,0.05587,0.2495,0.5084,0.6872,12,11.5,14,8,5,0.2
+dial static / symbols > 0.3184,dial static / symbols,0.1974,0.02235,0.04842,0.2235,0.5214,0.5922,8,11,15,9,8,0.2
+"tuned Argo static (success>=0.999, failureLimit 10)","tuned Argo static (success>=0.999, failureLimit 10)",0,0,0,0,0,0,,,,,,0.2
+tuned B0 fixed-schedule (bake 1),tuned B0 fixed-schedule (bake 1),0,0,0,0,0,0,,,,,,0.2
+"tuned B6 SPRT (alpha=0.001, beta=0.8)","tuned B6 SPRT (alpha=0.001, beta=0.8)",0.1732,0.05028,0.0689,0.1695,0.7449,0.8212,11,11,8,3,3,0.2
+tuned B7 belief-threshold (theta=0.7),tuned B7 belief-threshold (theta=0.7),0.1713,0.03911,0.05773,0.1341,0.6909,0.7952,7,7,8,5,5,0.2
+"tuned B8 CUSUM (h=5, bake 1, clear 0.25)","tuned B8 CUSUM (h=5, bake 1, clear 0.25)",0.1788,0.04842,0.07263,0.1713,0.7449,0.8175,10.5,11,8,3,3,0.2
+"tuned CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)","tuned CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)",0.1341,0.03352,0.03724,0.04469,0.07635,0.3482,8,8.5,8,7,4,0.2
+"tuned Kayenta score (fail<25.0, pass>=95.0)","tuned Kayenta score (fail<25.0, pass>=95.0)",0,0,0,0,0,0,,,,,,0.2
+"tuned SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)","tuned SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)",0,0,0,0,0,0,,,,,,0.2

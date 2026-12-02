@@ -53,14 +53,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from run_iter2 import MAIN, realistic_params
+from run_iter2 import CAL_RESULTS, ITER5_FAMILY, MAIN, MAIN_DRIFTS, WORLDS, realistic_params
 
 from canary.experiment import default_workers, priced_like, run_misspecified, solve_and_run
 from canary.models import canary as cm
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results" / "iter3"
-MAIN_DRIFTS = (0.05, 0.10)  # D34: two co-equal main scenarios
+RESULTS = CAL_RESULTS if ITER5_FAMILY else ROOT / "results" / "iter3"
+# MAIN_DRIFTS: the two co-equal main scenarios (D34; D54 for the iter5 calibration), from run_iter2.
 HEALTHY, REGRESSION, CRITICAL, SILENT = range(4)
 
 
@@ -98,13 +98,19 @@ def slower_canary(p: cm.CanaryParams, slowdown: float = CANARY_SLOWDOWN) -> cm.C
     return with_telemetry(p, latency=lat)
 
 
+def _fmt_p(v: float) -> str:
+    """0.05 -> "0.05", 0.3 -> "0.30" (the iteration 3 names), 0.0167 -> "0.0167"."""
+    two = f"{v:.2f}"
+    return two if abs(float(two) - v) < 1e-9 else f"{v:.4g}"
+
+
 def test_worlds(drift: float) -> list[TestWorld]:
     """The pre-registered test worlds for the main scenario with latency drift ``drift``."""
     main = main_params(drift)
     clean = main_params(drift, drift=0.0, error_cv=0.0)
     worlds = [
-        TestWorld("P(bad) 0.05", "share of bad releases", main, main_params(drift, p_bad=0.05)),
-        TestWorld("P(bad) 0.30", "share of bad releases", main, main_params(drift, p_bad=0.30)),
+        *(TestWorld(f"P(bad) {_fmt_p(v)}", "share of bad releases", main, main_params(drift, p_bad=v))
+          for v in WORLDS["p_bad"]),
         TestWorld("silent share 0.0", "silent share of bad releases", main, main_params(drift, silent_share=0.0)),
         TestWorld("silent share 0.6", "silent share of bad releases", main, main_params(drift, silent_share=0.6)),
         TestWorld("weaker regression (0.2% errors, +2.5% latency)", "regression strength", main,
@@ -113,10 +119,10 @@ def test_worlds(drift: float) -> list[TestWorld]:
                   with_telemetry(main, error={REGRESSION: 0.005}, latency={REGRESSION: 0.10})),
         TestWorld("milder critical bug (2% errors)", "critical bug error rate", main,
                   with_telemetry(main, error={CRITICAL: 0.02})),
-        TestWorld("latency drift 0.0", "latency drift", main, main_params(drift, drift=0.0)),
-        TestWorld("latency drift 0.18", "latency drift", main, main_params(drift, drift=0.18)),
-        TestWorld("error wobble 0.0", "error-rate wobble", main, main_params(drift, error_cv=0.0)),
-        TestWorld("error wobble 1.0", "error-rate wobble", main, main_params(drift, error_cv=1.0)),
+        *(TestWorld(f"latency drift {v}", "latency drift", main, main_params(drift, drift=v))
+          for v in WORLDS["drift"]),
+        *(TestWorld(f"error wobble {v}", "error-rate wobble", main, main_params(drift, error_cv=v))
+          for v in WORLDS["error_cv"]),
         # Silent faults emit healthy telemetry, so they move with the healthy baseline.
         TestWorld("healthy errors 0.15% (monitoring assumes 0.1%)", "healthy baseline", main,
                   with_telemetry(main, error={HEALTHY: 0.0015, SILENT: 0.0015})),

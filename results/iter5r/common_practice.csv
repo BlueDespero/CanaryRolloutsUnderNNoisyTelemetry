@@ -1,0 +1,9 @@
+main_drift,policy,return,return_se,healthy_rollback_rate,mild_shipped,critical_shipped,healthy_minutes,harm_minutes_per_100,sarsop_minus_policy_min_per_100,se_min_per_100
+0.0344,"B1 flagger default (k=1, N=10)",0.187339,0.000223718,0,0.845333,0,31.06,10.8899,7.01961,0.0691872
+0.0344,"B1 flagger common practice (k=1, N=5) [post hoc D64]",0.198767,0.000357543,0.000666667,0.396667,0,31.0567,7.47268,3.65985,0.102793
+0.0344,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",0.184327,1.40006e-06,0,1,0,30.0033,12.0183,7.90507,0.0279283
+0.0344,Flagger static common practice (threshold 5) [post hoc D64],0.184635,1.40006e-06,0,1,0,30.0033,12.0068,7.8146,0.0279283
+0.0688,"B1 flagger default (k=1, N=10)",0.185358,0.00015771,0,0.930667,0,31.0267,11.5261,7.50899,0.0526747
+0.0688,"B1 flagger common practice (k=1, N=5) [post hoc D64]",0.194094,0.000313032,0,0.593333,0,31.0267,8.9574,4.94059,0.092106
+0.0688,"Flagger static default (success>=0.99, latency<=1.5x, threshold 10)",0.184327,1.41734e-06,0,1,0,30.0033,12.0183,7.81209,0.0287162
+0.0688,Flagger static common practice (threshold 5) [post hoc D64],0.184635,1.40541e-06,0,1,0,30.0033,12.0069,7.72159,0.0287161

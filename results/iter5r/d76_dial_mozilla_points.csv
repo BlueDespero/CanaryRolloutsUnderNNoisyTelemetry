@@ -1,0 +1,562 @@
+policy,family,detected,wrong
+"B6 SPRT (alpha=0.0001, beta=0.05)",SPRT,0.3652,0.1311
+"B6 SPRT (alpha=0.0001, beta=0.2)",SPRT,0.3826,0.1356
+"B6 SPRT (alpha=0.0001, beta=0.5)",SPRT,0.3826,0.1356
+"B6 SPRT (alpha=0.0001, beta=0.8)",SPRT,0.4,0.1289
+"B6 SPRT (alpha=0.0001, beta=0.95)",SPRT,0.3739,0.1156
+"B6 SPRT (alpha=0.001, beta=0.05)",SPRT,0.3913,0.1333
+"B6 SPRT (alpha=0.001, beta=0.2)",SPRT,0.3913,0.1244
+"B6 SPRT (alpha=0.001, beta=0.5)",SPRT,0.3826,0.1133
+"B6 SPRT (alpha=0.001, beta=0.8)",SPRT,0.3913,0.1067
+"B6 SPRT (alpha=0.001, beta=0.95)",SPRT,0.4,0.1089
+"B6 SPRT (alpha=0.01, beta=0.05)",SPRT,0.3913,0.1111
+"B6 SPRT (alpha=0.01, beta=0.2)",SPRT,0.4,0.1067
+"B6 SPRT (alpha=0.01, beta=0.5)",SPRT,0.4,0.1111
+"B6 SPRT (alpha=0.01, beta=0.8)",SPRT,0.4261,0.1111
+"B6 SPRT (alpha=0.01, beta=0.95)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=0.05, beta=0.05)",SPRT,0.3826,0.1
+"B6 SPRT (alpha=0.05, beta=0.2)",SPRT,0.4261,0.1178
+"B6 SPRT (alpha=0.05, beta=0.5)",SPRT,0.4261,0.1111
+"B6 SPRT (alpha=0.05, beta=0.8)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=0.1, beta=0.05)",SPRT,0.4,0.1044
+"B6 SPRT (alpha=0.1, beta=0.2)",SPRT,0.4174,0.1133
+"B6 SPRT (alpha=0.1, beta=0.5)",SPRT,0.4087,0.1067
+"B6 SPRT (alpha=0.1, beta=0.8)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=0.2, beta=0.05)",SPRT,0.4087,0.1067
+"B6 SPRT (alpha=0.2, beta=0.2)",SPRT,0.4,0.1022
+"B6 SPRT (alpha=0.2, beta=0.5)",SPRT,0.3913,0.1089
+"B6 SPRT (alpha=1e-05, beta=0.05)",SPRT,0.3304,0.1333
+"B6 SPRT (alpha=1e-05, beta=0.2)",SPRT,0.3478,0.1422
+"B6 SPRT (alpha=1e-05, beta=0.5)",SPRT,0.3652,0.1333
+"B6 SPRT (alpha=1e-05, beta=0.8)",SPRT,0.3826,0.1378
+"B6 SPRT (alpha=1e-05, beta=0.95)",SPRT,0.3913,0.1356
+"B8 CUSUM (h=0.5, bake 1, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 1, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 1, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 1, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 2, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 3, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 5, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=0.5, bake 8, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 1, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 2, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 3, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 5, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1, bake 8, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 1, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 2, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 3, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 5, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 0)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 0.25)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 0.5)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=1.5, bake 8, clear 1)",CUSUM,0.3913,0.1089
+"B8 CUSUM (h=10, bake 1, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 1, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 1, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 1, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 2, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 3, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 5, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 0)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 0.25)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 0.5)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=10, bake 8, clear 1)",CUSUM,0.3826,0.14
+"B8 CUSUM (h=13, bake 1, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 1, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 1, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 1, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 2, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 3, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 5, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 0)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 0.25)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 0.5)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=13, bake 8, clear 1)",CUSUM,0.3304,0.1311
+"B8 CUSUM (h=16, bake 1, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 1, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 1, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 1, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 2, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 3, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 5, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 0)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 0.25)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 0.5)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=16, bake 8, clear 1)",CUSUM,0.3304,0.1289
+"B8 CUSUM (h=2, bake 1, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 1, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 1, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 1, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 2, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 3, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 5, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 0)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 0.25)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 0.5)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=2, bake 8, clear 1)",CUSUM,0.4174,0.1089
+"B8 CUSUM (h=3, bake 1, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 1, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 1, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 1, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 2, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 3, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 5, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 0)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 0.25)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 0.5)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=3, bake 8, clear 1)",CUSUM,0.4261,0.1111
+"B8 CUSUM (h=4, bake 1, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 1, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 1, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 1, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 2, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 3, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 5, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 0)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 0.25)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 0.5)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=4, bake 8, clear 1)",CUSUM,0.4,0.1089
+"B8 CUSUM (h=5, bake 1, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 1, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 1, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 1, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 2, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 3, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 5, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 0)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 0.25)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 0.5)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=5, bake 8, clear 1)",CUSUM,0.3913,0.1067
+"B8 CUSUM (h=6, bake 1, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 1, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 1, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 1, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 2, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 3, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 5, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 0)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 0.25)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 0.5)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=6, bake 8, clear 1)",CUSUM,0.3826,0.1178
+"B8 CUSUM (h=8, bake 1, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 1, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 1, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 1, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 2, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 3, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 5, clear 1)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 0)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 0.25)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 0.5)",CUSUM,0.4,0.1289
+"B8 CUSUM (h=8, bake 8, clear 1)",CUSUM,0.4,0.1289
+GLR (h=1),GLR,0.5478,0.12
+GLR (h=1.19),GLR,0.5652,0.1133
+GLR (h=1.43),GLR,0.5913,0.1222
+GLR (h=1.7),GLR,0.6174,0.1133
+GLR (h=10),GLR,0.5826,0.1467
+GLR (h=100),GLR,0.313,0.08222
+GLR (h=11.9),GLR,0.5652,0.1444
+GLR (h=119),GLR,0.287,0.08222
+GLR (h=14.3),GLR,0.5391,0.1311
+GLR (h=143),GLR,0.2609,0.07333
+GLR (h=17),GLR,0.5217,0.1311
+GLR (h=170),GLR,0.2609,0.06444
+GLR (h=1e+03),GLR,0.08696,0.02889
+GLR (h=2.03),GLR,0.6522,0.1267
+GLR (h=2.42),GLR,0.6609,0.1356
+GLR (h=2.89),GLR,0.6783,0.1444
+GLR (h=20.3),GLR,0.5391,0.1289
+GLR (h=203),GLR,0.2174,0.05556
+GLR (h=24.2),GLR,0.5043,0.12
+GLR (h=242),GLR,0.2174,0.06
+GLR (h=28.9),GLR,0.4696,0.1356
+GLR (h=289),GLR,0.1826,0.05333
+GLR (h=3.46),GLR,0.6522,0.1444
+GLR (h=34.6),GLR,0.4435,0.1311
+GLR (h=346),GLR,0.1565,0.05778
+GLR (h=4.12),GLR,0.6522,0.1756
+GLR (h=4.92),GLR,0.6261,0.1756
+GLR (h=41.2),GLR,0.4435,0.1333
+GLR (h=412),GLR,0.1478,0.05111
+GLR (h=49.2),GLR,0.4348,0.1244
+GLR (h=492),GLR,0.1217,0.04222
+GLR (h=5.88),GLR,0.6435,0.1667
+GLR (h=58.8),GLR,0.3913,0.12
+GLR (h=588),GLR,0.1043,0.04222
+GLR (h=7.02),GLR,0.6348,0.1467
+GLR (h=70.2),GLR,0.3652,0.1067
+GLR (h=702),GLR,0.09565,0.04
+GLR (h=8.38),GLR,0.6261,0.1378
+GLR (h=83.8),GLR,0.3391,0.09111
+GLR (h=838),GLR,0.09565,0.03111
+SARSOP static (false rollback 0.003),price sweep,0.4261,0.1133
+SARSOP static (false rollback 0.00572),price sweep,0.4261,0.1133
+SARSOP static (false rollback 0.0109),price sweep,0.4261,0.1133
+SARSOP static (false rollback 0.0208),price sweep,0.4261,0.1133
+SARSOP static (false rollback 0.0397),price sweep,0.4261,0.1156
+SARSOP static (false rollback 0.0756),price sweep,0.4261,0.1156
+SARSOP static (false rollback 0.144),price sweep,0.4261,0.1133
+SARSOP static (false rollback 0.275),price sweep,0.4174,0.1156
+SARSOP static (false rollback 0.524),price sweep,0.4087,0.12
+SARSOP static (false rollback 1),price sweep,0.4174,0.12
+offset+onset / raw P(bad) > 0.01,dial offset+onset / raw,0,0
+offset+onset / raw P(bad) > 0.01338,dial offset+onset / raw,0,0
+offset+onset / raw P(bad) > 0.01789,dial offset+onset / raw,0,0
+offset+onset / raw P(bad) > 0.02388,dial offset+onset / raw,0,0
+offset+onset / raw P(bad) > 0.03182,dial offset+onset / raw,0,0
+offset+onset / raw P(bad) > 0.04227,dial offset+onset / raw,0,0
+offset+onset / raw P(bad) > 0.05596,dial offset+onset / raw,0.6783,0.2933
+offset+onset / raw P(bad) > 0.07374,dial offset+onset / raw,0.687,0.3289
+offset+onset / raw P(bad) > 0.09658,dial offset+onset / raw,0.6696,0.2889
+offset+onset / raw P(bad) > 0.1256,dial offset+onset / raw,0.6696,0.24
+offset+onset / raw P(bad) > 0.1617,dial offset+onset / raw,0.6348,0.1844
+offset+onset / raw P(bad) > 0.2057,dial offset+onset / raw,0.6261,0.1622
+offset+onset / raw P(bad) > 0.2581,dial offset+onset / raw,0.6087,0.1578
+offset+onset / raw P(bad) > 0.3184,dial offset+onset / raw,0.6,0.1622
+offset+onset / raw P(bad) > 0.3855,dial offset+onset / raw,0.5826,0.16
+offset+onset / raw P(bad) > 0.4573,dial offset+onset / raw,0.5826,0.16
+offset+onset / raw P(bad) > 0.5309,dial offset+onset / raw,0.5913,0.1622
+offset+onset / raw P(bad) > 0.6031,dial offset+onset / raw,0.5826,0.1622
+offset+onset / raw P(bad) > 0.6712,dial offset+onset / raw,0.5826,0.16
+offset+onset / raw P(bad) > 0.7327,dial offset+onset / raw,0.5739,0.16
+offset+onset / raw P(bad) > 0.7864,dial offset+onset / raw,0.5826,0.1689
+offset+onset / raw P(bad) > 0.8318,dial offset+onset / raw,0.5826,0.1689
+offset+onset / raw P(bad) > 0.8691,dial offset+onset / raw,0.5826,0.1689
+offset+onset / raw P(bad) > 0.8992,dial offset+onset / raw,0.5826,0.1622
+offset+onset / raw P(bad) > 0.9229,dial offset+onset / raw,0.5739,0.1622
+offset+onset / raw P(bad) > 0.9415,dial offset+onset / raw,0.5652,0.1622
+offset+onset / raw P(bad) > 0.9558,dial offset+onset / raw,0.5652,0.16
+offset+onset / raw P(bad) > 0.9667,dial offset+onset / raw,0.5652,0.16
+offset+onset / raw P(bad) > 0.975,dial offset+onset / raw,0.5565,0.16
+offset+onset / raw P(bad) > 0.9812,dial offset+onset / raw,0.5478,0.1622
+offset+onset / raw P(bad) > 0.986,dial offset+onset / raw,0.5478,0.1533
+offset+onset / raw P(bad) > 0.9895,dial offset+onset / raw,0.5391,0.1533
+offset+onset / raw P(bad) > 0.9922,dial offset+onset / raw,0.5478,0.1533
+offset+onset / raw P(bad) > 0.9942,dial offset+onset / raw,0.5478,0.1467
+offset+onset / raw P(bad) > 0.9956,dial offset+onset / raw,0.5478,0.1444
+offset+onset / raw P(bad) > 0.9968,dial offset+onset / raw,0.5478,0.14
+offset+onset / raw P(bad) > 0.9976,dial offset+onset / raw,0.5304,0.14
+offset+onset / raw P(bad) > 0.9982,dial offset+onset / raw,0.5304,0.1378
+offset+onset / raw P(bad) > 0.9987,dial offset+onset / raw,0.5304,0.1356
+offset+onset / raw P(bad) > 0.999,dial offset+onset / raw,0.5391,0.1333
+offset+onset / symbols P(bad) > 0.01,dial offset+onset / symbols,0,0
+offset+onset / symbols P(bad) > 0.01338,dial offset+onset / symbols,0,0
+offset+onset / symbols P(bad) > 0.01789,dial offset+onset / symbols,0,0
+offset+onset / symbols P(bad) > 0.02388,dial offset+onset / symbols,0,0
+offset+onset / symbols P(bad) > 0.03182,dial offset+onset / symbols,0,0
+offset+onset / symbols P(bad) > 0.04227,dial offset+onset / symbols,0,0
+offset+onset / symbols P(bad) > 0.05596,dial offset+onset / symbols,0.687,0.3044
+offset+onset / symbols P(bad) > 0.07374,dial offset+onset / symbols,0.6783,0.3333
+offset+onset / symbols P(bad) > 0.09658,dial offset+onset / symbols,0.6348,0.3
+offset+onset / symbols P(bad) > 0.1256,dial offset+onset / symbols,0.6435,0.2844
+offset+onset / symbols P(bad) > 0.1617,dial offset+onset / symbols,0.6174,0.2356
+offset+onset / symbols P(bad) > 0.2057,dial offset+onset / symbols,0.6087,0.2222
+offset+onset / symbols P(bad) > 0.2581,dial offset+onset / symbols,0.5913,0.2067
+offset+onset / symbols P(bad) > 0.3184,dial offset+onset / symbols,0.5913,0.2
+offset+onset / symbols P(bad) > 0.3855,dial offset+onset / symbols,0.5913,0.1844
+offset+onset / symbols P(bad) > 0.4573,dial offset+onset / symbols,0.5913,0.1711
+offset+onset / symbols P(bad) > 0.5309,dial offset+onset / symbols,0.6,0.1733
+offset+onset / symbols P(bad) > 0.6031,dial offset+onset / symbols,0.5913,0.1689
+offset+onset / symbols P(bad) > 0.6712,dial offset+onset / symbols,0.5913,0.1644
+offset+onset / symbols P(bad) > 0.7327,dial offset+onset / symbols,0.6,0.1733
+offset+onset / symbols P(bad) > 0.7864,dial offset+onset / symbols,0.6,0.1644
+offset+onset / symbols P(bad) > 0.8318,dial offset+onset / symbols,0.6,0.1533
+offset+onset / symbols P(bad) > 0.8691,dial offset+onset / symbols,0.5913,0.1444
+offset+onset / symbols P(bad) > 0.8992,dial offset+onset / symbols,0.5913,0.1422
+offset+onset / symbols P(bad) > 0.9229,dial offset+onset / symbols,0.5913,0.1422
+offset+onset / symbols P(bad) > 0.9415,dial offset+onset / symbols,0.5913,0.14
+offset+onset / symbols P(bad) > 0.9558,dial offset+onset / symbols,0.5826,0.1444
+offset+onset / symbols P(bad) > 0.9667,dial offset+onset / symbols,0.5913,0.1489
+offset+onset / symbols P(bad) > 0.975,dial offset+onset / symbols,0.5826,0.1444
+offset+onset / symbols P(bad) > 0.9812,dial offset+onset / symbols,0.5565,0.1422
+offset+onset / symbols P(bad) > 0.986,dial offset+onset / symbols,0.5565,0.1333
+offset+onset / symbols P(bad) > 0.9895,dial offset+onset / symbols,0.5478,0.1289
+offset+onset / symbols P(bad) > 0.9922,dial offset+onset / symbols,0.5304,0.1178
+offset+onset / symbols P(bad) > 0.9942,dial offset+onset / symbols,0.5304,0.1178
+offset+onset / symbols P(bad) > 0.9956,dial offset+onset / symbols,0.5304,0.1133
+offset+onset / symbols P(bad) > 0.9968,dial offset+onset / symbols,0.5304,0.1067
+offset+onset / symbols P(bad) > 0.9976,dial offset+onset / symbols,0.513,0.1067
+offset+onset / symbols P(bad) > 0.9982,dial offset+onset / symbols,0.513,0.1067
+offset+onset / symbols P(bad) > 0.9987,dial offset+onset / symbols,0.513,0.1044
+offset+onset / symbols P(bad) > 0.999,dial offset+onset / symbols,0.513,0.1067
+onset / raw P(bad) > 0.01,dial onset / raw,0,0
+onset / raw P(bad) > 0.01338,dial onset / raw,0,0
+onset / raw P(bad) > 0.01789,dial onset / raw,0,0
+onset / raw P(bad) > 0.02388,dial onset / raw,0,0
+onset / raw P(bad) > 0.03182,dial onset / raw,0,0
+onset / raw P(bad) > 0.04227,dial onset / raw,0,0
+onset / raw P(bad) > 0.05596,dial onset / raw,0.6087,0.2778
+onset / raw P(bad) > 0.07374,dial onset / raw,0.6435,0.2956
+onset / raw P(bad) > 0.09658,dial onset / raw,0.6087,0.2556
+onset / raw P(bad) > 0.1256,dial onset / raw,0.6087,0.2
+onset / raw P(bad) > 0.1617,dial onset / raw,0.5739,0.1467
+onset / raw P(bad) > 0.2057,dial onset / raw,0.5739,0.12
+onset / raw P(bad) > 0.2581,dial onset / raw,0.5652,0.1156
+onset / raw P(bad) > 0.3184,dial onset / raw,0.5652,0.1156
+onset / raw P(bad) > 0.3855,dial onset / raw,0.5478,0.12
+onset / raw P(bad) > 0.4573,dial onset / raw,0.5478,0.1244
+onset / raw P(bad) > 0.5309,dial onset / raw,0.5478,0.1222
+onset / raw P(bad) > 0.6031,dial onset / raw,0.5391,0.1267
+onset / raw P(bad) > 0.6712,dial onset / raw,0.5478,0.1267
+onset / raw P(bad) > 0.7327,dial onset / raw,0.5565,0.1333
+onset / raw P(bad) > 0.7864,dial onset / raw,0.5652,0.1333
+onset / raw P(bad) > 0.8318,dial onset / raw,0.5652,0.1378
+onset / raw P(bad) > 0.8691,dial onset / raw,0.5565,0.14
+onset / raw P(bad) > 0.8992,dial onset / raw,0.5565,0.1378
+onset / raw P(bad) > 0.9229,dial onset / raw,0.5478,0.1422
+onset / raw P(bad) > 0.9415,dial onset / raw,0.5565,0.14
+onset / raw P(bad) > 0.9558,dial onset / raw,0.5565,0.14
+onset / raw P(bad) > 0.9667,dial onset / raw,0.5565,0.1422
+onset / raw P(bad) > 0.975,dial onset / raw,0.5478,0.14
+onset / raw P(bad) > 0.9812,dial onset / raw,0.5391,0.1422
+onset / raw P(bad) > 0.986,dial onset / raw,0.5391,0.1356
+onset / raw P(bad) > 0.9895,dial onset / raw,0.5391,0.1333
+onset / raw P(bad) > 0.9922,dial onset / raw,0.5478,0.1356
+onset / raw P(bad) > 0.9942,dial onset / raw,0.5565,0.1311
+onset / raw P(bad) > 0.9956,dial onset / raw,0.5565,0.1267
+onset / raw P(bad) > 0.9968,dial onset / raw,0.5565,0.1311
+onset / raw P(bad) > 0.9976,dial onset / raw,0.5478,0.1311
+onset / raw P(bad) > 0.9982,dial onset / raw,0.5478,0.1289
+onset / raw P(bad) > 0.9987,dial onset / raw,0.5565,0.1289
+onset / raw P(bad) > 0.999,dial onset / raw,0.5652,0.1267
+onset / symbols P(bad) > 0.01,dial onset / symbols,0,0
+onset / symbols P(bad) > 0.01338,dial onset / symbols,0,0
+onset / symbols P(bad) > 0.01789,dial onset / symbols,0,0
+onset / symbols P(bad) > 0.02388,dial onset / symbols,0,0
+onset / symbols P(bad) > 0.03182,dial onset / symbols,0,0
+onset / symbols P(bad) > 0.04227,dial onset / symbols,0,0
+onset / symbols P(bad) > 0.05596,dial onset / symbols,0.6174,0.2778
+onset / symbols P(bad) > 0.07374,dial onset / symbols,0.5913,0.2822
+onset / symbols P(bad) > 0.09658,dial onset / symbols,0.5565,0.2467
+onset / symbols P(bad) > 0.1256,dial onset / symbols,0.5826,0.2067
+onset / symbols P(bad) > 0.1617,dial onset / symbols,0.5739,0.1511
+onset / symbols P(bad) > 0.2057,dial onset / symbols,0.5652,0.1356
+onset / symbols P(bad) > 0.2581,dial onset / symbols,0.5565,0.1311
+onset / symbols P(bad) > 0.3184,dial onset / symbols,0.5565,0.1311
+onset / symbols P(bad) > 0.3855,dial onset / symbols,0.5565,0.1222
+onset / symbols P(bad) > 0.4573,dial onset / symbols,0.5565,0.1178
+onset / symbols P(bad) > 0.5309,dial onset / symbols,0.5652,0.12
+onset / symbols P(bad) > 0.6031,dial onset / symbols,0.5652,0.12
+onset / symbols P(bad) > 0.6712,dial onset / symbols,0.5739,0.1222
+onset / symbols P(bad) > 0.7327,dial onset / symbols,0.5826,0.1422
+onset / symbols P(bad) > 0.7864,dial onset / symbols,0.5826,0.1422
+onset / symbols P(bad) > 0.8318,dial onset / symbols,0.5826,0.14
+onset / symbols P(bad) > 0.8691,dial onset / symbols,0.5739,0.14
+onset / symbols P(bad) > 0.8992,dial onset / symbols,0.5739,0.1444
+onset / symbols P(bad) > 0.9229,dial onset / symbols,0.5739,0.1444
+onset / symbols P(bad) > 0.9415,dial onset / symbols,0.5739,0.1467
+onset / symbols P(bad) > 0.9558,dial onset / symbols,0.5652,0.1533
+onset / symbols P(bad) > 0.9667,dial onset / symbols,0.5739,0.1578
+onset / symbols P(bad) > 0.975,dial onset / symbols,0.5739,0.1578
+onset / symbols P(bad) > 0.9812,dial onset / symbols,0.5652,0.1622
+onset / symbols P(bad) > 0.986,dial onset / symbols,0.5739,0.1622
+onset / symbols P(bad) > 0.9895,dial onset / symbols,0.5652,0.1667
+onset / symbols P(bad) > 0.9922,dial onset / symbols,0.5565,0.1578
+onset / symbols P(bad) > 0.9942,dial onset / symbols,0.5565,0.1556
+onset / symbols P(bad) > 0.9956,dial onset / symbols,0.5565,0.1578
+onset / symbols P(bad) > 0.9968,dial onset / symbols,0.5565,0.1578
+onset / symbols P(bad) > 0.9976,dial onset / symbols,0.5565,0.1578
+onset / symbols P(bad) > 0.9982,dial onset / symbols,0.5565,0.1556
+onset / symbols P(bad) > 0.9987,dial onset / symbols,0.5652,0.1533
+onset / symbols P(bad) > 0.999,dial onset / symbols,0.5652,0.1556
+static / raw P(bad) > 0.01,dial static / raw,0,0
+static / raw P(bad) > 0.01338,dial static / raw,0,0
+static / raw P(bad) > 0.01789,dial static / raw,0,0
+static / raw P(bad) > 0.02388,dial static / raw,0,0
+static / raw P(bad) > 0.03182,dial static / raw,0,0
+static / raw P(bad) > 0.04227,dial static / raw,0,0
+static / raw P(bad) > 0.05596,dial static / raw,0.3739,0.05333
+static / raw P(bad) > 0.07374,dial static / raw,0.3826,0.06
+static / raw P(bad) > 0.09658,dial static / raw,0.3826,0.06
+static / raw P(bad) > 0.1256,dial static / raw,0.4,0.06
+static / raw P(bad) > 0.1617,dial static / raw,0.4,0.06444
+static / raw P(bad) > 0.2057,dial static / raw,0.4,0.06889
+static / raw P(bad) > 0.2581,dial static / raw,0.4087,0.06889
+static / raw P(bad) > 0.3184,dial static / raw,0.4087,0.07111
+static / raw P(bad) > 0.3855,dial static / raw,0.4174,0.07111
+static / raw P(bad) > 0.4573,dial static / raw,0.4174,0.07556
+static / raw P(bad) > 0.5309,dial static / raw,0.4087,0.07778
+static / raw P(bad) > 0.6031,dial static / raw,0.4087,0.07778
+static / raw P(bad) > 0.6712,dial static / raw,0.4174,0.07556
+static / raw P(bad) > 0.7327,dial static / raw,0.4348,0.06889
+static / raw P(bad) > 0.7864,dial static / raw,0.4348,0.06667
+static / raw P(bad) > 0.8318,dial static / raw,0.4348,0.06889
+static / raw P(bad) > 0.8691,dial static / raw,0.4348,0.06889
+static / raw P(bad) > 0.8992,dial static / raw,0.4348,0.06889
+static / raw P(bad) > 0.9229,dial static / raw,0.4348,0.06889
+static / raw P(bad) > 0.9415,dial static / raw,0.4348,0.07111
+static / raw P(bad) > 0.9558,dial static / raw,0.4348,0.07111
+static / raw P(bad) > 0.9667,dial static / raw,0.4348,0.07333
+static / raw P(bad) > 0.975,dial static / raw,0.4348,0.07333
+static / raw P(bad) > 0.9812,dial static / raw,0.4261,0.07778
+static / raw P(bad) > 0.986,dial static / raw,0.4261,0.08
+static / raw P(bad) > 0.9895,dial static / raw,0.4348,0.08
+static / raw P(bad) > 0.9922,dial static / raw,0.4348,0.08222
+static / raw P(bad) > 0.9942,dial static / raw,0.4348,0.08222
+static / raw P(bad) > 0.9956,dial static / raw,0.4261,0.08667
+static / raw P(bad) > 0.9968,dial static / raw,0.4174,0.08667
+static / raw P(bad) > 0.9976,dial static / raw,0.4087,0.08889
+static / raw P(bad) > 0.9982,dial static / raw,0.4087,0.08889
+static / raw P(bad) > 0.9987,dial static / raw,0.4087,0.08889
+static / raw P(bad) > 0.999,dial static / raw,0.4174,0.08667
+static / symbols P(bad) > 0.01,dial static / symbols,0,0
+static / symbols P(bad) > 0.01338,dial static / symbols,0,0
+static / symbols P(bad) > 0.01789,dial static / symbols,0,0
+static / symbols P(bad) > 0.02388,dial static / symbols,0,0
+static / symbols P(bad) > 0.03182,dial static / symbols,0,0
+static / symbols P(bad) > 0.04227,dial static / symbols,0,0
+static / symbols P(bad) > 0.05596,dial static / symbols,0.3913,0.06889
+static / symbols P(bad) > 0.07374,dial static / symbols,0.4087,0.07111
+static / symbols P(bad) > 0.09658,dial static / symbols,0.4174,0.07778
+static / symbols P(bad) > 0.1256,dial static / symbols,0.4522,0.08
+static / symbols P(bad) > 0.1617,dial static / symbols,0.4435,0.08667
+static / symbols P(bad) > 0.2057,dial static / symbols,0.4348,0.08667
+static / symbols P(bad) > 0.2581,dial static / symbols,0.4174,0.09111
+static / symbols P(bad) > 0.3184,dial static / symbols,0.4174,0.09111
+static / symbols P(bad) > 0.3855,dial static / symbols,0.4174,0.09111
+static / symbols P(bad) > 0.4573,dial static / symbols,0.4174,0.09778
+static / symbols P(bad) > 0.5309,dial static / symbols,0.4261,0.09556
+static / symbols P(bad) > 0.6031,dial static / symbols,0.4261,0.09778
+static / symbols P(bad) > 0.6712,dial static / symbols,0.4348,0.09778
+static / symbols P(bad) > 0.7327,dial static / symbols,0.4348,0.1044
+static / symbols P(bad) > 0.7864,dial static / symbols,0.4261,0.1044
+static / symbols P(bad) > 0.8318,dial static / symbols,0.4261,0.1089
+static / symbols P(bad) > 0.8691,dial static / symbols,0.4261,0.1111
+static / symbols P(bad) > 0.8992,dial static / symbols,0.4261,0.1133
+static / symbols P(bad) > 0.9229,dial static / symbols,0.4261,0.1156
+static / symbols P(bad) > 0.9415,dial static / symbols,0.4261,0.1156
+static / symbols P(bad) > 0.9558,dial static / symbols,0.4174,0.1156
+static / symbols P(bad) > 0.9667,dial static / symbols,0.4087,0.1178
+static / symbols P(bad) > 0.975,dial static / symbols,0.4174,0.1222
+static / symbols P(bad) > 0.9812,dial static / symbols,0.4174,0.12
+static / symbols P(bad) > 0.986,dial static / symbols,0.4174,0.1222
+static / symbols P(bad) > 0.9895,dial static / symbols,0.4174,0.1222
+static / symbols P(bad) > 0.9922,dial static / symbols,0.4174,0.1244
+static / symbols P(bad) > 0.9942,dial static / symbols,0.4,0.1267
+static / symbols P(bad) > 0.9956,dial static / symbols,0.4,0.1244
+static / symbols P(bad) > 0.9968,dial static / symbols,0.4,0.1267
+static / symbols P(bad) > 0.9976,dial static / symbols,0.4087,0.1289
+static / symbols P(bad) > 0.9982,dial static / symbols,0.4087,0.1289
+static / symbols P(bad) > 0.9987,dial static / symbols,0.4087,0.1289
+static / symbols P(bad) > 0.999,dial static / symbols,0.4087,0.1333

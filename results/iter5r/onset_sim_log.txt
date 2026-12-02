@@ -1,0 +1,20 @@
+drift 0.0344  no onset (main)          SARSOP-onset (q 0.002, post hoc D69)     healthy rolled back  0.00%  turned bad shipped   nan% (n 0)  mild shipped   1.7%  onset model minus it  +0.00 ± 0.00
+drift 0.0344  no onset (main)          SARSOP (headline)                        healthy rolled back  0.00%  turned bad shipped   nan% (n 0)  mild shipped   1.9%  onset model minus it  -0.00 ± 0.01
+drift 0.0344  no onset (main)          B6 SPRT (alpha=0.001, beta=0.8)          healthy rolled back  0.20%  turned bad shipped   nan% (n 0)  mild shipped   5.2%  onset model minus it  +1.41 ± 0.10
+drift 0.0344  no onset (main)          B8 CUSUM (h=5, bake 1, clear 0.25)       healthy rolled back  0.20%  turned bad shipped   nan% (n 0)  mild shipped   8.5%  onset model minus it  +1.38 ± 0.10
+drift 0.0344  no onset (main)          B1 flagger default (k=1, N=10)           healthy rolled back  0.00%  turned bad shipped   nan% (n 0)  mild shipped  84.5%  onset model minus it  +7.02 ± 0.07
+drift 0.0344  onset q 0.002 (post hoc) SARSOP-onset (q 0.002, post hoc D69)     healthy rolled back  0.00%  turned bad shipped  20.0% (n 10)  mild shipped   1.7%  onset model minus it  +0.00 ± 0.00
+drift 0.0344  onset q 0.002 (post hoc) SARSOP (headline)                        healthy rolled back  0.00%  turned bad shipped  40.0% (n 10)  mild shipped   1.9%  onset model minus it  +0.35 ± 0.25
+drift 0.0344  onset q 0.002 (post hoc) B6 SPRT (alpha=0.001, beta=0.8)          healthy rolled back  0.20%  turned bad shipped  26.7% (n 15)  mild shipped   5.2%  onset model minus it  +2.02 ± 0.35
+drift 0.0344  onset q 0.002 (post hoc) B8 CUSUM (h=5, bake 1, clear 0.25)       healthy rolled back  0.20%  turned bad shipped  40.0% (n 15)  mild shipped   8.5%  onset model minus it  +2.34 ± 0.47
+drift 0.0344  onset q 0.002 (post hoc) B1 flagger default (k=1, N=10)           healthy rolled back  0.00%  turned bad shipped  80.0% (n 15)  mild shipped  84.5%  onset model minus it  +9.12 ± 0.65
+drift 0.0688  no onset (main)          SARSOP-onset (q 0.002, post hoc D69)     healthy rolled back  0.00%  turned bad shipped   nan% (n 0)  mild shipped   1.9%  onset model minus it  +0.00 ± 0.00
+drift 0.0688  no onset (main)          SARSOP (headline)                        healthy rolled back  0.00%  turned bad shipped   nan% (n 0)  mild shipped   1.9%  onset model minus it  -0.01 ± 0.01
+drift 0.0688  no onset (main)          B6 SPRT (alpha=0.001, beta=0.8)          healthy rolled back  0.20%  turned bad shipped   nan% (n 0)  mild shipped  10.9%  onset model minus it  +1.70 ± 0.10
+drift 0.0688  no onset (main)          B8 CUSUM (h=5, bake 1, clear 0)          healthy rolled back  0.20%  turned bad shipped   nan% (n 0)  mild shipped  11.3%  onset model minus it  +1.67 ± 0.10
+drift 0.0688  no onset (main)          B1 flagger default (k=1, N=10)           healthy rolled back  0.00%  turned bad shipped   nan% (n 0)  mild shipped  93.1%  onset model minus it  +7.50 ± 0.05
+drift 0.0688  onset q 0.002 (post hoc) SARSOP-onset (q 0.002, post hoc D69)     healthy rolled back  0.00%  turned bad shipped  11.1% (n 9)  mild shipped   1.9%  onset model minus it  +0.00 ± 0.00
+drift 0.0688  onset q 0.002 (post hoc) SARSOP (headline)                        healthy rolled back  0.00%  turned bad shipped  22.2% (n 9)  mild shipped   1.9%  onset model minus it  +0.16 ± 0.17
+drift 0.0688  onset q 0.002 (post hoc) B6 SPRT (alpha=0.001, beta=0.8)          healthy rolled back  0.20%  turned bad shipped  26.7% (n 15)  mild shipped  10.9%  onset model minus it  +2.53 ± 0.41
+drift 0.0688  onset q 0.002 (post hoc) B8 CUSUM (h=5, bake 1, clear 0)          healthy rolled back  0.20%  turned bad shipped  33.3% (n 15)  mild shipped  11.3%  onset model minus it  +2.65 ± 0.47
+drift 0.0688  onset q 0.002 (post hoc) B1 flagger default (k=1, N=10)           healthy rolled back  0.00%  turned bad shipped  80.0% (n 15)  mild shipped  93.1%  onset model minus it  +9.82 ± 0.69

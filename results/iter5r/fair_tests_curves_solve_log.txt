@@ -1,0 +1,4 @@
+false rollback 0.01: SARSOP [0.20853, 0.20863], alphabet (0.3, 0.0228)
+false rollback 0.03: SARSOP [0.20852, 0.20862], alphabet (0.3, 0.0228)
+false rollback 0.1: SARSOP [0.20847, 0.20859], alphabet (0.3, 0.0228)
+false rollback 0.3: SARSOP [0.20839, 0.20852], alphabet (0.3, 0.0228)

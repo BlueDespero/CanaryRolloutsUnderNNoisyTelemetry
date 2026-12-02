@@ -1,0 +1,1249 @@
+source,main_drift,window_kind,family,setting,is_default,test,n_windows,real_rate,real_se,sim_rate,sim_se,ratio,real_se_block,ratio_lo,ratio_hi,sim_draws
+wikimedia_week_c,0.0344,healthy,B1 flagger,"any (k, N)",True,window fails,1904,0.404412,0.0112474,0.0366071,0.000962357,11.0473,0.0257591,9.5778,12.356,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),1904,0.0052521,0.00165649,0.000262605,8.30321e-05,20,0.00175398,7.98323,33.9287,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,5.2521e-05,3.7137e-05,0,0,0,0,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.0052521,0.00165649,0.000262605,8.30321e-05,20,0.00175398,7.98323,33.9287,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),1904,0.00787815,0.0020261,0.000367647,9.82397e-05,21.4286,0.00217146,9.97904,34.2138,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),1904,0.391807,0.0111872,0.0363445,0.00095903,10.7803,0.0248963,9.33011,12.0419,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),1904,0.00840336,0.00209199,0.000367647,9.82397e-05,22.8571,0.00221886,11.4046,35.6394,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),1904,0.00945378,0.00221772,0.000367647,9.82397e-05,25.7143,0.00238886,14.2558,39.9161,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.0141807,0.00270965,0.00934874,0.000493161,1.51685,0.0028389,0.953054,2.13036,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),1904,0.391807,0.0111872,0.0363708,0.000959363,10.7726,0.0248963,9.32337,12.0332,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),1904,0.0152311,0.00280672,0.0107143,0.000527587,1.42157,0.00295325,0.92942,2.00559,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),1904,0.0383403,0.00440053,0.0143382,0.000609205,2.67399,0.00634488,1.8633,3.58222,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.391807,0.0111872,0.0363445,0.00095903,10.7803,0.0248963,9.33011,12.0419,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),1904,0.392857,0.0111926,0.0366071,0.000962357,10.7317,0.024982,9.29181,11.9981,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),1904,0.391807,0.0111872,0.0363445,0.00095903,10.7803,0.0248963,9.33011,12.0419,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),1904,0.391807,0.0111872,0.0363708,0.000959363,10.7726,0.0248963,9.32337,12.0332,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.392332,0.0111899,0.0366071,0.000962357,10.7174,0.0249601,9.2775,11.9695,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.28041,0.00230192,2.26447,0.0249797,2.08772,2.42981,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.195772,0.00203337,3.00201,0.0257178,2.73865,3.24737,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.28041,0.00230192,2.26447,0.0249797,2.08772,2.42981,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.195772,0.00203337,3.00201,0.0257178,2.73865,3.24737,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.28041,0.00230192,2.26447,0.0249797,2.08772,2.42981,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.195772,0.00203337,3.00201,0.0257178,2.73865,3.24737,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.28041,0.00230192,2.26447,0.0249797,2.08772,2.42981,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.195772,0.00203337,3.00201,0.0257178,2.73865,3.24737,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,1904,0.477416,0.011447,0.0786239,0.00137926,6.07214,0.025986,5.38598,6.69302,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,1904,0.298845,0.0104905,0.00280987,0.000271259,106.355,0.0241739,88.5989,122.733,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,1904,0.085084,0.00639413,0,0,inf,0.0121245,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,1904,0.0110294,0.00239351,0,0,inf,0.00285661,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,1904,0.00210084,0.00104932,0,0,inf,0.00104714,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,1904,0.636555,0.0110231,0.280804,0.00230291,2.2669,0.0249205,2.09039,2.432,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,1904,0.589286,0.0112746,0.196192,0.00203502,3.00361,0.0256657,2.7408,3.2511,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,1904,0.478992,0.0114486,0.0791229,0.00138326,6.05377,0.0259747,5.37205,6.67698,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,1904,0.300945,0.0105115,0.00344013,0.000300048,87.4809,0.0241522,72.9765,100.857,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,1904,0.0877101,0.00648273,0.000630252,0.000128609,139.167,0.0121376,101.454,176.296,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,1904,0.0136555,0.00265971,0.000630252,0.000128609,21.6667,0.00303323,13.3054,31.6003,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,1904,0.00472689,0.0015719,0.000630252,0.000128609,7.5,0.00150077,3.32635,12.4738,20
+wikimedia_week_c,0.0344,healthy,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,1904,0.00367647,0.00138702,0.000630252,0.000128609,5.83333,0.00135865,2.49476,9.97904,20
+wikimedia_week_c,0.0344,healthy,Argo static,success>=0.95 (any failureLimit),True,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Argo static,success>=0.99 (any failureLimit),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Argo static,success>=0.995 (any failureLimit),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Argo static,success>=0.999 (any failureLimit),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,Argo static,success>=0.9995 (any failureLimit),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.0786239,0.00137926,6.06546,0.026018,5.37948,6.69302,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.00280987,0.000271259,106.168,0.0242064,88.4124,122.546,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0,0,inf,0.0121721,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0.00052521,0.000525072,0,0,inf,0.00054695,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0.00157563,0.000908974,0,0,inf,0.000910187,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0.00262605,0.00117286,2.62605e-05,2.62602e-05,100,0.00116213,19.9581,199.581,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0.00157563,0.000908974,0,0,inf,0.000910187,,,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0.00367647,0.00138702,0.000630252,0.000128609,5.83333,0.00135865,2.49476,9.97904,20
+wikimedia_week_c,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0.00157563,0.000908974,0,0,inf,0.000910187,,,20
+wikimedia_week_c,0.0344,healthy,Kayenta score,fail<75.0,True,score<fail (rollback),1904,0.404412,0.0112474,0.0366071,0.000962357,11.0473,0.0257591,9.5778,12.356,20
+wikimedia_week_c,0.0344,healthy,Kayenta score,fail<25.0,False,score<fail (rollback),1904,0.00997899,0.00227789,0.000367647,9.82397e-05,27.1429,0.0023726,15.6813,41.3417,20
+wikimedia_week_c,0.0344,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,1904,0.404412,0.0112474,0.0366071,0.000962357,11.0473,0.0257591,9.5778,12.356,20
+wikimedia_week_c,0.0344,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,1904,0.0183824,0.00307849,0.0152048,0.000627069,1.20898,0.00343039,0.792808,1.68903,20
+wikimedia_week_c,0.0344,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,1904,0.396008,0.0112082,0.02177,0.000747826,18.1906,0.0259073,15.6962,20.3914,20
+wikimedia_week_c,0.0344,healthy,B6 SPRT,any,False,SPRT LLR>0,1904,0.404412,0.0112474,0.0366071,0.000962357,11.0473,0.0257591,9.5778,12.356,20
+wikimedia_week_c,0.0344,incident,B1 flagger,"any (k, N)",True,window fails,101,0.524752,0.0496909,0.0410891,0.00441649,12.7711,0.0789918,8.78849,16.2249,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),101,0.029703,0.0168924,0,0,inf,0.013189,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),101,0.00990099,0.00985185,0,0,inf,0.00780003,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),101,0.019802,0.0138628,0,0,inf,0.0115003,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),101,0.029703,0.0168924,0,0,inf,0.013189,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),101,0.029703,0.0168924,0,0,inf,0.013189,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),101,0.336634,0.0470213,0.0336634,0.00401298,10,0.0507125,7.97658,13.7527,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),101,0.029703,0.0168924,0,0,inf,0.013189,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),101,0.029703,0.0168924,0,0,inf,0.013189,,,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),101,0.49505,0.0497494,0.0405941,0.00439093,12.1951,0.0783377,8.43948,15.7442,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),101,0.336634,0.0470213,0.0336634,0.00401298,10,0.0507125,7.97658,13.7527,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),101,0.50495,0.0497494,0.0410891,0.00441649,12.2892,0.0778423,8.56314,15.9996,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),101,0.39604,0.0486646,0.0371287,0.00420691,10.6667,0.0584999,7.73086,13.716,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),101,0.49505,0.0497494,0.0405941,0.00439093,12.1951,0.0783377,8.43948,15.7442,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),101,0.50495,0.0497494,0.0410891,0.00441649,12.2892,0.0778423,8.56314,15.9996,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.306436,0.0102574,2.42326,0.054451,2.05469,2.74966,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.213366,0.00911535,3.34107,0.0617907,2.77735,3.90565,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.101485,0.00671875,6.53659,0.0701838,5.1093,7.75519,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.00990099,0.00220294,41,0.0746934,24.3148,53.3056,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.00742574,0.00191019,12,0.0337332,0,17.4568,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,101,0.039604,0.0194059,0.00742574,0.00191019,5.33333,0.0221016,0,9.97531,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.309406,0.0102849,2.4,0.054451,2.03496,2.72326,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.216832,0.00916882,3.28767,0.0617907,2.73296,3.84323,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.105446,0.00683348,6.29108,0.0701838,4.91741,7.46392,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.0143564,0.00264672,28.2759,0.0746934,16.7688,36.7625,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.0123762,0.00245988,7.2,0.0337332,0,10.4741,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.0123762,0.00245988,3.2,0.0221016,0,5.98519,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.321782,0.0103942,2.30769,0.054451,1.9567,2.61852,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.230198,0.00936623,3.09677,0.0617907,2.57427,3.62007,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.119802,0.00722514,5.53719,0.0701838,4.32813,6.56948,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.029703,0.00377726,13.6667,0.0746934,8.10494,17.7685,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.0277228,0.0036529,3.21429,0.0337332,0,4.67593,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.0277228,0.0036529,1.42857,0.0221016,0,2.67196,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.323267,0.0104067,2.29709,0.054451,1.94771,2.60649,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.232178,0.00939432,3.07036,0.0617907,2.55232,3.5892,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.121782,0.00727641,5.44715,0.0701838,4.25775,6.46266,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.0316832,0.00389715,12.8125,0.0746934,7.59838,16.658,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.029703,0.00377726,3,0.0337332,0,4.3642,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.029703,0.00377726,1.33333,0.0221016,0,2.49383,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.360891,0.0106856,2.05761,0.054451,1.74465,2.33476,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.276238,0.00994864,2.58065,0.0617907,2.14523,3.01673,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.169307,0.00834415,3.91813,0.0701838,3.06259,4.64858,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.080198,0.00604301,5.06173,0.0746934,3.00183,6.58093,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.0782178,0.00597436,1.13924,0.0337332,0,1.65729,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.0782178,0.00597436,0.506329,0.0221016,0,0.947023,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0782178,0.00597436,0.253165,0.0149644,0,0.710267,20
+wikimedia_week_c,0.0344,incident,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0782178,0.00597436,0.253165,0.0149644,0,0.710267,20
+wikimedia_week_c,0.0344,incident,Argo static,success>=0.95 (any failureLimit),True,window fails,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0344,incident,Argo static,success>=0.99 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0344,incident,Argo static,success>=0.995 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0344,incident,Argo static,success>=0.999 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0344,incident,Argo static,success>=0.9995 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.114851,0.00709416,5.77586,0.0701838,4.51469,6.85265,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.0247525,0.00345693,16.4,0.0746934,9.72593,21.3222,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0227723,0.00331914,3.91304,0.0337332,0,5.69243,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0227723,0.00331914,1.73913,0.0221016,0,3.25282,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.112871,0.0070406,5.87719,0.0701838,4.59389,6.97287,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.0227723,0.00331914,17.8261,0.0746934,10.5717,23.1763,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0207921,0.00317476,4.28571,0.0337332,0,6.23457,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0207921,0.00317476,1.90476,0.0221016,0,3.56261,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0207921,0.00317476,0.952381,0.0149644,0,2.67196,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0207921,0.00317476,0.952381,0.0149644,0,2.67196,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.109901,0.00695896,6.03604,0.0701838,4.71805,7.16133,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.0193069,0.00306159,21.0256,0.0746934,12.4691,27.3362,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0173267,0.00290327,5.14286,0.0337332,0,7.48148,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0173267,0.00290327,2.28571,0.0221016,0,4.27513,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.105446,0.00683348,6.29108,0.0701838,4.91741,7.46392,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.0143564,0.00264672,28.2759,0.0746934,16.7688,36.7625,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0123762,0.00245988,7.2,0.0337332,0,10.4741,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0123762,0.00245988,3.2,0.0221016,0,5.98519,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.101485,0.00671875,6.53659,0.0701838,5.1093,7.75519,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.00990099,0.00220294,41,0.0746934,24.3148,53.3056,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.00742574,0.00191019,12,0.0337332,0,17.4568,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,101,0.039604,0.0194059,0.00742574,0.00191019,5.33333,0.0221016,0,9.97531,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.00891089,0.00209094,2.22222,0.0149644,0,6.23457,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.00990099,0.00985185,0.00693069,0.00184588,1.42857,0.00741852,0,4.00794,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,101,0.019802,0.0138628,0.0108911,0.00230931,1.81818,0.0149644,0,5.10101,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0108911,0.00230931,1.81818,0.0149644,0,5.10101,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0207921,0.00317476,0.952381,0.0149644,0,2.67196,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.019802,0.0138628,0.0108911,0.00230931,1.81818,0.0149644,0,5.10101,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,101,0.019802,0.0138628,0.00891089,0.00209094,2.22222,0.0149644,0,6.23457,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.0287129,0.00371566,0.689655,0.0149644,0,1.93487,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.019802,0.0138628,0.0267327,0.0035889,0.740741,0.0149644,0,2.07819,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0178218,0.00294371,1.11111,0.0149644,0,3.11728,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,101,0.019802,0.0138628,0.0292079,0.0037466,0.677966,0.0149644,0,1.90207,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0242574,0.00342306,0.816327,0.0149644,0,2.29025,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.019802,0.0138628,0.0326733,0.00395555,0.606061,0.0149644,0,1.70034,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0292079,0.0037466,0.677966,0.0149644,0,1.90207,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.0480198,0.00475717,0.412371,0.0149644,0,1.15693,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.019802,0.0138628,0.0326733,0.00395555,0.606061,0.0149644,0,1.70034,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.0782178,0.00597436,0.253165,0.0149644,0,0.710267,20
+wikimedia_week_c,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0366337,0.00417985,0.540541,0.0149644,0,1.51652,20
+wikimedia_week_c,0.0344,incident,Kayenta score,fail<75.0,True,score<fail (rollback),101,0.524752,0.0496909,0.0410891,0.00441649,12.7711,0.0789918,8.78849,16.2249,20
+wikimedia_week_c,0.0344,incident,Kayenta score,fail<25.0,False,score<fail (rollback),101,0.029703,0.0168924,0,0,inf,0.013189,,,20
+wikimedia_week_c,0.0344,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,101,0.524752,0.0496909,0.0410891,0.00441649,12.7711,0.0789918,8.78849,16.2249,20
+wikimedia_week_c,0.0344,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0344,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,101,0.514851,0.0497299,0.0227723,0.00331914,22.6087,0.0789381,15.8473,29.2754,20
+wikimedia_week_c,0.0344,incident,B6 SPRT,any,False,SPRT LLR>0,101,0.524752,0.0496909,0.0410891,0.00441649,12.7711,0.0789918,8.78849,16.2249,20
+wikimedia_week_c,0.0344,healthy,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,any channel at loosest flag,1904,0.64916,0.010937,0.307143,0.00236398,2.11354,0.0219565,1.96577,2.25079,20
+wikimedia_week_c,0.0344,healthy,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,error at loosest flag,1904,0.151261,0.00821139,0.133797,0.00174456,1.13052,0.00833162,1.00672,1.24968,20
+wikimedia_week_c,0.0344,healthy,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,latency at loosest flag,1904,0.588761,0.0112767,0.19958,0.00204818,2.95,0.0256564,2.69165,3.19329,20
+wikimedia_week_c,0.0344,incident,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,any channel at loosest flag,101,0.722772,0.0445408,0.324257,0.010415,2.22901,0.0586606,1.88465,2.59853,20
+wikimedia_week_c,0.0344,incident,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,error at loosest flag,101,0.0990099,0.0297193,0.167822,0.00831489,0.589971,0.0243115,0.331039,0.882771,20
+wikimedia_week_c,0.0344,incident,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,latency at loosest flag,101,0.712871,0.0450177,0.184653,0.00863325,3.86059,0.0617907,3.20921,4.51296,20
+wikimedia_week_d,0.0344,healthy,B1 flagger,"any (k, N)",True,window fails,1898,0.562698,0.0113862,0.0357519,0.000930007,15.7389,0.0283104,14.2341,17.3423,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),1898,0.00474183,0.00157686,0.000200713,7.09555e-05,23.625,0.00173488,7.83373,41.7799,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.00474183,0.00157686,0.000200713,7.09555e-05,23.625,0.00173488,7.83373,41.7799,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),1898,0.0136986,0.00266806,0.000301069,8.6898e-05,45.5,0.00274434,29.5941,64.4106,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),1898,0.560063,0.0113937,0.0350494,0.00092116,15.9792,0.0283014,14.4297,17.6151,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),1898,0.0136986,0.00266806,0.000301069,8.6898e-05,45.5,0.00274434,29.5941,64.4106,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),1898,0.0136986,0.00266806,0.000326158,9.04452e-05,42,0.00274434,27.3176,59.456,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.0173867,0.00300021,0.00421496,0.000324505,4.125,0.00300221,2.85993,5.59552,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),1898,0.561117,0.0113908,0.0351749,0.000922747,15.9522,0.0282389,14.4084,17.5527,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),1898,0.0173867,0.00300021,0.00511817,0.000357425,3.39706,0.00300221,2.35524,4.60807,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),1898,0.0900948,0.00657204,0.0113403,0.000530368,7.94469,0.0126908,5.86952,10.3063,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.560063,0.0113937,0.0350494,0.00092116,15.9792,0.0283014,14.4297,17.6151,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),1898,0.562171,0.0113878,0.0357519,0.000930007,15.7242,0.0282789,14.2048,17.3134,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),1898,0.560063,0.0113937,0.0350494,0.00092116,15.9792,0.0283014,14.4297,17.6151,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),1898,0.561117,0.0113908,0.0351749,0.000922747,15.9522,0.0282389,14.4084,17.5527,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.562171,0.0113878,0.0357519,0.000930007,15.7242,0.0282789,14.2048,17.3134,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.282478,0.00225503,3.43192,0.00821973,3.37307,3.48444,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.195795,0.00198759,4.79254,0.0114164,4.67641,4.90394,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.282478,0.00225503,3.43192,0.00821973,3.37307,3.48444,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.195795,0.00198759,4.79254,0.0114164,4.67641,4.90394,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.282478,0.00225503,3.43192,0.00821973,3.37307,3.48444,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.195795,0.00198759,4.79254,0.0114164,4.67641,4.90394,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.282478,0.00225503,3.43192,0.00821973,3.37307,3.48444,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.195795,0.00198759,4.79254,0.0114164,4.67641,4.90394,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.282628,0.00225539,3.43009,0.00821973,3.37127,3.48258,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.195946,0.00198817,4.78886,0.0114164,4.67282,4.90017,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.0785037,0.00134721,10.2953,0.0185321,9.81406,10.7688,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.0034372,0.000293155,62.8467,0.0203851,51.3824,75.1733,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0.000175623,6.63736e-05,69,0.00493269,20.8899,131.308,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0.000175623,6.63736e-05,15,0.00174308,0,38.7956,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0.000175623,6.63736e-05,3,0.000522086,0,8.95283,21
+wikimedia_week_d,0.0344,healthy,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0.000175623,6.63736e-05,0,0,0,0,21
+wikimedia_week_d,0.0344,healthy,Argo static,success>=0.95 (any failureLimit),True,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Argo static,success>=0.99 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Argo static,success>=0.995 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Argo static,success>=0.999 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Argo static,success>=0.9995 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.0783281,0.00134583,10.3184,0.0185321,9.83607,10.7929,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.00326158,0.000285592,66.2308,0.0203851,54.1491,79.2211,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0,0,inf,0.00493269,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0344,healthy,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0.000175623,6.63736e-05,0,0,0,0,21
+wikimedia_week_d,0.0344,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,healthy,Kayenta score,fail<75.0,True,score<fail (rollback),1898,0.562698,0.0113862,0.0357519,0.000930007,15.7389,0.0283104,14.2341,17.3423,21
+wikimedia_week_d,0.0344,healthy,Kayenta score,fail<25.0,False,score<fail (rollback),1898,0.0152792,0.00281552,0.000376336,9.71512e-05,40.6,0.00286394,26.4606,57.0992,21
+wikimedia_week_d,0.0344,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,1898,0.562698,0.0113862,0.0357519,0.000930007,15.7389,0.0283104,14.2341,17.3423,21
+wikimedia_week_d,0.0344,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,1898,0.0268704,0.00371171,0.0124442,0.000555272,2.15927,0.00388547,1.55832,2.77971,21
+wikimedia_week_d,0.0344,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,1898,0.551106,0.0114167,0.0236841,0.000761668,23.2691,0.0290272,20.9342,25.7146,21
+wikimedia_week_d,0.0344,healthy,B6 SPRT,any,False,SPRT LLR>0,1898,0.562698,0.0113862,0.0357519,0.000930007,15.7389,0.0283104,14.2341,17.3423,21
+wikimedia_week_d,0.0344,incident,B1 flagger,"any (k, N)",True,window fails,100,0.47,0.0499099,0.0404762,0.00430049,11.6118,0.117073,5.71895,16.9281,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),100,0.42,0.0493559,0.0366667,0.00410123,11.4545,0.108422,5.80808,17.1717,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0.0109524,0.00227119,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),100,0.44,0.0496387,0.04,0.00427618,11,0.112431,5.55556,16.4352,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0.0119048,0.00236674,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0.0161905,0.00275407,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),100,0.42,0.0493559,0.0366667,0.00410123,11.4545,0.108422,5.80808,17.1717,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),100,0.47,0.0499099,0.0404762,0.00430049,11.6118,0.117073,5.71895,16.9281,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),100,0.43,0.0495076,0.0380952,0.00417726,11.2875,0.108721,5.59028,16.7708,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),100,0.44,0.0496387,0.04,0.00427618,11,0.112431,5.55556,16.4352,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),100,0.47,0.0499099,0.0404762,0.00430049,11.6118,0.117073,5.71895,16.9281,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.282857,0.00982826,3.53535,0,3.53535,3.53535,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.199048,0.00871309,4.92344,0.0108886,4.83785,5.02392,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.282857,0.00982826,3.53535,0,3.53535,3.53535,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.199048,0.00871309,4.92344,0.0108886,4.83785,5.02392,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.282857,0.00982826,3.53535,0,3.53535,3.53535,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.199048,0.00871309,4.92344,0.0108886,4.83785,5.02392,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.283333,0.00983327,3.52941,0,3.52941,3.52941,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.199524,0.00872091,4.91169,0.0108886,4.82631,5.01193,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.0804762,0.00593616,10.1893,0.0743334,8.16897,11.7357,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.00190476,0.000951473,84,0.0473818,34.0278,126.389,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.314286,0.0101303,3.18182,0,3.18182,3.18182,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.237143,0.00928147,4.13253,0.0108886,4.06069,4.21687,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.122857,0.00716351,6.67442,0.0743334,5.35099,7.68734,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.0490476,0.0047128,3.26214,0.0473818,1.32147,4.90831,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Argo static,success>=0.95 (any failureLimit),True,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Argo static,success>=0.99 (any failureLimit),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Argo static,success>=0.995 (any failureLimit),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Argo static,success>=0.999 (any failureLimit),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,Argo static,success>=0.9995 (any failureLimit),False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.08,0.0059201,10.25,0.0743334,8.21759,11.8056,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.00142857,0.000824197,112,0.0473818,45.3704,168.519,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0.0052381,0.0015752,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0.0285714,0.00363548,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0.0052381,0.0015752,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0.0185714,0.00294607,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,Kayenta score,fail<75.0,True,score<fail (rollback),100,0.47,0.0499099,0.0404762,0.00430049,11.6118,0.117073,5.71895,16.9281,21
+wikimedia_week_d,0.0344,incident,Kayenta score,fail<25.0,False,score<fail (rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0344,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,100,0.47,0.0499099,0.0404762,0.00430049,11.6118,0.117073,5.71895,16.9281,21
+wikimedia_week_d,0.0344,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0344,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,100,0.47,0.0499099,0.0238095,0.00332685,19.74,0.117073,9.72222,28.7778,21
+wikimedia_week_d,0.0344,incident,B6 SPRT,any,False,SPRT LLR>0,100,0.47,0.0499099,0.0404762,0.00430049,11.6118,0.117073,5.71895,16.9281,21
+wikimedia_week_d,0.0344,healthy,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,any channel at loosest flag,1898,0.946786,0.00515217,0.293467,0.0022808,3.22621,0.0099071,3.15751,3.28793,21
+wikimedia_week_d,0.0344,healthy,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,error at loosest flag,1898,0.117492,0.00739121,0.119499,0.00162476,0.983204,0.0077497,0.859632,1.11401,21
+wikimedia_week_d,0.0344,healthy,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,latency at loosest flag,1898,0.940991,0.00540886,0.197702,0.00199487,4.75964,0.0110595,4.64722,4.8646,21
+wikimedia_week_d,0.0344,incident,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,any channel at loosest flag,100,0.98,0.014,0.315238,0.0101386,3.10876,0.0108886,3.05472,3.17221,21
+wikimedia_week_d,0.0344,incident,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,error at loosest flag,100,0.07,0.0255147,0.134286,0.00744034,0.521277,0.0280272,0.206856,1.03428,21
+wikimedia_week_d,0.0344,incident,SARSOP tuned alphabet,"flag_alphas=(0.2, 0.0228)",False,latency at loosest flag,100,0.98,0.014,0.21,0.00888819,4.66667,0.0108886,4.58554,4.7619,21
+wikimedia_week_c,0.0688,healthy,B1 flagger,"any (k, N)",True,window fails,1904,0.203782,0.00923135,0.0369223,0.000966332,5.5192,0.0199901,4.44301,6.62903,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),1904,0.00210084,0.00104932,0.000210084,7.42681e-05,10,0.00101058,2.49476,19.9581,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),1904,0.0210084,0.00328664,0.0149685,0.000622251,1.40351,0.0039387,0.910368,1.96079,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),1904,0.00210084,0.00104932,0.000315126,9.09547e-05,6.66667,0.00101058,1.66317,13.3054,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),1904,0.0052521,0.00165649,0.0032563,0.000291948,1.6129,0.00166956,0.643809,2.57926,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.0131303,0.00260875,0.0133929,0.000589061,0.980392,0.00268661,0.626136,1.40881,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),1904,0.0215336,0.00332658,0.0150735,0.000624397,1.42857,0.00407342,0.938794,1.9819,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),1904,0.0131303,0.00260875,0.0137605,0.00059698,0.954198,0.00268661,0.609407,1.37117,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),1904,0.0168067,0.00294596,0.0141544,0.000605344,1.18738,0.00336058,0.777587,1.70329,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.0210084,0.00328664,0.0149685,0.000622251,1.40351,0.0039387,0.910368,1.96079,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),1904,0.182773,0.00885715,0.0351891,0.000944227,5.19403,0.018251,4.17034,6.24099,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),1904,0.0210084,0.00328664,0.015021,0.000623325,1.3986,0.0039387,0.907185,1.95394,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),1904,0.0215336,0.00332658,0.0150735,0.000624397,1.42857,0.00407342,0.938794,1.9819,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),1904,0.0661765,0.00569706,0.018645,0.000693179,3.5493,0.0106547,2.50108,4.75058,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.385189,0.00249379,1.64849,0.0249797,1.51982,1.76885,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.332353,0.00241393,1.76833,0.0257178,1.6132,1.91286,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.385189,0.00249379,1.64849,0.0249797,1.51982,1.76885,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.332353,0.00241393,1.76833,0.0257178,1.6132,1.91286,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.385189,0.00249379,1.64849,0.0249797,1.51982,1.76885,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.332353,0.00241393,1.76833,0.0257178,1.6132,1.91286,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,1904,0.634979,0.0110333,0.385189,0.00249379,1.64849,0.0249797,1.51982,1.76885,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,1904,0.58771,0.011281,0.332353,0.00241393,1.76833,0.0257178,1.6132,1.91286,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,1904,0.477416,0.011447,0.238445,0.00218372,2.0022,0.025986,1.77595,2.20693,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,1904,0.298845,0.0104905,0.0822479,0.00140792,3.63346,0.0241739,3.02685,4.19298,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,1904,0.085084,0.00639413,0.00049895,0.000114438,170.526,0.0121245,123.924,218.488,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,1904,0.0110294,0.00239351,0,0,inf,0.00285661,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,1904,0.00210084,0.00104932,0,0,inf,0.00104714,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,1904,0.636555,0.0110231,0.38553,0.0024942,1.65111,0.0249205,1.52255,1.77136,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,1904,0.589286,0.0112746,0.332721,0.0024146,1.77111,0.0256657,1.61614,1.91705,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,1904,0.478992,0.0114486,0.238866,0.00218504,2.00528,0.0259747,1.77946,2.21171,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,1904,0.300945,0.0105115,0.0827468,0.0014118,3.63694,0.0241522,3.03393,4.19303,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,1904,0.0877101,0.00648273,0.0011292,0.000172104,77.6744,0.0121376,56.6252,98.3979,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,1904,0.0136555,0.00265971,0.000630252,0.000128609,21.6667,0.00303323,13.3054,31.6003,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,1904,0.00472689,0.0015719,0.000630252,0.000128609,7.5,0.00150077,3.32635,12.4738,20
+wikimedia_week_c,0.0688,healthy,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,1904,0.00367647,0.00138702,0.000630252,0.000128609,5.83333,0.00135865,2.49476,9.97904,20
+wikimedia_week_c,0.0688,healthy,Argo static,success>=0.95 (any failureLimit),True,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Argo static,success>=0.99 (any failureLimit),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Argo static,success>=0.995 (any failureLimit),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Argo static,success>=0.999 (any failureLimit),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,Argo static,success>=0.9995 (any failureLimit),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,1904,0.476891,0.0114465,0.238445,0.00218372,2,0.026018,1.77381,2.20693,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,1904,0.298319,0.0104852,0.0822479,0.00140792,3.62708,0.0242064,3.02047,4.18661,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,1904,0.0840336,0.00635818,0.00049895,0.000114438,168.421,0.0121721,120.799,216.414,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,1904,0.00997899,0.00227789,0,0,inf,0.00277687,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,1904,0.00105042,0.000742369,0,0,inf,0.00073769,,,20
+wikimedia_week_c,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0.00052521,0.000525072,0,0,inf,0.00054695,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,1904,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,1904,0.00157563,0.000908974,0,0,inf,0.000910187,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1904,0.00105042,0.000742369,0,0,inf,0.000762408,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,1904,0.00262605,0.00117286,2.62605e-05,2.62602e-05,100,0.00116213,19.9581,199.581,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1904,0.00157563,0.000908974,0,0,inf,0.000910187,,,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,1904,0.00367647,0.00138702,0.000630252,0.000128609,5.83333,0.00135865,2.49476,9.97904,20
+wikimedia_week_c,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1904,0.00157563,0.000908974,0,0,inf,0.000910187,,,20
+wikimedia_week_c,0.0688,healthy,Kayenta score,fail<75.0,True,score<fail (rollback),1904,0.203782,0.00923135,0.0369223,0.000966332,5.5192,0.0199901,4.44301,6.62903,20
+wikimedia_week_c,0.0688,healthy,Kayenta score,fail<25.0,False,score<fail (rollback),1904,0.00577731,0.00173689,0.000341387,9.46674e-05,16.9231,0.00175,7.67618,27.6343,20
+wikimedia_week_c,0.0688,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,1904,0.203782,0.00923135,0.0369223,0.000966332,5.5192,0.0199901,4.44301,6.62903,20
+wikimedia_week_c,0.0688,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,1904,0.0183824,0.00307849,0.0152048,0.000627069,1.20898,0.00343039,0.792808,1.68903,20
+wikimedia_week_c,0.0688,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,1904,0.191176,0.00901178,0.0220588,0.00075266,8.66667,0.0196897,6.89029,10.5017,20
+wikimedia_week_c,0.0688,healthy,B6 SPRT,any,False,SPRT LLR>0,1904,0.203782,0.00923135,0.0369223,0.000966332,5.5192,0.0199901,4.44301,6.62903,20
+wikimedia_week_c,0.0688,incident,B1 flagger,"any (k, N)",True,window fails,101,0.237624,0.0423515,0.0405941,0.00439093,5.85366,0.0649072,2.28094,8.21138,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),101,0.019802,0.0138628,0,0,inf,0.0115003,,,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),101,0.029703,0.0168924,0.000990099,0.000699759,30,0.0167622,0,65.463,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.00891089,0.00209094,4.44444,0.0175214,1.03909,8.31276,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),101,0.0693069,0.0252715,0.0222772,0.00328369,3.11111,0.0300052,0.831276,5.81893,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.417822,0.0109736,1.77725,0.054451,1.50693,2.01663,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.368317,0.0107321,1.93548,0.0617907,1.60892,2.26254,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.259406,0.00975224,2.55725,0.0701838,1.99887,3.034,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.104455,0.00680508,3.88626,0.0746934,2.30472,5.05266,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.00792079,0.00197234,11.25,0.0337332,0,16.3657,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,101,0.039604,0.0194059,0.00742574,0.00191019,5.33333,0.0221016,0,9.97531,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.420792,0.0109844,1.76471,0.054451,1.4963,2.0024,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.371287,0.0107499,1.92,0.0617907,1.59605,2.24444,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.262376,0.00978823,2.5283,0.0701838,1.97624,2.99965,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.108416,0.00691754,3.74429,0.0746934,2.22053,4.86809,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.0128713,0.00250797,6.92308,0.0337332,0,10.0712,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.0123762,0.00245988,3.2,0.0221016,0,5.98519,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.429703,0.0110144,1.72811,0.054451,1.46527,1.96087,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.381188,0.0108062,1.87013,0.0617907,1.55459,2.18615,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.275743,0.00994312,2.40575,0.0701838,1.88044,2.85425,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.122772,0.00730181,3.30645,0.0746934,1.96087,4.29884,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.0282178,0.00368443,3.15789,0.0337332,0,4.59389,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.0277228,0.0036529,1.42857,0.0221016,0,2.67196,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.431188,0.011019,1.72216,0.054451,1.46022,1.95412,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.382673,0.0108142,1.86287,0.0617907,1.54856,2.17766,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.277723,0.00996511,2.38859,0.0701838,1.86704,2.83389,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.124752,0.00735215,3.25397,0.0746934,1.92975,4.2306,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.030198,0.00380763,2.95082,0.0337332,0,4.29265,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.029703,0.00377726,1.33333,0.0221016,0,2.49383,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,101,0.742574,0.0435046,0.460396,0.0110899,1.6129,0.054451,1.36758,1.83015,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,101,0.712871,0.0450177,0.414851,0.0109624,1.71838,0.0617907,1.42845,2.00875,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,101,0.663366,0.0470213,0.318317,0.0103644,2.08398,0.0701838,1.62894,2.4725,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,101,0.405941,0.0488636,0.171287,0.00838279,2.36994,0.0746934,1.40548,3.08125,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,101,0.0891089,0.0283487,0.0787129,0.00599163,1.13208,0.0337332,0,1.64687,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,101,0.039604,0.0194059,0.0782178,0.00597436,0.506329,0.0221016,0,0.947023,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0782178,0.00597436,0.253165,0.0149644,0,0.710267,20
+wikimedia_week_c,0.0688,incident,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,101,0.019802,0.0138628,0.0782178,0.00597436,0.253165,0.0149644,0,0.710267,20
+wikimedia_week_c,0.0688,incident,Argo static,success>=0.95 (any failureLimit),True,window fails,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0688,incident,Argo static,success>=0.99 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0688,incident,Argo static,success>=0.995 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0688,incident,Argo static,success>=0.999 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0688,incident,Argo static,success>=0.9995 (any failureLimit),False,window fails,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.271287,0.00989275,2.44526,0.0701838,1.91133,2.90112,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.117822,0.00717324,3.44538,0.0746934,2.04326,4.47946,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0232673,0.00335417,3.82979,0.0337332,0,5.57132,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0227723,0.00331914,1.73913,0.0221016,0,3.25282,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.269802,0.00987568,2.45872,0.0701838,1.92185,2.91709,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.115842,0.00712068,3.50427,0.0746934,2.07819,4.55603,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0212871,0.00321152,4.18605,0.0337332,0,6.08958,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0207921,0.00317476,1.90476,0.0221016,0,3.56261,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0207921,0.00317476,0.952381,0.0149644,0,2.67196,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0207921,0.00317476,0.952381,0.0149644,0,2.67196,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.266832,0.00984113,2.48609,0.0701838,1.94324,2.94956,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.112871,0.0070406,3.59649,0.0746934,2.13288,4.67593,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0178218,0.00294371,5,0.0337332,0,7.27366,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0173267,0.00290327,2.28571,0.0221016,0,4.27513,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.262376,0.00978823,2.5283,0.0701838,1.97624,2.99965,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.108416,0.00691754,3.74429,0.0746934,2.22053,4.86809,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.0128713,0.00250797,6.92308,0.0337332,0,10.0712,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,101,0.039604,0.0194059,0.0123762,0.00245988,3.2,0.0221016,0,5.98519,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,101,0.663366,0.0470213,0.259406,0.00975224,2.55725,0.0701838,1.99887,3.034,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,101,0.405941,0.0488636,0.104455,0.00680508,3.88626,0.0746934,2.30472,5.05266,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,101,0.0891089,0.0283487,0.00792079,0.00197234,11.25,0.0337332,0,16.3657,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,101,0.039604,0.0194059,0.00742574,0.00191019,5.33333,0.0221016,0,9.97531,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0,0,0,0,,0,,,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.00891089,0.00209094,2.22222,0.0149644,0,6.23457,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.0123762,0.00245988,1.6,0.0149644,0,4.48889,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.00742574,0.00191019,2.66667,0.0149644,0,7.48148,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.00990099,0.00985185,0.00693069,0.00184588,1.42857,0.00741852,0,4.00794,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0.00990099,0.00985185,0,0,inf,0.00741852,,,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,101,0.019802,0.0138628,0.0108911,0.00230931,1.81818,0.0149644,0,5.10101,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0108911,0.00230931,1.81818,0.0149644,0,5.10101,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0207921,0.00317476,0.952381,0.0149644,0,2.67196,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.019802,0.0138628,0.0108911,0.00230931,1.81818,0.0149644,0,5.10101,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0.00990099,0.00985185,0.0049505,0.0015616,2,0.00741852,0,5.61111,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,101,0.019802,0.0138628,0.00891089,0.00209094,2.22222,0.0149644,0,6.23457,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0173267,0.00290327,1.14286,0.0149644,0,3.20635,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.0287129,0.00371566,0.689655,0.0149644,0,1.93487,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.019802,0.0138628,0.0227723,0.00331914,0.869565,0.0149644,0,2.43961,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.029703,0.00377726,0.666667,0.0149644,0,1.87037,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0277228,0.0036529,0.714286,0.0149644,0,2.00397,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,101,0.019802,0.0138628,0.0267327,0.0035889,0.740741,0.0149644,0,2.07819,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0178218,0.00294371,1.11111,0.0149644,0,3.11728,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,101,0.019802,0.0138628,0.0292079,0.0037466,0.677966,0.0149644,0,1.90207,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0242574,0.00342306,0.816327,0.0149644,0,2.29025,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,101,0.019802,0.0138628,0.0326733,0.00395555,0.606061,0.0149644,0,1.70034,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0292079,0.0037466,0.677966,0.0149644,0,1.90207,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,101,0.019802,0.0138628,0.0480198,0.00475717,0.412371,0.0149644,0,1.15693,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,101,0.019802,0.0138628,0.0326733,0.00395555,0.606061,0.0149644,0,1.70034,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,101,0.019802,0.0138628,0.0782178,0.00597436,0.253165,0.0149644,0,0.710267,20
+wikimedia_week_c,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,101,0.019802,0.0138628,0.0366337,0.00417985,0.540541,0.0149644,0,1.51652,20
+wikimedia_week_c,0.0688,incident,Kayenta score,fail<75.0,True,score<fail (rollback),101,0.237624,0.0423515,0.0405941,0.00439093,5.85366,0.0649072,2.28094,8.21138,20
+wikimedia_week_c,0.0688,incident,Kayenta score,fail<25.0,False,score<fail (rollback),101,0.019802,0.0138628,0,0,inf,0.0115003,,,20
+wikimedia_week_c,0.0688,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,101,0.237624,0.0423515,0.0405941,0.00439093,5.85366,0.0649072,2.28094,8.21138,20
+wikimedia_week_c,0.0688,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,101,0.039604,0.0194059,0.0183168,0.00298356,2.16216,0.0175214,0.505506,4.04404,20
+wikimedia_week_c,0.0688,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,101,0.217822,0.0410717,0.0222772,0.00328369,9.77778,0.0621515,3.74074,14.1317,20
+wikimedia_week_c,0.0688,incident,B6 SPRT,any,False,SPRT LLR>0,101,0.237624,0.0423515,0.0405941,0.00439093,5.85366,0.0649072,2.28094,8.21138,20
+wikimedia_week_c,0.0688,healthy,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,any channel at loosest flag,1904,0.627101,0.0110823,0.448162,0.00254844,1.39927,0.0217237,1.29927,1.4911,20
+wikimedia_week_c,0.0688,healthy,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,error at loosest flag,1904,0.182773,0.00885715,0.206539,0.00207451,0.884933,0.00889089,0.7968,0.966818,20
+wikimedia_week_c,0.0688,healthy,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,latency at loosest flag,1904,0.552521,0.0113953,0.302442,0.00235376,1.82686,0.0256894,1.65494,1.98246,20
+wikimedia_week_c,0.0688,incident,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,any channel at loosest flag,101,0.732673,0.0440368,0.464356,0.0110966,1.57783,0.0619257,1.31604,1.81454,20
+wikimedia_week_c,0.0688,incident,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,error at loosest flag,101,0.178218,0.0380797,0.24604,0.00958299,0.724346,0.0314135,0.489232,0.978463,20
+wikimedia_week_c,0.0688,incident,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,latency at loosest flag,101,0.693069,0.0458931,0.288119,0.0100766,2.4055,0.0661302,1.96035,2.82805,20
+wikimedia_week_d,0.0688,healthy,B1 flagger,"any (k, N)",True,window fails,1898,0.0737619,0.00599969,0.0354759,0.000926543,2.07921,0.0120157,1.49214,2.80699,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),1898,0.00052687,0.000526732,0.000100356,5.01756e-05,5.25,0.000530504,0,15.6675,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),1898,0.0268704,0.00371171,0.011817,0.00054127,2.27389,0.00385625,1.64104,2.9716,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),1898,0.00105374,0.000744715,0.000150534,6.14508e-05,7,0.000758111,0,17.4083,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),1898,0.00210748,0.00105263,0.000928295,0.00015254,2.27027,0.00123105,0,5.08134,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.0152792,0.00281552,0.00822921,0.000452509,1.85671,0.00287922,1.21009,2.61124,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),1898,0.0279241,0.00378174,0.0122184,0.000550275,2.28542,0.00390171,1.67291,2.95977,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),1898,0.016333,0.00290944,0.00925787,0.000479709,1.76423,0.00297987,1.18886,2.43433,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),1898,0.0237092,0.0034922,0.0107632,0.000516849,2.2028,0.00358148,1.55822,2.87298,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.0268704,0.00371171,0.011817,0.00054127,2.27389,0.00385625,1.64104,2.9716,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),1898,0.073235,0.00597993,0.0354759,0.000926543,2.06436,0.0118652,1.49177,2.77782,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),1898,0.0273973,0.00374691,0.0119424,0.0005441,2.29412,0.00387578,1.71047,2.94039,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),1898,0.0279241,0.00378174,0.0122184,0.000550275,2.28542,0.00390171,1.67291,2.95977,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),1898,0.0579557,0.00536335,0.0229816,0.000750557,2.52183,0.00942775,1.77884,3.39804,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.383913,0.00243601,2.52516,0.00821973,2.48186,2.5638,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.333233,0.00236104,2.81592,0.0114164,2.74768,2.88137,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.383913,0.00243601,2.52516,0.00821973,2.48186,2.5638,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.333233,0.00236104,2.81592,0.0114164,2.74768,2.88137,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.383913,0.00243601,2.52516,0.00821973,2.48186,2.5638,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.333233,0.00236104,2.81592,0.0114164,2.74768,2.88137,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.383913,0.00243601,2.52516,0.00821973,2.48186,2.5638,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.333233,0.00236104,2.81592,0.0114164,2.74768,2.88137,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,1898,0.969442,0.00395074,0.384038,0.00243616,2.52434,0.00821973,2.48105,2.56296,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,1898,0.938356,0.00552053,0.333358,0.00236126,2.81486,0.0114164,2.74665,2.88029,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,1898,0.808219,0.00903689,0.238798,0.00213554,3.38453,0.0185321,3.22633,3.54018,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,1898,0.216017,0.00944602,0.0832455,0.00138372,2.59494,0.0203851,2.12158,3.1039,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,1898,0.012118,0.00251143,0.000577049,0.000120288,21,0.00493269,6.35781,39.9634,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,1898,0.00263435,0.00117657,0.000175623,6.63736e-05,15,0.00174308,0,38.7956,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,1898,0.00052687,0.000526732,0.000175623,6.63736e-05,3,0.000522086,0,8.95283,21
+wikimedia_week_d,0.0688,healthy,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,1898,0,0,0.000175623,6.63736e-05,0,0,0,0,21
+wikimedia_week_d,0.0688,healthy,Argo static,success>=0.95 (any failureLimit),True,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Argo static,success>=0.99 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Argo static,success>=0.995 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Argo static,success>=0.999 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Argo static,success>=0.9995 (any failureLimit),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,1898,0.808219,0.00903689,0.238647,0.00213508,3.38667,0.0185321,3.22836,3.54242,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,1898,0.216017,0.00944602,0.0830699,0.0013824,2.60042,0.0203851,2.12606,3.11046,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,1898,0.012118,0.00251143,0.000401425,0.000100336,30.1875,0.00493269,9.13935,57.4473,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,1898,0.00263435,0.00117657,0,0,inf,0.00174308,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,1898,0.00052687,0.000526732,0,0,inf,0.000522086,,,21
+wikimedia_week_d,0.0688,healthy,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,1898,0,0,0.000175623,6.63736e-05,0,0,0,0,21
+wikimedia_week_d,0.0688,healthy,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,1898,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,healthy,Kayenta score,fail<75.0,True,score<fail (rollback),1898,0.0737619,0.00599969,0.0354759,0.000926543,2.07921,0.0120157,1.49214,2.80699,21
+wikimedia_week_d,0.0688,healthy,Kayenta score,fail<25.0,False,score<fail (rollback),1898,0.00263435,0.00117657,0.000376336,9.71512e-05,7,0.00135836,1.39266,15.3193,21
+wikimedia_week_d,0.0688,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,1898,0.0737619,0.00599969,0.0354759,0.000926543,2.07921,0.0120157,1.49214,2.80699,21
+wikimedia_week_d,0.0688,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,1898,0.0268704,0.00371171,0.0124442,0.000555272,2.15927,0.00388547,1.55832,2.77971,21
+wikimedia_week_d,0.0688,healthy,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,1898,0.0495258,0.0049801,0.0234081,0.000757324,2.11576,0.0118425,1.23089,3.22417,21
+wikimedia_week_d,0.0688,healthy,B6 SPRT,any,False,SPRT LLR>0,1898,0.0737619,0.00599969,0.0354759,0.000926543,2.07921,0.0120157,1.49214,2.80699,21
+wikimedia_week_d,0.0688,incident,B1 flagger,"any (k, N)",True,window fails,100,0.02,0.014,0.0395238,0.0042517,0.506024,0.00892576,0,0.702811,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=1e-05, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.0001, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.001, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.01, beta=0.95",False,LLR>=upper (one-window rollback),100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.2",True,LLR>=upper (one-window rollback),100,0,0,0.0052381,0.0015752,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0.0161905,0.00275407,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.05, beta=0.8",False,LLR>=upper (one-window rollback),100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0.0161905,0.00275407,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0.0161905,0.00275407,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.1, beta=0.8",False,LLR>=upper (one-window rollback),100,0.01,0.00994987,0.0347619,0.00399723,0.287671,0.00573096,0,0.532725,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.2, beta=0.05",False,LLR>=upper (one-window rollback),100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.2, beta=0.2",False,LLR>=upper (one-window rollback),100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,"alpha=0.2, beta=0.5",False,LLR>=upper (one-window rollback),100,0,0,0.017619,0.00287092,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.380476,0.0105946,2.62829,0,2.62829,2.62829,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.326667,0.0102343,3,0.0108886,2.94785,3.06122,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=1.25x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=1.5x (any threshold)",True,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=2.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.99, latency<=3.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.380476,0.0105946,2.62829,0,2.62829,2.62829,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.326667,0.0102343,3,0.0108886,2.94785,3.06122,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=1.25x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=1.5x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=2.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.995, latency<=3.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.380476,0.0105946,2.62829,0,2.62829,2.62829,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.326667,0.0102343,3,0.0108886,2.94785,3.06122,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=1.25x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=1.5x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=2.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.999, latency<=3.0x (any threshold)",False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.380952,0.0105971,2.625,0,2.625,2.625,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.327143,0.0102381,2.99563,0.0108886,2.94355,3.05677,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.24,0.00931972,3.41667,0.0743334,2.7392,3.93519,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.0838095,0.00604686,1.90909,0.0473818,0.773359,2.87247,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.25x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=1.5x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=2.0x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9995, latency<=3.0x (any threshold)",False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.02x (any threshold)",False,window fails,100,1,0,0.407619,0.010723,2.45327,0,2.45327,2.45327,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.03x (any threshold)",False,window fails,100,0.98,0.014,0.35619,0.0104499,2.75134,0.0108886,2.70351,2.80749,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.05x (any threshold)",False,window fails,100,0.82,0.0384187,0.275714,0.00975158,2.97409,0.0743334,2.38438,3.42545,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.1x (any threshold)",False,window fails,100,0.16,0.0366606,0.12619,0.00724623,1.26792,0.0473818,0.513627,1.90776,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.25x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=1.5x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=2.0x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Flagger static,"success>=0.9999, latency<=3.0x (any threshold)",False,window fails,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Argo static,success>=0.95 (any failureLimit),True,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Argo static,success>=0.99 (any failureLimit),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Argo static,success>=0.995 (any failureLimit),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Argo static,success>=0.999 (any failureLimit),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,Argo static,success>=0.9995 (any failureLimit),False,window fails,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.0015 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.002 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.003 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>1.5x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.005 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.05x (any bake),False,window fails,100,0.82,0.0384187,0.239524,0.00931338,3.42346,0.0743334,2.74464,3.94301,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.1x (any bake),False,window fails,100,0.16,0.0366606,0.0833333,0.00603122,1.92,0.0473818,0.777778,2.88889,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.25x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>1.5x (any bake),True,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>2.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,CodeDeploy alarm,errors>0.01 or latency>3.0x (any bake),False,window fails,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 14.4x, hold 6.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.995, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 14.4x, hold 6.0x",True,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.999, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 14.4x, hold 6.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9995, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=hold,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 28.8x, hold 12.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=hold,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 14.4x, hold 6.0x",False,burn>=rollback,100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=hold,100,0,0,0.0052381,0.0015752,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 6.0x, hold 3.0x",False,burn>=rollback,100,0,0,0.00047619,0.000476077,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=hold,100,0,0,0.0285714,0.00363548,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 3.0x, hold 1.5x",False,burn>=rollback,100,0,0,0.0052381,0.0015752,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=hold,100,0,0,0.047619,0.00464714,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,SLO burn rate,"SLO 0.9999, rollback 2.0x, hold 1.0x",False,burn>=rollback,100,0,0,0.0185714,0.00294607,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,Kayenta score,fail<75.0,True,score<fail (rollback),100,0.02,0.014,0.0395238,0.0042517,0.506024,0.00892576,0,0.702811,21
+wikimedia_week_d,0.0688,incident,Kayenta score,fail<25.0,False,score<fail (rollback),100,0,0,0,0,,0,,,21
+wikimedia_week_d,0.0688,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,any flag,100,0.02,0.014,0.0395238,0.0042517,0.506024,0.00892576,0,0.702811,21
+wikimedia_week_d,0.0688,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,error flag,100,0,0,0.0166667,0.00279361,0,0,0,0,21
+wikimedia_week_d,0.0688,incident,"symbols (B1, Kayenta, B6 SPRT, B7, SARSOP)",any,False,latency flag,100,0.02,0.014,0.0228571,0.00326122,0.875,0.00892576,0,1.21528,21
+wikimedia_week_d,0.0688,incident,B6 SPRT,any,False,SPRT LLR>0,100,0.02,0.014,0.0395238,0.0042517,0.506024,0.00892576,0,0.702811,21
+wikimedia_week_d,0.0688,healthy,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,any channel at loosest flag,1898,0.922023,0.00615468,0.424256,0.00247555,2.17327,0.0122588,2.11494,2.22735,21
+wikimedia_week_d,0.0688,healthy,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,error at loosest flag,1898,0.173867,0.00869933,0.183125,0.00193729,0.949445,0.00928026,0.84716,1.05609,21
+wikimedia_week_d,0.0688,healthy,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,latency at loosest flag,1898,0.907798,0.00664075,0.295323,0.002285,3.07391,0.014384,2.97616,3.16251,21
+wikimedia_week_d,0.0688,incident,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,any channel at loosest flag,100,0.92,0.0271293,0.480952,0.010903,1.91287,0.0298222,1.79043,2.0407,21
+wikimedia_week_d,0.0688,incident,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,error at loosest flag,100,0.07,0.0255147,0.228095,0.00915652,0.306889,0.0280272,0.121781,0.608907,21
+wikimedia_week_d,0.0688,incident,SARSOP tuned alphabet,"flag_alphas=(0.3, 0.0228)",False,latency at loosest flag,100,0.92,0.0271293,0.32381,0.010211,2.84118,0.0298222,2.65931,3.03105,21

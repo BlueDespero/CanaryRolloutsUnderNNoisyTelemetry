@@ -1,0 +1,2 @@
+source,period,flagged,noise,real_accepted,real_fixed_or_open,unclear,noise_share,wilson_lo,wilson_hi,range_lo,range_hi
+rust-lang/rustc-perf weekly triage logs (52 files),2025,128,36,32,41,19,0.330,0.249,0.423,0.281,0.430
