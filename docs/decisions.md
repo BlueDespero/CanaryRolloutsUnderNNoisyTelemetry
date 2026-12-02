@@ -770,3 +770,22 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 4. **Rules on raw numbers:** an SPRT and a CUSUM whose window evidence is the log likelihood ratio of the window's raw error count and latency shift under the model (the D76 raw likelihood, no floor), same grids; in items 1-2 against SARSOP on its tuned symbols.
 
 **Prediction:** at every budget SARSOP (any alphabet) ships healthy releases faster than the best rule on the same input, by several minutes, with intervals excluding zero at the fitted drift; raw-number rules are the strongest rules but stay slower than SARSOP at equal mild-bug budgets. **Reopen if** a rule input matches SARSOP's speed at some budget.
+
+### D82. Equivalence bounds for the real-data matched-budget comparisons (2026-12-03, User; post hoc)
+
+- **Why:** the student asked what a definitive real-data outcome would take. A clear win is out of reach with the public samples (held-out intervals about ±10-15 points), but a bounded statement is not: "at equal noise, no difference larger than X points".
+- **Plan, fixed before computing:** for the held-out matched-budget comparisons of D77 (`heldout_budget.py`: settings chosen on Mozilla T6+T6b, scored on T6h; budgets 10% and 15%), add 90% bootstrap intervals (the same 2,000 resamples, seed 79) for the differences in detection and in wrong flags. Two one-sided tests at 5% (TOST, Schuirmann 1987): a pair is **equivalent within m** if the 90% interval lies inside (−m, +m). Margins: **10 points (primary)** and 5 points (secondary), for detection; the wrong-flag difference is reported beside it.
+- **Caveat stated in the paper:** the margins are chosen after seeing that held-out intervals are about ±10-15 points wide, so they are a description of what the data can rule out, not a pre-registered test.
+- **Prediction:** at 15%, SARSOP (static, as solved) against SPRT and CUSUM is equivalent within 10 points or close to it; nothing is equivalent within 5.
+
+### D83. A per-series calibrated observation model on real Mozilla alerts (2026-12-03, User; post hoc)
+
+- **Why:** on real calm latency the model's flags fire 3-5 times too often (T1), and every method flags about twice its noise budget on the held-out period (D77). Real deployment tools calibrate on each service's own baseline; our model uses one drift τ = 0.0344 for every benchmark, whose noise in fact ranges widely. The student chose to spend up to a day on whether calibrating the noise per series changes the real-data verdict.
+- **Method, fixed before any run (`scripts/calibrated_real.py`):**
+  - For each Mozilla case (T6, T6b, T6h; latency only), estimate the series' drift from its pre-alert windows (the 24 hours before the alert, already in each replay segment): τ̂ = 1.4826 × median absolute deviation of the latency shifts. With fewer than 5 pre-alert windows, use τ = 0.0344.
+  - Snap τ̂ to the grid τ ∈ {0.0086, 0.0172, 0.0344, 0.0688, 0.1376, 0.2752} (powers of two around the fitted drift; nearest on a log scale, clipped to the ends).
+  - Per grid value: SARSOP re-solved on the latency-only model with that drift and the headline alphabet (900 s limit, cached); the tuned SPRT and CUSUM settings (headline) read the default-alphabet latency-only model with that drift. Everything else as in the D71/D74 replays (fitted drift's other parameters, fixed stage, the same segments).
+  - **Analyses:** (a) as-solved verdicts (D68 rule, D74 pooling and bootstrap) for calibrated SARSOP against the calibrated tuned SPRT and CUSUM, and against the uncalibrated tuned SPRT, on T6+T6b pooled and on T6h; (b) the D77 held-out matched-budget protocol with three calibrated families added (a threshold dial on calibrated SARSOP's P(bad), 40 thresholds as D76; the calibrated SPRT grid; the calibrated CUSUM grid), selection on T6+T6b, scored on T6h, budgets 10% and 15%, the uncalibrated families kept for reference.
+- **Primary outcome:** (b) at 15%: calibrated SARSOP dial minus the best calibrated rule family, detection and wrong flags on T6h, with the D68 verdict.
+- **Prediction (honest):** calibration lowers every method's noise flags; whether SARSOP gains relative to the rules is open. A "SARSOP better" held-out verdict would be reported as post hoc but held-out; a tie or loss is reported the same way.
+- **Reopen if:** too few cases fall on some grid values to solve for (then merge neighbouring values and say so).
