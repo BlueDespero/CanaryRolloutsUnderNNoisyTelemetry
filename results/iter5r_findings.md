@@ -851,3 +851,17 @@ The SPRT and CUSUM tuned and scored on SARSOP's 16-symbol alphabet with the head
 
 - **The prediction held:** on SARSOP's own symbols the best rule (CUSUM) trails SARSOP by +0.96 ± 0.12 outage-min/100, about SARSOP's like-for-like lead on the 9 symbols (+0.94). SARSOP's overall lead does not come from the alphabet.
 - **But the mild-bug comparison does depend on it:** given the 16 symbols, the SPRT ships fewer mild bugs than SARSOP (1.1% against 1.9%), paying with slower shipping (34 against 26 minutes) and more wrong rollbacks (0.53% against 0%). So "1.9% against 5.2% of mild bugs shipped" is a comparison of different inputs; SARSOP's robust advantages are speed and no wrong rollbacks, at an overall lead of about 10-14 outage-min per 1,000 releases whichever symbols the rules read.
+
+**Addendum: the whole trade-off (`rules_tuned_symbols_grid.csv`).** All 271 SPRT and CUSUM settings on SARSOP's 16 symbols (fitted drift, evaluation seed), against SARSOP's Pareto points (`pareto_points.csv`, harm counted 1 to 8 times):
+
+| SARSOP, harm weight | Minutes to ship | Mild bugs shipped | Wrong rollbacks | Rule settings at least as good on all three |
+|---|---|---|---|---|
+| 1 (headline) | 25.7 | 1.9% | 0.0% | 0 of 271 |
+| 2 | 25.9 | 1.1% | 0.0% | 0 |
+| 4 | 26.4 | 0.8% | 0.0% | 0 |
+| 8 | 27.0 | 0.5% | 0.0% | 0 |
+
+- To ship at most 1.1% of mild bugs with at most 0.2% wrong rollbacks, the fastest rule setting needs 36.1 minutes (SPRT alpha 0.001, beta 0.8: 0.7% mild, 0.13% wrong rollbacks); SARSOP with harm weighted twice ships 1.1% in 25.9 minutes.
+- **Reading:** SARSOP is not "worse but faster". At the headline prices it picks speed because those prices value five minutes on every healthy release above an occasional mild bug; priced otherwise, it catches as many mild bugs as the best rule setting at about 10 minutes less per healthy release. No rule setting matches it on speed, mild bugs and wrong rollbacks together.
+- **Wrong rollbacks alone are not evidence:** 0 of 1,500 healthy releases against 3 (0.2%) is not significant (Fisher p ≈ 0.25); against 8 (0.53%) it is (p ≈ 0.008).
+- Caveats: post hoc, fitted drift only; SARSOP's points are each re-solved for their harm weight, the rules' settings are a fixed grid.
