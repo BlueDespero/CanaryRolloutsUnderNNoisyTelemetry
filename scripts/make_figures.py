@@ -693,21 +693,21 @@ def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
     st_path = D57 / "stage_thresholds.csv"
     st = pd.read_csv(st_path) if st_path.exists() else pd.DataFrame(columns=["main_drift", "variant"])
     st = st[np.isclose(st.main_drift.astype(float), drift)].set_index("variant") if len(st) else st
-    add("Belief threshold, 9 symbols:\none threshold, no hold", *of(lambda s: _is_tuned(s, "B7 belief")),
+    add("Belief threshold, 9-symbol set:\none threshold, no hold", *of(lambda s: _is_tuned(s, "B7 belief")),
         RULE_GREY, "planned (D57)")
     if full and "per-stage threshold" in st.index:
         r = st.loc["per-stage threshold"]
         add("Belief threshold per stage,\nno hold (post hoc)", r["return"], r.return_se, RULE_GREY, "post hoc (D77)")
-    add("CUSUM, 9 symbols", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
-    add("SPRT, 9 symbols (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
+    add("CUSUM, 9-symbol set", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
+    add("SPRT, 9-symbol set (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
     if "per-stage band" in st.index:
         r = st.loc["per-stage band"]
         add("Belief rule per stage, two\nthresholds and hold (post hoc)", r["return"], r.return_se, "#5f5e5a",
             "post hoc (D77)")
-    add("SARSOP, 9 symbols", *of(lambda s: s == "SARSOP [fixed 9 symbols]"), "#8fb6e8", "pre-registered")
+    add("SARSOP, 9-symbol set", *of(lambda s: s == "SARSOP [fixed 9 symbols]"), "#8fb6e8", "pre-registered")
     if full and "per-stage band, SARSOP's symbols" in st.index:
         r = st.loc["per-stage band, SARSOP's symbols"]
-        add("Belief rule per stage with hold,\non SARSOP's symbols (post hoc)", r["return"], r.return_se, "#5f5e5a",
+        add("Belief rule per stage with hold,\non the 16-symbol set (post hoc)", r["return"], r.return_se, "#5f5e5a",
             "post hoc (D77)")
     # D88: the rules on SARSOP's 16 symbols, so each SARSOP bar has rules with the same input above it
     sym_path = D57 / "rules_tuned_symbols.csv"
@@ -716,9 +716,9 @@ def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
         sym = sym[np.isclose(sym.main_drift, drift) & sym.symbols.str.startswith("16")].set_index("family")
         for fam in ("CUSUM", "SPRT"):
             if fam in sym.index:
-                add(f"{fam}, 16 symbols", sym.loc[fam, "return"], sym.loc[fam, "return_se"], RULE_GREY,
+                add(f"{fam}, 16-symbol set", sym.loc[fam, "return"], sym.loc[fam, "return_se"], RULE_GREY,
                     "post hoc (D88)")
-    add("SARSOP, 16 symbols (tuned set)", *of(lambda s: s == "SARSOP"), BLUE, "pre-registered")
+    add("SARSOP, 16-symbol set", *of(lambda s: s == "SARSOP"), BLUE, "pre-registered")
     if full:
         dist = pd.read_csv(D57 / "distilled_eval.csv")
         r = dist[np.isclose(dist.main_drift, drift) & dist.policy.str.contains("additive")].iloc[0]
@@ -1487,8 +1487,8 @@ def bounds() -> None:
     rows = [("Full information\n(health known at the start)", "full"),
             ("QMDP = FIB upper bound", "qmdp"),
             ("Visible-bug oracle", "oracle"),
-            ("SARSOP (tuned symbols)", "sarsop"),
-            ("SARSOP, 9 fixed symbols", "fixed"),
+            ("SARSOP, 16-symbol set", "sarsop"),
+            ("SARSOP, 9-symbol set", "fixed"),
             ("Tuned SPRT (pre-registered)", "sprt"),
             ("Belief threshold\n(one threshold, no lookahead)", "b7"),
             ("Ignore telemetry", "blind")]
@@ -1588,8 +1588,8 @@ def tradeoff(drift: float | None = None, name: str = "tradeoff") -> None:
         ax.scatter(r.minutes, 100 * r.mild, s=6, color=color, marker=marker, alpha=0.35, lw=0, zorder=2)
         f = _lower_frontier(r)
         ax.step(f.minutes, 100 * f.mild, where="post", color=color, lw=1.1, zorder=3, label=label)
-    for who, label, color in (("SARSOP, tuned symbols", "SARSOP, 16 symbols", BLUE),
-                              ("SARSOP, 9 symbols", "SARSOP, 9 symbols", "#8fb6e8")):
+    for who, label, color in (("SARSOP, tuned symbols", "SARSOP, 16-symbol set", BLUE),
+                              ("SARSOP, 9 symbols", "SARSOP, 9-symbol set", "#8fb6e8")):
         r = g[g.who == who].assign(w=lambda d: d.setting.str.extract(r"([0-9.]+)$")[0].astype(float)).sort_values("w")
         ax.plot(r.minutes, 100 * r.mild, color=color, lw=1.4, marker="o", ms=3, zorder=5, label=label)
         if who == "SARSOP, tuned symbols":

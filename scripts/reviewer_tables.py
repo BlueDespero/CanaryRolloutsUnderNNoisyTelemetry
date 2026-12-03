@@ -40,8 +40,8 @@ LADDER_ROWS = ("B7", "CUSUM", "SPRT", "SARSOP on the default", "SARSOP on its tu
 
 
 PLAIN = {"belief threshold B7": "Belief threshold (one threshold)", "CUSUM, tuned": "CUSUM, tuned",
-         "SPRT, tuned": "SPRT, tuned (pre-registered)", "SARSOP on the default 9 symbols": "SARSOP, 9 fixed symbols",
-         "SARSOP on its tuned symbols": "SARSOP, tuned symbols", "SARSOP as a points table": "SARSOP as a points table",
+         "SPRT, tuned": "SPRT, tuned (pre-registered)", "SARSOP on the default 9 symbols": "SARSOP, 9-symbol set",
+         "SARSOP on its tuned symbols": "SARSOP, 16-symbol set", "SARSOP as a points table": "SARSOP as a points table",
          "Argo static": "Argo static gate, tuned"}
 
 
@@ -210,8 +210,8 @@ def latex_per_1000(df: pd.DataFrame) -> str:
             ("harm_bad_requests_per_release", "{:.0f}".format),
             ("behind_sarsop_bad_requests_per_release", "{:+.0f}".format)]
     gaps = ("sarsop_time_saving", "behind_sarsop_bad_requests_per_release")
-    titles = {"9": "Each reads the 9 default symbols", "16": "Each reads SARSOP's 16 symbols",
-              "raw": "Rules read the raw numbers (compared with SARSOP on 16 symbols, above)"}
+    titles = {"9": "Each reads the 9-symbol set", "16": "Each reads the 16-symbol set",
+              "raw": "Rules read the raw numbers (compared with SARSOP on the 16-symbol set, above)"}
     lines = []
     for k, (b, g) in enumerate(t.groupby("block", sort=False)):
         # the raw block's reference is the 16-symbol SARSOP above: it counts toward "best" there too

@@ -105,6 +105,7 @@ The student writes the paper section by section (prose in `BlueDespero/pomdp-can
 - State uncertainty and fairness caveats up front for every number they will quote; they check whether differences could be chance.
 - Don't push to the paper repository while they may be editing; ask them to push first (two Overleaf merge conflicts on 2 Dec).
 - Fix pure formatting errors in the paper (dashes, braces, math notation, LaTeX markup) and plain typos (3 Dec: "Please correct such typos yourself") directly, without listing them in reviews; pull first, push right away, and tell them to pull. Wording stays theirs.
+- Name the observation alphabets "the 9-symbol set" and "the 16-symbol set" (3 Dec), never "SARSOP's symbols" or "SARSOP's tuned set": every comparison gives SARSOP and the rules the same set (D88).
 - One home per number (3 Dec): a value lives in one place (Table `tab:model` for parameters and their sources, Table `tab:reward` for rewards, the equation for γ); the text explains what a symbol does and points to the table.
 
 ## Decisions log

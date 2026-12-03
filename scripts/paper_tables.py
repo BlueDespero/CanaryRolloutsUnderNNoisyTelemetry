@@ -91,7 +91,7 @@ def model_table() -> str:
             ("Latency drift $\\tau$", f"{t.latency_drift:.3f} ({100 * t.latency_drift:.1f}\\%)",
              "Fitted on the same Wikimedia windows~\\cite{data_wikimedia}",
              f"0 to 0.36; IBM data centres show {t_lo:.2f}--{t_hi:.1f}~\\cite{{data_ibm}}"),
-            ("Symbols", "9 (16 in SARSOP's tuned set)",
+            ("Symbols", "the 9-symbol set; the 16-symbol set adds a slight level per signal",
              "Cut-offs from the two-standard-deviation rule; the severe level mirrors Kayenta's allowed/critical "
              "split~\\cite{kayenta}",
              "the rules on 16 symbols and on raw numbers"),
@@ -124,7 +124,7 @@ def model_table() -> str:
 
 STAGE_RULES = {"per-stage threshold": "belief threshold per stage, no hold$^*$",
                "per-stage band": "belief rule per stage, with hold$^*$",
-               "per-stage band, SARSOP's symbols": "the same on SARSOP's symbols$^*$"}
+               "per-stage band, SARSOP's symbols": "the same on the 16-symbol set$^*$"}
 
 
 def stage_rule_lines() -> list[str]:
