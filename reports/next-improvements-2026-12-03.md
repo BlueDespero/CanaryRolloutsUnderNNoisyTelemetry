@@ -12,3 +12,9 @@ Tonight's agreed work is done or running: the trade-off frontier (D81, new headl
 | 6 | **Peer-review preparation (due 11 Dec).** A one-page checklist of what a good AA228 peer review covers, from the rubric and the course page, for your own reviews (no review text). | Saves time next week. | 30 min | None |
 
 **My recommendation:** 2 and 4 now (they help the paper directly and cost little), 1 if you want one more shot at real data, 3 if time allows. 5 only if you choose a public repository; 6 next week.
+
+**Measured overnight (no change to the paper):** uncommenting every appendix float in `main.tex` (the eleven listed there plus the 2× drift trade-off figure) adds about 5 pages (a scratch build went from 4 to 9 pages with only §2 written). So if appendices count toward the 6 pages (staff question 6), at most one or two appendix floats fit; if they do not count, all can stay. Item 2 above would turn this into a concrete keep/cut list once the body text exists.
+
+**Page budget, measured 3 Dec (scratch build, no change to the paper):** with every section at its planned word count, all current body floats plus the trade-off figure, and 28 references, the paper fills exactly 6 pages. The trade-off figure fits only if the word budgets hold; moving the policy figure to the appendix gives about a quarter page of slack. The appendix as planned adds about 5 pages.
+
+**Status (3 Dec, 03:35 UTC):** approved items done: rubric check of §2 (`notes/reviews/` in the paper repository), page-budget measurements (above), heavy-tailed model (D86, negative on held-out data), wrong-model worlds (D87: speed advantage held where testable; noisier errors raise SARSOP's lowest mild-bug rate to about 8%). Still open: 5 (public repository), 6 (peer-review checklist); the per-section rubric checks continue as you finish sections.

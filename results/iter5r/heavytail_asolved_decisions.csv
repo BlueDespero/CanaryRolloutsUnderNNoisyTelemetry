@@ -1,0 +1,7 @@
+variant,main_drift,test,rule,detected_diff,detected_diff_lo,detected_diff_hi,wrong_flag_diff,wrong_flag_diff_lo,wrong_flag_diff_hi,verdict
+heavy-tailed,0.0344,pooled (cases),heavy-tailed tuned CUSUM,0.07826,0,0.1565,-0.008889,-0.03778,0.02222,no clear difference
+heavy-tailed,0.0344,pooled (cases),heavy-tailed tuned SPRT,0.08696,0.008696,0.1739,-0.01111,-0.04,0.02,SARSOP better
+heavy-tailed,0.0344,pooled (cases),uncalibrated tuned SPRT,0.02609,-0.06087,0.1217,-0.004444,-0.03333,0.02444,no clear difference
+heavy-tailed,0.0344,t6h,heavy-tailed tuned CUSUM,0,-0.1023,0.1023,0.06897,0.0197,0.1232,rule better
+heavy-tailed,0.0344,t6h,heavy-tailed tuned SPRT,0,-0.1023,0.1023,0.07389,0.0197,0.1281,rule better
+heavy-tailed,0.0344,t6h,uncalibrated tuned SPRT,0.01136,-0.1023,0.1136,0.009852,-0.04433,0.06404,no clear difference
