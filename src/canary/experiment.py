@@ -418,7 +418,7 @@ class Solution:
     alphabets: tuple[dict, ...] = ()
 
 
-def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
+def _solve_scenario_cached(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
                    tune_alphabet: bool = True, tune_baselines: bool = True) -> Solution:
     """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family.
 
@@ -440,6 +440,20 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_bytes(pickle.dumps(solution))
         tmp.replace(path)  # atomic: parallel workers never read a half-written file
+    return solution
+
+
+def solve_scenario(*args, **kwargs) -> Solution:
+    """:func:`_solve_scenario_cached`; with ``CANARY_SYMBOLS=9`` (decision D90) SARSOP is its 9-symbol-set policy.
+
+    The real-data replays read ``sarsop``, ``sarsop_params`` and ``sarsop_model``; under the switch
+    they get the policy solved on the default alphabet (``fixed``), the alphabet the rules read, so
+    every comparison is like for like. The bounds (QMDP, FIB, BAWS) are left as solved.
+    """
+    solution = _solve_scenario_cached(*args, **kwargs)
+    if os.environ.get("CANARY_SYMBOLS") == "9":
+        solution = replace(solution, sarsop=solution.fixed, sarsop_params=solution.params,
+                           sarsop_model=solution.model)
     return solution
 
 
