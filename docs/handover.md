@@ -265,3 +265,7 @@ The user asked (30 Nov, two `/goal`s) for the skimming-reviewer report's relabel
 - **Regeneration check:** steps through `d62_low_prior` reproduced (order and timings only); `d61_offset` was skipped because it re-solves without a cache for over an hour and kept being killed; the rest is running from `d68_ibm` (2 Dec, 19:00 UTC).
 
 **Still to do:** finish the regeneration check (then tag `paper-freeze` and merge again); review the student's sections as they come; `/export` before the session ends.
+
+## 3 Dec, early morning: freeze check result (D85)
+
+Reproduced: sweep, misspec, cusum, T1-T4, costs, pareto (both), d64, d62, d68 wiki/summary/curves/curves summary, e1 ibm/sim/summary, e2, T6, D71, T6b, T7, T8, T5, d66, d69, d74 solve/replay/curves/pooled, d75 loo/t6h convert and replay/evidence audit/curves solve-replay-analyse/worked example/offset-onset summary, d76 solve/pooled/auc/dial/sim/inject/manifest check, d77 held-out budget and stage thresholds, stats, tables, figures, paper tables; plus tonight's D81-D83 steps, run fresh. Not rerun: d61_offset, d68_ibm, e3_stage_run/summary, d76_traces, d76_ibm_replay/summary (see D85). `paper-freeze` tag: awaiting the student's OK.
