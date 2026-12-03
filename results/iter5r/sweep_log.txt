@@ -1,3 +1,4 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 
 drift: {'drift': 0.0, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2122, 0.2123] FIB 0.2277 QMDP 0.2277
   SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0001 +/- 0.0000
@@ -37,11 +38,6 @@ error_cv: {'drift': 0.0344, 'error_cv': 0.6372, 'silent_share': 0.3, 'inflight':
   SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0035 +/- 0.0005
   best baseline B6 SPRT (alpha=0.0001, beta=0.95): SARSOP - it = +0.0074 +/- 0.0005
 
-silent_share: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.7, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.1920, 0.1921] FIB 0.2277 QMDP 0.2277
-  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0013 +/- 0.0005
-  warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
-  best baseline B7 belief-threshold (theta=0.2): SARSOP - it = +0.0035 +/- 0.0012
-
 error_cv: {'drift': 0.0344, 'error_cv': 0.9255, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2095, 0.2096] FIB 0.2277 QMDP 0.2277
   SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0055 +/- 0.0006
   warning: SARSOP not converged (relative gap 5.5e-04); its policy is evaluated anyway, so any shortfall counts against SARSOP
@@ -51,9 +47,19 @@ error_cv: {'drift': 0.0344, 'error_cv': 0.9255, 'silent_share': 0.3, 'inflight':
   warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
   best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0104 +/- 0.0007
 
+silent_share: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.7, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.1920, 0.1921] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0013 +/- 0.0005
+  warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
+  best baseline B7 belief-threshold (theta=0.2): SARSOP - it = +0.0035 +/- 0.0012
+
 inflight: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.0, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2123, 0.2124] FIB 0.2279 QMDP 0.2279
   SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0015 +/- 0.0003
   best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0042 +/- 0.0006
+
+inflight: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.02, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2087, 0.2088] FIB 0.2269 QMDP 0.2269
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0017 +/- 0.0009
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0063 +/- 0.0009
 
 requests: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 10000.0, 'p_bad': 0.05}  SARSOP [0.2106, 0.2107] FIB 0.2277 QMDP 0.2277
   SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0023 +/- 0.0007
@@ -63,25 +69,20 @@ requests: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight':
   warning: SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)
   best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0062 +/- 0.0008
 
-inflight: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.02, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2087, 0.2088] FIB 0.2269 QMDP 0.2269
-  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0017 +/- 0.0009
-  CHECK FAILED: non-monotone policy: 3 switches on a ray
-  best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0063 +/- 0.0009
-
 requests: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 100000.0, 'p_bad': 0.05}  SARSOP [0.2118, 0.2119] FIB 0.2277 QMDP 0.2277
   SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0014 +/- 0.0004
   warning: Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)
   best baseline B6 SPRT (alpha=0.0001, beta=0.95): SARSOP - it = +0.0038 +/- 0.0002
 
-error_cv: {'drift': 0.0688, 'error_cv': 0.0, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2121, 0.2122] FIB 0.2277 QMDP 0.2277
-  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0001 +/- 0.0000
-  warning: Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)
-  best baseline B7 belief-threshold (theta=0.7): SARSOP - it = +0.0005 +/- 0.0005
-
 p_bad: {'drift': 0.0344, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.15}  SARSOP [0.1552, 0.1553] FIB 0.2029 QMDP 0.2029
   SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0037 +/- 0.0009
   warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
   best baseline B6 SPRT (alpha=0.01, beta=0.8): SARSOP - it = +0.0076 +/- 0.0014
+
+error_cv: {'drift': 0.0688, 'error_cv': 0.0, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2121, 0.2122] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0001 +/- 0.0000
+  warning: Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)
+  best baseline B7 belief-threshold (theta=0.7): SARSOP - it = +0.0005 +/- 0.0005
 
 silent_share: {'drift': 0.0688, 'error_cv': 0.4628, 'silent_share': 0.0, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2252, 0.2253] FIB 0.2277 QMDP 0.2277
   SARSOP alphabet (0.2, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0028 +/- 0.0006
@@ -93,6 +94,15 @@ error_cv: {'drift': 0.0688, 'error_cv': 0.6372, 'silent_share': 0.3, 'inflight':
   warning: SARSOP not converged (relative gap 5.3e-04); its policy is evaluated anyway, so any shortfall counts against SARSOP
   warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
   best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0090 +/- 0.0006
+
+error_cv: {'drift': 0.0688, 'error_cv': 0.9255, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2062, 0.2067] FIB 0.2277 QMDP 0.2277
+  SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0085 +/- 0.0010
+  CHECK FAILED: non-monotone policy: 3 switches on a ray
+  warning: SARSOP not converged (relative gap 2.4e-03); its policy is evaluated anyway, so any shortfall counts against SARSOP
+  warning: fixed-alphabet SARSOP not converged (relative gap 3.8e-03)
+  warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
+  warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
+  best baseline Flagger static (success>=0.999, latency<=1.1x, threshold 10): SARSOP - it = +0.0103 +/- 0.0012
 
 silent_share: {'drift': 0.0688, 'error_cv': 0.4628, 'silent_share': 0.7, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.1917, 0.1918] FIB 0.2277 QMDP 0.2277
   SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0013 +/- 0.0004
@@ -123,15 +133,6 @@ requests: {'drift': 0.0688, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight':
 p_bad: {'drift': 0.0688, 'error_cv': 0.4628, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.15}  SARSOP [0.1542, 0.1543] FIB 0.2029 QMDP 0.2029
   SARSOP alphabet (0.3, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0043 +/- 0.0010
   best baseline B6 SPRT (alpha=0.001, beta=0.8): SARSOP - it = +0.0112 +/- 0.0013
-
-error_cv: {'drift': 0.0688, 'error_cv': 0.9255, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}  SARSOP [0.2062, 0.2067] FIB 0.2277 QMDP 0.2277
-  SARSOP alphabet (0.4, 0.0228) (16 symbols); tuned minus fixed 9 symbols = +0.0085 +/- 0.0010
-  CHECK FAILED: non-monotone policy: 3 switches on a ray
-  warning: SARSOP not converged (relative gap 2.4e-03); its policy is evaluated anyway, so any shortfall counts against SARSOP
-  warning: fixed-alphabet SARSOP not converged (relative gap 3.8e-03)
-  warning: SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)
-  warning: CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)
-  best baseline Flagger static (success>=0.999, latency<=1.1x, threshold 10): SARSOP - it = +0.0103 +/- 0.0012
 
  drift                                                                       policy    return    return_se  false_rollback_rate  escape_rate_regression  escape_rate_critical  escape_rate_silent  healthy_mean_steps  sarsop_minus_policy  se_paired
 0.0344                                                                       SARSOP  0.211215 9.497879e-05             0.000000                0.019333              0.000000            1.000000            5.135333             0.000000   0.000000

@@ -165,12 +165,15 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.004815741516468458,
     "sarsop_minus_best_baseline_se": 0.0003312693327217563,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.0031877847036773208,
+    "fixed_minus_best_baseline_se": 0.00034646424834924123,
     "best_oracle_baseline": "B6 SPRT (alpha=0.0001, beta=0.95) [oracle-tuned]",
     "sarsop_minus_best_oracle": 0.004668510150235344,
     "sarsop_minus_best_oracle_se": 0.0001661881631563369,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 904.277963565
+    "seconds": 1018.8487660400001
   },
   {
     "drift": 0.0688,
@@ -338,12 +341,15 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.00582379831478627,
     "sarsop_minus_best_baseline_se": 0.0003490786748343228,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.0034597010170459904,
+    "fixed_minus_best_baseline_se": 0.0003475511903566095,
     "best_oracle_baseline": "B6 SPRT (alpha=0.001, beta=0.95) [oracle-tuned]",
     "sarsop_minus_best_oracle": 0.005432214156119522,
     "sarsop_minus_best_oracle_se": 0.00038626297583132114,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 905.183872316
+    "seconds": 1021.6484647579998
   },
   {
     "drift": 0.0,
@@ -514,13 +520,16 @@
     "best_baseline": "B7 belief-threshold (theta=0.9)",
     "sarsop_minus_best_baseline": 0.00043545352123105146,
     "sarsop_minus_best_baseline_se": 9.074035162217716e-05,
+    "best_baseline_9": "B7 belief-threshold (theta=0.9)",
+    "fixed_minus_best_baseline": 0.00036776080552589616,
+    "fixed_minus_best_baseline_se": 9.007077571195484e-05,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
     "warnings": [
       "Flagger static tuned at the edge of its grid: min_success=0.99 (lowest offered)"
     ],
-    "seconds": 272.35488562899997
+    "seconds": 315.4157704649999
   },
   {
     "drift": 0.3359,
@@ -694,6 +703,9 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.005388367470264728,
     "sarsop_minus_best_baseline_se": 0.0003488239115567075,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.0032167805617326645,
+    "fixed_minus_best_baseline_se": 0.0003047454442450636,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
@@ -701,7 +713,7 @@
       "Flagger static tuned at the edge of its grid: max_latency_ratio=3.0 (highest offered)",
       "CodeDeploy alarm tuned at the edge of its grid: max_latency_ratio=3.0 (highest offered)"
     ],
-    "seconds": 273.43349689800004
+    "seconds": 313.37527129700015
   },
   {
     "drift": 0.0344,
@@ -875,12 +887,15 @@
     "best_baseline": "B7 belief-threshold (theta=0.7)",
     "sarsop_minus_best_baseline": 0.0007929262863589721,
     "sarsop_minus_best_baseline_se": 0.000350573741180579,
+    "best_baseline_9": "B7 belief-threshold (theta=0.7)",
+    "fixed_minus_best_baseline": 0.0006992833792656795,
+    "fixed_minus_best_baseline_se": 0.000349023972421246,
     "failed_checks": [],
     "warnings": [
       "Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)",
       "Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)"
     ],
-    "seconds": 273.24195361600005
+    "seconds": 301.26563534799993
   },
   {
     "drift": 0.0344,
@@ -1047,9 +1062,12 @@
     "best_baseline": "B6 SPRT (alpha=0.0001, beta=0.95)",
     "sarsop_minus_best_baseline": 0.0073506282825709975,
     "sarsop_minus_best_baseline_se": 0.0002476449418318574,
+    "best_baseline_9": "B6 SPRT (alpha=0.0001, beta=0.95)",
+    "fixed_minus_best_baseline": 0.00387671332009548,
+    "fixed_minus_best_baseline_se": 0.000254871297626643,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 283.46883290799997
+    "seconds": 300.1822082199999
   },
   {
     "drift": 0.0344,
@@ -1223,6 +1241,9 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.010403804679861337,
     "sarsop_minus_best_baseline_se": 0.0003491757651064636,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.004953697499574533,
+    "fixed_minus_best_baseline_se": 0.00034930127992390995,
     "failed_checks": [],
     "warnings": [
       "SARSOP not converged (relative gap 5.5e-04); its policy is evaluated anyway, so any shortfall counts against SARSOP",
@@ -1231,7 +1252,7 @@
       "Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)",
       "CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)"
     ],
-    "seconds": 301.33719796100013
+    "seconds": 312.4419211329996
   },
   {
     "drift": 0.0344,
@@ -1397,11 +1418,14 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.005138619552796222,
     "sarsop_minus_best_baseline_se": 0.00042874814285959396,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.003135556513811519,
+    "fixed_minus_best_baseline_se": 0.0003567865415242283,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
     "warnings": [],
-    "seconds": 18.83568467300006
+    "seconds": 20.22768628499989
   },
   {
     "drift": 0.0344,
@@ -1573,11 +1597,14 @@
     "best_baseline": "B7 belief-threshold (theta=0.2)",
     "sarsop_minus_best_baseline": 0.0035395590852875243,
     "sarsop_minus_best_baseline_se": 0.0006233712494851291,
+    "best_baseline_9": "B7 belief-threshold (theta=0.2)",
+    "fixed_minus_best_baseline": 0.0022697750674466875,
+    "fixed_minus_best_baseline_se": 0.0005615472265888208,
     "failed_checks": [],
     "warnings": [
       "SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)"
     ],
-    "seconds": 278.427637945
+    "seconds": 301.79856343200026
   },
   {
     "drift": 0.0344,
@@ -1744,9 +1771,12 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.004236063315406642,
     "sarsop_minus_best_baseline_se": 0.000330202348482977,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.0027594190713105733,
+    "fixed_minus_best_baseline_se": 0.00030572824392185945,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 283.93495379800015
+    "seconds": 308.9429400639997
   },
   {
     "drift": 0.0344,
@@ -1913,11 +1943,14 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.006260478338038715,
     "sarsop_minus_best_baseline_se": 0.00047831175515554723,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.004520231521840221,
+    "fixed_minus_best_baseline_se": 0.00039152566367484326,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
     "warnings": [],
-    "seconds": 289.97196823600007
+    "seconds": 299.933079978
   },
   {
     "drift": 0.0344,
@@ -2092,6 +2125,9 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.006222490491255285,
     "sarsop_minus_best_baseline_se": 0.0004052831230902284,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.003910084827235147,
+    "fixed_minus_best_baseline_se": 0.0002966385822966703,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
@@ -2100,7 +2136,7 @@
       "CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)",
       "SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)"
     ],
-    "seconds": 282.621542848
+    "seconds": 298.3813148729996
   },
   {
     "drift": 0.0344,
@@ -2271,11 +2307,14 @@
     "best_baseline": "B6 SPRT (alpha=0.0001, beta=0.95)",
     "sarsop_minus_best_baseline": 0.003806040712132986,
     "sarsop_minus_best_baseline_se": 0.0001060705840465493,
+    "best_baseline_9": "B6 SPRT (alpha=0.0001, beta=0.95)",
+    "fixed_minus_best_baseline": 0.002410639992053243,
+    "fixed_minus_best_baseline_se": 0.00019802625645429757,
     "failed_checks": [],
     "warnings": [
       "Flagger static tuned at the edge of its grid: max_latency_ratio=1.02 (lowest offered)"
     ],
-    "seconds": 283.31617376400004
+    "seconds": 303.16555697800004
   },
   {
     "drift": 0.0344,
@@ -2442,11 +2481,14 @@
     "best_baseline": "B6 SPRT (alpha=0.01, beta=0.8)",
     "sarsop_minus_best_baseline": 0.007627618672070009,
     "sarsop_minus_best_baseline_se": 0.000716743026774164,
+    "best_baseline_9": "B6 SPRT (alpha=0.01, beta=0.8)",
+    "fixed_minus_best_baseline": 0.003907165621411266,
+    "fixed_minus_best_baseline_se": 0.0006163092929071524,
     "failed_checks": [],
     "warnings": [
       "SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)"
     ],
-    "seconds": 286.56392304200017
+    "seconds": 296.25035120600023
   },
   {
     "drift": 0.0688,
@@ -2617,11 +2659,14 @@
     "best_baseline": "B7 belief-threshold (theta=0.7)",
     "sarsop_minus_best_baseline": 0.000497998299830383,
     "sarsop_minus_best_baseline_se": 0.00025496643758497257,
+    "best_baseline_9": "B7 belief-threshold (theta=0.7)",
+    "fixed_minus_best_baseline": 0.0004201598358987581,
+    "fixed_minus_best_baseline_se": 0.00025276034121028717,
     "failed_checks": [],
     "warnings": [
       "Argo static tuned at the edge of its grid: failure_limit=20 (highest offered)"
     ],
-    "seconds": 282.475869545
+    "seconds": 287.4587344490001
   },
   {
     "drift": 0.0688,
@@ -2788,12 +2833,15 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.009036821865027522,
     "sarsop_minus_best_baseline_se": 0.00029028997355496906,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.004196949624404485,
+    "fixed_minus_best_baseline_se": 0.00029058387412344075,
     "failed_checks": [],
     "warnings": [
       "SARSOP not converged (relative gap 5.3e-04); its policy is evaluated anyway, so any shortfall counts against SARSOP",
       "SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)"
     ],
-    "seconds": 362.89910622599973
+    "seconds": 360.86691366900004
   },
   {
     "drift": 0.0688,
@@ -2964,6 +3012,9 @@
     "best_baseline": "Flagger static (success>=0.999, latency<=1.1x, threshold 10)",
     "sarsop_minus_best_baseline": 0.01033701520176053,
     "sarsop_minus_best_baseline_se": 0.0006168248495534698,
+    "best_baseline_9": "Flagger static (success>=0.999, latency<=1.1x, threshold 10)",
+    "fixed_minus_best_baseline": 0.001828610632807793,
+    "fixed_minus_best_baseline_se": 0.0007554801181977063,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
@@ -2973,7 +3024,7 @@
       "SARSOP's alphabet tuned at the edge of the offered alphas: (0.4, 0.0228)",
       "CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)"
     ],
-    "seconds": 1999.4155402430001
+    "seconds": 331.5395776800001
   },
   {
     "drift": 0.0688,
@@ -3139,11 +3190,14 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.006768536850131834,
     "sarsop_minus_best_baseline_se": 0.0003934059173153157,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.003958614217963642,
+    "fixed_minus_best_baseline_se": 0.0002973013429958676,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
     "warnings": [],
-    "seconds": 19.63440117999994
+    "seconds": 21.541997076999905
   },
   {
     "drift": 0.0688,
@@ -3315,11 +3369,14 @@
     "best_baseline": "B7 belief-threshold (theta=0.3)",
     "sarsop_minus_best_baseline": 0.0042499191095400415,
     "sarsop_minus_best_baseline_se": 0.0004678617971472089,
+    "best_baseline_9": "B7 belief-threshold (theta=0.3)",
+    "fixed_minus_best_baseline": 0.002920030540476838,
+    "fixed_minus_best_baseline_se": 0.00042915212303022986,
     "failed_checks": [],
     "warnings": [
       "SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)"
     ],
-    "seconds": 319.49404495500016
+    "seconds": 325.4631367369998
   },
   {
     "drift": 0.0688,
@@ -3486,9 +3543,12 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.005282051264654941,
     "sarsop_minus_best_baseline_se": 0.0003489388157596985,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.0031165784309683067,
+    "fixed_minus_best_baseline_se": 0.00030745342565718345,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 301.96273427899996
+    "seconds": 300.3628297729997
   },
   {
     "drift": 0.0688,
@@ -3655,11 +3715,14 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.007665747118297847,
     "sarsop_minus_best_baseline_se": 0.0004232102910298088,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.00515860485528261,
+    "fixed_minus_best_baseline_se": 0.00035876153067829414,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
     "warnings": [],
-    "seconds": 479.4744071230002
+    "seconds": 297.819003178
   },
   {
     "drift": 0.0688,
@@ -3834,6 +3897,9 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.95)",
     "sarsop_minus_best_baseline": 0.007939189428434634,
     "sarsop_minus_best_baseline_se": 0.0004934256508660592,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.95)",
+    "fixed_minus_best_baseline": 0.004611909093187568,
+    "fixed_minus_best_baseline_se": 0.0003881511641477384,
     "failed_checks": [
       "non-monotone policy: 3 switches on a ray"
     ],
@@ -3842,7 +3908,7 @@
       "CodeDeploy alarm tuned at the edge of its grid: max_error_rate=0.01 (highest offered)",
       "SLO burn rate tuned at the edge of its grid: slo=0.995 (lowest offered), burn=(2.0, 1.0) (highest offered)"
     ],
-    "seconds": 536.143935179
+    "seconds": 297.3321370909998
   },
   {
     "drift": 0.0688,
@@ -4009,9 +4075,12 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.003920673170581335,
     "sarsop_minus_best_baseline_se": 0.0002731713636019243,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.0024394382806995243,
+    "fixed_minus_best_baseline_se": 0.0003099233308310403,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 441.3748685540004
+    "seconds": 312.98001077000026
   },
   {
     "drift": 0.0688,
@@ -4178,8 +4247,11 @@
     "best_baseline": "B6 SPRT (alpha=0.001, beta=0.8)",
     "sarsop_minus_best_baseline": 0.011180309728689766,
     "sarsop_minus_best_baseline_se": 0.000675228623267486,
+    "best_baseline_9": "B6 SPRT (alpha=0.001, beta=0.8)",
+    "fixed_minus_best_baseline": 0.006883476067661239,
+    "fixed_minus_best_baseline_se": 0.000619996705684982,
     "failed_checks": [],
     "warnings": [],
-    "seconds": 495.29031689500016
+    "seconds": 320.04109479800036
   }
 ]
