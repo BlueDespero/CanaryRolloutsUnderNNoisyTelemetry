@@ -138,36 +138,100 @@ def md_table(df: pd.DataFrame) -> str:
     return "\n".join([head, *rows])
 
 
+def like_for_like(df: pd.DataFrame) -> pd.DataFrame:
+    """D88: the body table in three blocks by input, each measured against the SARSOP with the same input.
+
+    9 symbols: the ladder's rules against SARSOP on the default 9 symbols. 16 symbols: the SPRT and CUSUM
+    tuned on SARSOP's symbols (``rules_tuned_symbols.csv``) against SARSOP on them. Raw numbers: the SPRT and
+    CUSUM reading raw numbers (``frontier_headline.csv``, best return on the tuning releases) and the tuned
+    Argo gate, against SARSOP on its 16 symbols (the rules see more than SARSOP here). Gaps are point
+    estimates from the same evaluation releases (common random numbers)."""
+    d0 = MAIN_DRIFTS[0]
+    d = df[np.isclose(df.main_drift, d0)].set_index("policy")
+    lad = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
+    lad = lad[np.isclose(lad.main_drift, d0)]
+    ret = {r.step.split(" (")[0]: r["return"] for _, r in lad.iterrows()}
+    sym = pd.read_csv(CAL_RESULTS / "rules_tuned_symbols.csv")
+    sym = sym[np.isclose(sym.main_drift, d0) & sym.symbols.str.startswith("16")].set_index("family")
+    raw = pd.read_csv(CAL_RESULTS / "frontier_headline.csv")
+    raw = raw[np.isclose(raw.main_drift, d0) & (raw.rules_read == "raw numbers")
+              & (raw.sarsop == "SARSOP, tuned symbols")].set_index("rule")
+    sweep = pd.read_csv(CAL_RESULTS / "sweep_table.csv")
+    m = sweep[(sweep.varied == "main") & np.isclose(sweep.drift, d0)]
+    argo_ret = m[m.policy.str.startswith("Argo static (")].iloc[0]["return"]
+
+    def row(block, label, fr, mild, minutes, harm, r, ref):
+        return {"block": block, "policy": label, "healthy_rolled_back_share": fr, "mild_bugs_shipped_share": mild,
+                "minutes_to_ship": minutes, "outage_minutes_per_1000": 10 * harm, "ret": r, "ref": ref}
+
+    def from_df(block, name, label, r, ref):
+        x = d.loc[name]
+        return row(block, label, x.healthy_rolled_back_share, x.mild_bugs_shipped_share, x.minutes_to_ship,
+                   x.outage_minutes_per_1000 / 10, r, ref)
+
+    s9, s16 = ret["SARSOP on the default 9 symbols"], ret["SARSOP on its tuned symbols"]
+    rows = [
+        from_df("9", "belief threshold B7", "Belief threshold", ret["belief threshold B7"], False),
+        from_df("9", "CUSUM, tuned", "CUSUM", ret["CUSUM, tuned"], False),
+        from_df("9", "SPRT, tuned", "SPRT (pre-registered)", ret["SPRT, tuned"], False),
+        from_df("9", "SARSOP on the default 9 symbols", "SARSOP", s9, True),
+    ]
+    for fam in ("CUSUM", "SPRT"):
+        x = sym.loc[fam]
+        rows.append(row("16", fam, x.healthy_rolled_back, x.mild_shipped, x.minutes_to_ship, x.harm_min_per_100,
+                        x["return"], False))
+    rows.append(from_df("16", "SARSOP on its tuned symbols", "SARSOP", s16, True))
+    for fam in ("CUSUM", "SPRT"):
+        x = raw.loc[f"{fam} (best return)"]
+        rows.append(row("raw", fam, x.rule_fr, x.rule_mild, x.rule_minutes, x.rule_harm, x.rule_return, False))
+    rows.append(from_df("raw", "Argo static", "Argo gate", argo_ret, False))
+    out = pd.DataFrame(rows)
+    ref = {"9": (s9, d.loc["SARSOP on the default 9 symbols"].minutes_to_ship),
+           "16": (s16, d.loc["SARSOP on its tuned symbols"].minutes_to_ship),
+           "raw": (s16, d.loc["SARSOP on its tuned symbols"].minutes_to_ship)}
+    out["behind_sarsop_outage_min_per_1000"] = [10 * OUTAGE_MIN_PER_100 * (ref[b][0] - r)
+                                                for b, r in zip(out.block, out.ret)]
+    out["sarsop_time_saving"] = [1 - ref[b][1] / t for b, t in zip(out.block, out.minutes_to_ship)]
+    return out
+
+
 def latex_per_1000(df: pd.DataFrame) -> str:
-    """The body's outcome table at the fitted drift (D79): rates per kind of release, time to ship and SARSOP's
-    time saving, harm and the overall score per 1,000 releases; each header states its denominator; the best
-    value per outcome column in bold (the two gap-to-SARSOP columns have no "best")."""
-    d = df[np.isclose(df.main_drift, MAIN_DRIFTS[0])].copy()
-    d = d[~d.policy.str.contains("points table")]  # D77 round 3: readers took it for a separate method
-    pc = lambda v: f"{100 * v:.1f}\\%"
+    """The body's outcome table at the fitted drift (D79, regrouped by input in D88): rates per kind of release,
+    time to ship and SARSOP's time saving, harm and the overall score per 1,000 releases; each block is measured
+    against the SARSOP with the same input; the best value per outcome column within a block in bold."""
+    t = like_for_like(df)
+    pc = lambda v: f"{100 * v:.1f}\\%"  # noqa: E731
     cols = [("healthy_rolled_back_share", pc), ("mild_bugs_shipped_share", pc),
             ("minutes_to_ship", "{:.0f}".format), ("sarsop_time_saving", lambda v: f"{100 * v:+.0f}\\%".replace("-", "$-$")),
             ("outage_minutes_per_1000", "{:.0f}".format), ("behind_sarsop_outage_min_per_1000", "{:+.1f}".format)]
     gaps = ("sarsop_time_saving", "behind_sarsop_outage_min_per_1000")
-    best = {c: f(d[c].min()) for c, f in cols if c not in gaps}
-
-    def cell(c, f, v, sarsop):
-        if c in gaps and sarsop:
-            return "---"
-        t = f(v)
-        return f"\\textbf{{{t}}}" if c in best and t == best[c] else t
-
-    short = {**PLAIN, "belief threshold B7": "Belief threshold", "SPRT, tuned": "SPRT, tuned (pre-registered)",
-             "Argo static": "Argo gate, tuned"}  # short labels: the table is scaled to the column width
-    body = "\n".join(f"{short.get(r.policy, r.policy)} & "
-                      + " & ".join(cell(c, f, getattr(r, c), r.policy == "SARSOP on its tuned symbols") for c, f in cols)
-                      + " \\\\" for r in d.itertuples())
-    return ("\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
+    titles = {"9": "Each reads the 9 default symbols", "16": "Each reads SARSOP's 16 symbols",
+              "raw": "Rules read the raw numbers (compared with SARSOP on 16 symbols, above)"}
+    lines = []
+    for k, (b, g) in enumerate(t.groupby("block", sort=False)):
+        # the raw block's reference is the 16-symbol SARSOP above: it counts toward "best" there too
+        pool = pd.concat([g, t[(t.block == "16") & t.ref]]) if b == "raw" else g
+        best = {c: f(pool[c].min()) for c, f in cols if c not in gaps}
+        if k:
+            lines.append("\\addlinespace[3pt]")
+        lines.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{titles[b]}}}}} \\\\")
+        for r in g.itertuples():
+            cells = []
+            for c, f in cols:
+                v = getattr(r, c)
+                if c in gaps and r.ref:
+                    cells.append("---")
+                    continue
+                s_ = f(v)
+                cells.append(f"\\textbf{{{s_}}}" if c in best and s_ == best[c] else s_)
+            lines.append(f"\\quad {r.policy} & " + " & ".join(cells) + " \\\\")
+    return ("% generated by scripts/reviewer_tables.py (D88: like-for-like inputs)\n"
+            "\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
             " & Healthy & Mild-bug & Minutes & Time & Harm & Overall \\\\\n"
             "Policy & releases & releases & to ship & saved & (outage- & score \\\\\n"
             " & rolled & shipped & a healthy & by & min per & vs SARSOP \\\\\n"
             " & back & & release & SARSOP & 1,000) & (per 1,000) \\\\\n\\midrule\n"
-            + body + "\n\\bottomrule\n\\end{tabular}\n")
+            + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
 
 
 def latex_compute(df: pd.DataFrame) -> str:
