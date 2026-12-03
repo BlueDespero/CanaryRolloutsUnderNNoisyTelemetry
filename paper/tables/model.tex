@@ -31,6 +31,8 @@ Element & Value & Based on & Also tested \\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{Rewards (Table~\ref{tab:reward})}} \\
 \cmidrule(r){1-4}
-\textbf{Unit} & $-1$ = a critical bug reaching all users = 2.94 outage-minutes & 4.9\% extra failed requests for 60 minutes; elite teams recover within an hour~\cite{dora2024}; outage-minute accounting as in the SRE Workbook~\cite{sre_workbook} & harm weighted 0.25 to 8 times \\
+\textbf{Harm unit} & a bad request: one that fails, above the healthy rate & Bad requests counted against an error budget, as in the SRE Workbook~\cite{sre_workbook}; a request too slow for its deadline fails, so latency is a signal only and is not counted twice & -- \\
+\addlinespace[2pt]
+\textbf{Recovery time} & 60 minutes for a critical bug that reaches all users & Elite teams recover from a failed deployment within an hour~\cite{dora2024} & harm weighted 0.25 to 8 times \\
 \bottomrule
 \end{tabular}

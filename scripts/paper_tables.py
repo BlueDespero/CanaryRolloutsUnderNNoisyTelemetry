@@ -97,9 +97,12 @@ def model_table() -> str:
              "the rules on 16 symbols and on raw numbers"),
         ]),
         ("Rewards (Table~\\ref{tab:reward})", [
-            ("Unit", f"$-1$ = a critical bug reaching all users = {p.critical_outage_minutes:.2f} outage-minutes",
-             "4.9\\% extra failed requests for 60 minutes; elite teams recover within an hour~\\cite{dora2024}; "
-             "outage-minute accounting as in the SRE Workbook~\\cite{sre_workbook}",
+            ("Harm unit", "a bad request: one that fails, above the healthy rate",
+             "Bad requests counted against an error budget, as in the SRE Workbook~\\cite{sre_workbook}; a request "
+             "too slow for its deadline fails, so latency is a signal only and is not counted twice",
+             "--"),
+            ("Recovery time", f"{p.critical_mitigation_minutes:.0f} minutes for a critical bug that reaches all users",
+             "Elite teams recover from a failed deployment within an hour~\\cite{dora2024}",
              "harm weighted 0.25 to 8 times"),
         ]),
     ]

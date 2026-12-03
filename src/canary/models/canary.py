@@ -12,11 +12,16 @@ Timing: the reward and the observation of a step belong to the stage the canary
 runs at *after* the action, i.e. the window just served. The first decision is
 taken on the prior alone, so a blind "progress" from 1% is allowed.
 
-Rewards are in units of "full-outage minutes" (one minute with 100% of requests
-failing), divided by the cost of a critical bug reaching 100%, so that outcome
-is -1 (DMU15 §3.1.6). Every value and its source is in
-``reports/Canary POMDP parameters and risks.md``. Latency degradation is not
-charged; only excess errors are.
+Harm is counted in bad requests: requests that fail because of the new version,
+above the healthy failure rate (decision D89). Rewards divide it by the harm of a
+critical bug reaching 100%, C = excess errors x mitigation minutes x requests per
+minute (4.9% x 60 x 6,000 = 17,640 bad requests), so that outcome is -1 (DMU15
+§3.1.6); the prices are shares of C. Internally the code still measures harm in
+"full-outage minutes" (bad requests / requests per minute); multiplying every
+reward by one constant leaves every policy unchanged. Every value and its source
+is in ``reports/Canary POMDP parameters and risks.md``. Latency is a warning
+signal only and is not charged as harm: a request too slow for its deadline fails,
+so it is already among the errors.
 """
 
 from __future__ import annotations
@@ -98,6 +103,16 @@ class CanaryParams:
         assumed world's value (D36); ``harm_table`` uses this one.
         """
         return self.excess_error[2] * self.critical_mitigation_minutes
+
+    @property
+    def requests_per_minute(self) -> float:
+        """Requests per minute at full traffic (100 per second in the main model)."""
+        return self.telemetry.requests_per_window / self.step_minutes
+
+    @property
+    def bad_requests_per_unit(self) -> float:
+        """Bad requests per reward unit (D89): C = 17,640 in the main model (2.94 outage-minutes x 6,000/min)."""
+        return self.cost_unit * self.requests_per_minute
 
     @property
     def harm_rate(self) -> np.ndarray:
