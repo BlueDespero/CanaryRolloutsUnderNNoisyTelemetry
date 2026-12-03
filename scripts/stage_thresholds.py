@@ -83,7 +83,7 @@ def resume_points(log_path: Path) -> dict:
         if m:
             out[(m.group(1), float(m.group(2)))] = (ast.literal_eval(m.group(4)), int(m.group(3)), False)
         d = re.match(r"^DONE (per-stage [^:]*?), drift ([0-9.]+):", line)
-        if d:
+        if d and (d.group(1), float(d.group(2))) in out:  # a job finished from its checkpoint logs no sweeps
             x, sweep, _ = out[(d.group(1), float(d.group(2)))]
             out[(d.group(1), float(d.group(2)))] = (x, sweep, True)
     return out
