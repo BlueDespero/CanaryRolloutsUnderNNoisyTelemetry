@@ -269,3 +269,9 @@ The user asked (30 Nov, two `/goal`s) for the skimming-reviewer report's relabel
 ## 3 Dec, early morning: freeze check result (D85)
 
 Reproduced: sweep, misspec, cusum, T1-T4, costs, pareto (both), d64, d62, d68 wiki/summary/curves/curves summary, e1 ibm/sim/summary, e2, T6, D71, T6b, T7, T8, T5, d66, d69, d74 solve/replay/curves/pooled, d75 loo/t6h convert and replay/evidence audit/curves solve-replay-analyse/worked example/offset-onset summary, d76 solve/pooled/auc/dial/sim/inject/manifest check, d77 held-out budget and stage thresholds, stats, tables, figures, paper tables; plus tonight's D81-D83 steps, run fresh. Not rerun: d61_offset, d68_ibm, e3_stage_run/summary, d76_traces, d76_ibm_replay/summary (see D85). `paper-freeze` tag: awaiting the student's OK.
+
+## 3 Dec, 03:30 UTC: D86 and D87 done
+
+- **D86 (findings §16):** a heavy-tailed (t3) latency model helps the rules more than SARSOP on real alerts; held-out verdict still "no clear difference".
+- **D87 (findings §17, CLAIMS E14):** the speed headline in three wrong-model worlds. Held at every budget with 60% silent bad releases (+5.1 to +8.2 min); with 10× latency drift every raw-number rule wrongly rolls back about half of healthy releases (no matched budget, SARSOP far ahead); with twice-as-noisy errors SARSOP cannot get below about 8% mild bugs, so the pre-registered budgets fail (descriptive: at its most cautious weight it is 7.9 min faster at equal mild bugs).
+- **Waiting on the student:** OK to merge `iter-4` (D86, D87) into `master` (the auto-mode classifier blocked an unasked merge); the `paper-freeze` tag (student said wait).
