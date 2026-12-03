@@ -41,6 +41,7 @@ CANARY_CALIBRATION=iter5r uv run python scripts/run_all.py [--analysis-only] [--
 CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/cusum.py|value_ceiling.py|distill_policy.py|policy_structure.py|tuning_seeds.py   # D57 analyses (run_all runs them in order)
 CANARY_CALIBRATION=iter5r uv run python scripts/paper_stats.py   # Holm, TOST, Wilson, IBM cluster bootstrap, ablation ladder -> results/<cal>/stats.md
 CANARY_CALIBRATION=iter5r uv run python scripts/paper_tables.py  # LaTeX tables and main-text figure PDFs -> paper/
+CANARY_CALIBRATION=iter5r uv run python scripts/check_paper_numbers.py [main.tex] [--csv]  # flag numbers in the paper prose that no fact sheet or result file contains (critique only)
 ```
 
 ## Code map
