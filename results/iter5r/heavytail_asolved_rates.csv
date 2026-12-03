@@ -1,0 +1,9 @@
+variant,main_drift,test,policy,detected_share,wrong_flag_share,n_bad,n_noise
+heavy-tailed,0.0344,pooled (cases),SARSOP,0.4174,0.1022,115,450
+heavy-tailed,0.0344,pooled (cases),heavy-tailed tuned CUSUM,0.3391,0.1111,115,450
+heavy-tailed,0.0344,pooled (cases),heavy-tailed tuned SPRT,0.3304,0.1133,115,450
+heavy-tailed,0.0344,pooled (cases),uncalibrated tuned SPRT,0.3913,0.1067,115,450
+heavy-tailed,0.0344,t6h,SARSOP,0.2955,0.202,88,203
+heavy-tailed,0.0344,t6h,heavy-tailed tuned CUSUM,0.2955,0.133,88,203
+heavy-tailed,0.0344,t6h,heavy-tailed tuned SPRT,0.2955,0.1281,88,203
+heavy-tailed,0.0344,t6h,uncalibrated tuned SPRT,0.2841,0.1921,88,203

@@ -1,0 +1,41 @@
+budget,model_family,rule_family,verdict,model_detected,model_wrong,rule_detected,rule_wrong,detected_diff,detected_diff_lo,detected_diff_hi,wrong_diff,wrong_diff_lo,wrong_diff_hi,resamples_used
+0.1,SARSOP static,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,GLR,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,SPRT,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,heavy-tailed CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,heavy-tailed SPRT,no setting within the budget,,,,,,,,,,,
+0.1,dial heavy-tailed SARSOP,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,dial heavy-tailed SARSOP,GLR,no clear difference,0.3864,0.1921,0.2614,0.1232,0.125,-0.1364,0.2273,0.06897,-0.1379,0.133,2000
+0.1,dial heavy-tailed SARSOP,SPRT,no clear difference,0.3864,0.1921,0.3068,0.1872,0.07955,-0.1364,0.1705,0.004926,-0.1084,0.05911,1649
+0.1,dial heavy-tailed SARSOP,heavy-tailed CUSUM,no clear difference,0.3864,0.1921,0.25,0.133,0.1364,-0.125,0.2179,0.05911,-0.1133,0.1034,1994
+0.1,dial heavy-tailed SARSOP,heavy-tailed SPRT,no clear difference,0.3864,0.1921,0.2727,0.1429,0.1136,-0.1136,0.1932,0.04926,-0.109,0.0936,1996
+0.1,dial static / symbols,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,dial static / symbols,GLR,no clear difference,0.3182,0.1773,0.2614,0.1232,0.05682,-0.1477,0.2045,0.05419,-0.1379,0.1182,2000
+0.1,dial static / symbols,SPRT,no clear difference,0.3182,0.1773,0.3068,0.1872,0.01136,-0.1591,0.1477,-0.009852,-0.1084,0.04433,1649
+0.1,dial static / symbols,heavy-tailed CUSUM,no clear difference,0.3182,0.1773,0.25,0.133,0.06818,-0.1364,0.1932,0.04433,-0.1133,0.0936,1994
+0.1,dial static / symbols,heavy-tailed SPRT,no clear difference,0.3182,0.1773,0.2727,0.1429,0.04545,-0.125,0.1705,0.03448,-0.1084,0.07882,1996
+0.1,heavy-tailed SARSOP,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,heavy-tailed SARSOP,GLR,no setting within the budget,,,,,,,,,,,
+0.1,heavy-tailed SARSOP,SPRT,no setting within the budget,,,,,,,,,,,
+0.1,heavy-tailed SARSOP,heavy-tailed CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,heavy-tailed SARSOP,heavy-tailed SPRT,no setting within the budget,,,,,,,,,,,
+0.15,SARSOP static,CUSUM,no clear difference,0.4091,0.202,0.375,0.1921,0.03409,-0.09091,0.1932,0.009852,-0.0883,0.06404,1964
+0.15,SARSOP static,GLR,SARSOP better,0.4091,0.202,0.375,0.335,0.03409,-0.1818,0.1932,-0.133,-0.202,-0.005296,1964
+0.15,SARSOP static,SPRT,no clear difference,0.4091,0.202,0.375,0.1921,0.03409,-0.07955,0.1932,0.009852,-0.08374,0.06897,1964
+0.15,SARSOP static,heavy-tailed CUSUM,no clear difference,0.4091,0.202,0.375,0.1872,0.03409,-0.09091,0.1932,0.01478,-0.09323,0.07882,1964
+0.15,SARSOP static,heavy-tailed SPRT,no clear difference,0.4091,0.202,0.3636,0.1872,0.04545,-0.06818,0.2159,0.01478,-0.08374,0.08374,1964
+0.15,dial heavy-tailed SARSOP,CUSUM,no clear difference,0.3182,0.2118,0.375,0.1921,-0.05682,-0.1591,0.1364,0.0197,-0.0936,0.07389,2000
+0.15,dial heavy-tailed SARSOP,GLR,no clear difference,0.3182,0.2118,0.375,0.335,-0.05682,-0.25,0.125,-0.1232,-0.202,0,2000
+0.15,dial heavy-tailed SARSOP,SPRT,no clear difference,0.3182,0.2118,0.375,0.1921,-0.05682,-0.1477,0.1477,0.0197,-0.08879,0.07389,2000
+0.15,dial heavy-tailed SARSOP,heavy-tailed CUSUM,no clear difference,0.3182,0.2118,0.375,0.1872,-0.05682,-0.1591,0.1477,0.02463,-0.0936,0.08374,2000
+0.15,dial heavy-tailed SARSOP,heavy-tailed SPRT,no clear difference,0.3182,0.2118,0.3636,0.1872,-0.04545,-0.1364,0.1591,0.02463,-0.08867,0.08867,2000
+0.15,dial static / symbols,CUSUM,no clear difference,0.3182,0.1773,0.375,0.1921,-0.05682,-0.1591,0.1364,-0.01478,-0.1084,0.04926,2000
+0.15,dial static / symbols,GLR,no clear difference,0.3182,0.1773,0.375,0.335,-0.05682,-0.25,0.125,-0.1576,-0.2167,-0.02463,2000
+0.15,dial static / symbols,SPRT,no clear difference,0.3182,0.1773,0.375,0.1921,-0.05682,-0.1591,0.1477,-0.01478,-0.1034,0.04926,2000
+0.15,dial static / symbols,heavy-tailed CUSUM,no clear difference,0.3182,0.1773,0.375,0.1872,-0.05682,-0.1591,0.1477,-0.009852,-0.1084,0.06404,2000
+0.15,dial static / symbols,heavy-tailed SPRT,no clear difference,0.3182,0.1773,0.3636,0.1872,-0.04545,-0.1364,0.1705,-0.009852,-0.1084,0.06404,2000
+0.15,heavy-tailed SARSOP,CUSUM,no clear difference,0.2955,0.202,0.375,0.1921,-0.07955,-0.1818,0.07955,0.009852,-0.08867,0.06897,2000
+0.15,heavy-tailed SARSOP,GLR,no clear difference,0.2955,0.202,0.375,0.335,-0.07955,-0.2955,0.05682,-0.133,-0.197,-0.004926,2000
+0.15,heavy-tailed SARSOP,SPRT,no clear difference,0.2955,0.202,0.375,0.1921,-0.07955,-0.1818,0.07955,0.009852,-0.08867,0.06897,2000
+0.15,heavy-tailed SARSOP,heavy-tailed CUSUM,no clear difference,0.2955,0.202,0.375,0.1872,-0.07955,-0.1932,0.07983,0.01478,-0.08867,0.07882,2000
+0.15,heavy-tailed SARSOP,heavy-tailed SPRT,no clear difference,0.2955,0.202,0.3636,0.1872,-0.06818,-0.1705,0.1023,0.01478,-0.08387,0.07882,2000
