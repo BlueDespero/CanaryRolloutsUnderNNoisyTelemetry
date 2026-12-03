@@ -43,7 +43,8 @@ def pct(x: float, digits: int = 1) -> str:
 
 def model_table() -> str:
     """Every model value, what it is based on and what else was tested (3 Dec: the student asked for named
-    sources instead of "assumed, swept", the basis of each assumption, and rows that do not blend)."""
+    sources instead of "assumed, swept", the basis of each assumption, and rows that do not blend; then dropped the
+    standard rollout choices, the prices and the discount, which Table I and the objective already give)."""
     p = realistic_params(**MAIN)
     t = p.telemetry
     fit = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
@@ -76,15 +77,6 @@ def model_table() -> str:
              "5\\%: change-failure rate of elite teams~\\cite{dora2024}. 30\\%: assumed, below RCAEval's 70\\%",
              "bad: 1.7, 10, 15\\%; silent: 0, 60, 70\\%"),
         ]),
-        ("Rollout and decisions", [
-            ("Stages", "1, 5, 10, 25, 50\\% of users; then shipped (100\\%) or rolled back",
-             "Similar to published schedules: Apple 1--2--5--10--20--50--100\\%~\\cite{apple_phased}, "
-             "Slack 2--10--25--50--75--100\\%~\\cite{slack_deploys}", "--"),
-            ("Step", "one 5-minute window of telemetry",
-             "The 5-minute analysis interval in Argo Rollouts' examples~\\cite{argorollouts}", "--"),
-            ("Actions", "progress; hold for one more window; roll back",
-             "The outcomes of a canary analysis step in Flagger and Argo Rollouts~\\cite{flagger,argorollouts}", "--"),
-        ]),
         ("Telemetry (observation model)", [
             ("Traffic", f"{t.requests_per_window:,.0f} requests per window ({rps:.0f}/s); the new version serves "
              f"{n[0]:,} at 1\\% to {n[-1]:,} at 50\\%",
@@ -109,15 +101,6 @@ def model_table() -> str:
              "4.9\\% extra failed requests for 60 minutes; elite teams recover within an hour~\\cite{dora2024}; "
              "outage-minute accounting as in the SRE Workbook~\\cite{sre_workbook}",
              "harm weighted 0.25 to 8 times"),
-            ("Prices", "as in Table~\\ref{tab:reward}",
-             "Assumed: shipping a healthy release is worth enough to keep deploying; a wrong rollback costs 2--4 "
-             "engineer-hours; a window costs 5 minutes of attention; a bad release that stays out costs extra, so "
-             "it is ended quickly",
-             "ship $+$0.05 to $+$1; wrong rollback $-$0.01 to $-$0.1; window 0 to $-$0.005; bad release out 0 to "
-             "$-$0.02"),
-            ("Discount $\\gamma$", f"{p.gamma:g}",
-             "Assumed: the delay cost it adds, $(1-\\gamma) \\times 0.25 \\approx 0.001$, equals the per-window cost",
-             "--"),
         ]),
     ]
     lines = []

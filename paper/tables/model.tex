@@ -17,14 +17,6 @@ Element & Value & Based on & Also tested \\
 \cmidrule(r){1-4}
 \textbf{Bad releases} & 5\% of releases; 30\% of them silent & 5\%: change-failure rate of elite teams~\cite{dora2024}. 30\%: assumed, below RCAEval's 70\% & bad: 1.7, 10, 15\%; silent: 0, 60, 70\% \\
 \addlinespace[4pt]
-\multicolumn{4}{@{}l}{\textit{Rollout and decisions}} \\
-\cmidrule(r){1-4}
-\textbf{Stages} & 1, 5, 10, 25, 50\% of users; then shipped (100\%) or rolled back & Similar to published schedules: Apple 1--2--5--10--20--50--100\%~\cite{apple_phased}, Slack 2--10--25--50--75--100\%~\cite{slack_deploys} & -- \\
-\addlinespace[2pt]
-\textbf{Step} & one 5-minute window of telemetry & The 5-minute analysis interval in Argo Rollouts' examples~\cite{argorollouts} & -- \\
-\addlinespace[2pt]
-\textbf{Actions} & progress; hold for one more window; roll back & The outcomes of a canary analysis step in Flagger and Argo Rollouts~\cite{flagger,argorollouts} & -- \\
-\addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{Telemetry (observation model)}} \\
 \cmidrule(r){1-4}
 \textbf{Traffic} & 30,000 requests per window (100/s); the new version serves 300 at 1\% to 15,000 at 50\% & Assumed mid-size service; RCAEval's benchmark loads are 10--200 requests/s~\cite{pham2025rcaeval} & 10,000 and 100,000 per window \\
@@ -40,9 +32,5 @@ Element & Value & Based on & Also tested \\
 \multicolumn{4}{@{}l}{\textit{Rewards (Table~\ref{tab:reward})}} \\
 \cmidrule(r){1-4}
 \textbf{Unit} & $-1$ = a critical bug reaching all users = 2.94 outage-minutes & 4.9\% extra failed requests for 60 minutes; elite teams recover within an hour~\cite{dora2024}; outage-minute accounting as in the SRE Workbook~\cite{sre_workbook} & harm weighted 0.25 to 8 times \\
-\addlinespace[2pt]
-\textbf{Prices} & as in Table~\ref{tab:reward} & Assumed: shipping a healthy release is worth enough to keep deploying; a wrong rollback costs 2--4 engineer-hours; a window costs 5 minutes of attention; a bad release that stays out costs extra, so it is ended quickly & ship $+$0.05 to $+$1; wrong rollback $-$0.01 to $-$0.1; window 0 to $-$0.005; bad release out 0 to $-$0.02 \\
-\addlinespace[2pt]
-\textbf{Discount $\gamma$} & 0.995 & Assumed: the delay cost it adds, $(1-\gamma) \times 0.25 \approx 0.001$, equals the per-window cost & -- \\
 \bottomrule
 \end{tabular}
