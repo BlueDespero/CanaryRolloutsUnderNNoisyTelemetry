@@ -120,6 +120,8 @@ POSTHOC = [
     ("d86_heavytail_solve", ["scripts/heavytail_real.py", "solve"], None, False),
     ("d86_heavytail_run", ["scripts/heavytail_real.py", "run"], None, False),
     ("d86_heavytail_analyse", ["scripts/heavytail_real.py", "analyse"], None, False),
+    ("d87_frontier_worlds", ["scripts/frontier_worlds.py"], None, False),
+    ("d87_frontier_worlds_describe", ["scripts/frontier_worlds.py", "describe"], None, False),
     ("d76_manifest_check", ["scripts/solution_manifest.py", "--check"], None, False),
 ]
 NOISE = ("UV_NATIVE_TLS", "RuntimeWarning", "np.nanmedian(")

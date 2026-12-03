@@ -1,0 +1,16 @@
+world,mild_budget,rule_setting,sarsop_setting,note,rule_minutes,rule_mild,rule_fr,rule_harm,rule_return,rule_truncated,sarsop_minutes,sarsop_mild,sarsop_fr,sarsop_harm,sarsop_return,sarsop_truncated,minutes_diff,minutes_lo,minutes_hi,mild_diff,mild_lo,mild_hi,fr_diff,fr_lo,fr_hi,harm_diff,harm_lo,harm_hi,score_min_per_100_diff,score_min_per_100_lo,score_min_per_100_hi
+latency drift 0.3626,0.02,,,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+latency drift 0.3626,0.015,,,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+latency drift 0.3626,0.01,,,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+latency drift 0.3626,0.0075,,,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+latency drift 0.3626,0.005,,,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+error wobble 0.9255,0.02,"B6 SPRT (alpha=1e-05, beta=0.5)",,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+error wobble 0.9255,0.015,"B6 SPRT (alpha=1e-05, beta=0.2)",,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+error wobble 0.9255,0.01,"B6 SPRT (alpha=1e-05, beta=0.2)",,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+error wobble 0.9255,0.0075,"B6 SPRT (alpha=1e-05, beta=0.2)",,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+error wobble 0.9255,0.005,"B8 CUSUM (h=16, bake 3, clear 0)",,no setting within the budget on the tuning releases,,,,,,,,,,,,,,,,,,,,,,,,,,,
+silent share 0.6,0.02,"B8 CUSUM (h=6, bake 1, clear 0.25)",harm weight 0.5,,30.85,0.0226667,0.000666667,8.94957,0.194363,0,25.4533,0.0233333,0,8.98737,0.19675,0,5.39667,5.24333,5.54333,-0.000666667,-0.00801667,0.00733333,0.000666667,0,0.002,-0.0378012,-0.072662,-0.00312042,0.701657,0.618083,0.828391
+silent share 0.6,0.015,"B8 CUSUM (h=5, bake 1, clear 0.25)",harm weight 0.5,,31.07,0.0166667,0.00133333,8.90515,0.194281,0,25.4533,0.0233333,0,8.98737,0.19675,0,5.61667,5.44333,5.79667,-0.00666667,-0.0133333,0.000666667,0.00133333,0,0.00333333,-0.082215,-0.122377,-0.0427071,0.725841,0.605607,0.889892
+silent share 0.6,0.01,"B8 CUSUM (h=5, bake 1, clear 0.25)",harm weight 2,,31.07,0.0166667,0.00133333,8.90515,0.194281,0,25.9333,0.0113333,0,8.93208,0.196734,0,5.13667,4.95,5.32675,0.00533333,0,0.0106667,0.00133333,0,0.00333333,-0.0269228,-0.0595203,0.0048696,0.721183,0.601982,0.876995
+silent share 0.6,0.0075,"B8 CUSUM (h=10, bake 1, clear 0)",harm weight 2,,34.1767,0.00466667,0,8.88021,0.19272,0,25.9333,0.0113333,0,8.93208,0.196734,0,8.24333,7.95,8.56,-0.00666667,-0.0113333,-0.00266667,0,0,0,-0.0518638,-0.072091,-0.0344681,1.17991,1.13703,1.22283
+silent share 0.6,0.005,"B8 CUSUM (h=10, bake 1, clear 0)",harm weight 2,,34.1767,0.00466667,0,8.88021,0.19272,0,25.9333,0.0113333,0,8.93208,0.196734,0,8.24333,7.92667,8.57,-0.00666667,-0.0113333,-0.00266667,0,0,0,-0.0518638,-0.071793,-0.0344382,1.17991,1.13531,1.22295

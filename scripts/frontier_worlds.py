@@ -6,8 +6,11 @@ settings: SARSOP at the harm weights of ``run_iter4.HARM_WEIGHTS`` (16 symbols) 
 and CUSUM setting reading raw numbers. The true world makes the telemetry, priced like the
 assumed one (D36). The D81 matched-budget protocol (``frontier.fastest``, ``frontier.paired``).
 
-Writes results/<cal>/frontier_worlds_{grid,budget}.csv.
-Usage: OMP_NUM_THREADS=1 CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/frontier_worlds.py
+Writes results/<cal>/frontier_worlds_{grid,budget}.csv. ``describe`` (D87 addendum, chosen after the run,
+descriptive): for each SARSOP harm weight within the wrong-rollback cap, the fastest rule setting with at most
+SARSOP's mild-bug rate (both on the tuning releases), paired on the evaluation releases ->
+frontier_worlds_describe.csv.
+Usage: OMP_NUM_THREADS=1 CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions uv run python scripts/frontier_worlds.py [describe]
 """
 
 from __future__ import annotations
@@ -59,10 +62,48 @@ def job(args) -> dict:
             **F.point(eps, world(name).prior)}
 
 
+def describe() -> None:
+    grid = pd.read_csv(CAL_RESULTS / "frontier_worlds_grid.csv")
+    rng = np.random.default_rng(F.SEED_BOOT)
+    out = []
+    for name in WORLD_NAMES:
+        prior = world(name).prior
+        tune = grid[(grid.world == name) & (grid.seed == "tune")]
+        rules, sars = tune[tune.who == "raw numbers"], tune[tune.who == "SARSOP, tuned symbols"]
+        ok = rules[(rules.fr <= F.FR_BUDGET + 1e-12) & (rules.truncated == 0)]
+        base = {"world": name, "rules_min_fr_tune": rules.fr.min(), "sarsop_min_mild_tune": sars.mild.min()}
+        for _, s in sars[(sars.fr <= F.FR_BUDGET + 1e-12) & (sars.truncated == 0)].iterrows():
+            r = F.fastest(ok, s.mild)
+            row = {**base, "sarsop_setting": s.setting, "budget_mild": s.mild,
+                   "rule_setting": None if r is None else r.setting}
+            if r is None:
+                out.append({**row, "note": "no rule setting within SARSOP's mild-bug rate and the wrong-rollback cap"})
+                print(f"{name:22s} {s.setting}: no rule within mild<={s.mild:.2%}", flush=True)
+                continue
+            re = episodes(name, "raw numbers", eval(r.key), F.N_EVAL, ex.SEED_EVAL)
+            se = episodes(name, "SARSOP, tuned symbols", eval(s.key), F.N_EVAL, ex.SEED_EVAL)
+            out.append({**row, **{f"rule_{k}": v for k, v in F.point(re, prior).items()},
+                        **{f"sarsop_{k}": v for k, v in F.point(se, prior).items()}, **F.paired(se, re, prior, rng)})
+            x = out[-1]
+            print(f"{name:22s} {s.setting} (mild<={s.mild:.2%}): rule {x['rule_minutes']:.1f} min "
+                  f"{x['rule_mild']:.2%} | SARSOP {x['sarsop_minutes']:.1f} min {x['sarsop_mild']:.2%} | rule slower by "
+                  f"{x['minutes_diff']:+.1f} [{x['minutes_lo']:+.1f}, {x['minutes_hi']:+.1f}]; mild diff "
+                  f"{x['mild_diff']:+.2%} [{x['mild_lo']:+.2%}, {x['mild_hi']:+.2%}]", flush=True)
+        if not len(out) or out[-1]["world"] != name:
+            out.append({**base, "note": "no SARSOP weight within the wrong-rollback cap"})
+            print(f"{name:22s} no SARSOP weight within the wrong-rollback cap; rules' lowest wrong-rollback rate "
+                  f"{rules.fr.min():.1%}", flush=True)
+    pd.DataFrame(out).to_csv(CAL_RESULTS / "frontier_worlds_describe.csv", index=False, float_format="%.6g")
+    print("wrote frontier_worlds_describe.csv", flush=True)
+
+
 def main() -> None:
     if not os.environ.get("CANARY_SOLUTION_CACHE"):
         raise SystemExit("set CANARY_CALIBRATION=iter5r and CANARY_SOLUTION_CACHE")
     sys.stdout.reconfigure(line_buffering=True)
+    if sys.argv[1:] == ["describe"]:
+        describe()
+        return
     jobs = [(w, "raw numbers", (fam, s), seed) for w in WORLD_NAMES for fam in ("SPRT", "CUSUM")
             for s in F.settings(fam) for seed in ("tune", "eval")]
     jobs += [(w, "SARSOP, tuned symbols", wt, seed) for w in WORLD_NAMES for wt in HARM_WEIGHTS for seed in ("tune", "eval")]
