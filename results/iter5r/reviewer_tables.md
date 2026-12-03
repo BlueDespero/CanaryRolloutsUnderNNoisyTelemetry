@@ -2,28 +2,30 @@
 
 ## Per 1,000 releases (main scenario, 5% bad releases)
 
-| main_drift | policy | healthy_rolled_back_per_1000 | mild_bugs_shipped_per_1000 | minutes_to_ship | outage_minutes_per_1000 | behind_sarsop_outage_min_per_1000 |
-|---|---|---|---|---|---|---|
-| 0.0344 | belief threshold B7 | 3.8 | 8.898 | 24.98 | 70.78 | 25.67 |
-| 0.0344 | CUSUM, tuned | 1.9 | 2.19 | 31.38 | 50.97 | 13.84 |
-| 0.0344 | SPRT, tuned | 1.9 | 1.335 | 33.01 | 48.45 | 14.17 |
-| 0.0344 | SARSOP on the default 9 symbols | 0.6365 | 1.215 | 27.04 | 48.6 | 4.792 |
-| 0.0344 | SARSOP on its tuned symbols | 0 | 0.4961 | 25.68 | 46.34 | 0 |
-| 0.0344 | SARSOP as a points table | 0 | 0.616 | 25.57 | 46.7 | 0.2881 |
-| 0.0688 | belief threshold B7 | 4.436 | 9.411 | 24.98 | 72.23 | 26.67 |
-| 0.0688 | CUSUM, tuned | 1.9 | 2.909 | 32.3 | 53.12 | 16.74 |
-| 0.0688 | SPRT, tuned | 1.9 | 2.806 | 32.61 | 52.83 | 17.14 |
-| 0.0688 | SARSOP on the default 9 symbols | 0.6365 | 2.173 | 27.07 | 51.5 | 6.968 |
-| 0.0688 | SARSOP on its tuned symbols | 0 | 0.4792 | 26.14 | 46.39 | 0 |
-| 0.0688 | SARSOP as a points table | 0 | 0.8727 | 25.86 | 47.56 | 0.8144 |
+| main_drift | policy | healthy_rolled_back_share | mild_bugs_shipped_share | healthy_rolled_back_per_1000 | mild_bugs_shipped_per_1000 | minutes_to_ship | outage_minutes_per_1000 | behind_sarsop_outage_min_per_1000 | sarsop_time_saving |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.0344 | belief threshold B7 | 0.004 | 0.3467 | 3.8 | 8.898 | 24.98 | 70.78 | 25.67 | -0.02775 |
+| 0.0344 | CUSUM, tuned | 0.002 | 0.08533 | 1.9 | 2.19 | 31.38 | 50.97 | 13.84 | 0.1818 |
+| 0.0344 | SPRT, tuned | 0.002 | 0.052 | 1.9 | 1.335 | 33.01 | 48.45 | 14.17 | 0.2221 |
+| 0.0344 | SARSOP on the default 9 symbols | 0.00067 | 0.04733 | 0.6365 | 1.215 | 27.04 | 48.6 | 4.792 | 0.05054 |
+| 0.0344 | SARSOP on its tuned symbols | 0 | 0.01933 | 0 | 0.4961 | 25.68 | 46.34 | 0 | 0 |
+| 0.0344 | SARSOP as a points table | 0 | 0.024 | 0 | 0.616 | 25.57 | 46.7 | 0.2881 | -0.004299 |
+| 0.0688 | belief threshold B7 | 0.00467 | 0.3667 | 4.436 | 9.411 | 24.98 | 72.23 | 26.67 | -0.04644 |
+| 0.0688 | CUSUM, tuned | 0.002 | 0.1133 | 1.9 | 2.909 | 32.3 | 53.12 | 16.74 | 0.1906 |
+| 0.0688 | SPRT, tuned | 0.002 | 0.1093 | 1.9 | 2.806 | 32.61 | 52.83 | 17.14 | 0.1985 |
+| 0.0688 | SARSOP on the default 9 symbols | 0.00067 | 0.08467 | 0.6365 | 2.173 | 27.07 | 51.5 | 6.968 | 0.03448 |
+| 0.0688 | SARSOP on its tuned symbols | 0 | 0.01867 | 0 | 0.4792 | 26.14 | 46.39 | 0 | 0 |
+| 0.0688 | SARSOP as a points table | 0 | 0.034 | 0 | 0.8727 | 25.86 | 47.56 | 0.8144 | -0.01083 |
+| 0.0344 | Argo static | 0.00533 | 0.00733 | 5.063 | 0.1881 | 44.73 | 45.12 | 31.31 | 0.426 |
+| 0.0688 | Argo static | 0.00533 | 0.00733 | 5.063 | 0.1881 | 44.73 | 45.12 | 30.37 | 0.4156 |
 
 ## Compute (this machine: a cloud container, 4 cores)
 
 | scenario | states | observation_symbols | sarsop_seconds_final_alphabet | solve_and_tune_seconds_total | alpha_vectors | relative_gap | sarsop_us_per_decision | sprt_us_per_decision |
 |---|---|---|---|---|---|---|---|---|
-| headline, drift 0.0344 | 28 | 17 | 3.557 | 101.1 | 2694 | 0.0004729 | 19.58 | 3.915 |
-| headline, drift 0.0688 | 28 | 17 | 6.361 | 108.1 | 3134 | 0.0004693 | 22.78 | 3.925 |
-| IBM calibration | 28 | 17 | 307.6 | 1264 | 13094 | 0.0005177 | 168.1 | 3.498 |
+| headline, drift 0.0344 | 28 | 17 | 3.557 | 101.1 | 2694 | 0.0004729 | 16.14 | 3.238 |
+| headline, drift 0.0688 | 28 | 17 | 6.361 | 108.1 | 3134 | 0.0004693 | 17.88 | 6.253 |
+| IBM calibration | 28 | 17 | 307.6 | 1264 | 13094 | 0.0005177 | 196.1 | 3.718 |
 
 Reproduce: `CANARY_CALIBRATION=iter5r uv run python scripts/run_all.py` (every step, resumable; `--analysis-only` regenerates tables and figures from committed results).
 
