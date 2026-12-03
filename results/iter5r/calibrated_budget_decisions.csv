@@ -1,0 +1,41 @@
+budget,model_family,rule_family,verdict,model_detected,model_wrong,rule_detected,rule_wrong,detected_diff,detected_diff_lo,detected_diff_hi,wrong_diff,wrong_diff_lo,wrong_diff_hi,resamples_used
+0.1,SARSOP static,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,GLR,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,SPRT,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,calibrated CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,SARSOP static,calibrated SPRT,no setting within the budget,,,,,,,,,,,
+0.1,calibrated SARSOP,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,calibrated SARSOP,GLR,no setting within the budget,,,,,,,,,,,
+0.1,calibrated SARSOP,SPRT,no setting within the budget,,,,,,,,,,,
+0.1,calibrated SARSOP,calibrated CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,calibrated SARSOP,calibrated SPRT,no setting within the budget,,,,,,,,,,,
+0.1,dial calibrated SARSOP,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,dial calibrated SARSOP,GLR,no clear difference,0.3523,0.2069,0.2614,0.1232,0.09091,-0.3068,0.1932,0.08374,-0.1775,0.1478,2000
+0.1,dial calibrated SARSOP,SPRT,no clear difference,0.3523,0.2069,0.3068,0.1872,0.04545,-0.3523,0.1591,0.0197,-0.2069,0.08374,1649
+0.1,dial calibrated SARSOP,calibrated CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,dial calibrated SARSOP,calibrated SPRT,no setting within the budget,,,,,,,,,,,
+0.1,dial static / symbols,CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,dial static / symbols,GLR,no clear difference,0.3182,0.1773,0.2614,0.1232,0.05682,-0.1477,0.2045,0.05419,-0.1379,0.1182,2000
+0.1,dial static / symbols,SPRT,no clear difference,0.3182,0.1773,0.3068,0.1872,0.01136,-0.1591,0.1477,-0.009852,-0.1084,0.04433,1649
+0.1,dial static / symbols,calibrated CUSUM,no setting within the budget,,,,,,,,,,,
+0.1,dial static / symbols,calibrated SPRT,no setting within the budget,,,,,,,,,,,
+0.15,SARSOP static,CUSUM,no clear difference,0.4091,0.202,0.375,0.1921,0.03409,-0.09091,0.1932,0.009852,-0.0883,0.06404,1964
+0.15,SARSOP static,GLR,SARSOP better,0.4091,0.202,0.375,0.335,0.03409,-0.1818,0.1932,-0.133,-0.202,-0.005296,1964
+0.15,SARSOP static,SPRT,no clear difference,0.4091,0.202,0.375,0.1921,0.03409,-0.07955,0.1932,0.009852,-0.08374,0.06897,1964
+0.15,SARSOP static,calibrated CUSUM,no clear difference,0.4091,0.202,0.4432,0.2956,-0.03409,-0.1818,0.1023,-0.0936,-0.1429,-0.02956,1959
+0.15,SARSOP static,calibrated SPRT,no clear difference,0.4091,0.202,0.4773,0.2906,-0.06818,-0.2045,0.07955,-0.08867,-0.1429,-0.02463,1962
+0.15,calibrated SARSOP,CUSUM,no clear difference,0.3977,0.2414,0.375,0.1921,0.02273,-0.1023,0.1818,0.04926,-0.04926,0.1084,1469
+0.15,calibrated SARSOP,GLR,no clear difference,0.3977,0.2414,0.375,0.335,0.02273,-0.1818,0.1591,-0.0936,-0.1576,0.03448,1469
+0.15,calibrated SARSOP,SPRT,no clear difference,0.3977,0.2414,0.375,0.1921,0.02273,-0.1023,0.1818,0.04926,-0.04926,0.1084,1469
+0.15,calibrated SARSOP,calibrated CUSUM,no clear difference,0.3977,0.2414,0.4432,0.2956,-0.04545,-0.1932,0.06818,-0.05419,-0.1084,0.009852,1466
+0.15,calibrated SARSOP,calibrated SPRT,no clear difference,0.3977,0.2414,0.4773,0.2906,-0.07955,-0.2159,0.04545,-0.04926,-0.1084,0.01478,1467
+0.15,dial calibrated SARSOP,CUSUM,no clear difference,0.3977,0.2266,0.375,0.1921,0.02273,-0.1136,0.1705,0.03448,-0.05911,0.09852,2000
+0.15,dial calibrated SARSOP,GLR,no clear difference,0.3977,0.2266,0.375,0.335,0.02273,-0.1935,0.1477,-0.1084,-0.1773,0.02463,2000
+0.15,dial calibrated SARSOP,SPRT,no clear difference,0.3977,0.2266,0.375,0.1921,0.02273,-0.1023,0.1705,0.03448,-0.05924,0.09852,2000
+0.15,dial calibrated SARSOP,calibrated CUSUM,no clear difference,0.3977,0.2266,0.4432,0.2956,-0.04545,-0.1932,0.05682,-0.06897,-0.1281,0.004926,1995
+0.15,dial calibrated SARSOP,calibrated SPRT,no clear difference,0.3977,0.2266,0.4773,0.2906,-0.07955,-0.2273,0.04545,-0.06404,-0.1182,0.009852,1998
+0.15,dial static / symbols,CUSUM,no clear difference,0.3182,0.1773,0.375,0.1921,-0.05682,-0.1591,0.1364,-0.01478,-0.1084,0.04926,2000
+0.15,dial static / symbols,GLR,no clear difference,0.3182,0.1773,0.375,0.335,-0.05682,-0.25,0.125,-0.1576,-0.2167,-0.02463,2000
+0.15,dial static / symbols,SPRT,no clear difference,0.3182,0.1773,0.375,0.1921,-0.05682,-0.1591,0.1477,-0.01478,-0.1034,0.04926,2000
+0.15,dial static / symbols,calibrated CUSUM,no clear difference,0.3182,0.1773,0.4432,0.2956,-0.125,-0.2386,0.04545,-0.1182,-0.1675,-0.03941,1995
+0.15,dial static / symbols,calibrated SPRT,no clear difference,0.3182,0.1773,0.4773,0.2906,-0.1591,-0.2614,0.02273,-0.1133,-0.1675,-0.03904,1998

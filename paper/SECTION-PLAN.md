@@ -80,7 +80,7 @@ Each result has **one home**. Other places may refer to it ("§5", "Fig. 1") but
 
 | Result | Only home | Elsewhere at most |
 |---|---|---|
-| Simulation headline (mild-bug releases shipped 1.9% vs 5.2%; about 22% less time to ship a healthy release; then the overall score, 14 per 1,000) | §5 | Abstract: the first two numbers only; nowhere else |
+| Simulation headline (at equal mild-bug rates, about 20% less time to ship a healthy release than the best tuned rule, whatever it reads; then the overall score, 14 per 1,000) | §5 | Abstract: the speed result in one clause; nowhere else |
 | How SARSOP decides (holding, per-stage thresholds) | §5 with the policy figure | §9: one clause, no numbers |
 | Robustness (69 of 72, the loss, its cause and its post hoc remedy) | §5 with the margins figure | nowhere else |
 | Real-data verdict ("no clear win") | §6, its last sentence | Abstract: one clause. §9: one clause. Not in §1, §5, §7 or any caption (both trial drafts repeated it five or six times; Figure 1 no longer carries a banner) |
@@ -125,7 +125,7 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 **Cover:**
 1. The decision: progress, hold or roll back a staged release when telemetry is noisy.
 2. The approach: a POMDP solved with SARSOP, compared with industry rules tuned for the same problem.
-3. The simulation result, as two outcomes against the best tuned rule (the SPRT): of releases with a mild bug, 1.9% reach every user against 5.2%; and a healthy release ships in about 22% less time (26 against 33 minutes with 5-minute checks). No healthy release is wrongly rolled back. Leave the overall score (outage-equivalent minutes) for §5: it needs a definition the abstract has no room for. Do not imply fewer outages: harm to users barely differs (46 against 48 per 1,000).
+3. The simulation result, in one sentence (D84, after D81): at the same rate of mild bugs shipped, SARSOP ships a healthy release in about 20% less time than the best tuned rule (5-9 minutes of about 30), and this holds whatever the rule reads (the same symbols, finer symbols or the raw numbers). Leave the overall score for §5. Do **not** use "1.9% vs 5.2% of mild bugs" or "no wrong rollbacks" (D81: the first depends on what the rule reads, the second is not significant). Do not imply fewer outages: harm to users barely differs.
 4. Real data in one clause: no clear win.
 5. The cause in one clause: real latency is noisier than the model assumes.
 6. The practical takeaway in one clause, for example that a planner pays off once its observation model fits. It appears only here.
@@ -222,9 +222,10 @@ The old mixed real-data table is gone from the body: all three round 1 readers f
 
 **Cover, in this order:**
 1. **Headline** (Table II):
-   - **Lead with the concrete outcomes** (Table II's first four columns, D79), SARSOP against the tuned SPRT:
-     - releases with a mild bug that reach every user: 1.9% against 5.2% (2.7 times fewer);
-     - healthy releases wrongly rolled back: 0.0% against 0.2%;
+   - **Lead with the trade-off figure** (`fig:tradeoff`, D81/D84; post hoc): minutes to ship a healthy release against mild-bug releases shipped. SARSOP's curve (harm weighted 1 to 8 times) lies left of every rule's frontier, on the same 9 symbols, on SARSOP's 16 symbols and on raw numbers: at equal mild-bug rates it is 5-9 minutes faster (fitted drift; `tables/tradeoff.tex`, `frontier_summary.md`). Name the strongest rule found, CUSUM on raw numbers: equal mild bugs (−0.3 [−1.0, +0.5] points), 5.4 [5.2, 5.6] minutes slower, overall +0.70 [0.57, 0.87] outage-min/100 behind SARSOP.
+   - **Then the pre-registered comparison** (Table `tab:per1000`), SARSOP against the tuned SPRT on its 9 symbols:
+     - releases with a mild bug that reach every user: 1.9% against 5.2% (+3.3 [+2.2, +4.4] points); say in the same breath that this gap closes when the rule reads finer symbols or raw numbers (the figure);
+     - healthy releases wrongly rolled back: 0.0% against 0.2%, **not clearly different** (+0.20 [0.00, +0.47] points; 0 against 3 of 1,500);
      - time to ship a healthy release: 26 against 33 minutes, so SARSOP saves 22% ("Time saved by SARSOP"). The fastest possible rollout is one 5-minute check per stage, 25 minutes: SARSOP almost never holds a healthy release, the SPRT holds it about 1.5 extra checks. Percentages carry over to other check lengths; note in §7 that they hold at our traffic per check.
    - **Then the overall score**, as the formal test: 14.2 outage-equivalent minutes per 1,000 releases less than the SPRT [12.3, 16.1] (Table II's last column; `stats.md` gives it per 100 as +1.42 [1.23, 1.61]). One sentence on what it is (everything above, priced in minutes of full outage) and that it is what was pre-registered and corrected for many comparisons (69 of 72 wins).
    - **Say plainly** that harm alone barely differs (46 against 48 per 1,000). The gain is mostly speed and fewer wrong rollbacks, valued at the model's prices, which are swept in the appendix. All three trial readers had to work this out themselves.

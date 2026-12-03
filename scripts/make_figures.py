@@ -82,11 +82,19 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; pre-registered except one world", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc",
+          "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
           "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
 
 
 def save(fig, name: str) -> None:
+    # STIX has tall line metrics: wrapped tick labels drift apart and collide (3 Dec), so tighten them
+    for ax in fig.axes:
+        for t in ax.get_yticklabels() + ax.get_xticklabels():
+            if "\n" in t.get_text():
+                t.set_linespacing(0.95)
+        for t in [ax.title, ax._left_title, ax._right_title, ax.xaxis.label, ax.yaxis.label, *ax.texts]:
+            if "\n" in t.get_text():
+                t.set_linespacing(1.0)
     if ITER5_FAMILY and name in STATUS:
         fig.text(0.995, 0.998, STATUS[name], ha="right", va="top", fontsize=5.8, color=MUTED)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -598,7 +606,7 @@ def scorecard_rows(drift: float, default_name: str | None = None) -> list[tuple[
 
     rows = [("SARSOP (POMDP)", m[m.policy == "SARSOP"].iloc[0]),
             ("SARSOP as a points table", t),
-            ("SPRT, tuned (best rule)", pick("B6 SPRT")),
+            ("SPRT, tuned (pre-registered)", pick("B6 SPRT")),
             ("CUSUM, tuned", c),
             ("belief threshold\n(one threshold), tuned", pick("B7 belief")),
             (f"best tool default:\n{best_default.policy.split(' (')[0].replace(' default', '').replace('B1 flagger', 'Flagger counter')}",
@@ -689,7 +697,7 @@ def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
         r = st.loc["per-stage threshold"]
         add("Belief threshold per stage,\nno hold (post hoc)", r["return"], r.return_se, RULE_GREY, "post hoc (D77)")
     add("CUSUM, tuned", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
-    add("SPRT, tuned (best rule)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
+    add("SPRT, tuned (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
     if "per-stage band" in st.index:
         r = st.loc["per-stage band"]
         add("Belief rule per stage, two\nthresholds and hold (post hoc)", r["return"], r.return_se, "#5f5e5a",
@@ -1470,7 +1478,7 @@ def bounds() -> None:
             ("Visible-bug oracle", "oracle"),
             ("SARSOP (tuned symbols)", "sarsop"),
             ("SARSOP, 9 fixed symbols", "fixed"),
-            ("Tuned SPRT (best rule)", "sprt"),
+            ("Tuned SPRT (pre-registered)", "sprt"),
             ("Belief threshold\n(one threshold, no lookahead)", "b7"),
             ("Ignore telemetry", "blind")]
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.7), gridspec_kw={"width_ratios": [1.15, 1]}, sharey=True)
@@ -1537,6 +1545,60 @@ def bounds() -> None:
     save(fig, "bounds")
 
 
+def _lower_frontier(df: pd.DataFrame) -> pd.DataFrame:
+    """Points no other point beats on both minutes and mild bugs shipped (lower-left frontier)."""
+    df = df.sort_values(["minutes", "mild"])
+    keep, best = [], np.inf
+    for i, r in df.iterrows():
+        if r.mild < best - 1e-12:
+            keep.append(i)
+            best = r.mild
+    return df.loc[keep]
+
+
+def tradeoff(drift: float | None = None, name: str = "tradeoff") -> None:
+    """D81: minutes to ship a healthy release against mild bugs shipped, SARSOP's harm-weight curve vs every rule.
+
+    Evaluation releases (1,500 per health); rule settings with at most 0.2% wrong rollbacks, on three inputs.
+    Lines are each input's lower-left frontier (no setting of that input is both faster and safer).
+    """
+    drift = MAIN_DRIFTS[0] if drift is None else drift
+    if not (CAL_RESULTS / "frontier_grid.csv").exists():
+        print(f"  skipped {name}: no frontier_grid.csv for this calibration")
+        return
+    g = pd.read_csv(CAL_RESULTS / "frontier_grid.csv")
+    g = g[np.isclose(g.main_drift, drift) & (g.seed == "eval") & (g.fr <= 0.002 + 1e-12) & (g.truncated == 0)]
+    fig, ax = plt.subplots(figsize=(3.5, 3.0))
+    rules = [("9 symbols", "rules on the 9 symbols", RULE_GREY, "o"),
+             ("16 symbols", "rules on the 16 symbols", "#b8b7b1", "^"),
+             ("raw numbers", "rules on raw numbers", INK, "s")]
+    for who, label, color, marker in rules:
+        r = g[g.who == who]
+        ax.scatter(r.minutes, 100 * r.mild, s=6, color=color, marker=marker, alpha=0.35, lw=0, zorder=2)
+        f = _lower_frontier(r)
+        ax.step(f.minutes, 100 * f.mild, where="post", color=color, lw=1.1, zorder=3, label=label)
+    for who, label, color in (("SARSOP, tuned symbols", "SARSOP, 16 symbols", BLUE),
+                              ("SARSOP, 9 symbols", "SARSOP, 9 symbols", "#8fb6e8")):
+        r = g[g.who == who].assign(w=lambda d: d.setting.str.extract(r"([0-9.]+)$")[0].astype(float)).sort_values("w")
+        ax.plot(r.minutes, 100 * r.mild, color=color, lw=1.4, marker="o", ms=3, zorder=5, label=label)
+        if who == "SARSOP, tuned symbols":
+            for _, x in r[r.w.isin([1.0, 8.0])].iterrows():
+                ax.annotate(f"harm x{x.w:g}", (x.minutes, 100 * x.mild), xytext=(4, 4), textcoords="offset points",
+                            fontsize=6.5, color=BLUE)
+    ax.set_xlim(24, 46)
+    ax.set_ylim(0, 12)
+    ax.set_xlabel("Minutes to ship a healthy release (lower is better)")
+    ax.set_ylabel("Mild-bug releases shipped (%)")
+    ax.legend(fontsize=6.5, loc="upper right", frameon=False)
+    ax.set_title("Speed against mild bugs shipped (wrong rollbacks \u2264 0.2%)", loc="left", fontsize=8)
+    fig.tight_layout()
+    save(fig, name)
+
+
+def tradeoff_2x() -> None:
+    tradeoff(MAIN_DRIFTS[1], "tradeoff_2x")
+
+
 FIGURES = {"sweep_margins": sweep_margins, "misspec_regret": misspec_regret, "cost_margins": cost_margins,
            "pareto": pareto, "real_false_alarms": real_false_alarms, "information_by_stage": information_by_stage,
            "policy_pictures": policy_pictures}
@@ -1546,7 +1608,7 @@ if ITER5_FAMILY:  # D57 figures read that calibration's results only
                     "d57_policy_pictures": d57_policy_pictures, "realdata_forest": realdata_forest,
                     "worked_example": worked_example, "curves_mozilla": curves_mozilla, "overview": overview,
                     "injection": injection, "key_results": key_results, "bounds": bounds, "policy_bands": policy_bands,
-                    "heldout_shift": heldout_shift})
+                    "heldout_shift": heldout_shift, "tradeoff": tradeoff, "tradeoff_2x": tradeoff_2x})
 
 
 def main() -> None:

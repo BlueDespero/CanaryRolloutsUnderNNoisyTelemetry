@@ -836,3 +836,67 @@ Three belief rules with no lookahead, tuned by coordinate descent on the tuning 
 - **Reading:** SARSOP's simulated lead comes mostly from the structure of its policy (hold when unsure, a bar that depends on the stage), which a search over 10 thresholds can find given the same symbols and 4,000 simulated releases. SARSOP finds that structure by planning, with no search and with a certified bound. CLAIMS S1 is reworded accordingly.
 - **Run note:** a container restart stopped the run after most jobs had finished two sweeps; it was resumed from its log (`--resume-log`), and the three jobs that had finished reproduced their numbers exactly.
 
+
+### D81. The best rules on SARSOP's tuned symbols (post hoc; `rules_tuned_symbols*`)
+
+The SPRT and CUSUM tuned and scored on SARSOP's 16-symbol alphabet with the headline protocol (fitted drift / 2× drift):
+
+| Rule | Symbols | Share of attainable gain | Mild-bug releases shipped | Minutes to ship | Healthy rolled back | SARSOP's lead (outage-min/100) |
+|---|---|---|---|---|---|---|
+| SPRT | 9 (headline) | 81.8% / 78.1% | 5.2% / 10.9% | 33.0 / 32.6 | 0.20% / 0.20% | +1.42 ± 0.10 / +1.71 ± 0.10 |
+| SPRT | 16 | 81.6% / 78.8% | 1.1% / 1.3% | 34.3 / 37.2 | 0.53% / 0.20% | +1.43 ± 0.14 / +1.64 ± 0.09 |
+| CUSUM | 9 | 82.1% / 78.4% | 8.5% / 11.3% | 31.4 / 32.3 | 0.20% / 0.20% | +1.38 ± 0.10 / +1.67 ± 0.10 |
+| CUSUM | 16 | 86.1% / 82.6% | 2.1% / 8.8% | 31.4 / 30.9 | 0.40% / 0.13% | +0.96 ± 0.12 / +1.23 ± 0.09 |
+| SARSOP | 16 | 95.2% / 94.3% | 1.9% / 1.9% | 25.7 / 26.1 | 0.00% / 0.00% | — |
+
+- **The prediction held:** on SARSOP's own symbols the best rule (CUSUM) trails SARSOP by +0.96 ± 0.12 outage-min/100, about SARSOP's like-for-like lead on the 9 symbols (+0.94). SARSOP's overall lead does not come from the alphabet.
+- **But the mild-bug comparison does depend on it:** given the 16 symbols, the SPRT ships fewer mild bugs than SARSOP (1.1% against 1.9%), paying with slower shipping (34 against 26 minutes) and more wrong rollbacks (0.53% against 0%). So "1.9% against 5.2% of mild bugs shipped" is a comparison of different inputs; SARSOP's robust advantages are speed and no wrong rollbacks, at an overall lead of about 10-14 outage-min per 1,000 releases whichever symbols the rules read.
+
+**Addendum: the whole trade-off (`rules_tuned_symbols_grid.csv`).** All 271 SPRT and CUSUM settings on SARSOP's 16 symbols (fitted drift, evaluation seed), against SARSOP's Pareto points (`pareto_points.csv`, harm counted 1 to 8 times):
+
+| SARSOP, harm weight | Minutes to ship | Mild bugs shipped | Wrong rollbacks | Rule settings at least as good on all three |
+|---|---|---|---|---|
+| 1 (headline) | 25.7 | 1.9% | 0.0% | 0 of 271 |
+| 2 | 25.9 | 1.1% | 0.0% | 0 |
+| 4 | 26.4 | 0.8% | 0.0% | 0 |
+| 8 | 27.0 | 0.5% | 0.0% | 0 |
+
+- To ship at most 1.1% of mild bugs with at most 0.2% wrong rollbacks, the fastest rule setting needs 36.1 minutes (SPRT alpha 0.001, beta 0.8: 0.7% mild, 0.13% wrong rollbacks); SARSOP with harm weighted twice ships 1.1% in 25.9 minutes.
+- **Reading:** SARSOP is not "worse but faster". At the headline prices it picks speed because those prices value five minutes on every healthy release above an occasional mild bug; priced otherwise, it catches as many mild bugs as the best rule setting at about 10 minutes less per healthy release. No rule setting matches it on speed, mild bugs and wrong rollbacks together.
+- **Wrong rollbacks alone are not evidence:** 0 of 1,500 healthy releases against 3 (0.2%) is not significant (Fisher p ≈ 0.25); against 8 (0.53%) it is (p ≈ 0.008).
+- Caveats: post hoc, fitted drift only; SARSOP's points are each re-solved for their harm weight, the rules' settings are a fixed grid.
+
+## 13. D82: equivalence bounds on the held-out matched budgets (post hoc; `heldout_budget_decisions.csv`)
+
+Two one-sided tests at 5% (90% bootstrap intervals) on the D77 held-out comparisons (settings chosen on Mozilla T6+T6b, scored on T6h; 88 real regressions, 203 noise alerts):
+
+- **No pair is equivalent within 10 points of detection, let alone 5.** The prediction (equivalence within 10 points at the 15% budget) failed: the 90% intervals span about 20-30 points (for example SARSOP static minus the tuned SPRT, +3.4 [-5.7, +18.2] points).
+- **One one-sided bound holds:** SARSOP as solved (static model) is not worse than the tuned SPRT or CUSUM by more than 10 points of detection at the 15% budget (lower 90% bounds -5.7 and -6.8), at a similar noise rate (+1.0 [-7.4, +5.4] points). Against the GLR the bound is -13.6.
+- **Reading for the paper:** with these samples the data cannot show the methods equal; they can say SARSOP is at most a few points worse and possibly much better at equal noise. "No clear difference" stays the verdict; the bound is the most the data support.
+
+## 14. D83: a per-series calibrated drift on the real Mozilla alerts (post hoc; `calibrated_*`)
+
+Each of the 856 Mozilla cases (T6, T6b, T6h) got its own drift from its pre-alert windows (1.4826 × MAD, snapped to 6 values: 309, 187, 175, 96, 43 and 46 cases from the quietest to the noisiest). SARSOP was re-solved per value (5 converged; τ = 0.0688 stopped at 900 s with a 0.25% gap) and the rules read the matching model. The fast SPRT/CUSUM replay matched `Replayer.run` exactly on a sample (0 mismatches).
+
+- **Calibration makes every method more sensitive and noisier.** The median series is quieter (τ̂ ≈ 0.02) than the fitted 0.0344, so the calibrated models read small shifts as evidence. As solved, on T6+T6b: calibrated SARSOP 46% of real regressions / 14% of noise flagged; calibrated tuned SPRT 61% / 16%; uncalibrated tuned SPRT 39% / 11%.
+- **Primary outcome (held-out matched budget, 15%):** calibrated SARSOP dial minus the best calibrated rule (SPRT): detection −8.0 [−22.7, +4.5] points, noise flags −6.4 points; "no clear difference". Against the uncalibrated rules: +2.3 [−10.2, +17.0]; "no clear difference". At 10%, no calibrated rule had a setting within the budget on the selection data.
+- **Noise budgets fail worse with calibration:** settings chosen at 15% on T6+T6b flag 23-30% of the held-out noise alerts (uncalibrated: 19-20%).
+- **Reading:** calibrating the drift per series from the typical calm window does not fix the transfer; the robust spread describes the bulk of the calm windows, but the real series' heavy tails are what produce the false flags, so the calibrated model is over-confident for SARSOP and the rules alike. The observation-model limit (§11) is about the *shape* of real noise, not only its size. Reported as a negative post hoc result; nothing in the paper's claims changes.
+
+## 15. D81 extension: the trade-off frontier, fairly (post hoc; `frontier_*`, figures `tradeoff`, `tradeoff_2x`)
+
+All 272 SPRT and CUSUM settings on three inputs (9 symbols, SARSOP's 16 symbols, raw numbers) and SARSOP at nine harm weights (16 and 9 symbols), on tuning (500 per health) and evaluation releases (1,500 per health), both drifts. Summary tables: `results/iter5r/frontier_summary.md`, `paper/tables/tradeoff.tex`.
+
+- **The prediction held.** At every mild-bug budget and both drifts, the fastest rule setting that meets the budget (chosen on the tuning releases, wrong rollbacks at most 0.2%) is slower than SARSOP on the evaluation releases, with intervals far from zero: on raw numbers +5.1 to +8.2 minutes per healthy release (fitted drift) and +7.6 to +8.6 (2× drift); on SARSOP's 16 symbols +8.3 to +10.2 and +9.4 to +14.8; on 9 symbols against SARSOP on 9 symbols, +26 to +39.
+- **The figure:** SARSOP's curve (harm weight 1 to 8) lies entirely left of every rule input's frontier; no rule setting is both as fast and as safe.
+- **Budgets are matched only approximately:** they are chosen on 500 tuning releases per health, so the realised mild-bug rates on the evaluation releases differ by up to about a point (for example SARSOP 2.3% at the 2% budget). The figure, drawn on the evaluation releases, is the cleaner comparison.
+- **Headline components with paired 95% intervals (fitted drift, rule minus SARSOP at harm weight 1):**
+  - against the headline SPRT (9 symbols): minutes +7.3 [+7.0, +7.7]; mild bugs shipped +3.3 [+2.2, +4.4] points; wrong rollbacks +0.20 [0.00, +0.47] points (not clearly different); overall score +1.42 [+1.24, +1.63] outage-min/100;
+  - **against the strongest rule found, CUSUM on raw numbers:** minutes +5.4 [+5.2, +5.6]; mild bugs −0.3 [−1.0, +0.5] (equal); wrong rollbacks +0.13 [0.00, +0.33]; overall +0.70 [+0.57, +0.87] outage-min/100;
+  - the SPRT on raw numbers ships fewer mild bugs than SARSOP (−1.5 [−2.2, −0.9] points) but takes 8.8 minutes longer; overall +1.14 [+1.04, +1.27];
+  - like for like, SARSOP on 9 symbols against the headline SPRT: minutes +6.0 [+5.7, +6.2], mild bugs +0.5 [−0.5, +1.3] (equal), overall +0.94 [+0.73, +1.14].
+- **Reading:** SARSOP's robust advantage is speed at equal safety: about 5-9 minutes (20-25%) less per healthy release than the best tuned rule, whatever the rule reads, with mild bugs shipped equal or better and wrong rollbacks not clearly different. Its overall lead shrinks from 14 to 7 outage-equivalent minutes per 1,000 releases when the rule reads raw numbers, and stays significant.
+
+**Code review, 3 Dec (D81-D83 code):** the D83 matched-budget table first counted the uncalibrated belief dial as a rule family; corrected and rerun (`calibrated_budget_decisions.csv`), with no change to the primary outcome. Two notes on the estimates: the frontier's "minutes to ship" is the mean time healthy releases spend in the rollout, the same definition as Table `tab:per1000` (not D49's "a wrong rollback counts as a retry"); and D83's pre-registered drift estimate (the MAD of each series' pre-alert shifts) includes the model's sampling term σ²/n, so it overstates the drift slightly for the quietest series. The trade-off figure draws each rule input's frontier from the evaluation releases (the best of about 270 settings), which, if anything, flatters the rules.
+
+**Freeze check note (3 Dec):** regenerating `offset_onset_decisions.csv` (D75 #3, IBM offset+onset) from its sorted input gives identical point estimates and verdicts; bootstrap interval ends move by up to 0.042 (4.2 points) because the resampling follows row order. Commit d4a34f7's message says 0.006, which was the first rows only. The same row-order sensitivity affects `fair_tests_curves.csv` (reproduced exactly on the committed row order).

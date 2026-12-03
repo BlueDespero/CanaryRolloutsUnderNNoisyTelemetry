@@ -745,3 +745,61 @@ Questions for course staff live in `docs/staff-questions.md`; an entry here link
 - **Alternatives:** keep the composite as the headline (rejected: every trial reader asked what the unit means); the share of the attainable gain (95% against 82%), kept for the ladder in §5; per-1,000 counts for mild bugs (0.5 against 1.3), rejected as looking trivially small.
 - **Caveat to state:** harm to users barely differs (46 against 48 per 1,000), so the claim is "more mild bugs caught and faster shipping", not "fewer outages"; the speed result holds at the simulated traffic per check.
 - **Reopen if:** the course staff ask for a single score in the abstract.
+
+### D80. The paper moves to its own repository (2026-12-02, User)
+
+- **Decision:** the student writes in a new Overleaf project synced to its own private repository, `BlueDespero/pomdp-canary-paper`, created from a zip of `paper/` at `master` `fe1b274`. Amends D78's process: drafts no longer arrive on this repository's `master`.
+- **Why:** the first Overleaf project, synced to this repository, never held the whole repository. Its push (branch `overleaf-2026-12-02-0335`) deleted 276 files and reverted 12 code files; only its `paper/main.tex` was merged (`fe1b274`). A further push without a conflict would have landed those deletions on `master` directly.
+- **Process:** Claude reads drafts from the paper repository to review them, and pushes regenerated tables or figures there when they change, telling the student to pull in Overleaf. `paper/` in this repository stays the source of the generated files; the prose lives only in the paper repository.
+- **Reopen if:** the student wants the final `main.tex` copied back here for the archive at the end.
+
+### D81. The best rules on SARSOP's tuned symbols (2026-12-02, User; post hoc)
+
+- **Question (the student's):** the headline compares SARSOP on its tuned 16-symbol alphabet with the SPRT and CUSUM on the default 9, so the rules play at a lower resolution. How much of the headline is the alphabet?
+- **Plan, fixed before the run (`scripts/rules_tuned_symbols.py`):** tune the SPRT and CUSUM on SARSOP's alphabet with the headline protocol unchanged (the same grids, 200 releases per health on the tuning seed), score them on the evaluation seed (1,500 per health) paired with SARSOP, at both drifts. Report share of the attainable gain, mild-bug releases shipped, minutes to ship, healthy releases rolled back, and SARSOP's paired lead.
+- **Prediction:** the rules improve on 16 symbols, mostly in mild bugs shipped (D77: a tuned per-stage belief rule on these symbols reaches 94%); SARSOP keeps a lead of about the size of its like-for-like lead on 9 symbols (+0.94 outage-min/100 over the SPRT).
+- **Status:** post hoc; it does not replace the pre-registered headline, but the paper should report it next to the like-for-like row.
+
+### D81 (extension, 2026-12-02, User): the trade-off frontier, fairly (post hoc)
+
+The student asked whether SARSOP is "worse, just faster" and approved four analyses. Fixed before any run (`scripts/frontier.py`):
+
+1. **Matched-budget frontier comparison.** For mild-bug budgets 2%, 1.5%, 1%, 0.75% and 0.5% (share of mild-bug releases shipped), with wrong rollbacks at most 0.2% (the headline SPRT's rate), choose on the *tuning* seed (500 releases per health) the fastest rule setting (SPRT or CUSUM grid) and the fastest SARSOP harm weight (0.25-8, `run_iter4.HARM_WEIGHTS`, cached solves) that meet the budget. Score both on the *evaluation* seed (1,500 per health), paired, with 95% bootstrap intervals (2,000 resamples of release indices within health) on the differences in minutes to ship a healthy release, mild bugs shipped, wrong rollbacks and harm. Both drifts.
+2. **Intervals on the headline's components:** the same paired bootstrap for SARSOP against the headline SPRT and CUSUM (9 symbols), and SARSOP on 9 symbols against them.
+3. **Like-for-like frontier:** item 1 with SARSOP solved on the rules' 9 symbols (the `fixed` solution of each harm-weight solve) against the rules on 9 symbols; and SARSOP's tuned alphabet against the rules on that alphabet.
+4. **Rules on raw numbers:** an SPRT and a CUSUM whose window evidence is the log likelihood ratio of the window's raw error count and latency shift under the model (the D76 raw likelihood, no floor), same grids; in items 1-2 against SARSOP on its tuned symbols.
+
+**Prediction:** at every budget SARSOP (any alphabet) ships healthy releases faster than the best rule on the same input, by several minutes, with intervals excluding zero at the fitted drift; raw-number rules are the strongest rules but stay slower than SARSOP at equal mild-bug budgets. **Reopen if** a rule input matches SARSOP's speed at some budget.
+
+### D82. Equivalence bounds for the real-data matched-budget comparisons (2026-12-03, User; post hoc)
+
+- **Why:** the student asked what a definitive real-data outcome would take. A clear win is out of reach with the public samples (held-out intervals about ±10-15 points), but a bounded statement is not: "at equal noise, no difference larger than X points".
+- **Plan, fixed before computing:** for the held-out matched-budget comparisons of D77 (`heldout_budget.py`: settings chosen on Mozilla T6+T6b, scored on T6h; budgets 10% and 15%), add 90% bootstrap intervals (the same 2,000 resamples, seed 79) for the differences in detection and in wrong flags. Two one-sided tests at 5% (TOST, Schuirmann 1987): a pair is **equivalent within m** if the 90% interval lies inside (−m, +m). Margins: **10 points (primary)** and 5 points (secondary), for detection; the wrong-flag difference is reported beside it.
+- **Caveat stated in the paper:** the margins are chosen after seeing that held-out intervals are about ±10-15 points wide, so they are a description of what the data can rule out, not a pre-registered test.
+- **Prediction:** at 15%, SARSOP (static, as solved) against SPRT and CUSUM is equivalent within 10 points or close to it; nothing is equivalent within 5.
+
+### D83. A per-series calibrated observation model on real Mozilla alerts (2026-12-03, User; post hoc)
+
+- **Why:** on real calm latency the model's flags fire 3-5 times too often (T1), and every method flags about twice its noise budget on the held-out period (D77). Real deployment tools calibrate on each service's own baseline; our model uses one drift τ = 0.0344 for every benchmark, whose noise in fact ranges widely. The student chose to spend up to a day on whether calibrating the noise per series changes the real-data verdict.
+- **Method, fixed before any run (`scripts/calibrated_real.py`):**
+  - For each Mozilla case (T6, T6b, T6h; latency only), estimate the series' drift from its pre-alert windows (the 24 hours before the alert, already in each replay segment): τ̂ = 1.4826 × median absolute deviation of the latency shifts. With fewer than 5 pre-alert windows, use τ = 0.0344.
+  - Snap τ̂ to the grid τ ∈ {0.0086, 0.0172, 0.0344, 0.0688, 0.1376, 0.2752} (powers of two around the fitted drift; nearest on a log scale, clipped to the ends).
+  - Per grid value: SARSOP re-solved on the latency-only model with that drift and the headline alphabet (900 s limit, cached); the tuned SPRT and CUSUM settings (headline) read the default-alphabet latency-only model with that drift. Everything else as in the D71/D74 replays (fitted drift's other parameters, fixed stage, the same segments).
+  - **Analyses:** (a) as-solved verdicts (D68 rule, D74 pooling and bootstrap) for calibrated SARSOP against the calibrated tuned SPRT and CUSUM, and against the uncalibrated tuned SPRT, on T6+T6b pooled and on T6h; (b) the D77 held-out matched-budget protocol with three calibrated families added (a threshold dial on calibrated SARSOP's P(bad), 40 thresholds as D76; the calibrated SPRT grid; the calibrated CUSUM grid), selection on T6+T6b, scored on T6h, budgets 10% and 15%, the uncalibrated families kept for reference.
+- **Primary outcome:** (b) at 15%: calibrated SARSOP dial minus the best calibrated rule family, detection and wrong flags on T6h, with the D68 verdict.
+- **Prediction (honest):** calibration lowers every method's noise flags; whether SARSOP gains relative to the rules is open. A "SARSOP better" held-out verdict would be reported as post hoc but held-out; a tie or loss is reported the same way.
+- **Reopen if:** too few cases fall on some grid values to solve for (then merge neighbouring values and say so).
+
+### D84. The headline after D81: speed at equal safety (2026-12-03; the student's choice of 2 Dec, applied to the results)
+
+- **Decision:** the paper's simulation headline becomes "at equal mild-bug rates, SARSOP ships healthy releases about 20% faster than the best tuned rule, whatever the rule reads" (D81, figure `tradeoff`), with the pre-registered overall score (+1.42 [1.23, 1.61] outage-min/100 over the SPRT) as the formal test. It **supersedes D79's abstract numbers** ("mild bugs shipped 1.9% vs 5.2%"; "no wrong rollbacks").
+- **Why:** D81 showed that the mild-bug gap depends on the rules' input (the SPRT on 16 symbols or raw numbers ships fewer mild bugs than SARSOP) and the wrong-rollback gap is not significant (0 vs 3 of 1,500), while the speed advantage holds at every matched mild-bug budget, both drifts and all three inputs (+5 to +15 minutes, intervals far from zero), and SARSOP keeps an overall lead over the strongest rule found (CUSUM on raw numbers, +0.70 [+0.57, +0.87]).
+- **Status:** the frontier comparison is post hoc and is labelled so; the pre-registered overall comparison is unchanged.
+- **Open for the student:** whether the trade-off figure replaces Table `tab:per1000` in the body or joins it (space).
+
+### D85. Outcome of the freeze regeneration check (2026-12-03)
+
+- **What ran** (`run_all.py --fresh --analysis-only --posthoc`, resumed step by step across about a dozen container restarts on 2-3 Dec): every step that feeds a number, table or figure in the paper reproduced its committed output. Differences were only row order (parallel writes) or run times, except two summaries whose bootstrap follows row order (`fair_tests_curves.csv` reproduced exactly on the committed row order; `offset_onset_decisions.csv` gives the same estimates and verdicts, intervals moving by up to 4.2 points because its input is now written sorted, and was recommitted). Figures were redrawn in the D77 STIX style with tighter wrapped labels; no data changed.
+- **Not rerun** (each longer than the time between restarts; committed outputs kept, none in the paper's body): `d61_offset` (re-solves the 56-state model for over an hour), `d68_ibm` (about 8 hours), `e3_stage_run` and its summary (about 2.5 hours; appendix E3), `d76_traces` (about 4 hours at the observed rate) and `d76_ibm_replay`/`d76_ibm_summary`.
+- **Tag:** D59/D78 tie `paper-freeze` to a clean check. The check is clean for everything it covered; whether to tag with these five steps documented as unrerun is the student's call (recommended: tag, with this entry as the record).
+- Full step list: the scratchpad verdicts, copied into `docs/handover.md`.

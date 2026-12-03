@@ -34,7 +34,7 @@ from canary.policies import (
     _BeliefTracking,
     p_bad,
 )
-from canary.rawfilter import _RawMixin
+from canary.rawfilter import _RawMixin, _RawRatioMixin
 
 
 class Replayer:
@@ -86,7 +86,7 @@ class Replayer:
             params, model = self.calibrated(int(n_bin[i]), float(r_bin[i]))
             if isinstance(policy, (_BeliefTracking, SprtPolicy)):
                 policy.model = model
-            if isinstance(policy, _RawMixin):  # D76: the raw-number filter needs the window's calibration
+            if isinstance(policy, (_RawMixin, _RawRatioMixin)):  # D76: the raw-number filter needs the window's calibration
                 policy.params = params
             o = self.symbol(params, int(w.errors), float(w.latency_shift))
             policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))
@@ -125,7 +125,7 @@ class Replayer:
         for i, w in enumerate(windows.itertuples(index=False)):
             params, model = self.calibrated(int(n_bin[i]), float(r_bin[i]))
             policy.model = model
-            if isinstance(policy, _RawMixin):
+            if isinstance(policy, (_RawMixin, _RawRatioMixin)):
                 policy.params = params
             o = self.symbol(params, int(w.errors), float(w.latency_shift))
             policy.see_telemetry(obs.Telemetry(int(w.requests), int(w.errors), float(w.latency_shift)))

@@ -1,0 +1,9 @@
+variant,main_drift,test,policy,detected_share,wrong_flag_share,n_bad,n_noise
+calibrated,0.0344,pooled (cases),SARSOP,0.4609,0.14,115,450
+calibrated,0.0344,pooled (cases),calibrated tuned CUSUM,0.6087,0.1578,115,450
+calibrated,0.0344,pooled (cases),calibrated tuned SPRT,0.6087,0.1556,115,450
+calibrated,0.0344,pooled (cases),uncalibrated tuned SPRT,0.3913,0.1067,115,450
+calibrated,0.0344,t6h,SARSOP,0.3977,0.2414,88,203
+calibrated,0.0344,t6h,calibrated tuned CUSUM,0.4773,0.2956,88,203
+calibrated,0.0344,t6h,calibrated tuned SPRT,0.4886,0.2956,88,203
+calibrated,0.0344,t6h,uncalibrated tuned SPRT,0.2841,0.1921,88,203

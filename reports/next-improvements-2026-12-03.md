@@ -1,0 +1,14 @@
+# Proposed next improvements (3 Dec 2026, for the student's approval)
+
+Tonight's agreed work is done or running: the trade-off frontier (D81, new headline D84), the equivalence bounds (D82), per-series calibration (D83, negative), packs for §3-§8, a code review with fixes, and the regeneration check (running). These are further options, in order of value for the paper. None starts without your OK.
+
+| # | Proposal | Why it matters | Effort | Risk |
+|---|---|---|---|---|
+| 1 | **A heavy-tailed latency model on real data.** Replace the normal latency noise in O by a Student-t (3 degrees of freedom) with the fitted scale; re-solve SARSOP; select on Mozilla T6+T6b, score once on the held-out T6h with the D77 matched-budget protocol. Plan and prediction written first. | D83 showed the real-data problem is the *shape* of the noise (occasional large calm-window jumps), not its size. This is the direct test of that diagnosis, and the only remaining route to a real-data improvement. A positive result would be post hoc but held out; a negative one sharpens §7. | 3-4 h | Moderate chance of a null result |
+| 2 | **Assemble the appendix and check the page budget.** Put the appendix floats (2× drift trade-off, ladder table, all real-data rows, bounds, value ceiling) after the references, build, and report what fits in 6 pages under both readings of the rules (staff question 6). | You will need to decide what goes in the body; this gives exact numbers instead of estimates. | 1 h | None |
+| 3 | **The speed advantage in the wrong-model worlds.** Rerun the frontier comparison (rules on raw numbers vs SARSOP) in 3 pre-registered wrong-model worlds (noisier errors, more drift, silent share 70%). | §5's new headline is post hoc and shown only in the assumed world; a reviewer may ask whether it survives misspecification, as the overall score does (69 of 72). | 2 h | Low |
+| 4 | **Rubric check of each finished section.** After you finish a section, a role-played TA scores it against the course rubric (critique only, as in the trial rounds). | Catches what the grader will mark down while there is time to fix it. | 15 min per section | None |
+| 5 | **Make the repository presentable for a public link.** README for a reader, licence, data-source licences listed, large intermediate files noted, a "reproduce the paper" path checked. | Only if you choose a public link in §4 (reproducibility is graded). | 1-2 h | None |
+| 6 | **Peer-review preparation (due 11 Dec).** A one-page checklist of what a good AA228 peer review covers, from the rubric and the course page, for your own reviews (no review text). | Saves time next week. | 30 min | None |
+
+**My recommendation:** 2 and 4 now (they help the paper directly and cost little), 1 if you want one more shot at real data, 3 if time allows. 5 only if you choose a public repository; 6 next week.

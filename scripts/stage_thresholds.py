@@ -38,7 +38,7 @@ import pickle
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -48,7 +48,11 @@ from value_ceiling import OUTAGE_MIN_PER_100, references
 
 from canary import experiment as ex
 from canary import simulate as sim
-from canary.policies import AlphaVectorPolicy, BeliefThreshold, StageBeliefBand, StageBeliefThreshold
+from canary.policies import (
+    AlphaVectorPolicy,
+    StageBeliefBand,
+    StageBeliefThreshold,
+)
 
 N_TUNE, N_EVAL, SWEEPS = 1000, 1500, 3
 CHECKPOINTS = Path(__file__).resolve().parent.parent / ".cache" / "stage_thresholds"
@@ -83,7 +87,7 @@ def resume_points(log_path: Path) -> dict:
         if m:
             out[(m.group(1), float(m.group(2)))] = (ast.literal_eval(m.group(4)), int(m.group(3)), False)
         d = re.match(r"^DONE (per-stage [^:]*?), drift ([0-9.]+):", line)
-        if d:
+        if d and (d.group(1), float(d.group(2))) in out:  # a job finished from its checkpoint logs no sweeps
             x, sweep, _ = out[(d.group(1), float(d.group(2)))]
             out[(d.group(1), float(d.group(2)))] = (x, sweep, True)
     return out
@@ -95,7 +99,7 @@ def tune(drift: float, variant: str, resume=None) -> tuple[object, list[dict]]:
     model, params = model_for(sol, alphabet)
     n = len(params.stages)
 
-    @lru_cache(maxsize=None)
+    @cache
     def value(x) -> float:
         return sim.summarise(sim.run(model, params, make(kind, x, variant), N_TUNE, ex.SEED_TUNE), params.prior)["return"]
 
