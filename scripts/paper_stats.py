@@ -43,27 +43,32 @@ N_EVAL = 1500  # evaluation releases per health state (run_iter2.py)
 BOOT = 2000
 
 
-def margins() -> pd.DataFrame:
+def margins(like_for_like: bool = False) -> pd.DataFrame:
+    """SARSOP minus the best rule in every reported comparison.
+
+    Default: the pre-registered pairing (SARSOP on its tuned symbols against rules on the 9
+    default ones). ``like_for_like`` (D88): SARSOP on the same 9 default symbols as the rules.
+    """
+    m, se, vs = (("fixed_minus_best_baseline", "fixed_minus_best_baseline_se", "best_baseline_9") if like_for_like
+                 else ("sarsop_minus_best_baseline", "sarsop_minus_best_baseline_se", "best_baseline"))
     rows = []
     for c in json.loads((RES / "sweep_checks.json").read_text()):
         knob = c["varied"]
         label = "main" if knob == "main" else f"{knob} = {c[knob]}"
         rows.append({"family": "sweep", "main_drift": c["drift"],
                      "case": label if knob != "drift" else f"drift {c['drift']:g} (drift sweep point)",
-                     "versus": c["best_baseline"], "margin": c["sarsop_minus_best_baseline"],
-                     "se": c["sarsop_minus_best_baseline_se"], "post_hoc": False})
+                     "versus": c[vs], "margin": c[m], "se": c[se], "post_hoc": False})
     for c in json.loads((RES / "misspec_checks.json").read_text())["misspecified"]:
         rows.append({"family": "wrong-model world", "main_drift": c["main_drift"], "case": c["world"],
-                     "versus": c["best_baseline"], "margin": c["sarsop_minus_best_baseline"],
-                     "se": c["sarsop_minus_best_baseline_se"], "post_hoc": bool(c.get("post_hoc"))})
+                     "versus": c[vs], "margin": c[m], "se": c[se], "post_hoc": bool(c.get("post_hoc"))})
     for c in json.loads((RES / "costs_checks.json").read_text()):
         rows.append({"family": "price", "main_drift": c["main_drift"], "case": f"{c['price']} = {c['value']}",
-                     "versus": c["best_baseline"], "margin": c["sarsop_minus_best_baseline"],
-                     "se": c["sarsop_minus_best_baseline_se"], "post_hoc": False})
+                     "versus": c[vs], "margin": c[m], "se": c[se], "post_hoc": False})
     cusum = pd.read_csv(RES / "cusum_table.csv")
+    cm_, cs_ = ("fixed_minus_policy", "se_fixed_paired") if like_for_like else ("sarsop_minus_policy", "se_paired")
     for r in cusum[cusum.policy.str.startswith("B8")].itertuples():
         rows.append({"family": "CUSUM (D57)", "main_drift": r.main_drift, "case": "main", "versus": r.policy,
-                     "margin": r.sarsop_minus_policy, "se": r.se_paired, "post_hoc": False})
+                     "margin": getattr(r, cm_), "se": getattr(r, cs_), "post_hoc": False})
     t = pd.DataFrame(rows)
     t["z"] = t.margin / t.se
     t["p_one_sided"] = stats.norm.sf(t.z)
@@ -257,13 +262,30 @@ def report(m: pd.DataFrame, r: pd.DataFrame, b: pd.DataFrame, lad: pd.DataFrame)
     return "\n".join(lines) + "\n"
 
 
+def report_like_for_like(m: pd.DataFrame) -> str:
+    """Section 5 of stats.md: the same margins with SARSOP on the rules' 9 symbols (D88)."""
+    lines = ["", "## 5. Like for like: SARSOP on the same 9 symbols as the rules (D88)", "",
+             f"- {len(m)} margins; 95% intervals: {int((m.verdict_95 == 'win').sum())} wins, "
+             f"{int((m.verdict_95 == 'tie').sum())} ties, {int((m.verdict_95 == 'loss').sum())} losses; "
+             f"after Holm over all {len(m)}: {int(m.win_after_holm.sum())} wins remain.",
+             f"- Median margin {m.margin_min_per_100.median():+.2f} outage-min / 100 releases "
+             f"({60 * m.margin_min_per_100.median():+.0f} bad requests per release).", "",
+             "| family | main drift | case | versus | margin (outage-min / 100) | verdict |", "|---|---|---|---|---|---|"]
+    for t in m[m.verdict_95 != "win"].itertuples():
+        lines.append(f"| {t.family} | {t.main_drift:g} | {t.case}{' (post hoc)' if t.post_hoc else ''} | {t.versus} | "
+                     f"{fmt_margin(t.margin, t.se)} | {t.verdict_95}{'; ' + t.tost if t.tost else ''} |")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     m, r, b, lad = margins(), rates(), ibm(), ladder()
+    m9 = margins(like_for_like=True)  # D88: SARSOP on the rules' 9 symbols
+    m9.to_csv(RES / "stats_margins_9.csv", index=False, float_format="%.6g")
     lad.to_csv(RES / "stats_ladder.csv", index=False, float_format="%.6g")
     m.to_csv(RES / "stats_margins.csv", index=False, float_format="%.6g")
     r.to_csv(RES / "stats_rates.csv", index=False, float_format="%.6g")
     b.to_csv(RES / "stats_ibm.csv", index=False, float_format="%.6g")
-    text = report(m, r, b, lad)
+    text = report(m, r, b, lad) + report_like_for_like(m9)
     (RES / "stats.md").write_text(text)
     print(text[:4000])
 

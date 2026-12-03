@@ -75,9 +75,14 @@ def evaluate(drift: float, best: dict) -> list[dict]:
                         name=label(best["h"], best["bake"], best["clear"]))
     runs = {"SARSOP": sim.run(sol.sarsop_model, sol.sarsop_params,
                               AlphaVectorPolicy(sol.sarsop.policy, name="SARSOP"), N_EVAL, ex.SEED_EVAL)}
-    for pol in (cusum, sol.tuned["B6 SPRT"], sol.tuned["B7 belief-threshold"]):
+    fixed = AlphaVectorPolicy(sol.fixed.policy, name=ex.FIXED_SARSOP)
+    for pol in (cusum, sol.tuned["B6 SPRT"], sol.tuned["B7 belief-threshold"], fixed):
         runs[pol.name] = sim.run(sol.model, sol.params, pol, N_EVAL, ex.SEED_EVAL)
-    return ex.summary_rows(runs, sol.params.prior, {"main_drift": drift})
+    rows = ex.summary_rows(runs, sol.params.prior, {"main_drift": drift})
+    for r in rows:  # like for like (D88): SARSOP on the 9 default symbols minus this rule
+        r["fixed_minus_policy"], r["se_fixed_paired"] = sim.paired_difference(
+            runs[ex.FIXED_SARSOP], runs[r["policy"]], sol.params.prior)
+    return rows
 
 
 def one_main(drift: float) -> tuple[dict, list[dict], list[str], list[dict]]:

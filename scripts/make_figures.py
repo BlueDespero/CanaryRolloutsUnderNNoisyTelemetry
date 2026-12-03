@@ -55,6 +55,8 @@ else:
 MEASURED, NOISY = MAINS = tuple(MAIN_DRIFTS)
 OUT = ROOT / "figures" / "paper" / (CALIBRATION if ITER5_FAMILY else "")  # D54: kept apart until the headline is chosen
 MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
+BAD = 60.0  # outage-min per 100 releases -> bad requests per release at 6,000 requests/min (D89)
+BAD_AXIS = "bad requests per release"
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
 INK, MUTED, GRID, CONTEXT = "#0b0b0b", "#52514e", "#e4e3df", "#b8b7b1"
 def _drift(x: float) -> str:
@@ -79,7 +81,7 @@ plt.rcParams.update({
 
 
 # D77 item 6: the status of every main-text candidate figure that does not set its own tag.
-STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; pre-registered except one world", "pareto_simple": "simulation; planned (iteration 4)",
+STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing post hoc (D88)", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
           "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
@@ -691,23 +693,32 @@ def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
     st_path = D57 / "stage_thresholds.csv"
     st = pd.read_csv(st_path) if st_path.exists() else pd.DataFrame(columns=["main_drift", "variant"])
     st = st[np.isclose(st.main_drift.astype(float), drift)].set_index("variant") if len(st) else st
-    add("Belief threshold: one threshold,\nno hold, no lookahead", *of(lambda s: _is_tuned(s, "B7 belief")),
+    add("Belief threshold, 9 symbols:\none threshold, no hold", *of(lambda s: _is_tuned(s, "B7 belief")),
         RULE_GREY, "planned (D57)")
     if full and "per-stage threshold" in st.index:
         r = st.loc["per-stage threshold"]
         add("Belief threshold per stage,\nno hold (post hoc)", r["return"], r.return_se, RULE_GREY, "post hoc (D77)")
-    add("CUSUM, tuned", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
-    add("SPRT, tuned (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
+    add("CUSUM, 9 symbols", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
+    add("SPRT, 9 symbols (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
     if "per-stage band" in st.index:
         r = st.loc["per-stage band"]
         add("Belief rule per stage, two\nthresholds and hold (post hoc)", r["return"], r.return_se, "#5f5e5a",
             "post hoc (D77)")
-    add("SARSOP, 9 fixed symbols", *of(lambda s: s == "SARSOP [fixed 9 symbols]"), "#8fb6e8", "pre-registered")
+    add("SARSOP, 9 symbols", *of(lambda s: s == "SARSOP [fixed 9 symbols]"), "#8fb6e8", "pre-registered")
     if full and "per-stage band, SARSOP's symbols" in st.index:
         r = st.loc["per-stage band, SARSOP's symbols"]
         add("Belief rule per stage with hold,\non SARSOP's symbols (post hoc)", r["return"], r.return_se, "#5f5e5a",
             "post hoc (D77)")
-    add("SARSOP (POMDP), tuned symbols", *of(lambda s: s == "SARSOP"), BLUE, "pre-registered")
+    # D88: the rules on SARSOP's 16 symbols, so each SARSOP bar has rules with the same input above it
+    sym_path = D57 / "rules_tuned_symbols.csv"
+    sym = pd.read_csv(sym_path) if sym_path.exists() else pd.DataFrame(columns=["main_drift", "return_se"])
+    if "return_se" in sym:
+        sym = sym[np.isclose(sym.main_drift, drift) & sym.symbols.str.startswith("16")].set_index("family")
+        for fam in ("CUSUM", "SPRT"):
+            if fam in sym.index:
+                add(f"{fam}, 16 symbols", sym.loc[fam, "return"], sym.loc[fam, "return_se"], RULE_GREY,
+                    "post hoc (D88)")
+    add("SARSOP, 16 symbols (tuned set)", *of(lambda s: s == "SARSOP"), BLUE, "pre-registered")
     if full:
         dist = pd.read_csv(D57 / "distilled_eval.csv")
         r = dist[np.isclose(dist.main_drift, drift) & dist.policy.str.contains("additive")].iloc[0]
@@ -724,18 +735,18 @@ def value_ceiling() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.9), sharey=True)
     for ax, d in zip(axes, MAINS):
         rows, oracle = ladder_rows(d, full=True)
-        oracle *= 10  # per 1,000 releases, as every body figure
+        oracle *= BAD  # bad requests per release, as every body figure (D89)
         for i, r in enumerate(rows):
-            ax.barh(i, 10 * r["gain"], color=r["color"], height=0.62, zorder=3)
-            ax.errorbar(10 * r["gain"], i, xerr=10 * r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
-            ax.text(oracle + 3, i, f"{10 * r['gain']:.0f} ({100 * r['share']:.0f}%)", va="center", fontsize=7,
+            ax.barh(i, BAD * r["gain"], color=r["color"], height=0.62, zorder=3)
+            ax.errorbar(BAD * r["gain"], i, xerr=BAD * r["half"], fmt="none", ecolor=INK, lw=0.7, zorder=4)
+            ax.text(oracle * 1.02, i, f"{BAD * r['gain']:.0f} ({100 * r['share']:.0f}%)", va="center", fontsize=7,
                     color=INK)
         ax.axvline(oracle, color=MUTED, lw=0.8, ls="--")
         ax.text(oracle, len(rows) - 0.35, f"visible-bug oracle {oracle:.0f}", ha="right", va="bottom", fontsize=6,
                 color=MUTED)
         ax.set_xlim(0, oracle * 1.35)
         ax.set_title(f"{DRIFT_STYLE[d][2]}", loc="left", fontsize=7)
-        ax.set_xlabel("Gain over ignoring telemetry\n(outage-equivalent minutes per 1,000 releases)")
+        ax.set_xlabel(f"Gain over ignoring telemetry\n({BAD_AXIS})")
         ax.grid(axis="y", visible=False)
         axes[0].set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=6.2)
     axes[0].set_ylim(-0.6, len(rows) + 0.3)
@@ -760,13 +771,13 @@ def status_tag(fig, text: str) -> None:
 
 
 def margins_forest() -> None:
-    """Every SARSOP-minus-best-rule margin the paper reports (results/<cal>/stats_margins.csv), per 1,000 releases.
+    """Every SARSOP-minus-best-rule margin like for like (results/<cal>/stats_margins_9.csv, D88), bad requests per release.
 
     D77 review rounds: one row per kind of change, one dot per comparison, colour only for the
     verdict; the two ties and the loss carry a letter and an in-figure key instead of long inline
     notes (round 3 found the notes cluttered), and the unit is per 1,000 releases like Table II.
     """
-    m = pd.read_csv(D57 / "stats_margins.csv")
+    m = pd.read_csv(D57 / "stats_margins_9.csv")  # D88: SARSOP on the rules' own 9 symbols
     fams = [("sweep", "one setting\nchanged (12)"), ("wrong-model world", "wrong model\n(14 worlds)"),
             ("price", "different\nprices (9)"), ("CUSUM (D57)", "against\nCUSUM (1)")]
     color = {"win": BLUE, "tie": "white", "loss": INK}
@@ -778,7 +789,7 @@ def margins_forest() -> None:
         y = i + rng.uniform(-0.22, 0.22, len(g))
         for (r, yy) in zip(g.itertuples(), y):
             v = r.verdict_95
-            x, half = 10 * r.margin_min_per_100, 10 * 1.96 * r.se_min_per_100
+            x, half = BAD * r.margin_min_per_100, BAD * 1.96 * r.se_min_per_100
             if v != "win":
                 yy = i + (0.22 if v == "tie" and fam == "wrong-model world" else 0.0) - (0.1 if v == "loss" else 0.0)
                 ax.plot([x - half, x + half], [yy, yy], color=INK, lw=0.8, zorder=2)
@@ -792,7 +803,7 @@ def margins_forest() -> None:
     ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=7.5)
     ax.set_ylim(len(fams) - 0.5, -0.8)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("SARSOP's advantage over the best rule\n(outage-equivalent minutes per 1,000 releases)")
+    ax.set_xlabel(f"SARSOP's advantage over the best rule\n({BAD_AXIS})")
     lo_x, hi_x = ax.get_xlim()
     ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7, color=MUTED)
     ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7, color=MUTED)
@@ -1223,20 +1234,20 @@ def overview() -> None:
     uses outage-equivalent minutes per 1,000 releases, the unit of the per-1,000 table.
     """
     rows, oracle = ladder_rows(MEASURED, full=False)
-    oracle *= 10
-    fig, a = plt.subplots(figsize=(3.5, 2.3))
+    oracle *= BAD
+    fig, a = plt.subplots(figsize=(3.5, 2.9))
     for i, r in enumerate(rows):
-        g, h = 10 * r["gain"], 10 * r["half"]
+        g, h = BAD * r["gain"], BAD * r["half"]
         a.barh(i, g, color=r["color"], height=0.62, zorder=3)
         a.errorbar(g, i, xerr=h, fmt="none", ecolor=INK, lw=0.7, zorder=4)
-        a.text(oracle + 3, i, f"{g:.0f}  ({100 * r['share']:.0f}% of max)", va="center", fontsize=7.5, color=INK)
+        a.text(oracle * 1.02, i, f"{g:.0f}  ({100 * r['share']:.0f}% of max)", va="center", fontsize=7.5, color=INK)
     a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=7.3)
     a.axvline(oracle, color=MUTED, lw=0.8, ls="--")
     a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.0f}", ha="right", va="bottom", fontsize=7,
            color=MUTED)
     a.set_xlim(0, oracle * 1.7)
     a.set_ylim(-0.6, len(rows) + 0.2)
-    a.set_xlabel("Gain over ignoring telemetry\n(outage-equivalent minutes per 1,000 releases)")
+    a.set_xlabel(f"Gain over ignoring telemetry\n({BAD_AXIS})")
     a.grid(axis="y", visible=False)
     fig.tight_layout()
     save(fig, "overview")
