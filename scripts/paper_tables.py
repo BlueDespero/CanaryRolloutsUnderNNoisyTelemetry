@@ -42,34 +42,97 @@ def pct(x: float, digits: int = 1) -> str:
 
 
 def model_table() -> str:
+    """Every model value, what it is based on and what else was tested (3 Dec: the student asked for named
+    sources instead of "assumed, swept", the basis of each assumption, and rows that do not blend)."""
     p = realistic_params(**MAIN)
     t = p.telemetry
     fit = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
-    prior = ", ".join(f"{x:.4g}" for x in p.prior)
+    ibm = fit["sources"]["ibm"]
+    s_lo, s_hi = min(x["s"] for x in ibm), max(x["s"] for x in ibm)
+    t_lo, t_hi = min(x["tau"] for x in ibm), max(x["tau"] for x in ibm)
     n = [round(s * t.requests_per_window) for s in p.stages]
-    # D77: a "Source" column (fitted, documented, assumed) replaces the internal decision numbers; after the
-    # trial review, only the values a reader needs (exact parameters are in the repository).
-    rows = [
-        ("Hidden health", "healthy (errors 0.1\\%); mild bug (errors 0.3\\%, latency +5\\%); critical bug (errors 5\\%, "
-         "latency doubled); silent bug (looks healthy)", "assumed, swept"),
-        ("Stages (observed)", "1, 5, 10, 25, 50\\% of users; then shipped (100\\%) or rolled back",
-         "industry stage sets"),
-        ("Actions", "progress, hold one more 5-minute window, roll back", "design"),
-        ("Observations", f"one symbol per window from errors and latency ({t.n_symbols} symbols by default; "
-         "SARSOP's cut-offs tuned)", "tuned like the rules"),
-        ("Canary traffic", f"{', '.join(f'{x:,}' for x in n)} requests per window, by stage", "assumed"),
-        ("Healthy noise", "latency drift and error-rate wobble from window to window",
-         "fitted, public data"),
-        ("Prior", f"{pct(MAIN['p_bad'], 0)} of releases are bad; {pct(MAIN['silent_share'], 0)} of those are silent",
-         "assumed, swept"),
-        ("Rewards", f"ship a healthy release $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
-         f"harm in outage-minutes; small cost per window", "assumed, swept"),
-        ("Unit", f"critical bug at 100\\% = {p.critical_outage_minutes:.2f} outage-minutes", "documented"),
-        ("Discount $\\gamma$", f"{p.gamma:g}", "assumed"),
+    rps = t.requests_per_window / 300
+
+    def pct_(x: float) -> str:
+        return f"{100 * x:g}\\%"
+
+    groups = [
+        ("Health of a release (hidden, fixed during a rollout)", [
+            ("Healthy", "errors 0.1\\%; latency unchanged",
+             "Assumed baseline, well inside the 99\\% success rate of Flagger's example gate~\\cite{flagger}",
+             "0.15\\% while the model assumes 0.1\\%"),
+            ("Mild bug", "errors 0.3\\%; latency $+$5\\%",
+             "Set below Kayenta's example latency tolerance ($+$10\\%), so it is hard to catch~\\cite{kayenta}",
+             "0.2\\% and $+$2.5\\%; 0.5\\% and $+$10\\%"),
+            ("Critical bug", "errors 5\\%; latency doubled",
+             "The mild end of public examples: the SRE Workbook's bad canary fails 20\\% of requests~\\cite{sre_workbook}",
+             "2\\% errors"),
+            ("Silent bug", "telemetry identical to healthy",
+             "21 of 30 injected faults in the RCAEval benchmark do not show in front-end metrics~\\cite{pham2025rcaeval}",
+             "--"),
+        ]),
+        ("Prior (before any window is seen)", [
+            ("Bad releases", f"{pct_(MAIN['p_bad'])} of releases; {pct_(MAIN['silent_share'])} of them silent",
+             "5\\%: change-failure rate of elite teams~\\cite{dora2024}. 30\\%: assumed, below RCAEval's 70\\%",
+             "bad: 1.7, 10, 15\\%; silent: 0, 60, 70\\%"),
+        ]),
+        ("Rollout and decisions", [
+            ("Stages", "1, 5, 10, 25, 50\\% of users; then shipped (100\\%) or rolled back",
+             "Similar to published schedules: Apple 1--2--5--10--20--50--100\\%~\\cite{apple_phased}, "
+             "Slack 2--10--25--50--75--100\\%~\\cite{slack_deploys}", "--"),
+            ("Step", "one 5-minute window of telemetry",
+             "The 5-minute analysis interval in Argo Rollouts' examples~\\cite{argorollouts}", "--"),
+            ("Actions", "progress; hold for one more window; roll back",
+             "The outcomes of a canary analysis step in Flagger and Argo Rollouts~\\cite{flagger,argorollouts}", "--"),
+        ]),
+        ("Telemetry (observation model)", [
+            ("Traffic", f"{t.requests_per_window:,.0f} requests per window ({rps:.0f}/s); the new version serves "
+             f"{n[0]:,} at 1\\% to {n[-1]:,} at 50\\%",
+             "Assumed mid-size service; RCAEval's benchmark loads are 10--200 requests/s~\\cite{pham2025rcaeval}",
+             "10,000 and 100,000 per window"),
+            ("Latency spread $\\sigma$", f"{t.sigma_log:g} (per request, log scale)",
+             "Assumed: a 99th percentile 10 times the median; long latency tails are common~\\cite{dean2013tail}",
+             "--"),
+            ("Error wobble $\\kappa$", f"{t.error_rate_cv:.2f}",
+             "Fitted: Wikimedia's canary against its main servers, 3,767 five-minute windows~\\cite{data_wikimedia}",
+             f"0 to {2 * t.error_rate_cv:.2f}; IBM data centres show {s_lo:.1f}--{s_hi:.1f}~\\cite{{data_ibm}}"),
+            ("Latency drift $\\tau$", f"{t.latency_drift:.3f} ({100 * t.latency_drift:.1f}\\%)",
+             "Fitted on the same Wikimedia windows~\\cite{data_wikimedia}",
+             f"0 to 0.36; IBM data centres show {t_lo:.2f}--{t_hi:.1f}~\\cite{{data_ibm}}"),
+            ("Symbols", "9: errors and latency each normal, elevated or severe (16 with a ``slight'' level)",
+             "Elevated: one-sided $p < 2.3\\%$ under healthy (two standard deviations); severe: past the midpoint "
+             "between mild and critical, like Kayenta's allowed/critical split~\\cite{kayenta}",
+             "the rules on 16 symbols and on raw numbers"),
+        ]),
+        ("Rewards (Table~\\ref{tab:reward})", [
+            ("Unit", f"$-1$ = a critical bug reaching all users = {p.critical_outage_minutes:.2f} outage-minutes",
+             "4.9\\% extra failed requests for 60 minutes; elite teams recover within an hour~\\cite{dora2024}; "
+             "outage-minute accounting as in the SRE Workbook~\\cite{sre_workbook}",
+             "harm weighted 0.25 to 8 times"),
+            ("Prices", f"ship healthy $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
+             f"$-${p.time_cost:g} per window; $-${p.inflight_cost:g} per window a bad release stays out",
+             "Assumed: a wrong rollback costs 2--4 engineer-hours; a window costs 5 minutes of attention; "
+             "$+$0.25 keeps deploying worthwhile; the last term rewards ending bad releases quickly",
+             "$+$0.05 to $+$1; $-$0.01 to $-$0.1; 0 to $-$0.005; 0 to $-$0.02"),
+            ("Discount $\\gamma$", f"{p.gamma:g}",
+             "Assumed: the delay cost it adds, $(1-\\gamma) \\times 0.25 \\approx 0.001$, equals the per-window cost",
+             "--"),
+        ]),
     ]
-    body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
-    return ("\\begin{tabular}{@{}p{0.19\\linewidth}p{0.5\\linewidth}p{0.21\\linewidth}@{}}\n\\toprule\n"
-            "Element & Value & Source \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+    lines = []
+    for k, (title, rows) in enumerate(groups):
+        if k:
+            lines.append("\\addlinespace[4pt]")
+        lines.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\")
+        lines.append("\\cmidrule(r){1-4}")
+        for i, (a, b, c, d) in enumerate(rows):
+            if i:
+                lines.append("\\addlinespace[2pt]")
+            lines.append(f"\\textbf{{{a}}} & {b} & {c} & {d} \\\\")
+    head = ("% generated by scripts/paper_tables.py from " + CAL_RESULTS.name + "; set as a full-width table (table*); needs \\usepackage{array}\n"
+            "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.11\\textwidth}>{\\raggedright\\arraybackslash}p{0.22\\textwidth}>{\\raggedright\\arraybackslash}p{0.40\\textwidth}>{\\raggedright\\arraybackslash}p{0.19\\textwidth}@{}}\n"
+            "\\toprule\nElement & Value & Based on & Also tested \\\\\n\\midrule\n")
+    return head + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n"
 
 
 STAGE_RULES = {"per-stage threshold": "belief threshold per stage, no hold$^*$",
