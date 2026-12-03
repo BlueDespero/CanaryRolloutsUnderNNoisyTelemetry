@@ -842,3 +842,11 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Honesty cost:** the pairing was pre-registered (D35/P). Dropping it is a post hoc change; it gave SARSOP the larger lead (+1.42 against +0.94 outage-min/100 on the 9-symbol set), so the change is conservative. The paper should say in one clause that the pre-registered comparison was replaced (the student's call how).
 - **Alternatives:** keep it once as the formal test (my earlier recommendation, D88); label the real-data table instead of rerunning it.
 - **Would reopen:** none expected.
+
+## D91 — Call the objective "total cost" in tables and figures (3 Dec 2026)
+
+- **Decided by:** the user ("I have a problem with 'Overall score behind SARSOP'… we introduced harm as a scoring unit and here we pivot to something else"), choosing the recommended option.
+- **Decision:** the last column of Table `tab:per1000` is headed "Total cost above SARSOP" with a table note: the objective of Eq. `eq:objective` times C, in bad-request equivalents per release, i.e. harm plus the Table `tab:reward` prices for each check and each wrong rollback, minus the (discounted) reward for shipping a healthy release. Fig. `fig:forest` ("Total cost SARSOP saves over the best rule") and Fig. `fig:overview` ("Total cost saved over ignoring telemetry") use the same name and unit.
+- **Alternatives:** split the column into harm, waiting and wrong-rollback parts (wider table, no single ranking number); drop it (the 63-of-72 result and both figures are measured in it, so it would still need explaining).
+- **Reason:** harm and the objective are different quantities, and the table showed them side by side with no definition. Example: on the 16-symbol set the SPRT causes less harm than SARSOP (270 against 278 bad requests per release) but costs 86 more, because it ships later (34 against 26 minutes) and wrongly rolls back 0.5% of healthy releases.
+- **Would reopen:** a reader or grader finding "bad-request equivalents" unclear.

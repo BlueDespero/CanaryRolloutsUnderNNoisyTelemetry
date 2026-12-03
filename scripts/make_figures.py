@@ -57,6 +57,7 @@ OUT = ROOT / "figures" / "paper" / (CALIBRATION if ITER5_FAMILY else "")  # D54:
 MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
 BAD = 60.0  # outage-min per 100 releases -> bad requests per release at 6,000 requests/min (D89)
 BAD_AXIS = "bad requests per release"
+COST_AXIS = "bad-request equivalents per release"  # D91: the objective, not harm
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
 INK, MUTED, GRID, CONTEXT = "#0b0b0b", "#52514e", "#e4e3df", "#b8b7b1"
 def _drift(x: float) -> str:
@@ -746,7 +747,7 @@ def value_ceiling() -> None:
                 color=MUTED)
         ax.set_xlim(0, oracle * 1.35)
         ax.set_title(f"{DRIFT_STYLE[d][2]}", loc="left", fontsize=7)
-        ax.set_xlabel(f"Gain over ignoring telemetry\n({BAD_AXIS})")
+        ax.set_xlabel(f"Total cost saved over ignoring telemetry\n({COST_AXIS})")
         ax.grid(axis="y", visible=False)
         axes[0].set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=6.2)
     axes[0].set_ylim(-0.6, len(rows) + 0.3)
@@ -805,7 +806,7 @@ def margins_forest() -> None:
     ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=7.5)
     ax.set_ylim(len(fams) - 0.5, -0.8)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel(f"SARSOP's advantage over the best rule\n({BAD_AXIS})")
+    ax.set_xlabel(f"Total cost SARSOP saves over the best rule\n({COST_AXIS})")
     lo_x, hi_x = ax.get_xlim()
     ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7, color=MUTED)
     ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7, color=MUTED)
@@ -1250,7 +1251,7 @@ def overview() -> None:
            color=MUTED)
     a.set_xlim(0, oracle * 1.7)
     a.set_ylim(-0.6, len(rows) + 0.2)
-    a.set_xlabel(f"Gain over ignoring telemetry\n({BAD_AXIS})")
+    a.set_xlabel(f"Total cost saved over ignoring telemetry\n({COST_AXIS})")
     a.grid(axis="y", visible=False)
     fig.tight_layout()
     save(fig, "overview")
