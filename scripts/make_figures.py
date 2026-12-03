@@ -81,10 +81,10 @@ plt.rcParams.update({
 
 
 # D77 item 6: the status of every main-text candidate figure that does not set its own tag.
-STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing post hoc (D88)", "pareto_simple": "simulation; planned (iteration 4)",
+STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing post hoc (D88, D90)", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation; pre-registered", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
+          "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows post hoc (D88)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
           "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
 
 
