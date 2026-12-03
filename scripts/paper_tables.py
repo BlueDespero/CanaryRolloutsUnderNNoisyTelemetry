@@ -99,9 +99,9 @@ def model_table() -> str:
             ("Latency drift $\\tau$", f"{t.latency_drift:.3f} ({100 * t.latency_drift:.1f}\\%)",
              "Fitted on the same Wikimedia windows~\\cite{data_wikimedia}",
              f"0 to 0.36; IBM data centres show {t_lo:.2f}--{t_hi:.1f}~\\cite{{data_ibm}}"),
-            ("Symbols", "9: errors and latency each normal, elevated or severe (16 with a ``slight'' level)",
-             "Elevated: one-sided $p < 2.3\\%$ under healthy (two standard deviations); severe: past the midpoint "
-             "between mild and critical, like Kayenta's allowed/critical split~\\cite{kayenta}",
+            ("Symbols", "9 (16 in SARSOP's tuned set)",
+             "Cut-offs from the two-standard-deviation rule; the severe level mirrors Kayenta's allowed/critical "
+             "split~\\cite{kayenta}",
              "the rules on 16 symbols and on raw numbers"),
         ]),
         ("Rewards (Table~\\ref{tab:reward})", [
@@ -109,11 +109,12 @@ def model_table() -> str:
              "4.9\\% extra failed requests for 60 minutes; elite teams recover within an hour~\\cite{dora2024}; "
              "outage-minute accounting as in the SRE Workbook~\\cite{sre_workbook}",
              "harm weighted 0.25 to 8 times"),
-            ("Prices", f"ship healthy $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
-             f"$-${p.time_cost:g} per window; $-${p.inflight_cost:g} per window a bad release stays out",
-             "Assumed: a wrong rollback costs 2--4 engineer-hours; a window costs 5 minutes of attention; "
-             "$+$0.25 keeps deploying worthwhile; the last term rewards ending bad releases quickly",
-             "$+$0.05 to $+$1; $-$0.01 to $-$0.1; 0 to $-$0.005; 0 to $-$0.02"),
+            ("Prices", "as in Table~\\ref{tab:reward}",
+             "Assumed: shipping a healthy release is worth enough to keep deploying; a wrong rollback costs 2--4 "
+             "engineer-hours; a window costs 5 minutes of attention; a bad release that stays out costs extra, so "
+             "it is ended quickly",
+             "ship $+$0.05 to $+$1; wrong rollback $-$0.01 to $-$0.1; window 0 to $-$0.005; bad release out 0 to "
+             "$-$0.02"),
             ("Discount $\\gamma$", f"{p.gamma:g}",
              "Assumed: the delay cost it adds, $(1-\\gamma) \\times 0.25 \\approx 0.001$, equals the per-window cost",
              "--"),

@@ -35,13 +35,13 @@ Element & Value & Based on & Also tested \\
 \addlinespace[2pt]
 \textbf{Latency drift $\tau$} & 0.034 (3.4\%) & Fitted on the same Wikimedia windows~\cite{data_wikimedia} & 0 to 0.36; IBM data centres show 0.15--1.1~\cite{data_ibm} \\
 \addlinespace[2pt]
-\textbf{Symbols} & 9: errors and latency each normal, elevated or severe (16 with a ``slight'' level) & Elevated: one-sided $p < 2.3\%$ under healthy (two standard deviations); severe: past the midpoint between mild and critical, like Kayenta's allowed/critical split~\cite{kayenta} & the rules on 16 symbols and on raw numbers \\
+\textbf{Symbols} & 9 (16 in SARSOP's tuned set) & Cut-offs from the two-standard-deviation rule; the severe level mirrors Kayenta's allowed/critical split~\cite{kayenta} & the rules on 16 symbols and on raw numbers \\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{Rewards (Table~\ref{tab:reward})}} \\
 \cmidrule(r){1-4}
 \textbf{Unit} & $-1$ = a critical bug reaching all users = 2.94 outage-minutes & 4.9\% extra failed requests for 60 minutes; elite teams recover within an hour~\cite{dora2024}; outage-minute accounting as in the SRE Workbook~\cite{sre_workbook} & harm weighted 0.25 to 8 times \\
 \addlinespace[2pt]
-\textbf{Prices} & ship healthy $+$0.25; wrong rollback $-$0.03; $-$0.001 per window; $-$0.005 per window a bad release stays out & Assumed: a wrong rollback costs 2--4 engineer-hours; a window costs 5 minutes of attention; $+$0.25 keeps deploying worthwhile; the last term rewards ending bad releases quickly & $+$0.05 to $+$1; $-$0.01 to $-$0.1; 0 to $-$0.005; 0 to $-$0.02 \\
+\textbf{Prices} & as in Table~\ref{tab:reward} & Assumed: shipping a healthy release is worth enough to keep deploying; a wrong rollback costs 2--4 engineer-hours; a window costs 5 minutes of attention; a bad release that stays out costs extra, so it is ended quickly & ship $+$0.05 to $+$1; wrong rollback $-$0.01 to $-$0.1; window 0 to $-$0.005; bad release out 0 to $-$0.02 \\
 \addlinespace[2pt]
 \textbf{Discount $\gamma$} & 0.995 & Assumed: the delay cost it adds, $(1-\gamma) \times 0.25 \approx 0.001$, equals the per-window cost & -- \\
 \bottomrule
