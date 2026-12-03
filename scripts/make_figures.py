@@ -762,7 +762,8 @@ FOREST_FAMILY = {"sweep": "one setting changed\n(12 settings x 2 drifts)",
                  "price": "different prices\n(9 settings x 2 drifts)", "CUSUM (D57)": "against CUSUM\n(2 drifts)"}
 FOREST_NOTE = {"post-hoc: canary 5.3% slower for every release": "canary steadily 5.3% slower (post hoc)",
                "healthy errors 0.15% (monitoring assumes 0.1%)": "healthy errors 0.15%,\nmodel assumes 0.1%",
-               "error_cv = 0.0": "no error-rate wobble"}
+               "error_cv = 0.0": "no error-rate wobble",
+               "latency drift 0.3626": "latency drift 10 times the fitted value"}
 
 
 def status_tag(fig, text: str) -> None:
@@ -774,8 +775,9 @@ def margins_forest() -> None:
     """Every SARSOP-minus-best-rule margin like for like (results/<cal>/stats_margins_9.csv, D88), bad requests per release.
 
     D77 review rounds: one row per kind of change, one dot per comparison, colour only for the
-    verdict; the two ties and the loss carry a letter and an in-figure key instead of long inline
-    notes (round 3 found the notes cluttered), and the unit is per 1,000 releases like Table II.
+    verdict. Like for like (D88, D90) there are 7 ties and 2 losses, so only the losses carry a
+    letter and an in-figure key; ties are hollow dots with their interval (round 3 found inline
+    notes cluttered). The unit is bad requests per release, like Table per1000 (D89).
     """
     m = pd.read_csv(D57 / "stats_margins_9.csv")  # D88: SARSOP on the rules' own 9 symbols
     fams = [("sweep", "one setting\nchanged (12)"), ("wrong-model world", "wrong model\n(14 worlds)"),
@@ -791,9 +793,9 @@ def margins_forest() -> None:
             v = r.verdict_95
             x, half = BAD * r.margin_min_per_100, BAD * 1.96 * r.se_min_per_100
             if v != "win":
-                yy = i + (0.22 if v == "tie" and fam == "wrong-model world" else 0.0) - (0.1 if v == "loss" else 0.0)
                 ax.plot([x - half, x + half], [yy, yy], color=INK, lw=0.8, zorder=2)
-                letter = "ABC"[len(keys)]
+            if v == "loss":
+                letter = "ABCDEFGH"[len(keys)]
                 keys.append(f"{letter}  {v}: {FOREST_NOTE.get(r.case, r.case).replace(chr(10), ' ')}")
                 ax.annotate(letter, (x, yy), xytext=(0, 5), textcoords="offset points", ha="center", va="bottom",
                             fontsize=7.5, weight="bold", color=INK)
@@ -807,10 +809,11 @@ def margins_forest() -> None:
     lo_x, hi_x = ax.get_xlim()
     ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7, color=MUTED)
     ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7, color=MUTED)
-    fig.text(0.02, 0.01, "\n".join(keys + ["one dot = one comparison"]), ha="left", va="bottom", fontsize=7,
+    fig.text(0.02, 0.01, "\n".join(keys + ["hollow = tie (95% interval crosses 0)", "one dot = one comparison"]),
+             ha="left", va="bottom", fontsize=7,
              color=INK, linespacing=1.3)
     wins, ties, losses = (int((m.verdict_95 == v).sum()) for v in ("win", "tie", "loss"))
-    ax.set_title(f"SARSOP wins {wins} of {len(m)} comparisons: {ties} ties, {losses} loss", loc="left",
+    ax.set_title(f"SARSOP wins {wins} of {len(m)} comparisons: {ties} ties, {losses} loss{'es' if losses != 1 else ''}", loc="left",
                  fontsize=8, pad=12)
     fig.subplots_adjust(left=0.2, right=0.97, top=0.87, bottom=0.36)
     save(fig, "margins_forest")
