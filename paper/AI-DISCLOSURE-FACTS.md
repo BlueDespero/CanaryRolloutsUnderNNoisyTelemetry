@@ -15,14 +15,14 @@ D59 also named Claude Fable 5.2. No commit or transcript in this repository show
 ## What the student wrote
 
 - Every sentence of the paper, captions included, and the disclosure paragraph (course rule D7). The skeleton `paper/main.tex` holds keywords only.
-- The project decisions: each user decision is recorded with its date in `docs/decisions.md` (D1-D84).
+- The project decisions: each user decision is recorded with its date in `docs/decisions.md` (D1-D87).
 
 ## How the paper was written (2-4 Dec)
 
 - The student wrote each section in Overleaf, in a separate repository (`BlueDespero/pomdp-canary-paper`, D80), section by section.
 - Claude supplied, per section, a "section pack" of facts, sources, plain explanations and pitfalls (`notes/packs/` in the paper repository), and reviewed each draft with comments of the form "you wrote / the issue / what is true", without writing replacement sentences (CLAUDE.md, 2 Dec).
 - Claude fixed formatting directly in `main.tex` (LaTeX markup, math notation, dashes), moved the reward table to `tables/reward.tex`, and supplied equations and tables as LaTeX on request (the reward table, the objective). Commits by "Claude" in the paper repository show each such change.
-- The student's questions changed the analysis: their question about the rules' inputs led to D81 (rules on SARSOP's symbols and raw numbers) and the new headline (D84); their worry about the real-data verdict led to D82 and D83.
+- The student's questions changed the analysis: their question about the rules' inputs led to D81 (rules on SARSOP's symbols and raw numbers) and the new headline (D84); their worry about the real-data verdict led to D82, D83 and D86; their approval of proposed checks led to D87 (the speed headline in wrong-model worlds).
 
 ## What the AI produced and the student reviewed
 
