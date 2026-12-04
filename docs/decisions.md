@@ -989,3 +989,16 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Plan, fixed before the run (`scripts/first_look.py`):** SARSOP's 9-symbol policy with its first action forced to hold (watch one 1% window), then its own policy from the updated belief. Only the first action is forced, so the rest is still SARSOP's best continuation: this is the best policy, within SARSOP's gap, among those that watch 1% once. Run without and with D102's exposure price 0.1 (re-solved). Against the tuned SPRT, on the evaluation seed (1,500 per health), fitted drift: minutes to ship a healthy release, healthy releases rolled back, mild bugs shipped, mild bugs reaching 50%, the stage where critical bugs are stopped, harm, and SARSOP's paired lead in total cost.
 - **Prediction:** about 32 minutes to ship, so the speed lead nearly vanishes; critical bugs stopped at 1%; the cost lead shrinks to roughly a fifth (the 1% window costs time on every release).
 - **Status:** post hoc, one setting, one drift; not in the robustness count.
+- **Outcome (4 Dec, `results/iter5r/first_look.csv`):**
+
+  | 9-symbol set, fitted drift | minutes to ship healthy | mild shipped | mild reaching 50% | critical stopped at 1% | harm | lead over SPRT (bad requests/release) |
+  |---|---|---|---|---|---|---|
+  | SPRT (tuned) | 33.0 | 5.2% | 14% | 100% | 291 | — |
+  | SARSOP | 27.0 | 4.7% | 45% | 0% | 292 | 56 [44, 68] |
+  | SARSOP, first look at 1% | 31.8 | 5.4% | 44% | 98% | 293 | 18 [6, 30] |
+  | SARSOP, exposure price 0.1 | 27.3 | 4.7% | 14% | 0% | 291 | 54 [44, 64] |
+  | SARSOP, price 0.1 and first look | 32.2 | 4.7% | 13% | 98% | 289 | 18 [8, 29] |
+
+  Watching the first stage once costs SARSOP about 5 minutes per healthy release; it stays 1 minute faster than the SPRT and keeps a positive lead in total cost, about a third of the headline one. With both changes it matches the SPRT on mild bugs shipped, on mild bugs reaching 50% and on critical bugs stopped at 1%, and is still ahead by 18 [8, 29]. Prediction: minutes right (about 32); the lead shrank to a third, not a fifth.
+- **Reading:** most of the headline's speed gain is SARSOP's judgement, under our prices and a 300-request 1% window, that the first stage is not worth watching. Real tools watch it. What survives a like-for-like first stage is a smaller but clear cost lead and about 1 minute.
+- **Open (the user's call):** how the paper reports this, and whether the headline should use the first-look variant.
