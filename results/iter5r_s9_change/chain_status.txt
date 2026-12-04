@@ -19,3 +19,9 @@
 03:39 end curves_grids exit 0
 03:40 d76_traces had reused a stale iter5r checkpoint (checks failed); rerun with a per-folder checkpoint
 03:40 start d76_traces
+03:40 end d76_traces exit 0
+03:40 start heldout_budget
+03:41 end heldout_budget exit 0
+03:41 start fig_heldout_shift
+03:42 end fig_heldout_shift exit 0
+03:42 FIG5DONE

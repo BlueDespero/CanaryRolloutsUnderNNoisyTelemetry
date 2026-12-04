@@ -43,7 +43,7 @@ from fair_tests import REPS, STAGE, OffsetReplayer, main_solution
 from latency_only import LatencyReplayer, sarsop_latency
 from offset_model import OFFSET_PRIOR, OFFSETS
 from onset_real import Q_MAIN, OnsetViewReplayer, onset_view
-from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary import replay
@@ -200,9 +200,17 @@ def check(tr: pd.DataFrame) -> None:
     scores = pd.read_csv(CAL_RESULTS / "evidence_auc_scores.csv")
     for filt, col in (("static / symbols", "static P(bad)"), ("onset / symbols", "onset P(bad)"))[:1 if FROM_CHANGE else 2]:
         m = tr[tr["filter"] == filt].merge(scores, on=["test", "main_drift", "case"])
-        err = np.abs(m.pbad_post_max - m[col]).max()
+        want = m[col]
+        if FROM_CHANGE:  # D96: the start belief sits at the change, so the trace's maximum also counts it
+            want = np.maximum(want, MAIN["p_bad"])
+        err = np.abs(m.pbad_post_max - want).max()
         print(f"check AUC score {filt}: {len(m)} cases, max difference {err:.2e}")
         bad += len(m) == 0 or not err <= 1e-9  # an empty merge or a NaN fails too
+    if "t7" not in TESTS:  # D96 traces the Mozilla tests only
+        if bad:
+            raise SystemExit(f"CHECKS FAILED ({bad})")
+        print("checks passed")
+        return
     t7o = tr[(tr.test == "t7") & tr["filter"].isin(["onset / raw", "offset+onset / raw"])]
     spread = t7o.groupby(["main_drift", "case"]).pbad_post_max.agg(np.ptp).max()
     print(f"check T7 offset+onset = onset (raw): max difference {spread:.2e}")

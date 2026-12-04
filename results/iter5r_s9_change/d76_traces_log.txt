@@ -1,3 +1,19 @@
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 t6 drift 0.0688 static / symbols: 435 cases
 t6 drift 0.0344 static / symbols: 435 cases
+t6b drift 0.0344 static / symbols: 130 cases
+t6 drift 0.0344 static / raw: 435 cases
+t6b drift 0.0688 static / symbols: 130 cases
+t6 drift 0.0688 static / raw: 435 cases
+t6b drift 0.0344 static / raw: 130 cases
+t6b drift 0.0688 static / raw: 130 cases
+t6h drift 0.0344 static / symbols: 291 cases
+t6h drift 0.0688 static / symbols: 291 cases
+t6h drift 0.0344 static / raw: 291 cases
+t6h drift 0.0688 static / raw: 291 cases
+check t6 static / symbols: 870 of 870 cases matched, 0 differ
+check t6b static / symbols: 260 of 260 cases matched, 0 differ
+check t6h static / symbols: 582 of 582 cases matched, 0 differ
+check AUC score static / symbols: 1712 cases, max difference 1.41e-02
+check T7 offset+onset = onset (raw): max difference nan
+CHECKS FAILED (2)

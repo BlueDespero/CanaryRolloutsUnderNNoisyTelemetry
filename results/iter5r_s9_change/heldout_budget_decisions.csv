@@ -1,0 +1,19 @@
+budget,model_family,rule_family,model_setting,rule_setting,verdict
+0.1,dial static / symbols,SPRT,,,no setting within the budget on T6 + T6b
+0.1,dial static / symbols,CUSUM,,,no setting within the budget on T6 + T6b
+0.1,dial static / symbols,GLR,,GLR (h=242.4),no setting within the budget on T6 + T6b
+0.1,dial static / raw,SPRT,,,no setting within the budget on T6 + T6b
+0.1,dial static / raw,CUSUM,,,no setting within the budget on T6 + T6b
+0.1,dial static / raw,GLR,,GLR (h=242.4),no setting within the budget on T6 + T6b
+0.1,SARSOP static,SPRT,,,no setting within the budget on T6 + T6b
+0.1,SARSOP static,CUSUM,,,no setting within the budget on T6 + T6b
+0.1,SARSOP static,GLR,,GLR (h=242.4),no setting within the budget on T6 + T6b
+0.15,dial static / symbols,SPRT,,,no setting within the budget on T6 + T6b
+0.15,dial static / symbols,CUSUM,,,no setting within the budget on T6 + T6b
+0.15,dial static / symbols,GLR,,GLR (h=100),no setting within the budget on T6 + T6b
+0.15,dial static / raw,SPRT,,,no setting within the budget on T6 + T6b
+0.15,dial static / raw,CUSUM,,,no setting within the budget on T6 + T6b
+0.15,dial static / raw,GLR,,GLR (h=100),no setting within the budget on T6 + T6b
+0.15,SARSOP static,SPRT,,,no setting within the budget on T6 + T6b
+0.15,SARSOP static,CUSUM,,,no setting within the budget on T6 + T6b
+0.15,SARSOP static,GLR,,GLR (h=100),no setting within the budget on T6 + T6b
