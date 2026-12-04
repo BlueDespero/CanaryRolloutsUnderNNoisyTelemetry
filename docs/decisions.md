@@ -971,3 +971,15 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
   - Scored on the evaluation seed (1,500 per health): minutes to ship a healthy release, healthy releases rolled back, mild bugs shipped, the stage where mild bugs are stopped, the share of mild-bug releases that reach 50%, the stage where critical bugs are stopped, harm (bad requests per release), and SARSOP's paired lead in total cost (with the price).
 - **Prediction:** with the price, SARSOP stops mild bugs earlier (fewer reach 50%) and becomes slower; the SPRT changes less, since it already stops them early. Whether SARSOP keeps its lead is open.
 - **Status:** post hoc, one setting, one drift; not in the robustness count.
+- **Outcome (4 Dec, `results/iter5r/exposure_price.csv`; every solve within 0.05% of its bound):**
+
+  | Price λ | SARSOP: mild bugs reaching 50% | minutes to ship healthy | mild shipped | harm | lead over SPRT (bad requests/release) |
+  |---|---|---|---|---|---|
+  | 0 (headline) | 45% | 27.0 | 4.7% | 292 | 56 [44, 68] |
+  | 0.03 | 20% | 27.1 | 5.0% | 292 | 56 [46, 67] |
+  | 0.1 | 14% | 27.3 | 4.7% | 291 | 54 [44, 64] |
+  | 0.3 | 12% | 27.6 | 4.6% | 290 | 52 [42, 62] |
+
+  The re-tuned SPRT keeps the same setting at every price: 14% of mild bugs reach 50%, 33.0 minutes, 5.2% shipped, 291 bad requests. With λ = 0.1 (exposing every user to a visible bug costs a tenth of shipping a mild bug) SARSOP lets as many mild bugs reach 50% as the SPRT, stays 6 minutes faster and keeps its lead. At λ = 0.3 it stops 21% of mild bugs already at 5%. Critical bugs: SARSOP still stops them at 5% at every price (it never watches a 1% window); the SPRT at 1%.
+- **Reading:** the 50% behaviour comes from the objective, which counts bad requests and is indifferent to how many users see them, not from planning; a small price on exposure removes it for well under a minute per healthy release. Prediction partly right: SARSOP stops mild bugs earlier, but barely slows down.
+- **In the paper:** Section IV ¶2 states where mild bugs are stopped and this check in one or two sentences (post hoc); the Discussion names the objective's blind spot (users exposed) as a limitation.
