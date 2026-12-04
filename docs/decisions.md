@@ -850,3 +850,19 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** split the column into harm, waiting and wrong-rollback parts (wider table, no single ranking number); drop it (the 63-of-72 result and both figures are measured in it, so it would still need explaining).
 - **Reason:** harm and the objective are different quantities, and the table showed them side by side with no definition. Example: on the 16-symbol set the SPRT causes less harm than SARSOP (270 against 278 bad requests per release) but costs 86 more, because it ships later (34 against 26 minutes) and wrongly rolls back 0.5% of healthy releases.
 - **Would reopen:** a reader or grader finding "bad-request equivalents" unclear.
+
+### D92. Section IV choices and the pack format (2026-12-04, User)
+- **Decided by:** the user, answering the Section IV pack's four questions, and asking for packs to be reformatted and for every review to check terms against the textbooks.
+- **Decision:**
+  - The repository is made public before submission, and §4 gives its link once.
+  - §4 ¶1 states the drift refit with numbers: SARSOP's total-cost lead over the tuned SPRT on the 9-symbol set is 60 bad-request equivalents per release at the pre-registered drift (0.0373) and 56 at the refit (0.0344) (`results/iter5/sweep_table.csv`, `results/iter5r/sweep_table.csv`).
+  - The status labels (pre-registered, planned, post hoc) are defined in §4, one sentence each.
+  - The metrics go in one sentence with a semicolon list.
+  - Packs follow the layered format in the paper repo's `notes/packs/FORMAT.md` (units card, background with worked examples, what the paper already says, sceptic's questions, terms). Reviews and packs check terms against both course textbooks (`notes/terminology.md`).
+- **Alternatives:** "code available on request"; one clause with no number; status labels in a footnote; a bulleted metric list; the 2 Dec pack format.
+- **Reason:**
+  - Reproducibility is graded, and a trial reader counted the missing link against it.
+  - The numbers answer "was the noise picked to suit SARSOP?" directly.
+  - The format changes answer what confused the student in the §2 and §3 packs.
+- **Before making the repository public:** check it for anything private: the user's email outside the paper's author block, data whose licence forbids redistribution (`data/` is gitignored), credentials.
+- **Would reopen:** a reason the repository cannot be public.
