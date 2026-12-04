@@ -908,3 +908,17 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Honesty cost:** a post hoc change to pre-registered tests (D70, D72, D73, D75), made after their results were seen. It removes a handicap of the fixed-health model, so it could favour SARSOP; it is disclosed and its result is reported either way.
 - **Alternatives:** keep the pre-registered design with the onset model (Table IV's 4 rows); keep both models on the new design.
 - **Would reopen:** none expected before submission.
+- **Outcome (4 Dec, `results/iter5r_s9_change/`):**
+  - Pooled (208 real regressions, 496 noise alerts): SARSOP minus the tuned SPRT, detection +2.9 points [+0.5, +5.8], noise flagged +0.6 [−0.8, +2.2]; verdict "no clear difference" (the noise interval reaches above 0). SARSOP detects 37.0% and flags 29.8% of noise; the SPRT 34.1% and 29.2%. They make the same call on 681 of 704 cases (97%).
+  - Held out (88, 203): detection −1.1 [−6.8, +3.4], noise flagged −2.5 [−5.4, +0.5]; no clear difference.
+  - Every method flags far more noise than before (SARSOP 11.5% → 29.8%, SPRT 10.7% → 29.2%): before, a false alarm in the day before the change ended many replays early, so those cases counted as neither caught nor flagged. The gap between methods barely moved (pooled detection +3.4 → +2.9, noise +0.8 → +0.6; old numbers on the 16-symbol set).
+  - Raw numbers still rank held-out regressions better than symbols for the same SARSOP plan: AUC +0.057 [+0.013, +0.101] (was +0.050). The GLR still ranks best pooled (AUC 0.706, against 0.603 for SARSOP's belief).
+  - The D76 trace step first reused a stale checkpoint from the unfinished `iter5r` run and failed its checks; checkpoints are now named per results folder and the step was rerun clean ("checks passed").
+
+### D97. Drop the held-out figure (Fig. 5) and Section VI ¶3 (2026-12-04, User)
+- **Decided by:** the user, choosing "Drop Fig. 5 and ¶3 (Recommended)".
+- **Evidence:** under D96, the held-out figure's design (each method's setting chosen on the 2025–26 Mozilla alerts to flag at most 15% of noise, then scored on 2023–24) has nothing to plot. The least noise each method can flag on T6 + T6b: SPRT 24%, CUSUM 21%, SARSOP as solved 32%, belief dial 28% (symbols) or 34% (raw numbers). Only the GLR meets 10% or 15% (`results/iter5r_s9_change/heldout_budget_points.csv`). Every method has a setting only from a 35% budget up.
+- **Decision:** remove `fig:heldout` from the paper and `heldout_shift` from the main-text figure list (`scripts/paper_tables.py`); Section VI has three paragraphs (noise check, labelled regressions with Table `tab:realverdict`, the verdict). The pre-registered figure stays in `figures/paper/iter5r/`. The Section VII "dial" paragraph is recommended cut for the same reason (its facts came from the old replays and the dropped onset model).
+- **Alternatives:** redo the figure at a 35% budget (one more post hoc choice, made after seeing these numbers); keep the old figure (inconsistent with Table `tab:realverdict` and D96).
+- **Reason:** Table `tab:realverdict`'s held-out row already scores settings never fitted on real data on 2023–24, which is what the figure was for; it saves about a third of a column.
+- **Would reopen:** a reviewer who asks how the methods trade detection against noise on real data.

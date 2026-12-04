@@ -294,8 +294,12 @@ def cmd_auc() -> None:
         tuple((f"{m} / raw", "GLR") for m in MODELS) + tuple((f"{m} / raw", "CUSUM") for m in MODELS) + \
         (("fine static / symbols", "static / symbols"), ("fine onset / symbols", "onset / symbols"),
          ("offset+onset / symbols", "onset / symbols"))
+    pooled = POOLED
+    if FROM_CHANGE:  # D96: only the static filters on T6, T6b and T6h were traced
+        d75_stats.CONTRASTS = tuple(c for c in d75_stats.CONTRASTS if set(c) <= set(d75_stats.SCORES))
+        pooled = tuple(t for t in POOLED if t in TESTS)
     rng = np.random.default_rng(SEED_D76)
-    a1, c1 = d75_stats.auc_tables(scores, POOLED, "pooled", rng, MAIN_DRIFTS, REPS)
+    a1, c1 = d75_stats.auc_tables(scores, pooled, "pooled", rng, MAIN_DRIFTS, REPS)
     a2, c2 = d75_stats.auc_tables(scores, ("t6h",), "t6h (alone)", rng, MAIN_DRIFTS, REPS)
     auc = pd.DataFrame(a1 + [r for r in a2 if r["test"] == "t6h"])
     con = pd.DataFrame(c1 + [r for r in c2 if r["test"] == "t6h"])

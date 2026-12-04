@@ -1,0 +1,25 @@
+main_drift,test,contrast,diff,diff_lo,diff_hi,verdict
+0.0344,t6,static / raw - static / symbols,0.09383,0.05381,0.1404,higher
+0.0344,t6,static / raw - GLR,-0.03015,-0.0589,-0.003934,lower
+0.0344,t6,static / raw - CUSUM,0.0783,0.03804,0.1204,higher
+0.0344,t6b,static / raw - static / symbols,0.1113,0.04676,0.1801,higher
+0.0344,t6b,static / raw - GLR,0.04233,-0.01318,0.09898,no clear difference
+0.0344,t6b,static / raw - CUSUM,0.127,0.06293,0.1964,higher
+0.0344,pooled,static / raw - static / symbols,0.09579,0.06163,0.1369,higher
+0.0344,pooled,static / raw - GLR,-0.02199,-0.0482,0.002626,no clear difference
+0.0344,pooled,static / raw - CUSUM,0.08378,0.04829,0.1214,higher
+0.0688,t6,static / raw - static / symbols,0.1347,0.08525,0.1863,higher
+0.0688,t6,static / raw - GLR,-0.02387,-0.05348,0.00127,no clear difference
+0.0688,t6,static / raw - CUSUM,0.1117,0.06183,0.1646,higher
+0.0688,t6b,static / raw - static / symbols,0.153,0.08653,0.2248,higher
+0.0688,t6b,static / raw - GLR,0.04262,-0.008735,0.09511,no clear difference
+0.0688,t6b,static / raw - CUSUM,0.1556,0.09324,0.2248,higher
+0.0688,pooled,static / raw - static / symbols,0.1368,0.09238,0.1841,higher
+0.0688,pooled,static / raw - GLR,-0.01639,-0.04321,0.007115,no clear difference
+0.0688,pooled,static / raw - CUSUM,0.1166,0.07162,0.1645,higher
+0.0344,t6h,static / raw - static / symbols,0.05668,0.01287,0.101,higher
+0.0344,t6h,static / raw - GLR,0.01548,-0.01363,0.04185,no clear difference
+0.0344,t6h,static / raw - CUSUM,0.04039,-0.00515,0.08257,no clear difference
+0.0688,t6h,static / raw - static / symbols,0.09264,0.04878,0.1388,higher
+0.0688,t6h,static / raw - GLR,0.0008957,-0.0229,0.02508,no clear difference
+0.0688,t6h,static / raw - CUSUM,0.07994,0.03526,0.1287,higher

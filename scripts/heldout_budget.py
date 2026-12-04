@@ -171,6 +171,8 @@ def main() -> None:
                 continue
             print(f"  {r.family:<24} {r.selection_detected:6.1%} / {r.selection_wrong:5.1%} -> held out "
                   f"{r.heldout_detected:6.1%} / {r.heldout_wrong:5.1%}   ({r.chosen_on_t6_t6b})")
+        if "detected_diff" not in dec:  # D96: no model or rule met any budget, so nothing to compare
+            continue
         for r in dec[(dec.budget == budget) & dec.detected_diff.notna()].itertuples():
             print(f"  {r.model_family:<24} - {r.rule_family:<5} detection {r.detected_diff:+.3f} "
                   f"[{r.detected_diff_lo:+.3f}, {r.detected_diff_hi:+.3f}], wrong flags {r.wrong_diff:+.3f} "
