@@ -85,7 +85,7 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing and first look post hoc (D88, D104)", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows post hoc (D88)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
+          "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows and first look post hoc (D88, D104)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
           "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
 
 
@@ -669,12 +669,15 @@ def scorecard() -> None:
     save(fig, "scorecard")
 
 
-def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle") -> tuple[list[dict], float]:
+def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle",
+                first_look: bool = False) -> tuple[list[dict], float]:
     """The ablation ladder at ``drift`` in absolute units (D77 item 7): gain over ignoring telemetry.
 
     Returns rows (label, gain and 95% half-width in outage-min per 100 releases, share of the
     attainable gain, colour, status) and the visible-bug oracle's gain. ``full`` adds the
-    points table, the best tool default and every D77 per-stage rule.
+    points table, the best tool default and every D77 per-stage rule. ``first_look`` (D104, fitted drift
+    only): SARSOP and the belief rules watch one 1% window first (``first_look_main.csv``), as the other
+    rules do by themselves, and SARSOP as solved is added as "skips the 1% window".
     """
     vc = pd.read_csv(D57 / "value_ceiling.csv")
     v = vc[np.isclose(vc.main_drift, drift)]
@@ -691,21 +694,38 @@ def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle") -> tu
         r = pol[pol.row.map(match)].iloc[0]
         return r["return"], r["return_se"]
 
+    fl = pd.read_csv(D57 / "first_look_main.csv") if first_look else None
+    if fl is not None:
+        fl = fl[np.isclose(fl.main_drift, drift)]
+        assert len(fl), f"first_look_main.csv has no rows at drift {drift}"
+
+    def look(prefix):
+        r = fl[fl.policy.str.startswith(prefix)].iloc[0]
+        return r["return"], r["return_se"]
+
     st_path = D57 / "stage_thresholds.csv"
     st = pd.read_csv(st_path) if st_path.exists() else pd.DataFrame(columns=["main_drift", "variant"])
     st = st[np.isclose(st.main_drift.astype(float), drift)].set_index("variant") if len(st) else st
-    add("Belief threshold, 9-symbol set:\none threshold, no hold", *of(lambda s: _is_tuned(s, "B7 belief")),
-        RULE_GREY, "planned (D57)")
+    if fl is not None:
+        add("Belief threshold, 9-symbol set:\none threshold, no hold", *look("Belief threshold, first look"),
+            RULE_GREY, "post hoc (D104)")
+    else:
+        add("Belief threshold, 9-symbol set:\none threshold, no hold", *of(lambda s: _is_tuned(s, "B7 belief")),
+            RULE_GREY, "planned (D57)")
     if full and "per-stage threshold" in st.index:
         r = st.loc["per-stage threshold"]
         add("Belief threshold per stage,\nno hold (post hoc)", r["return"], r.return_se, RULE_GREY, "post hoc (D77)")
     add("CUSUM, 9-symbol set", *of(lambda s: s.startswith("B8")), RULE_GREY, "planned (D57)")
     add("SPRT, 9-symbol set (pre-registered)", *of(lambda s: _is_tuned(s, "B6 SPRT")), RULE_GREY, "pre-registered")
-    if "per-stage band" in st.index:
+    if fl is not None:
+        add("Belief rule per stage, two\nthresholds and hold (post hoc)", *look("Per-stage belief rule, first look"),
+            "#5f5e5a", "post hoc (D104)")
+    elif "per-stage band" in st.index:
         r = st.loc["per-stage band"]
         add("Belief rule per stage, two\nthresholds and hold (post hoc)", r["return"], r.return_se, "#5f5e5a",
             "post hoc (D77)")
-    add("SARSOP, 9-symbol set", *of(lambda s: s == "SARSOP [fixed 9 symbols]"), "#8fb6e8", "pre-registered")
+    add("SARSOP, 9-symbol set", *(look("SARSOP, 9-symbol set, first look") if fl is not None
+                                  else of(lambda s: s == "SARSOP [fixed 9 symbols]")), "#8fb6e8", "pre-registered")
     if full and "per-stage band, SARSOP's symbols" in st.index:
         r = st.loc["per-stage band, SARSOP's symbols"]
         add("Belief rule per stage with hold,\non the 16-symbol set (post hoc)", r["return"], r.return_se, "#5f5e5a",
@@ -719,7 +739,10 @@ def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle") -> tu
             if fam in sym.index:
                 add(f"{fam}, 16-symbol set", sym.loc[fam, "return"], sym.loc[fam, "return_se"], RULE_GREY,
                     "post hoc (D88)")
-    add("SARSOP, 16-symbol set", *of(lambda s: s == "SARSOP"), BLUE, "pre-registered")
+    add("SARSOP, 16-symbol set", *(look("SARSOP, 16-symbol set, first look") if fl is not None
+                                   else of(lambda s: s == "SARSOP")), BLUE, "pre-registered")
+    if fl is not None:
+        add("SARSOP, 16-symbol set,\nskips the 1% window", *of(lambda s: s == "SARSOP"), "#c9dcf5", "pre-registered")
     if full:
         dist = pd.read_csv(D57 / "distilled_eval.csv")
         r = dist[np.isclose(dist.main_drift, drift) & dist.policy.str.contains("additive")].iloc[0]
@@ -1241,7 +1264,7 @@ def overview() -> None:
     so the real-data panel became its own figure (:func:`heldout_shift`) and every body figure
     uses outage-equivalent minutes per 1,000 releases, the unit of the per-1,000 table.
     """
-    rows, _ = ladder_rows(MEASURED, full=False, ceiling="sarsop_upper_bound")
+    rows, _ = ladder_rows(MEASURED, full=False, ceiling="sarsop_upper_bound", first_look=True)  # D104
     # D100: shares only (the user: absolute values can't be judged from the figure alone), framed
     # as the gain from reading telemetry: 0% = a plan that ignores it. D101: 100% = SARSOP's upper
     # bound, the most any policy on the 16-symbol set can gain with the health hidden (the user:
