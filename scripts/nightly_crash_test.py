@@ -35,7 +35,7 @@ import pandas as pd
 import perfherder_test as t6
 from fair_tests import STAGE, main_solution
 from kayenta_benchmark import policies
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary import real_windows as rw
@@ -121,7 +121,7 @@ def windows(rec: dict, which: str) -> tuple[pd.DataFrame, int, int] | None:
             SKIPPED_BUILDS[0] += 1
     df = pd.DataFrame(rows, columns=["time", "requests", "errors"]).sort_values("time").reset_index(drop=True)
     base = df[(df.time >= tb - 7 * DAY) & (df.time < tb - 3 * DAY)]
-    seg = df[df.time >= tb - 3 * DAY].reset_index(drop=True)
+    seg = df[df.time >= (tb if FROM_CHANGE else tb - 3 * DAY)].reset_index(drop=True)  # D96: start at the change
     if len(base) == 0 or (seg.time >= tb).sum() == 0:
         return None
     rate = max(base.errors.sum() / base.requests.sum(), rw.RATE_FLOOR)

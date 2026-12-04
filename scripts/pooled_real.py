@@ -97,6 +97,9 @@ def main() -> None:
         return loo()
     rates, decisions = [], []
     for variant, files in (("static", TESTS), ("onset q 0.002", ONSET)):
+        if not all((CAL_RESULTS / f"{f}_runs.csv").exists() for f in files.values()):
+            print(f"{variant}: run files missing in {CAL_RESULTS.name}, skipped (D96 drops the onset model)")
+            continue
         runs = {t: pd.read_csv(CAL_RESULTS / f"{f}_runs.csv") for t, f in files.items()}
         for drift in MAIN_DRIFTS:
             per = {t: flags(r, drift) for t, r in runs.items()}

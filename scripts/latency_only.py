@@ -108,6 +108,9 @@ def main() -> None:
     runs = merge(pd.read_csv(CAL_RESULTS / "perfherder_runs.csv"), runs)
     runs.to_csv(CAL_RESULTS / "latency_only_t6_runs.csv", index=False, float_format="%.6g")
     t6.summarise(runs, "latency_only_t6")
+    if not (CAL_RESULTS / "kayenta_benchmark_runs.csv").exists():
+        print(f"E2 skipped: no kayenta_benchmark_runs.csv in {CAL_RESULTS.name}")
+        return
     print("\n=== E2 Kayenta benchmark (synthetic), latency-only (deviation D71) ===")
     used = e2.used_scenarios()
     runs = merge(pd.read_csv(CAL_RESULTS / "kayenta_benchmark_runs.csv"), e2.replay_all(used, corrected_policies))

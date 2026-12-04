@@ -34,7 +34,7 @@ import pandas as pd
 import perfherder_test as t6
 from fair_tests import STAGE
 from perfherder_t6b import all_policies
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
@@ -46,6 +46,8 @@ def windows(values: list[float], change: int, base_from: int, base_to: int, befo
     v = np.asarray(values, dtype=float)
     base = v[max(0, change + base_from):max(0, change + base_to + 1)]
     base = base[np.isfinite(base) & (base > 0)]
+    if FROM_CHANGE:  # D96: a canary starts at the change
+        before = 0
     lo, hi = max(0, change - before), min(len(v), change + after + 1)
     seg = v[lo:hi]
     if len(base) < 15 or hi - change < 10 or not np.all(np.isfinite(seg) & (seg > 0)):
