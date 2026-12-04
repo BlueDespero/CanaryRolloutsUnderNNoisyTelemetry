@@ -167,3 +167,17 @@ V1,0.0344,preregistered,a12,datacenter6,SARSOP-offset,SARSOP,32,18,,False,False,
 V1,0.0344,post hoc: from start,a12,datacenter6,SARSOP-offset,SARSOP,14,0,,False,False,
 V1,0.0344,preregistered,a12,datacenter7,SARSOP-offset,SARSOP,32,18,,False,False,
 V1,0.0344,post hoc: from start,a12,datacenter7,SARSOP-offset,SARSOP,14,0,,False,False,
+V1,0.0344,preregistered,a13,datacenter1,SARSOP-offset,SARSOP,112,18,,False,False,
+V1,0.0344,post hoc: from start,a13,datacenter1,SARSOP-offset,SARSOP,94,0,,False,False,
+V1,0.0344,preregistered,a13,datacenter2,SARSOP-offset,SARSOP,112,18,,False,False,
+V1,0.0344,post hoc: from start,a13,datacenter2,SARSOP-offset,SARSOP,94,0,,False,False,
+V1,0.0344,preregistered,a13,datacenter3,SARSOP-offset,SARSOP,112,18,1710247500.0,False,True,75
+V1,0.0344,post hoc: from start,a13,datacenter3,SARSOP-offset,SARSOP,94,0,1710253800.0,False,True,180
+V1,0.0344,preregistered,a13,datacenter4,SARSOP-offset,SARSOP,112,18,1710263700.0,False,True,345
+V1,0.0344,post hoc: from start,a13,datacenter4,SARSOP-offset,SARSOP,94,0,1710263700.0,False,True,345
+V1,0.0344,preregistered,a13,datacenter5,SARSOP-offset,SARSOP,112,18,,False,False,
+V1,0.0344,post hoc: from start,a13,datacenter5,SARSOP-offset,SARSOP,94,0,,False,False,
+V1,0.0344,preregistered,a13,datacenter6,SARSOP-offset,SARSOP,112,18,,False,False,
+V1,0.0344,post hoc: from start,a13,datacenter6,SARSOP-offset,SARSOP,94,0,,False,False,
+V1,0.0344,preregistered,a13,datacenter7,SARSOP-offset,SARSOP,112,18,,False,False,
+V1,0.0344,post hoc: from start,a13,datacenter7,SARSOP-offset,SARSOP,94,0,,False,False,
