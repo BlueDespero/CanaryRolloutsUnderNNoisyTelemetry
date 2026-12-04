@@ -207,57 +207,37 @@ def realdata_main_table() -> str:
 
 
 def realdata_verdicts_table() -> str:
-    """D77 review round 2: the body's real-data table: SARSOP minus the tuned SPRT, three tests x two models.
+    """The body's real-data table: SARSOP minus the tuned SPRT on the pooled and held-out Mozilla tests.
 
-    Replaces the real-data forest in the body (readers found the two-panel forest slow to read);
-    the forest stays in the appendix. Detection and noise in percentage points; IBM has no noise
-    alerts, so its second column is false alarms per 100 calm windows.
+    D77 review round 2 replaced the real-data forest with this table. D95 drops the IBM
+    outage test (outages are not releases); D96 starts every replay at the code change, so
+    only the fixed-health SARSOP remains (run with CANARY_REPLAY_FROM_CHANGE=1, CANARY_SYMBOLS=9).
     """
     d0 = MAIN_DRIFTS[0]
     dec = pd.read_csv(CAL_RESULTS / "pooled_real_decisions.csv")
     dec = dec[np.isclose(dec.main_drift, d0) & (dec.test == "pooled (cases)") & dec.rule.str.startswith("B6 SPRT (")]
-    ibm = {"static": pd.read_csv(CAL_RESULTS / "fair_tests_decisions.csv").query(
-               "group == 'V0 drift 0.0344' and segments == 'preregistered' and sarsop == 'SARSOP'"),
-           "onset": pd.read_csv(CAL_RESULTS / "onset_ibm_decisions.csv").query(
-               "group == 'headline drift 0.0344, q 0.002' and segments == 'preregistered'")}
-    ibm = {k: v[v.rule.str.startswith("B6 SPRT")].iloc[0] for k, v in ibm.items()}
+    pooled = dec[dec.variant == "static"].iloc[0]
+    h = pd.read_csv(CAL_RESULTS / "heldout_t6h_static_decisions.csv")
+    held = h[np.isclose(h.main_drift, d0) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
 
-    def iv(x, lo, hi, scale=100.0, digits=1):
-        f = lambda v: f"{scale * v:+.{digits}f}".replace("-", "$-$")  # a minus sign, not a hyphen
+    def iv(x, lo, hi):
+        f = lambda v: f"{100 * v:+.1f}".replace("-", "$-$")  # a minus sign, not a hyphen
         return f"{f(x)} [{f(lo)}, {f(hi)}]"
 
-    MODEL = {"static": "basic", "onset": "late bug"}  # plain names for the static and onset models
-    rows = []
-    for name, variant in (("static", "static"), ("onset", "onset q 0.002")):
-        r = dec[dec.variant == variant].iloc[0]
-        rows.append(("Mozilla, Rust, Firefox (pooled, post hoc)", MODEL[name],
-                     iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi), r.verdict))
-    for name in ("static", "onset"):
-        h = pd.read_csv(CAL_RESULTS / f"heldout_t6h_{name}_decisions.csv")
-        r = h[np.isclose(h.main_drift, d0) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
-        rows.append(("Mozilla 2023--24 (held out)", MODEL[name], iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi), r.verdict))
-    for name in ("static", "onset"):
-        r = ibm[name]
-        rows.append(("IBM incidents", MODEL[name], iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.fa_diff, r.fa_diff_lo, r.fa_diff_hi, scale=1.0) + "$^\\dagger$", r.verdict))
-    body, last = [], None
-    for test, model, det, noise, verdict in rows:
-        body.append(f"{test if test != last else ''} & {model} & {det} & {noise} & {verdict} \\\\")
-        last = test
+    body = [f"{name} & {iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi)} & "
+            f"{iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi)} & {r.verdict} \\\\"
+            for name, r in (("Mozilla, Rust, Firefox (pooled)", pooled), ("Mozilla 2023--24 (held out)", held))]
     # one note line per column mark, as in tab:per1000 (D93); the verdict rule is d75_stats.verdict (D68)
-    notes = ("SARSOP minus the tuned SPRT, in percentage points [95\\% interval].",
-             "$^a$Basic: the model of Section~II. Late bug: a release may turn bad partway through (Section~VI).",
-             "$^b$Share of real regressions caught after they start (IBM: replayed incidents). Higher is better.",
-             "$^c$Share of alerts that developers marked as noise but the policy flags. Lower is better.",
-             "$^\\dagger$IBM has no noise labels: false alarms per 100 incident-free windows.",
-             "$^d$SARSOP better: one column's interval lies wholly on SARSOP's side and the other column "
+    notes = ("SARSOP minus the tuned SPRT, in percentage points [95\\% interval]. Post hoc (Section~VI).",
+             "$^a$Share of real regressions caught. Higher is better.",
+             "$^b$Share of alerts that developers marked as noise but the policy flags. Lower is better.",
+             "$^c$SARSOP better: one column's interval lies wholly on SARSOP's side and the other column "
              "is not worse. Otherwise, no clear difference.")
-    return ("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.22\\linewidth}lll>{\\raggedright\\arraybackslash}p{0.14\\linewidth}@{}}\n\\toprule\n"
-            "Test & SARSOP model$^a$ & Detected$^b$ & Noise flagged$^c$ & Verdict$^d$ \\\\\n\\midrule\n"
+    return ("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.26\\linewidth}ll"
+            ">{\\raggedright\\arraybackslash}p{0.16\\linewidth}@{}}\n\\toprule\n"
+            "Test & Detected$^a$ & Noise flagged$^b$ & Verdict$^c$ \\\\\n\\midrule\n"
             + "\n".join(body) + "\n\\bottomrule\n"
-            + "".join(f"\\multicolumn{{5}}{{@{{}}p{{\\linewidth}}@{{}}}}{{\\footnotesize {n}}} \\\\\n" for n in notes)
+            + "".join(f"\\multicolumn{{4}}{{@{{}}p{{\\linewidth}}@{{}}}}{{\\footnotesize {n}}} \\\\\n" for n in notes)
             + "\\end{tabular}\n")
 
 
