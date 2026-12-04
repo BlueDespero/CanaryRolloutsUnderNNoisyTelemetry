@@ -33,13 +33,10 @@ Sources are decision numbers in `docs/decisions.md` and dates from the working c
 - **Why not now:** the price was tested in the main setting only. Making it the main model needs a rerun of everything, and the price value is a guess.
 - **Exists:** `scripts/exposure_price.py`, `results/iter5r/exposure_price.csv`.
 
-### 1.3 The 1% check as part of the model
-- **What:** give the model a "has looked at 1%" flag, so the solver plans with the check instead of having it forced on afterwards (D103, D104). This adds 1 state, 29 in all. Also compute the upper bound for policies that must look first.
-- **Why:**
-  - The forced look is a patch on a policy solved without it. A solve with the check built in could do better.
-  - The 100% line in Fig. 1 is the bound for policies that may skip the check. The bound for policies that must look is lower, so the first-look bars understate their share.
-- **Why not now:** a rerun of everything, found on 4 Dec.
-- **Exists:** `scripts/first_look.py` (`FirstLook`, `Looked`), `first_look_robustness.py`, `first_look_main.py`.
+### 1.3 The 1% check as part of the model (mostly answered, D107)
+- **What:** plan with the check built in, instead of forcing a hold onto the solved policy (D103, D104).
+- **Status:** D107 built the 32-state model ("1%, not yet watched") and solved it for its upper bound. SARSOP with the forced hold reaches 99.6% of that bound on the 16-symbol set, so building the check in could gain at most 0.4% of the gain. What remains is re-running the robustness settings with the 32-state model, which would change little.
+- **Exists:** `scripts/first_look.py`, `first_look_robustness.py`, `first_look_main.py`, `first_look_bound.py`.
 
 ### 1.4 Releases that turn bad mid-rollout, and silent bugs revealed by users
 - **What:**
