@@ -895,3 +895,16 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Honesty cost:** the exclusion comes after the result was seen, so it is a disclosed deviation from the pre-registration, not a silent one. The pre-registered results stay in `results/iter5`, `results/iter5r`.
 - **Alternatives:** keep IBM as a stress test of mid-run failures; move it to the appendix.
 - **Would reopen:** a grader or reviewer who wants the pre-registered result in the paper itself.
+
+### D96. Real-data replays start at the code change (2026-12-04, User)
+- **Decided by:** the user: "shouldn't we use the period before the change as a baseline but start the rollout only after the code change appears? … why would we progress or roll back if the code change isn't applied yet?" Chose "Start at the change, drop 2nd model (Recommended)".
+- **Decision (written before any run):**
+  - The replays of T6 (Mozilla, latency-only as corrected in D71), T6b, T7 (Firefox crashes), T8 (Rust) and the held-out Mozilla test T6h start at the change: the alerted push, the first bad build, or the change point. The baselines are unchanged (T6/T6b/T6h: median of 72 h to 24 h before the push; T7: 7 to 3 days before the first bad build; T8: as registered).
+  - Everything else is unchanged: fixed 10% stage, each test's filters (cases with too little data are dropped as registered), policies and tuned settings, seeds (pooled 74, held-out 76), the D68 verdict rule, the held-out +5-point secondary verdict.
+  - SARSOP is the fixed-health model on the 9-symbol set (D88, D90), with the error or latency channel summed out where a test lacks it (D71). The "may turn bad" (onset) model is dropped: with a change present from the first window, no case remains where a release turns bad mid-run.
+  - Measures: detection (share of real regressions flagged), noise flagged (share of noise cases flagged). With no windows before the change, "false alarms per 100 calm windows" is not measured.
+  - Table `tab:realverdict` reports SARSOP against the tuned SPRT for the case-weighted pool (T6, T6b, T7, T8) and the held-out test, whatever the result. Results go to `results/iter5r_s9_change/` (`CANARY_REPLAY_FROM_CHANGE=1`); the pre-registered runs (starting 24 h, or 3 days for T7, before the change) stay in `results/iter5r` and are named in one clause of Section VI.
+- **Reason:** a canary starts at deployment. Before the change, the "canary" runs the old code, so a rollback there is not a gating decision; it also ends the replay, which mixes early false alarms into detection and noise flagged.
+- **Honesty cost:** a post hoc change to pre-registered tests (D70, D72, D73, D75), made after their results were seen. It removes a handicap of the fixed-health model, so it could favour SARSOP; it is disclosed and its result is reported either way.
+- **Alternatives:** keep the pre-registered design with the onset model (Table IV's 4 rows); keep both models on the new design.
+- **Would reopen:** none expected before submission.
