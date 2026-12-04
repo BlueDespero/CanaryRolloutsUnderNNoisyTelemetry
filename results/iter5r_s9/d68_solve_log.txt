@@ -3,3 +3,4 @@ IBM calibration {'drift': 0.33587350728637566, 'error_cv': 0.637189130379318, 's
 IBM CUSUM: B8 CUSUM (h=5, bake 1, clear 0)
 offset model, headline drift 0.0344: [0.20941, 0.20962], converged False, relative gap 9.64e-04
 offset model, headline drift 0.0688: [0.20879, 0.20897], converged False, relative gap 8.66e-04
+offset model, IBM calibration: [0.20342, 0.20748], converged False, relative gap 1.95e-02

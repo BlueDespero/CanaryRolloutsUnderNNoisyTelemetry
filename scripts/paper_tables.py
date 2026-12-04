@@ -89,7 +89,7 @@ def model_table() -> str:
              "Fitted: Wikimedia's canary against its main servers, 3,767 five-minute windows~\\cite{data_wikimedia}",
              f"0 to {2 * t.error_rate_cv:.2f}; IBM data centres show {s_lo:.1f}--{s_hi:.1f}~\\cite{{data_ibm}}"),
             ("Latency drift $\\tau$", f"{t.latency_drift:.3f} ({100 * t.latency_drift:.1f}\\%)",
-             "Fitted on the same Wikimedia windows~\\cite{data_wikimedia}",
+             "Fitted on the same Wikimedia windows~\\cite{data_wikimedia}, from windows 5 minutes apart; this estimator was revised after a code review (post hoc), and the pre-registered estimate (0.037) gives the same result",
              f"0 to 0.36; IBM data centres show {t_lo:.2f}--{t_hi:.1f}~\\cite{{data_ibm}}"),
             ("Symbols", r"the 9-symbol set; the 16-symbol set adds a slight level per signal (Table~\ref{tab:symbols})",
              r"Elevated from two standard deviations above healthy (a one-sided 2.3\%, from the 68--95--99.7 rule); the severe level mirrors Kayenta's allowed/critical "

@@ -855,10 +855,10 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Decided by:** the user, answering the Section IV pack's four questions, and asking for packs to be reformatted and for every review to check terms against the textbooks.
 - **Decision:**
   - The repository is made public before submission, and §4 gives its link once.
-  - §4 ¶1 states the drift refit with numbers: SARSOP's total-cost lead over the tuned SPRT on the 9-symbol set is 60 bad-request equivalents per release at the pre-registered drift (0.0373) and 56 at the refit (0.0344) (`results/iter5/sweep_table.csv`, `results/iter5r/sweep_table.csv`).
+  - ~~§4 ¶1 states the drift refit with numbers: SARSOP's total-cost lead over the tuned SPRT on the 9-symbol set is 60 bad-request equivalents per release at the pre-registered drift (0.0373) and 56 at the refit (0.0344) (`results/iter5/sweep_table.csv`, `results/iter5r/sweep_table.csv`).~~ Amended the same day (user): the refit is disclosed in Table `tab:model`'s drift row ("revised after a code review (post hoc); the pre-registered estimate (0.037) gives the same result"), and §4 does not mention it. Reason: one home per number, and in the prose it muddied the protocol paragraph.
   - The status labels (pre-registered, planned, post hoc) are defined in §4, one sentence each.
   - The metrics go in one sentence with a semicolon list.
-  - Packs follow the layered format in the paper repo's `notes/packs/FORMAT.md` (units card, background with worked examples, what the paper already says, sceptic's questions, terms). Reviews and packs check terms against both course textbooks (`notes/terminology.md`).
+  - Packs follow the layered format in the paper repo's `notes/packs/FORMAT.md` (units card, background with worked examples covering only what the section adds, what the paper already says, sceptic's questions, terms). Reviews and packs check terms against both course textbooks (`notes/terminology.md`).
 - **Alternatives:** "code available on request"; one clause with no number; status labels in a footnote; a bulleted metric list; the 2 Dec pack format.
 - **Reason:**
   - Reproducibility is graded, and a trial reader counted the missing link against it.
