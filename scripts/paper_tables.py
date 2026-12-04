@@ -72,7 +72,7 @@ def model_table() -> str:
              "21 of 30 injected faults in the RCAEval benchmark do not show in front-end metrics~\\cite{pham2025rcaeval}",
              "--"),
         ]),
-        ("Prior (before any window is seen)", [
+        ("Initial belief $b_0$ (the prior, before any window is seen)", [
             ("Bad releases", f"{pct_(MAIN['p_bad'])} of releases; {pct_(MAIN['silent_share'])} of them silent",
              "5\\%: change-failure rate of elite teams~\\cite{dora2024}. 30\\%: assumed, below RCAEval's 70\\%",
              "bad: 1.7, 10, 15\\%; silent: 0, 60, 70\\%"),
