@@ -934,3 +934,13 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** keep Section IV with the repeats removed (about 50 words under a heading); keep everything; delete the prose repeats for the student.
 - **Reason:** one home per fact (D93, the user's 3 Dec rule); about a third of a column saved for the unwritten sections.
 - **Would reopen:** the page budget turning out loose enough to restore the trade-off figure.
+
+### D99. The folded protocol paragraph: no split sentence, two labels (2026-12-04, User)
+- **Decided by:** the user, asking "Why do we mention the specific Wikimedia dataset here? Does it fit the section?" and "For what are these labels used?", then choosing both recommended options.
+- **Decision:**
+  - The end of Section III does not say that the Wikimedia fit/test split was pre-registered: Table `tab:model`'s κ and τ rows already name the data, and the τ row says "revised post hoc; the pre-registered estimate (0.037) gives the same result".
+  - Only two status labels are defined: pre-registered (written down before the result was seen) and post hoc (chosen after seeing results). "Planned" is dropped because the body never uses it.
+  - What remains to write there: the doubled drift (the noisier setting behind "at both drifts"), the two labels, the code link.
+- **Alternatives:** keep one clause on the split; define all three labels.
+- **Reason:** one home per fact (D93); define only what the paper uses.
+- **Would reopen:** a section that needs "planned".
