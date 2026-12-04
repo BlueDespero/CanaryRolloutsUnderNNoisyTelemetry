@@ -857,7 +857,7 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
   - The repository is made public before submission, and §4 gives its link once.
   - ~~§4 ¶1 states the drift refit with numbers: SARSOP's total-cost lead over the tuned SPRT on the 9-symbol set is 60 bad-request equivalents per release at the pre-registered drift (0.0373) and 56 at the refit (0.0344) (`results/iter5/sweep_table.csv`, `results/iter5r/sweep_table.csv`).~~ Amended the same day (user): the refit is disclosed in Table `tab:model`'s drift row ("revised after a code review (post hoc); the pre-registered estimate (0.037) gives the same result"), and §4 does not mention it. Reason: one home per number, and in the prose it muddied the protocol paragraph.
   - The status labels (pre-registered, planned, post hoc) are defined in §4, one sentence each.
-  - The metrics go in one sentence with a semicolon list.
+  - ~~The metrics go in one sentence with a semicolon list.~~ Superseded by D93: the definitions live in the table notes.
   - Packs follow the layered format in the paper repo's `notes/packs/FORMAT.md` (units card, background with worked examples covering only what the section adds, what the paper already says, sceptic's questions, terms). Reviews and packs check terms against both course textbooks (`notes/terminology.md`).
 - **Alternatives:** "code available on request"; one clause with no number; status labels in a footnote; a bulleted metric list; the 2 Dec pack format.
 - **Reason:**
@@ -866,3 +866,13 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
   - The format changes answer what confused the student in the §2 and §3 packs.
 - **Before making the repository public:** check it for anything private: the user's email outside the paper's author block, data whose licence forbids redistribution (`data/` is gitignored), credentials.
 - **Would reopen:** a reason the repository cannot be public.
+
+### D93. Metric definitions in the table notes; Wikimedia data committed (2026-12-04, User)
+- **Decided by:** the user, asking "Shouldn't we have a table for that? Are we just repeating here?" about the planned §4 metrics paragraph, and "Maybe we should just link the specific data we gathered in the repo? … Telemetry data rarely sticks around" about naming the fit weeks.
+- **Decision:**
+  - The metric definitions go in the notes of Tables `tab:per1000` (`scripts/reviewer_tables.py`) and `tab:realverdict` (`scripts/paper_tables.py`); Section IV has no metrics paragraph. Supersedes D92's one-sentence metrics list.
+  - The paper does not name the fit and test weeks. The four Wikimedia week files are committed to `data_snapshot/wikimedia/` with a README (source, query, dates, fit/test roles, attribution), and the repository link covers them.
+- **Licence check:** no licence is stated for Wikimedia's Grafana/Prometheus metrics; only the software licences are (Grafana AGPLv3, Prometheus Apache 2.0). Wikitech calls the dashboards and JSON API public. The files are aggregate counters with no user data, so they are redistributed with attribution and a "removed on request" note. The user chose this over leaving them out.
+- **Alternatives:** a metrics paragraph in §4; name the weeks in the paper; fetch script only (the data may be purged, so the fit could not be checked).
+- **Reason:** one home per definition, next to the numbers it defines; reproducibility without depending on Wikimedia's retention.
+- **Would reopen:** a request from Wikimedia to remove the files, or a licence that forbids redistribution.

@@ -239,7 +239,10 @@ def latex_per_1000(df: pd.DataFrame) -> str:
             " & back & & release & SARSOP & per release) & $^\\ast$ \\\\\n\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\n"
             # D91: the last column is the objective, not harm; say so in the table itself
-            "\\multicolumn{7}{@{}p{13cm}@{}}{\\footnotesize $^\\ast$In bad-request equivalents per release: "
+            "\\multicolumn{7}{@{}p{13cm}@{}}{\\footnotesize "
+            # D93: the metric definitions live here, next to the numbers
+            "Simulated releases of every health, weighted by the initial belief. Healthy releases rolled back: share of healthy releases wrongly rolled back. Mild-bug releases shipped: share of mild-bug releases that reach every user. Minutes to ship: from the 1\\% stage to 100\\% for a healthy release, 5 minutes per check (at least 25). Time saved by SARSOP: SARSOP's time to ship below the rule's, as a share of the rule's, with SARSOP reading the same input. Harm: bad requests users received (Table~\\ref{tab:model}). "
+            "$^\\ast$In bad-request equivalents per release: "
             "the objective of Eq.~(\\ref{eq:objective}) times $C$, i.e.\\ the harm plus the prices of "
             "Table~\\ref{tab:reward} for each check and each wrong rollback, minus the reward for shipping "
             "a healthy release (worth less the later it ships).} \\\\\n\\end{tabular}\n")

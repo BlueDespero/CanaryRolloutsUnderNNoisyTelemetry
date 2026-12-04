@@ -246,8 +246,12 @@ def realdata_verdicts_table() -> str:
         last = test
     return ("\\begin{tabular}{@{}p{0.22\\linewidth}lllp{0.14\\linewidth}@{}}\n\\toprule\n"
             "Test & SARSOP & Detected & Noise flagged & Verdict \\\\\n\\midrule\n" + "\n".join(body)
-            + "\n\\bottomrule\n\\multicolumn{5}{@{}l}{\\footnotesize SARSOP minus the tuned SPRT, percentage points "
-            "[95\\%]; $^\\dagger$false alarms per 100 calm windows.}\n\\end{tabular}\n")
+            + "\n\\bottomrule\n\\multicolumn{5}{@{}l}{\\parbox{\\linewidth}{\\footnotesize SARSOP minus the tuned SPRT, percentage points "
+            "[95\\%]. Detected: share of real regressions (IBM: incident replays) flagged after they start. "
+            "Noise flagged: share of alerts labelled as noise by their developers that are flagged. "
+            "$^\\dagger$False alarms per 100 calm windows. "
+            "SARSOP static: the model of Section~II; onset: a release may turn bad part-way (Section~VI). "
+            "Verdict: the strict rule of Section~IV.}}\n\\end{tabular}\n")
 
 
 def realdata_table() -> str:
