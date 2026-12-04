@@ -876,3 +876,10 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** a metrics paragraph in §4; name the weeks in the paper; fetch script only (the data may be purged, so the fit could not be checked).
 - **Reason:** one home per definition, next to the numbers it defines; reproducibility without depending on Wikimedia's retention.
 - **Would reopen:** a request from Wikimedia to remove the files, or a licence that forbids redistribution.
+
+### D94. Holm and ties go in Section V (2026-12-04, User)
+- **Decided by:** the user, asking why a Section IV paragraph explained numbers of Sections V and VI, and choosing the recommended option.
+- **Decision:** Holm's correction of the 72 robustness comparisons and the meaning of a tie (interval crosses 0; 3 equivalent by TOST at ±0.5 outage-min/100, i.e. about ±30 bad-request equivalents per release, and 4 inconclusive) are stated in Section V, next to Fig. `fig:forest`. Section IV keeps only the status labels and the repository link.
+- **Alternatives:** the usual methods-section layout (statistics defined in Section IV, used in V).
+- **Reason:** only Section V uses them, so one home next to the numbers; the verdict rule and the brackets already live in Table `tab:realverdict`'s note (D93).
+- **Would reopen:** a Section VI result that needs Holm or TOST.
