@@ -1,0 +1,4 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+IBM calibration {'drift': 0.33587350728637566, 'error_cv': 0.637189130379318, 'silent_share': 0.3, 'inflight': 0.005, 'requests': 30000.0, 'p_bad': 0.05}: SARSOP [0.20369, 0.20378], alphabet (0.0228,); tuned: ['B0 fixed-schedule (bake 1)', 'B1 flagger (k=1, N=3)', 'B6 SPRT (alpha=0.001, beta=0.8)', 'B7 belief-threshold (theta=0.5)', 'Flagger static (success>=0.999, latency<=3.0x, threshold 10)', 'Argo static (success>=0.999, failureLimit 10)', 'CodeDeploy alarm (bake 1, errors>0.005, latency>3.0x)', 'SLO burn rate (SLO 0.9995, rollback 14.4x, hold 6.0x)', 'Kayenta score (fail<25.0, pass>=95.0)']
+IBM CUSUM: B8 CUSUM (h=5, bake 1, clear 0)
+offset model, headline drift 0.0344: [0.20941, 0.20962], converged False, relative gap 9.64e-04
