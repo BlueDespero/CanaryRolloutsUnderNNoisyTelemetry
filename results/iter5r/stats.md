@@ -178,3 +178,27 @@ QMDP and FIB hold almost every healthy release until the 2,000-step cap: they as
 | wrong-model world | 0.0688 | stronger regression (0.5% errors, +10% latency) | B7 belief-threshold (theta=0.5) | +0.15 ± 0.24 | tie; equivalent (+/-0.5) |
 | wrong-model world | 0.0688 | latency drift 0.3626 | Argo static (success>=0.999, failureLimit 10) | +0.20 ± 0.45 | tie; inconclusive |
 | wrong-model world | 0.0688 | healthy errors 0.15% (monitoring assumes 0.1%) | B6 SPRT (alpha=0.001, beta=0.8) | +0.34 ± 0.90 | tie; inconclusive |
+
+## 6. First look: every policy watches one 1% window first (D104, the paper's comparison)
+
+- 72 margins; 95% intervals: 56 wins, 13 ties, 3 losses; after Holm over all 72: 42 wins remain.
+- Median margin +0.32 outage-min / 100 releases (+19 bad requests per release).
+
+| family | main drift | case | versus | margin (outage-min / 100) | verdict |
+|---|---|---|---|---|---|
+| sweep | 0.0344 | error_cv = 0.0 | B7 belief-threshold (theta=0.7) [first look] | +0.16 ± 0.17 | tie; equivalent (+/-0.5) |
+| sweep | 0.0688 | error_cv = 0.0 | B7 belief-threshold (theta=0.7) [first look] | +0.10 ± 0.14 | tie; equivalent (+/-0.5) |
+| sweep | 0.0688 | error_cv = 0.9255 | Flagger static (success>=0.999, latency<=1.1x, threshold 10) | +0.04 ± 0.45 | tie; equivalent (+/-0.5) |
+| wrong-model world | 0.0344 | weaker regression (0.2% errors, +2.5% latency) | Argo static (success>=0.999, failureLimit 10) | -0.20 ± 0.38 | tie; inconclusive |
+| wrong-model world | 0.0344 | stronger regression (0.5% errors, +10% latency) | Kayenta score (fail<25.0, pass>=95.0) | -0.12 ± 0.14 | tie; equivalent (+/-0.5) |
+| wrong-model world | 0.0344 | latency drift 0.3626 | Argo static (success>=0.999, failureLimit 10) | -12.93 ± 1.44 | loss |
+| wrong-model world | 0.0344 | healthy errors 0.15% (monitoring assumes 0.1%) | Kayenta score (fail<25.0, pass>=95.0) | -0.43 ± 0.71 | tie; inconclusive |
+| wrong-model world | 0.0344 | reverse: assumed world ignores wobble | B1 flagger default (k=1, N=10) | +0.31 ± 0.49 | tie; inconclusive |
+| wrong-model world | 0.0344 | post-hoc: canary 5.3% slower for every release (post hoc) | B1 flagger default (k=1, N=10) | -9.69 ± 1.27 | loss |
+| wrong-model world | 0.0688 | weaker regression (0.2% errors, +2.5% latency) | Flagger static (success>=0.999, latency<=1.5x, threshold 10) | -0.30 ± 0.46 | tie; inconclusive |
+| wrong-model world | 0.0688 | stronger regression (0.5% errors, +10% latency) | B7 belief-threshold (theta=0.5) [first look] | +0.02 ± 0.22 | tie; equivalent (+/-0.5) |
+| wrong-model world | 0.0688 | latency drift 0.3626 | Argo static (success>=0.999, failureLimit 10) | -0.56 ± 0.46 | loss |
+| wrong-model world | 0.0688 | healthy errors 0.15% (monitoring assumes 0.1%) | B6 SPRT (alpha=0.001, beta=0.8) | -0.30 ± 0.89 | tie; inconclusive |
+| wrong-model world | 0.0688 | reverse: assumed world ignores wobble | B1 flagger default (k=1, N=10) | +0.19 ± 0.75 | tie; inconclusive |
+| price | 0.0344 | false_rollback = 0.1 | B6 SPRT (alpha=0.001, beta=0.8) | +0.26 ± 0.27 | tie; equivalent (+/-0.5) |
+| price | 0.0344 | healthy_completion = 1.0 | B6 SPRT (alpha=0.0001, beta=0.95) | +0.34 ± 0.36 | tie; inconclusive |

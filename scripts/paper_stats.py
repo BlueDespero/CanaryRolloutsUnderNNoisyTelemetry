@@ -69,7 +69,12 @@ def margins(like_for_like: bool = False) -> pd.DataFrame:
     for r in cusum[cusum.policy.str.startswith("B8")].itertuples():
         rows.append({"family": "CUSUM (D57)", "main_drift": r.main_drift, "case": "main", "versus": r.policy,
                      "margin": getattr(r, cm_), "se": getattr(r, cs_), "post_hoc": False})
-    t = pd.DataFrame(rows)
+    return verdicts(pd.DataFrame(rows))
+
+
+def verdicts(t: pd.DataFrame) -> pd.DataFrame:
+    """Add z, one-sided p, Holm, the 95% verdict and TOST to a table of margins with their SEs."""
+    t = t.copy()
     t["z"] = t.margin / t.se
     t["p_one_sided"] = stats.norm.sf(t.z)
     t["p_holm"] = holm(t.p_one_sided.to_numpy())
@@ -82,6 +87,12 @@ def margins(like_for_like: bool = False) -> pd.DataFrame:
     for c in ("margin", "se"):
         t[f"{c}_min_per_100"] = t[c] * UNIT
     return t
+
+
+def margins_first_look() -> pd.DataFrame:
+    """D104: every policy watches one 1% window first (results/<cal>/first_look_margins.csv)."""
+    f = pd.read_csv(RES / "first_look_margins.csv")
+    return verdicts(f[["family", "main_drift", "case", "versus", "margin", "se", "post_hoc"]])
 
 
 def holm(p: np.ndarray) -> np.ndarray:
@@ -277,6 +288,13 @@ def report_like_for_like(m: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
+def report_first_look(m: pd.DataFrame) -> str:
+    """Section 6 of stats.md: the same 72 margins with every policy watching 1% first (D104)."""
+    return report_like_for_like(m).replace(
+        "## 5. Like for like: SARSOP on the same 9 symbols as the rules (D88)",
+        "## 6. First look: every policy watches one 1% window first (D104, the paper's comparison)")
+
+
 def main() -> None:
     m, r, b, lad = margins(), rates(), ibm(), ladder()
     m9 = margins(like_for_like=True)  # D88: SARSOP on the rules' 9 symbols
@@ -285,7 +303,9 @@ def main() -> None:
     m.to_csv(RES / "stats_margins.csv", index=False, float_format="%.6g")
     r.to_csv(RES / "stats_rates.csv", index=False, float_format="%.6g")
     b.to_csv(RES / "stats_ibm.csv", index=False, float_format="%.6g")
-    text = report(m, r, b, lad) + report_like_for_like(m9)
+    fl = margins_first_look()  # D104
+    fl.to_csv(RES / "stats_margins_first_look.csv", index=False, float_format="%.6g")
+    text = report(m, r, b, lad) + report_like_for_like(m9) + report_first_look(fl)
     (RES / "stats.md").write_text(text)
     print(text[:4000])
 

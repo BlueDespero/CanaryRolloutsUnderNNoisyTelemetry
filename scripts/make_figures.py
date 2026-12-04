@@ -82,7 +82,7 @@ plt.rcParams.update({
 
 
 # D77 item 6: the status of every main-text candidate figure that does not set its own tag.
-STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing post hoc (D88, D90)", "pareto_simple": "simulation; planned (iteration 4)",
+STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing and first look post hoc (D88, D104)", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
           "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows post hoc (D88)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
@@ -773,14 +773,15 @@ def status_tag(fig, text: str) -> None:
 
 
 def margins_forest() -> None:
-    """Every SARSOP-minus-best-rule margin like for like (results/<cal>/stats_margins_9.csv, D88), bad requests per release.
+    """Every SARSOP-minus-best-rule margin like for like, every policy watching one 1% window first
+    (results/<cal>/stats_margins_first_look.csv, D88, D104), bad requests per release.
 
     D77 review rounds: one row per kind of change, one dot per comparison, colour only for the
-    verdict. Like for like (D88, D90) there are 7 ties and 2 losses, so only the losses carry a
+    verdict. Like for like with a first look (D88, D104) there are 13 ties and 3 losses, so only the losses carry a
     letter and an in-figure key; ties are hollow dots with their interval (round 3 found inline
     notes cluttered). The unit is bad requests per release, like Table per1000 (D89).
     """
-    m = pd.read_csv(D57 / "stats_margins_9.csv")  # D88: SARSOP on the rules' own 9 symbols
+    m = pd.read_csv(D57 / "stats_margins_first_look.csv")  # D104: 9 symbols each, every policy watches 1% first
     fams = [("sweep", "one setting\nchanged (12)"), ("wrong-model world", "wrong model\n(14 worlds)"),
             ("price", "different\nprices (9)"), ("CUSUM (D57)", "against\nCUSUM (1)")]
     color = {"win": BLUE, "tie": "white", "loss": INK}
@@ -797,7 +798,10 @@ def margins_forest() -> None:
                 ax.plot([x - half, x + half], [yy, yy], color=INK, lw=0.8, zorder=2)
             if v == "loss":
                 letter = "ABCDEFGH"[len(keys)]
-                keys.append(f"{letter}  {v}: {FOREST_NOTE.get(r.case, r.case).replace(chr(10), ' ')}")
+                note = FOREST_NOTE.get(r.case, r.case).replace(chr(10), ' ')
+                if (m.case == r.case).sum() > 1:  # the same world at both drifts (D104: latency drift 0.3626)
+                    note += "; model at the fitted drift" if r.main_drift < 0.05 else "; model at the doubled drift"
+                keys.append(f"{letter}  {v}: {note}")
                 ax.annotate(letter, (x, yy), xytext=(0, 5), textcoords="offset points", ha="center", va="bottom",
                             fontsize=7.5, weight="bold", color=INK)
             ax.scatter(x, yy, s=14, facecolors=color[v], edgecolors=INK if v != "win" else BLUE, linewidths=0.7,
