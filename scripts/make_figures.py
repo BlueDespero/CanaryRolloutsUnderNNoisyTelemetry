@@ -86,7 +86,7 @@ STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulati
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
           "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows and first look post hoc (D88, D104)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
-          "policy_bands": "simulation; SARSOP's policy at drift 0.0344"}
+          "policy_bands": "simulation; SARSOP on the 16-symbol set, fitted drift"}
 
 
 def save(fig, name: str) -> None:
@@ -893,12 +893,12 @@ def model_diagram() -> None:
     ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=7.5, color=MUTED, va="center")
     ax.text(0.89, rail, "− cost if it was healthy", fontsize=7.5, color=MUTED, va="center")
     ax.text(0.0, 0.965, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
-            "roll back from any stage (orange).\nHarm to users grows with the share exposed to a bug; "
-            "waiting costs time.", fontsize=7.5, color=MUTED, ha="left", va="top")
+            "roll back from any stage (orange).\nEvery policy watches one window at 1% first. "
+            "Harm to users grows with the share exposed to a bug; waiting costs time.", fontsize=7.5, color=MUTED, ha="left", va="top")
     # Bottom row: the monitoring loop
     yb, hb, wb = 0.2, 0.2, 0.215
     boxes = [(0.005, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
-             (0.255, "symbols: each channel\nnormal / slight /\nelevated / severe"),
+             (0.255, "symbols: each channel\nnormal / elevated / severe\n(+ slight: 16-symbol set)"),
              (0.51, "belief: P(healthy, mild,\ncritical, silent) from\nan exact Bayes filter"),
              (0.765, "SARSOP policy: the\nbest action for this\nbelief and stage")]
     for x, text in boxes:
@@ -916,7 +916,7 @@ def model_diagram() -> None:
     readers = ["the rules' static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate) decide here",
                "Flagger's failure counter\nand a Kayenta-style score\ndecide here",
                "SPRT, CUSUM and the\nbelief threshold\ndecide here",
-               "SARSOP's choice, also\nas a table of per-stage\npoints and thresholds"]
+               "SARSOP\ndecides here"]
     for (x, _), text in zip(boxes, readers):
         ax.text(x + wb / 2, 0.09, text, fontsize=7.5, color=MUTED, ha="center", va="center")
     save(fig, "model_diagram")
@@ -1470,7 +1470,10 @@ def policy_bands() -> None:
     bad /= bad.sum()
     ps = np.geomspace(1e-3, 0.999, 600)
     live = len(params.stages)
-    theta = sol.tuned["B7 belief-threshold"].theta
+    # D104: the belief threshold that watches 1% first, re-tuned that way (first_look_main.csv)
+    fl = pd.read_csv(D57 / "first_look_main.csv")
+    b7 = fl[np.isclose(fl.main_drift, MEASURED) & fl.policy.str.startswith("Belief threshold")].iloc[0].policy
+    theta = float(b7.split("theta=")[1].split(")")[0])
     colors = {cm.PROGRESS: "#eda100", cm.HOLD: "#e87ba4", cm.ROLLBACK: "#008300"}
     names = {cm.PROGRESS: "progress", cm.HOLD: "hold (wait one more window)", cm.ROLLBACK: "roll back"}
     fig, ax = plt.subplots(figsize=(3.5, 2.3))
@@ -1498,15 +1501,18 @@ def policy_bands() -> None:
     ax.set_xticks([0.001, 0.01, 0.05, 0.2, 1], ["0.1%", "1%", "5%", "20%", "100%"])
     ax.minorticks_off()
     ax.axvline(prior[1:].sum(), color=MUTED, lw=0.6, ls=":", zorder=3)
-    ax.set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=7.8)
+    ax.set_yticks(range(live), [f"{100 * s:g}%" + ("*" if i == 0 else "") for i, s in enumerate(params.stages)],
+                  fontsize=7.8)
     ax.set_ylim(-0.5, live + 0.35)
     ax.set_ylabel("Share of traffic on\nthe new version")
     ax.set_xlabel("Belief that the release is bad, P(bad)  (dotted: before any data, 5%)")
     ax.grid(False)
     handles = [plt.Rectangle((0, 0), 1, 1, color=colors[a]) for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)]
     fig.legend(handles, [names[a] for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)], loc="lower center", ncol=3,
-               fontsize=7.2, bbox_to_anchor=(0.55, -0.02))
-    fig.subplots_adjust(left=0.2, right=0.97, top=0.9, bottom=0.33)
+               fontsize=7.2, bbox_to_anchor=(0.55, 0.04))
+    fig.text(0.02, 0.005, "*Every policy first watches one window at 1% (holds), then follows this map.",
+             fontsize=6.5, color=MUTED, ha="left", va="bottom")
+    fig.subplots_adjust(left=0.2, right=0.97, top=0.9, bottom=0.36)
     save(fig, "policy_bands")
 
 
