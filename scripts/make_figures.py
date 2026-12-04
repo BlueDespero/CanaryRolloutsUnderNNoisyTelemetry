@@ -85,7 +85,7 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing and first look post hoc (D88, D104)", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows and first look post hoc (D88, D104)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
+          "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows, first look and its bound post hoc (D88, D104, D107)", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
           "policy_bands": "simulation; SARSOP on the 16-symbol set, fitted drift"}
 
 
@@ -682,6 +682,10 @@ def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle",
     vc = pd.read_csv(D57 / "value_ceiling.csv")
     v = vc[np.isclose(vc.main_drift, drift)]
     ref = v[v.kind == "reference"].set_index("row")["return"]
+    if ceiling == "first_look_upper_bound":  # D107: the bound for policies that watch 1% first (16-symbol set)
+        fb = pd.read_csv(D57 / "first_look_bound.csv")
+        ref["first_look_upper_bound"] = fb[np.isclose(fb.main_drift, drift)
+                                           & (fb.symbols == "16-symbol set")].iloc[0].first_look_upper
     blind, span = ref["blind"], ref[ceiling] - ref["blind"]  # D101: the overview passes "sarsop_upper_bound"
     pol = v[v.kind == "policy"]
     rows = []
@@ -1262,7 +1266,7 @@ def overview() -> None:
     so the real-data panel became its own figure (:func:`heldout_shift`) and every body figure
     uses outage-equivalent minutes per 1,000 releases, the unit of the per-1,000 table.
     """
-    rows, _ = ladder_rows(MEASURED, full=False, ceiling="sarsop_upper_bound", first_look=True)  # D104
+    rows, _ = ladder_rows(MEASURED, full=False, ceiling="first_look_upper_bound", first_look=True)  # D104, D107
     # D100: shares only (the user: absolute values can't be judged from the figure alone), framed
     # as the gain from reading telemetry: 0% = a plan that ignores it. D101: 100% = SARSOP's upper
     # bound, the most any policy on the 16-symbol set can gain with the health hidden (the user:
