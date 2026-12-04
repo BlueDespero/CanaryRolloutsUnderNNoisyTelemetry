@@ -677,7 +677,7 @@ def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle",
     attainable gain, colour, status) and the visible-bug oracle's gain. ``full`` adds the
     points table, the best tool default and every D77 per-stage rule. ``first_look`` (D104, fitted drift
     only): SARSOP and the belief rules watch one 1% window first (``first_look_main.csv``), as the other
-    rules do by themselves, and SARSOP as solved is added as "skips the 1% window".
+    rules do by themselves (SARSOP as solved is a sentence in the text, D106).
     """
     vc = pd.read_csv(D57 / "value_ceiling.csv")
     v = vc[np.isclose(vc.main_drift, drift)]
@@ -741,8 +741,6 @@ def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle",
                     "post hoc (D88)")
     add("SARSOP, 16-symbol set", *(look("SARSOP, 16-symbol set, first look") if fl is not None
                                    else of(lambda s: s == "SARSOP")), BLUE, "pre-registered")
-    if fl is not None:
-        add("SARSOP, 16-symbol set,\nskips the 1% window", *of(lambda s: s == "SARSOP"), "#c9dcf5", "pre-registered")
     if full:
         dist = pd.read_csv(D57 / "distilled_eval.csv")
         r = dist[np.isclose(dist.main_drift, drift) & dist.policy.str.contains("additive")].iloc[0]

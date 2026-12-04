@@ -192,16 +192,12 @@ def like_for_like(df: pd.DataFrame) -> pd.DataFrame:
         from_df("9", "CUSUM, tuned", "CUSUM", ret["CUSUM, tuned"], False),
         from_df("9", "SPRT, tuned", "SPRT (pre-registered)", ret["SPRT, tuned"], False),
         from_fl("9", "SARSOP, 9-symbol set, first look", "SARSOP", True),
-        from_df("9", "SARSOP on the default 9 symbols", "SARSOP, skips the 1\\% window",
-                ret["SARSOP on the default 9 symbols"], False),
-    ]
+    ]  # D106: SARSOP as solved (skips the 1% window) is a sentence in the text, not a row
     for fam in ("CUSUM", "SPRT"):
         x = sym.loc[fam]
         rows.append(row("16", fam, x.healthy_rolled_back, x.mild_shipped, x.minutes_to_ship, x.harm_min_per_100,
                         x["return"], False))
     rows.append(from_fl("16", "SARSOP, 16-symbol set, first look", "SARSOP", True))
-    rows.append(from_df("16", "SARSOP on its tuned symbols", "SARSOP, skips the 1\\% window",
-                        ret["SARSOP on its tuned symbols"], False))
     for fam in ("CUSUM", "SPRT"):
         x = raw.loc[f"{fam} (best return)"]
         rows.append(row("raw", fam, x.rule_fr, x.rule_mild, x.rule_minutes, x.rule_harm, x.rule_return, False))
@@ -258,11 +254,10 @@ def latex_per_1000(df: pd.DataFrame) -> str:
             # D93: one note line per metric, marked on its column; D91: the last column is the objective
             + "".join(f"\\multicolumn{{7}}{{@{{}}p{{13cm}}@{{}}}}{{\\footnotesize {note}}} \\\\\n" for note in (
                 "Simulated releases, weighted by the initial belief. Each rule is compared with SARSOP in its block.",
-                "SARSOP and the belief threshold watch one 1\\% window before their first decision, as the other "
-                "rules do by themselves; ``skips the 1\\% window'' is SARSOP as solved.",
+                "Every policy watches one 1\\% window before its first decision.",
                 "$^a$Share of healthy releases.",
                 "$^b$Reaching every user; share of mild-bug releases.",
-                "$^c$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 25 (30 with the first look).",
+                "$^c$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 30.",
                 "$^d$Share of the rule's minutes to ship.",
                 "$^f$The objective of Eq.~(\\ref{eq:objective}) times $C$ (harm plus rewards in Table~\\ref{tab:reward}).",
             ))
