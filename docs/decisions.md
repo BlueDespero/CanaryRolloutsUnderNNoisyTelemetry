@@ -883,3 +883,15 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** the usual methods-section layout (statistics defined in Section IV, used in V).
 - **Reason:** only Section V uses them, so one home next to the numbers; the verdict rule and the brackets already live in Table `tab:realverdict`'s note (D93).
 - **Would reopen:** a Section VI result that needs Holm or TOST.
+
+### D95. Drop the IBM outage test from the paper (2026-12-04, User)
+- **Decided by:** the user: "Outage may have many more sources than just a new release. I think we are comparing apples to oranges here." After being told the test was a deliberate stand-in (D54: each data centre stands in for a canary), not a misunderstanding, and that a pre-registered test left out after its result is seen must be disclosed: "One sentence is ok."
+- **Decision:**
+  - Table `tab:realverdict` loses its IBM rows; Section VI does not report the IBM outage test (T2, D54) or its follow-ups (D55, D68, E1/E3 on IBM).
+  - Section VI says in one sentence (the student's prose) that the IBM test was planned and run but left out because outages have many causes besides releases, so it does not measure release gating; its result stays in the repository.
+  - Table `tab:model` keeps the IBM noise ranges (measured on IBM's quiet days; they bound the robustness sweep), with `data_ibm` cited.
+  - The 9-symbol rerun (D90) skips the IBM steps.
+- **Reason:** the test answers "is this outage detectable?", not "is this release bad?". Its unfavourable pre-registered result (about 3 times the false alarms of Flagger's defaults at similar detection, 16-symbol run) is therefore about a different question.
+- **Honesty cost:** the exclusion comes after the result was seen, so it is a disclosed deviation from the pre-registration, not a silent one. The pre-registered results stay in `results/iter5`, `results/iter5r`.
+- **Alternatives:** keep IBM as a stress test of mid-run failures; move it to the appendix.
+- **Would reopen:** a grader or reviewer who wants the pre-registered result in the paper itself.
