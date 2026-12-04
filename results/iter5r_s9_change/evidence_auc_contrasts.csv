@@ -1,0 +1,61 @@
+main_drift,test,contrast,diff,diff_lo,diff_hi,verdict
+0.0344,t6,onset P(bad) - CUSUM,-0.01868,-0.03776,0.0009636,no clear difference
+0.0344,t6,onset P(bad) - GLR,-0.1271,-0.166,-0.08786,lower
+0.0344,t6,onset P(bad) - Wald sum,-0.002031,-0.02933,0.02792,no clear difference
+0.0344,t6,onset P(bad) - static P(bad),-0.005496,-0.02949,0.02032,no clear difference
+0.0344,t6,static P(bad) - CUSUM,-0.01319,-0.03947,0.009578,no clear difference
+0.0344,t6b,onset P(bad) - CUSUM,0.04477,-0.01202,0.1028,no clear difference
+0.0344,t6b,onset P(bad) - GLR,-0.0399,-0.1139,0.03533,no clear difference
+0.0344,t6b,onset P(bad) - Wald sum,0.02617,-0.03161,0.0831,no clear difference
+0.0344,t6b,onset P(bad) - static P(bad),0.02903,-0.02618,0.0844,no clear difference
+0.0344,t6b,static P(bad) - CUSUM,0.01573,-0.01087,0.03776,no clear difference
+0.0344,t7,onset P(bad) - CUSUM,0.002959,-0.08284,0.08876,no clear difference
+0.0344,t7,onset P(bad) - GLR,0.08284,-0.0503,0.2368,no clear difference
+0.0344,t7,onset P(bad) - Wald sum,-0.005917,-0.07101,0.05917,no clear difference
+0.0344,t7,onset P(bad) - static P(bad),-0.02367,-0.07692,0,no clear difference
+0.0344,t7,static P(bad) - CUSUM,0.02663,-0.05917,0.1183,no clear difference
+0.0344,t8,onset P(bad) - CUSUM,0.001894,0,0.005871,no clear difference
+0.0344,t8,onset P(bad) - GLR,0.02348,-0.06708,0.1182,no clear difference
+0.0344,t8,onset P(bad) - Wald sum,-0.02008,-0.06061,0.0108,no clear difference
+0.0344,t8,onset P(bad) - static P(bad),-0.006629,-0.03788,0.01328,no clear difference
+0.0344,t8,static P(bad) - CUSUM,0.008523,-0.0125,0.04129,no clear difference
+0.0344,pooled,onset P(bad) - CUSUM,-0.01042,-0.02694,0.006541,no clear difference
+0.0344,pooled,onset P(bad) - GLR,-0.1053,-0.1389,-0.07061,lower
+0.0344,pooled,onset P(bad) - Wald sum,-0.0005462,-0.02385,0.0248,no clear difference
+0.0344,pooled,onset P(bad) - static P(bad),-0.002111,-0.02209,0.02036,no clear difference
+0.0344,pooled,static P(bad) - CUSUM,-0.008311,-0.03011,0.01047,no clear difference
+0.0688,t6,onset P(bad) - CUSUM,-0.02229,-0.05604,0.01121,no clear difference
+0.0688,t6,onset P(bad) - GLR,-0.1578,-0.2133,-0.1092,lower
+0.0688,t6,onset P(bad) - Wald sum,0.004662,-0.04156,0.05146,no clear difference
+0.0688,t6,onset P(bad) - static P(bad),-0.005587,-0.04772,0.03516,no clear difference
+0.0688,t6,static P(bad) - CUSUM,-0.01671,-0.04469,0.007206,no clear difference
+0.0688,t6b,onset P(bad) - CUSUM,0.02203,-0.0482,0.09511,no clear difference
+0.0688,t6b,onset P(bad) - GLR,-0.09096,-0.1895,-0.0001359,lower
+0.0688,t6b,onset P(bad) - Wald sum,0.02946,-0.04662,0.1023,no clear difference
+0.0688,t6b,onset P(bad) - static P(bad),0.02317,-0.05292,0.0974,no clear difference
+0.0688,t6b,static P(bad) - CUSUM,-0.001144,-0.0339,0.02603,no clear difference
+0.0688,t7,onset P(bad) - CUSUM,0.002959,-0.08284,0.08284,no clear difference
+0.0688,t7,onset P(bad) - GLR,0.08284,-0.05325,0.2426,no clear difference
+0.0688,t7,onset P(bad) - Wald sum,-0.005917,-0.07101,0.05917,no clear difference
+0.0688,t7,onset P(bad) - static P(bad),-0.02367,-0.07692,0,no clear difference
+0.0688,t7,static P(bad) - CUSUM,0.02663,-0.05325,0.1183,no clear difference
+0.0688,t8,onset P(bad) - CUSUM,0.0007576,0,0.00303,no clear difference
+0.0688,t8,onset P(bad) - GLR,-0.00303,-0.1061,0.09641,no clear difference
+0.0688,t8,onset P(bad) - Wald sum,-0.001894,-0.03466,0.025,no clear difference
+0.0688,t8,onset P(bad) - static P(bad),0,0,0,no clear difference
+0.0688,t8,static P(bad) - CUSUM,0.0007576,0,0.00303,no clear difference
+0.0688,pooled,onset P(bad) - CUSUM,-0.0158,-0.0451,0.01262,no clear difference
+0.0688,pooled,onset P(bad) - GLR,-0.1377,-0.1837,-0.09518,lower
+0.0688,pooled,onset P(bad) - Wald sum,0.006658,-0.03204,0.04369,no clear difference
+0.0688,pooled,onset P(bad) - static P(bad),-0.002273,-0.03604,0.03171,no clear difference
+0.0688,pooled,static P(bad) - CUSUM,-0.01352,-0.03621,0.005951,no clear difference
+0.0344,t6h,onset P(bad) - CUSUM,-0.005458,-0.03085,0.01772,no clear difference
+0.0344,t6h,onset P(bad) - GLR,-0.03037,-0.07645,0.008763,no clear difference
+0.0344,t6h,onset P(bad) - Wald sum,0.02989,-0.00655,0.06368,no clear difference
+0.0344,t6h,onset P(bad) - static P(bad),0.007277,-0.02259,0.03849,no clear difference
+0.0344,t6h,static P(bad) - CUSUM,-0.01274,-0.04414,0.01537,no clear difference
+0.0688,t6h,onset P(bad) - CUSUM,-0.03292,-0.07065,0.00241,no clear difference
+0.0688,t6h,onset P(bad) - GLR,-0.112,-0.174,-0.05701,lower
+0.0688,t6h,onset P(bad) - Wald sum,-0.02259,-0.06908,0.02156,no clear difference
+0.0688,t6h,onset P(bad) - static P(bad),-0.03294,-0.07174,0.005271,no clear difference
+0.0688,t6h,static P(bad) - CUSUM,2.799e-05,-0.02052,0.01668,no clear difference

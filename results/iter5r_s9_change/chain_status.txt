@@ -1,3 +1,21 @@
 03:17 start t6_perfherder
 03:18 end t6_perfherder exit 0
 03:18 start t6_latency_only
+03:24 end t6_latency_only exit 0
+03:24 start t6b_perfherder
+03:24 end t6b_perfherder exit 0
+03:24 start t7_nightly
+03:29 end t7_nightly exit 0
+03:29 start t8_rust
+03:30 end t8_rust exit 0
+03:30 start pooled
+03:30 end pooled exit 0
+03:30 start t6h_replay
+03:31 end t6h_replay exit 0
+03:31 ALLDONE
+03:31 start evidence_audit
+03:34 end evidence_audit exit 0
+03:34 start curves_grids
+03:39 end curves_grids exit 0
+03:40 d76_traces had reused a stale iter5r checkpoint (checks failed); rerun with a per-folder checkpoint
+03:40 start d76_traces

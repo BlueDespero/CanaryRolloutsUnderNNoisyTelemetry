@@ -1,0 +1,47 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+builds skipped (under 10 reports in their first two days): 905
+case accounting: {'cases': 216, 'no data (retention)': 187, 'no first bad build': 0, 'under 20 reports': 16, 'too few builds': 0}; used 13 cases and 13 controls
+errors-only SARSOP, drift 0.0344: [0.20841, 0.20849], relative gap 3.84e-04
+errors-only SARSOP, drift 0.0688: [0.20841, 0.20851], relative gap 4.56e-04
+
+drift 0.0344
+  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)          regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   8.3 h
+  CodeDeploy alarm (bake 1, errors>0.005, latency>1.25x)       regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   8.3 h
+  Kayenta score default (fail<75, pass>=95)                    regressions flagged  76.9%  noise alerts flagged  46.2%  false alarms/100 calm   nan  median delay   8.3 h
+  CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x) regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   8.3 h
+  SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)   regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   9.5 h
+  B6 SPRT default (alpha=0.05, beta=0.2)                       regressions flagged  69.2%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay  44.1 h
+  B7 belief-threshold (theta=0.7)                              regressions flagged  69.2%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  33.0 h
+  B8 CUSUM (h=5, bake 1, clear 0.25)                           regressions flagged  61.5%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  79.7 h
+  SARSOP                                                       regressions flagged  61.5%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  52.5 h
+  B1 flagger (k=1, N=3)                                        regressions flagged  61.5%  noise alerts flagged  23.1%  false alarms/100 calm   nan  median delay  33.8 h
+  B6 SPRT (alpha=0.001, beta=0.8)                              regressions flagged  53.8%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  84.1 h
+  Flagger static (success>=0.995, latency<=1.05x, threshold 5) regressions flagged  53.8%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay  62.2 h
+  B1 flagger default (k=1, N=10)                               regressions flagged  30.8%  noise alerts flagged   7.7%  false alarms/100 calm   nan  median delay 122.7 h
+  Argo static (success>=0.999, failureLimit 10)                regressions flagged  23.1%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay 120.3 h
+  Argo static default (success>=0.95, failureLimit 3)          regressions flagged  23.1%  noise alerts flagged  53.8%  false alarms/100 calm   nan  median delay  53.6 h
+  Flagger static default (success>=0.99, latency<=1.5x, thresh regressions flagged  23.1%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay 133.8 h
+  B0 fixed-schedule (bake 1)                                   regressions flagged   0.0%  noise alerts flagged   0.0%  false alarms/100 calm   nan  median delay   nan h
+  Kayenta score (fail<25.0, pass>=95.0)                        regressions flagged   0.0%  noise alerts flagged   0.0%  false alarms/100 calm   nan  median delay   nan h
+  SARSOP better than 2, rule better 0, no clear difference 8 (of 10 tuned rules)
+
+drift 0.0688
+  CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x)        regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   8.3 h
+  B1 flagger (k=1, N=2)                                        regressions flagged  76.9%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  23.9 h
+  Kayenta score default (fail<75, pass>=95)                    regressions flagged  76.9%  noise alerts flagged  46.2%  false alarms/100 calm   nan  median delay   8.3 h
+  SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)          regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   8.3 h
+  SLO burn rate default (SLO 0.999, rollback 14.4x, hold 6x)   regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   9.5 h
+  CodeDeploy alarm default (bake 1, errors>0.01, latency>1.5x) regressions flagged  76.9%  noise alerts flagged  61.5%  false alarms/100 calm   nan  median delay   8.3 h
+  B6 SPRT default (alpha=0.05, beta=0.2)                       regressions flagged  69.2%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay  44.1 h
+  B7 belief-threshold (theta=0.5)                              regressions flagged  69.2%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  33.0 h
+  SARSOP                                                       regressions flagged  61.5%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  52.5 h
+  B8 CUSUM (h=5, bake 1, clear 0)                              regressions flagged  61.5%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  79.7 h
+  B6 SPRT (alpha=0.001, beta=0.8)                              regressions flagged  53.8%  noise alerts flagged  30.8%  false alarms/100 calm   nan  median delay  84.1 h
+  Flagger static (success>=0.999, latency<=1.5x, threshold 10) regressions flagged  38.5%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay 132.1 h
+  B1 flagger default (k=1, N=10)                               regressions flagged  30.8%  noise alerts flagged   7.7%  false alarms/100 calm   nan  median delay 122.7 h
+  Argo static (success>=0.999, failureLimit 10)                regressions flagged  23.1%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay 120.3 h
+  Argo static default (success>=0.95, failureLimit 3)          regressions flagged  23.1%  noise alerts flagged  53.8%  false alarms/100 calm   nan  median delay  53.6 h
+  Flagger static default (success>=0.99, latency<=1.5x, thresh regressions flagged  23.1%  noise alerts flagged  38.5%  false alarms/100 calm   nan  median delay 133.8 h
+  B0 fixed-schedule (bake 1)                                   regressions flagged   0.0%  noise alerts flagged   0.0%  false alarms/100 calm   nan  median delay   nan h
+  Kayenta score (fail<25.0, pass>=95.0)                        regressions flagged   0.0%  noise alerts flagged   0.0%  false alarms/100 calm   nan  median delay   nan h
+  SARSOP better than 1, rule better 0, no clear difference 9 (of 10 tuned rules)

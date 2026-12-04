@@ -1,0 +1,24 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+onset q 0.002: run files missing in iter5r_s9_change, skipped (D96 drops the onset model)
+static         drift 0.0344: SARSOP 37.0% of 208 regressions, 29.8% of 496 noise cases; better than 0, rule better 0, no clear difference 10 (of 10 tuned rules)
+    Argo static (success>=0.999, failureLimit 10)        detection +0.356 [+0.293, +0.413]  wrong flags +0.288 [+0.248, +0.327]  no clear difference
+    B0 fixed-schedule (bake 1)                           detection +0.370 [+0.308, +0.428]  wrong flags +0.298 [+0.260, +0.337]  no clear difference
+    B1 flagger (k=1, N=3)                                detection -0.019 [-0.038, -0.005]  wrong flags -0.077 [-0.101, -0.054]  no clear difference
+    B6 SPRT (alpha=0.001, beta=0.8)                      detection +0.029 [+0.005, +0.058]  wrong flags +0.006 [-0.008, +0.022]  no clear difference
+    B7 belief-threshold (theta=0.7)                      detection -0.005 [-0.014, +0.000]  wrong flags -0.024 [-0.038, -0.012]  no clear difference
+    B8 CUSUM (h=5, bake 1, clear 0.25)                   detection +0.024 [+0.000, +0.048]  wrong flags -0.004 [-0.018, +0.010]  no clear difference
+    CodeDeploy alarm (bake 1, errors>0.005, latency>1.25 detection +0.120 [+0.072, +0.168]  wrong flags +0.103 [+0.069, +0.137]  no clear difference
+    Flagger static (success>=0.995, latency<=1.05x, thre detection -0.111 [-0.154, -0.067]  wrong flags -0.159 [-0.194, -0.125]  no clear difference
+    Kayenta score (fail<25.0, pass>=95.0)                detection +0.370 [+0.308, +0.428]  wrong flags +0.298 [+0.260, +0.337]  no clear difference
+    SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)  detection +0.322 [+0.260, +0.380]  wrong flags +0.282 [+0.244, +0.321]  no clear difference
+static         drift 0.0688: SARSOP 22.6% of 208 regressions, 18.8% of 496 noise cases; better than 0, rule better 2, no clear difference 8 (of 10 tuned rules)
+    Argo static (success>=0.999, failureLimit 10)        detection +0.212 [+0.159, +0.264]  wrong flags +0.177 [+0.145, +0.212]  no clear difference
+    B0 fixed-schedule (bake 1)                           detection +0.226 [+0.173, +0.279]  wrong flags +0.188 [+0.155, +0.222]  no clear difference
+    B1 flagger (k=1, N=2)                                detection -0.062 [-0.096, -0.034]  wrong flags -0.044 [-0.062, -0.028]  no clear difference
+    B6 SPRT (alpha=0.001, beta=0.8)                      detection +0.000 [-0.014, +0.014]  wrong flags +0.042 [+0.024, +0.062]  rule better
+    B7 belief-threshold (theta=0.5)                      detection -0.005 [-0.014, +0.000]  wrong flags +0.000 [-0.006, +0.006]  no clear difference
+    B8 CUSUM (h=5, bake 1, clear 0)                      detection -0.005 [-0.014, +0.000]  wrong flags +0.036 [+0.018, +0.057]  rule better
+    CodeDeploy alarm (bake 1, errors>0.005, latency>1.5x detection +0.087 [+0.034, +0.135]  wrong flags +0.077 [+0.050, +0.107]  no clear difference
+    Flagger static (success>=0.999, latency<=1.5x, thres detection +0.154 [+0.106, +0.202]  wrong flags +0.129 [+0.099, +0.161]  no clear difference
+    Kayenta score (fail<25.0, pass>=95.0)                detection +0.226 [+0.173, +0.279]  wrong flags +0.188 [+0.155, +0.222]  no clear difference
+    SLO burn rate (SLO 0.999, rollback 6.0x, hold 3.0x)  detection +0.178 [+0.125, +0.231]  wrong flags +0.171 [+0.139, +0.206]  no clear difference

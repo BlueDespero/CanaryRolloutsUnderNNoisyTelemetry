@@ -1,0 +1,13 @@
+budget,sarsop_family,rule_family,sarsop,rule,sarsop_detected,sarsop_wrong,rule_detected,rule_wrong,verdict
+0.05,SARSOP static,SPRT,,,,,,,no setting within the budget
+0.05,SARSOP static,CUSUM,,,,,,,no setting within the budget
+0.05,SARSOP onset,SPRT,,,,,,,no setting within the budget
+0.05,SARSOP onset,CUSUM,,,,,,,no setting within the budget
+0.1,SARSOP static,SPRT,,,,,,,no setting within the budget
+0.1,SARSOP static,CUSUM,,,,,,,no setting within the budget
+0.1,SARSOP onset,SPRT,,,,,,,no setting within the budget
+0.1,SARSOP onset,CUSUM,,,,,,,no setting within the budget
+0.15,SARSOP static,SPRT,,,,,,,no setting within the budget
+0.15,SARSOP static,CUSUM,,,,,,,no setting within the budget
+0.15,SARSOP onset,SPRT,,,,,,,no setting within the budget
+0.15,SARSOP onset,CUSUM,,,,,,,no setting within the budget

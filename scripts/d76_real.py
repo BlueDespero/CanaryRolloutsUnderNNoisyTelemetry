@@ -155,7 +155,10 @@ def _trace_job(job) -> list[dict]:
 
 def cmd_traces() -> None:
     out = CAL_RESULTS / "d76_case_traces.csv"
-    ckpt = ds.CACHE / "case_traces_checkpoint.csv"  # kept out of results/ while the run is going
+    # kept out of results/ while the run is going; one file per results folder, so another run's
+    # unfinished checkpoint is never reused (D96: a stale iter5r checkpoint was picked up)
+    ckpt = ds.CACHE / ("case_traces_checkpoint.csv" if CAL_RESULTS.name == "iter5r"
+                       else f"case_traces_checkpoint_{CAL_RESULTS.name}.csv")
     src = ckpt if ckpt.exists() else out
     done = pd.read_csv(src) if src.exists() else pd.DataFrame()
     seen = set(zip(done.test, done.main_drift, done["filter"])) if len(done) else set()
