@@ -806,7 +806,7 @@ def margins_forest() -> None:
     ax.set_yticks(range(len(fams)), [lab for _, lab in fams], fontsize=7.5)
     ax.set_ylim(len(fams) - 0.5, -0.8)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel(f"Total cost SARSOP saves over the best rule\n({COST_AXIS})")
+    ax.set_xlabel("Total cost SARSOP saves over the best rule\n(bad requests per release, incl. waiting and rollbacks)")  # D100
     lo_x, hi_x = ax.get_xlim()
     ax.text(lo_x, -0.75, "\u2190 SARSOP worse", ha="left", va="center", fontsize=7, color=MUTED)
     ax.text(hi_x, -0.75, "SARSOP better \u2192", ha="right", va="center", fontsize=7, color=MUTED)
@@ -1253,7 +1253,7 @@ def overview() -> None:
     a.set_xlim(0, 115)
     a.set_xticks([0, 25, 50, 75, 100])
     a.set_ylim(-0.6, len(rows) + 0.6)
-    a.set_xlabel("Gain from reading telemetry\n(% of the most it can bring)")
+    a.set_xlabel("Gain from reading telemetry (% of the gain\nfrom being told about every visible bug)")
     a.grid(axis="y", visible=False)
     fig.tight_layout()
     save(fig, "overview")
