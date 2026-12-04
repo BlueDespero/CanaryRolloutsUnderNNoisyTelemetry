@@ -922,3 +922,15 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** redo the figure at a 35% budget (one more post hoc choice, made after seeing these numbers); keep the old figure (inconsistent with Table `tab:realverdict` and D96).
 - **Reason:** Table `tab:realverdict`'s held-out row already scores settings never fitted on real data on 2023–24, which is what the figure was for; it saves about a third of a column.
 - **Would reopen:** a reviewer who asks how the methods trade detection against noise on real data.
+
+### D98. Cut repeats across sections; fold Section IV into Section III (2026-12-04, User)
+- **Decided by:** the user: "Please also check if some other sections or paragraphs are redundant and should be cut", then choosing every recommended option.
+- **Decision:**
+  - Section VII (Discussion): the "dial" paragraph is cut (D97's reason: no belief threshold flags under 28% of real noise after D96; the price facts came from the dropped onset model). The "solves stopped at a time limit" limitation is cut: the time-limited solves were the dropped real-data variants, and only 5 of 24 robustness solves stopped, all within 0.4% of the bound. The D83/D86 observation-model variants are left out (run on the old replays only).
+  - Section VI (Real data): the verdict paragraph merges into ¶2, which ends on the bottom line (the same call on 97% of cases). The one-stage caveat is a clause in VI and explained once, in VII ¶1 (it was in three places). Two paragraphs.
+  - Section V (Simulation): the separate "fair comparison, 91% vs 82%" paragraph merges into the ladder paragraph; the QMDP/FIB clause goes (Section III ¶2 explains QMDP). Table `tab:per1000` is the headline; the trade-off figure is dropped and its result becomes one sentence (closes D81's open choice). Three paragraphs.
+  - Section IV is folded into Section III as one paragraph (common random numbers, weighting by the initial belief, the pre-registered fit/test split, the doubled drift, status labels, code link). Its Wikimedia sentence (Table `tab:model` holds it) and its second "1,500" (Section III gives it) go. Later sections move up one number; Table `tab:realverdict`'s note now points to `\ref{sec:real}`.
+  - Three repeats in the student's Section II prose (traffic numbers also in Table `tab:model`; the silent-bug caution said twice; τ described twice) are reported for the student to fix, not edited.
+- **Alternatives:** keep Section IV with the repeats removed (about 50 words under a heading); keep everything; delete the prose repeats for the student.
+- **Reason:** one home per fact (D93, the user's 3 Dec rule); about a third of a column saved for the unwritten sections.
+- **Would reopen:** the page budget turning out loose enough to restore the trade-off figure.

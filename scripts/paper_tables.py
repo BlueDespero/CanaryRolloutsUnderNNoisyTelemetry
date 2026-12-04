@@ -228,7 +228,7 @@ def realdata_verdicts_table() -> str:
             f"{iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi)} & {r.verdict} \\\\"
             for name, r in (("Mozilla, Rust, Firefox (pooled)", pooled), ("Mozilla 2023--24 (held out)", held))]
     # one note line per column mark, as in tab:per1000 (D93); the verdict rule is d75_stats.verdict (D68)
-    notes = ("SARSOP minus the tuned SPRT, in percentage points [95\\% interval]. Post hoc (Section~VI).",
+    notes = ("SARSOP minus the tuned SPRT, in percentage points [95\\% interval]. Post hoc (Section~\\ref{sec:real}).",
              "$^a$Share of real regressions caught. Higher is better.",
              "$^b$Share of alerts that developers marked as noise but the policy flags. Lower is better.",
              "$^c$SARSOP better: one column's interval lies wholly on SARSOP's side and the other column "
