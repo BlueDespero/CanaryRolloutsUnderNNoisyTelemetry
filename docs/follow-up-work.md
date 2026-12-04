@@ -87,6 +87,7 @@ Sources are decision numbers in `docs/decisions.md` and dates from the working c
 - **What:** test on real canary rollouts that progress through stages, with labels saying which releases were bad.
 - **Why:** every real test here has one stage (a before and an after). That tests detection, not when to move to the next stage, which is where SARSOP's simulated lead comes from (Discussion).
 - **Why not now:** no public dataset has this. Many data searches (D44, D51, D53, D67) found none. It needs an industry partner.
+- **Partial substitute done (D109):** simulated staged rollouts reading real Wikimedia canary latency noise, with injected bugs (`scripts/staged_real_noise.py`). The lead survives on the 16-symbol set and is not distinguishable on the 9-symbol set, but every latency-reading policy wrongly rolls back 7-12% of healthy releases. Next steps: real error counts from a service with more errors per window, and recalibrating latency noise per service before a rollout.
 
 ### 3.2 More labelled real regressions
 - **What:** more labelled cases than the 208 real regressions and 496 noise alerts we have now, to gain statistical power.
