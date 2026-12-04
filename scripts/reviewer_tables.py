@@ -173,26 +173,41 @@ def like_for_like(df: pd.DataFrame) -> pd.DataFrame:
         return row(block, label, x.healthy_rolled_back_share, x.mild_bugs_shipped_share, x.minutes_to_ship,
                    x.outage_minutes_per_1000 / 10, r, ref)  # outage-min per 100 releases
 
-    s9, s16 = ret["SARSOP on the default 9 symbols"], ret["SARSOP on its tuned symbols"]
+    # D104: SARSOP and the belief threshold watch one 1% window first, as every other rule does by itself;
+    # SARSOP as solved stays as "skips the 1% window" (first_look_main.py)
+    fl = pd.read_csv(CAL_RESULTS / "first_look_main.csv")
+    fl = fl[np.isclose(fl.main_drift, d0)].set_index("policy")
+
+    def from_fl(block, name, label, ref):
+        x = fl.loc[next(p for p in fl.index if p.startswith(name))]
+        return row(block, label, x.healthy_rolled_back, x.mild_shipped, x.minutes_to_ship, x.harm_min_per_100,
+                   x["return"], ref)
+
+    s9 = fl.loc["SARSOP, 9-symbol set, first look", "return"]
+    s16 = fl.loc["SARSOP, 16-symbol set, first look", "return"]
+    t9 = fl.loc["SARSOP, 9-symbol set, first look", "minutes_to_ship"]
+    t16 = fl.loc["SARSOP, 16-symbol set, first look", "minutes_to_ship"]
     rows = [
-        from_df("9", "belief threshold B7", "Belief threshold", ret["belief threshold B7"], False),
+        from_fl("9", "Belief threshold, first look", "Belief threshold", False),
         from_df("9", "CUSUM, tuned", "CUSUM", ret["CUSUM, tuned"], False),
         from_df("9", "SPRT, tuned", "SPRT (pre-registered)", ret["SPRT, tuned"], False),
-        from_df("9", "SARSOP on the default 9 symbols", "SARSOP", s9, True),
+        from_fl("9", "SARSOP, 9-symbol set, first look", "SARSOP", True),
+        from_df("9", "SARSOP on the default 9 symbols", "SARSOP, skips the 1\\% window",
+                ret["SARSOP on the default 9 symbols"], False),
     ]
     for fam in ("CUSUM", "SPRT"):
         x = sym.loc[fam]
         rows.append(row("16", fam, x.healthy_rolled_back, x.mild_shipped, x.minutes_to_ship, x.harm_min_per_100,
                         x["return"], False))
-    rows.append(from_df("16", "SARSOP on its tuned symbols", "SARSOP", s16, True))
+    rows.append(from_fl("16", "SARSOP, 16-symbol set, first look", "SARSOP", True))
+    rows.append(from_df("16", "SARSOP on its tuned symbols", "SARSOP, skips the 1\\% window",
+                        ret["SARSOP on its tuned symbols"], False))
     for fam in ("CUSUM", "SPRT"):
         x = raw.loc[f"{fam} (best return)"]
         rows.append(row("raw", fam, x.rule_fr, x.rule_mild, x.rule_minutes, x.rule_harm, x.rule_return, False))
     rows.append(from_df("raw", "Argo static", "Argo gate", argo_ret, False))
     out = pd.DataFrame(rows)
-    ref = {"9": (s9, d.loc["SARSOP on the default 9 symbols"].minutes_to_ship),
-           "16": (s16, d.loc["SARSOP on its tuned symbols"].minutes_to_ship),
-           "raw": (s16, d.loc["SARSOP on its tuned symbols"].minutes_to_ship)}
+    ref = {"9": (s9, t9), "16": (s16, t16), "raw": (s16, t16)}
     out["behind_sarsop_bad_requests_per_release"] = [BAD_PER_UNIT * (ref[b][0] - r)
                                                      for b, r in zip(out.block, out.ret)]
     out["sarsop_time_saving"] = [1 - ref[b][1] / t for b, t in zip(out.block, out.minutes_to_ship)]
@@ -209,7 +224,7 @@ def latex_per_1000(df: pd.DataFrame) -> str:
     cols = [("healthy_rolled_back_share", pc), ("mild_bugs_shipped_share", pc),
             ("minutes_to_ship", "{:.0f}".format), ("sarsop_time_saving", lambda v: f"{100 * v:+.0f}\\%".replace("-", "$-$")),
             ("harm_bad_requests_per_release", "{:.0f}".format),
-            ("behind_sarsop_bad_requests_per_release", "{:+.0f}".format)]
+            ("behind_sarsop_bad_requests_per_release", lambda v: f"{v:+.0f}".replace("-", "$-$"))]
     gaps = ("sarsop_time_saving", "behind_sarsop_bad_requests_per_release")
     titles = {"9": "Each reads the 9-symbol set", "16": "Each reads the 16-symbol set",
               "raw": "Rules read the raw numbers (compared with SARSOP on the 16-symbol set, above)"}
@@ -217,6 +232,7 @@ def latex_per_1000(df: pd.DataFrame) -> str:
     for k, (b, g) in enumerate(t.groupby("block", sort=False)):
         # the raw block's reference is the 16-symbol SARSOP above: it counts toward "best" there too
         pool = pd.concat([g, t[(t.block == "16") & t.ref]]) if b == "raw" else g
+        pool = pool[~pool.policy.str.startswith("SARSOP, skips")]  # D104: the as-solved row is for contrast only
         best = {c: f(pool[c].min()) for c, f in cols if c not in gaps}
         if k:
             lines.append("\\addlinespace[3pt]")
@@ -229,7 +245,8 @@ def latex_per_1000(df: pd.DataFrame) -> str:
                     cells.append("---")
                     continue
                 s_ = f(v)
-                cells.append(f"\\textbf{{{s_}}}" if c in best and s_ == best[c] else s_)
+                skip = r.policy.startswith("SARSOP, skips")
+                cells.append(f"\\textbf{{{s_}}}" if c in best and s_ == best[c] and not skip else s_)
             lines.append(f"\\quad {r.policy} & " + " & ".join(cells) + " \\\\")
     return ("% generated by scripts/reviewer_tables.py (D88: like-for-like inputs)\n"
             "\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
@@ -241,9 +258,11 @@ def latex_per_1000(df: pd.DataFrame) -> str:
             # D93: one note line per metric, marked on its column; D91: the last column is the objective
             + "".join(f"\\multicolumn{{7}}{{@{{}}p{{13cm}}@{{}}}}{{\\footnotesize {note}}} \\\\\n" for note in (
                 "Simulated releases, weighted by the initial belief. Each rule is compared with SARSOP in its block.",
+                "SARSOP and the belief threshold watch one 1\\% window before their first decision, as the other "
+                "rules do by themselves; ``skips the 1\\% window'' is SARSOP as solved.",
                 "$^a$Share of healthy releases.",
                 "$^b$Reaching every user; share of mild-bug releases.",
-                "$^c$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 25.",
+                "$^c$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 25 (30 with the first look).",
                 "$^d$Share of the rule's minutes to ship.",
                 "$^f$The objective of Eq.~(\\ref{eq:objective}) times $C$ (harm plus rewards in Table~\\ref{tab:reward}).",
             ))

@@ -7,25 +7,28 @@ Policy & releases & releases & to ship & saved & (bad & above \\
  & back$^a$ & & release$^c$ & SARSOP$^d$ & per release) & $^f$ \\
 \midrule
 \multicolumn{7}{@{}l}{\textit{Each reads the 9-symbol set}} \\
-\quad Belief threshold & 0.4\% & 34.7\% & \textbf{25} & $-$8\% & 425 & +125 \\
-\quad CUSUM & 0.2\% & 8.5\% & 31 & +14\% & 306 & +54 \\
-\quad SPRT (pre-registered) & 0.2\% & 5.2\% & 33 & +18\% & \textbf{291} & +56 \\
-\quad SARSOP & \textbf{0.1\%} & \textbf{4.7\%} & 27 & --- & 292 & --- \\
+\quad Belief threshold & 1.1\% & 17.5\% & \textbf{30} & $-$6\% & 343 & +75 \\
+\quad CUSUM & 0.2\% & 8.5\% & 31 & $-$1\% & 306 & +16 \\
+\quad SPRT (pre-registered) & 0.2\% & \textbf{5.2\%} & 33 & +4\% & \textbf{291} & +18 \\
+\quad SARSOP & \textbf{0.1\%} & 5.4\% & 32 & --- & 293 & --- \\
+\quad SARSOP, skips the 1\% window & 0.1\% & 4.7\% & 27 & $-$18\% & 292 & $-$39 \\
 \addlinespace[3pt]
 \multicolumn{7}{@{}l}{\textit{Each reads the 16-symbol set}} \\
-\quad CUSUM & 0.4\% & 2.1\% & 31 & +18\% & 275 & +58 \\
-\quad SPRT & 0.5\% & \textbf{1.1\%} & 34 & +25\% & \textbf{270} & +86 \\
-\quad SARSOP & \textbf{0.0\%} & 1.9\% & \textbf{26} & --- & 278 & --- \\
+\quad CUSUM & 0.4\% & 2.1\% & \textbf{31} & +3\% & 275 & +21 \\
+\quad SPRT & 0.5\% & \textbf{1.1\%} & 34 & +11\% & \textbf{270} & +50 \\
+\quad SARSOP & \textbf{0.0\%} & 1.8\% & \textbf{31} & --- & 276 & --- \\
+\quad SARSOP, skips the 1\% window & 0.0\% & 1.9\% & 26 & $-$19\% & 278 & $-$36 \\
 \addlinespace[3pt]
 \multicolumn{7}{@{}l}{\textit{Rules read the raw numbers (compared with SARSOP on the 16-symbol set, above)}} \\
-\quad CUSUM & 0.1\% & 1.7\% & 31 & +17\% & 273 & +42 \\
-\quad SPRT & 0.1\% & \textbf{0.5\%} & 34 & +25\% & \textbf{268} & +68 \\
-\quad Argo gate & 0.5\% & 0.7\% & 45 & +43\% & 271 & +188 \\
+\quad CUSUM & 0.1\% & 1.7\% & \textbf{31} & +2\% & 273 & +6 \\
+\quad SPRT & 0.1\% & \textbf{0.5\%} & 34 & +11\% & \textbf{268} & +32 \\
+\quad Argo gate & 0.5\% & 0.7\% & 45 & +32\% & 271 & +151 \\
 \bottomrule
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize Simulated releases, weighted by the initial belief. Each rule is compared with SARSOP in its block.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize SARSOP and the belief threshold watch one 1\% window before their first decision, as the other rules do by themselves; ``skips the 1\% window'' is SARSOP as solved.} \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^a$Share of healthy releases.} \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^b$Reaching every user; share of mild-bug releases.} \\
-\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^c$From the 1\% stage to 100\%, 5 minutes per check, so at least 25.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^c$From the 1\% stage to 100\%, 5 minutes per check, so at least 25 (30 with the first look).} \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^d$Share of the rule's minutes to ship.} \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^f$The objective of Eq.~(\ref{eq:objective}) times $C$ (harm plus rewards in Table~\ref{tab:reward}).} \\
 \end{tabular}
