@@ -148,6 +148,8 @@ def cmd_replay() -> None:
 
 def all_runs() -> pd.DataFrame:
     d74 = pd.read_csv(CAL_RESULTS / "curves_mozilla_runs.csv")
+    if not (CAL_RESULTS / "curves2_mozilla_runs.csv").exists():  # D96 runs the rule grids only
+        return d74
     return pd.concat([d74, pd.read_csv(CAL_RESULTS / "curves2_mozilla_runs.csv")], ignore_index=True)
 
 

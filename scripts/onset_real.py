@@ -46,7 +46,7 @@ from cusum import GRID as CUSUM_GRID
 from cusum import label as cusum_label
 from fair_tests import REPS, STAGE, _verdict, main_solution
 from latency_only import LatencyReplayer, sarsop_latency
-from run_iter2 import CAL_RESULTS, MAIN, MAIN_DRIFTS, realistic_params
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN, MAIN_DRIFTS, realistic_params
 
 from canary import experiment as ex
 from canary.models import canary as cm
@@ -199,7 +199,7 @@ def mozilla_segments(drift: float) -> list:
 
 def curve_policies() -> list:
     out = []
-    for c in COSTS:
+    for c in () if FROM_CHANGE else COSTS:  # D96: only the rule grids feed the held-out figure
         sp = solution(D0, c).sarsop_params
         out.append((f"SARSOP static (false rollback {c:g})", "SARSOP static",
                     AlphaVectorPolicy(static_latency(D0, c)["policy"]), LatencyReplayer(sp, STAGE)))

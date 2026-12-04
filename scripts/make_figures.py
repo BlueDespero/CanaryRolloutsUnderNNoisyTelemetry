@@ -46,7 +46,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 # CANARY_CALIBRATION=iter5 (D54): every figure from results/iter5 (headline after the refit);
 # the default draws the iteration 3-4 figures from results/iter3 and results/iter4.
 # The calibration and its main drifts come from run_iter2, the single source of truth.
-from run_iter2 import CAL_RESULTS, CALIBRATION, ITER5_FAMILY, MAIN_DRIFTS  # noqa: E402
+from run_iter2 import CAL_RESULTS, CALIBRATION, FROM_CHANGE, ITER5_FAMILY, MAIN_DRIFTS  # noqa: E402
 
 if ITER5_FAMILY:  # iter5 or iter5r (D58): every figure from that calibration's results
     R3 = R4 = CAL_RESULTS
@@ -1268,12 +1268,14 @@ def heldout_shift() -> None:
     # D77 review round: arrows from the operating point on the selection data (hollow) to the held-out
     # one (filled), so the shift right (twice the noise) is visible, not only stated.
     fams = [("SARSOP onset", "SARSOP, onset model", ORANGE, (4, 5)),
-            ("SARSOP static", "SARSOP, static model", BLUE, (-1, 9)),
+            ("SARSOP static", "SARSOP" if FROM_CHANGE else "SARSOP, static model", BLUE, (-1, 9)),
             ("SPRT", "SPRT (= CUSUM)", RULE_GREY, (-6, -9)),
             ("GLR", "GLR on raw values", MUTED, (3, -9))]
     b.axvline(15, color=MUTED, lw=0.8, ls="--", zorder=1)
     b.text(15.4, 2, "noise budget\nused to choose", fontsize=7, color=MUTED, va="bottom")
     for f, label, color, (dx, dy) in fams:
+        if f not in pts.index:  # D96 drops the onset model
+            continue
         r = pts.loc[f]
         x0, y0, x1, y1 = (100 * r.selection_wrong, 100 * r.selection_detected, 100 * r.heldout_wrong,
                           100 * r.heldout_detected)

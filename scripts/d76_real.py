@@ -43,7 +43,7 @@ from fair_tests import REPS, STAGE, OffsetReplayer, main_solution
 from latency_only import LatencyReplayer, sarsop_latency
 from offset_model import OFFSET_PRIOR, OFFSETS
 from onset_real import Q_MAIN, OnsetViewReplayer, onset_view
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary import replay
@@ -63,6 +63,10 @@ ONSET_RUNS = {"t6": "onset_real_t6", "t6b": "onset_real_t6b", "t7": "onset_real_
 MODELS = ("static", "onset", "offset+onset")
 MODES = {"symbols": None, "raw": "normal", "raw t3": "t3"}
 FILTERS = tuple(f"{m} / {mode}" for m in MODELS for mode in MODES) + ("fine static / symbols", "fine onset / symbols")
+if FROM_CHANGE:  # D96: the fixed-health model only, on the Mozilla tests behind the held-out figure
+    MODELS = ("static",)
+    FILTERS = ("static / symbols", "static / raw")
+    TESTS = ("t6", "t6b", "t6h")
 THETAS = 1 / (1 + np.exp(-np.linspace(np.log(0.01 / 0.99), np.log(0.999 / 0.001), 40)))
 H = 3600
 
@@ -182,7 +186,7 @@ def check(tr: pd.DataFrame) -> None:
     for test in TESTS:
         for filt, file, name in (("static / symbols", REGISTERED[test], "SARSOP"),
                                  ("onset / symbols", ONSET_RUNS[test],
-                                  "SARSOP onset" if test == "t6h" else "SARSOP")):
+                                  "SARSOP onset" if test == "t6h" else "SARSOP"))[:1 if FROM_CHANGE else 2]:
             reg = pd.read_csv(CAL_RESULTS / f"{file}_runs.csv")
             reg = reg[(reg.policy == name) & (reg.get("hazard", Q_MAIN) == Q_MAIN)]
             got = tr[(tr.test == test) & (tr["filter"] == filt)]
@@ -191,7 +195,7 @@ def check(tr: pd.DataFrame) -> None:
             print(f"check {test} {filt}: {len(m)} of {len(got)} cases matched, {int(diff.sum())} differ")
             bad += int(diff.sum()) + (len(m) != len(got)) + (len(m) == 0)
     scores = pd.read_csv(CAL_RESULTS / "evidence_auc_scores.csv")
-    for filt, col in (("static / symbols", "static P(bad)"), ("onset / symbols", "onset P(bad)")):
+    for filt, col in (("static / symbols", "static P(bad)"), ("onset / symbols", "onset P(bad)"))[:1 if FROM_CHANGE else 2]:
         m = tr[tr["filter"] == filt].merge(scores, on=["test", "main_drift", "case"])
         err = np.abs(m.pbad_post_max - m[col]).max()
         print(f"check AUC score {filt}: {len(m)} cases, max difference {err:.2e}")

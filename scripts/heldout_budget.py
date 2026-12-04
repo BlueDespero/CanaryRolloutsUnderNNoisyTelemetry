@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 from d76_real import dial_rows, t6h_grid_rows
 from fair_tests import _verdict
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
 
 BUDGETS = (0.10, 0.15)
 EQUIV_MARGINS = (10, 5)  # D82: equivalence margins in points of detection (primary 10)
@@ -38,6 +38,9 @@ REPS, SEED = 2000, 79
 D0 = MAIN_DRIFTS[0]
 DIALS = ("static / symbols", "static / raw", "onset / symbols", "onset / raw")
 AS_SOLVED = {"static / symbols": "SARSOP static", "onset / symbols": "SARSOP onset"}
+if FROM_CHANGE:  # D96: the fixed-health model only
+    DIALS = ("static / symbols", "static / raw")
+    AS_SOLVED = {"static / symbols": "SARSOP static"}
 MODEL_FAMILIES = tuple(f"dial {f}" for f in DIALS) + tuple(AS_SOLVED.values())
 RULE_FAMILIES = ("SPRT", "CUSUM", "GLR")
 
