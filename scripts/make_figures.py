@@ -57,7 +57,7 @@ OUT = ROOT / "figures" / "paper" / (CALIBRATION if ITER5_FAMILY else "")  # D54:
 MIN100 = 294.0  # outage-minutes per 100 releases per score unit (D9)
 BAD = 60.0  # outage-min per 100 releases -> bad requests per release at 6,000 requests/min (D89)
 BAD_AXIS = "bad requests per release"
-COST_AXIS = "bad-request equivalents per release"  # D91: the objective, not harm
+COST_AXIS = "bad requests per release"  # D91: the objective, not harm; "equivalents" dropped at the user's request (D100)
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1-3
 INK, MUTED, GRID, CONTEXT = "#0b0b0b", "#52514e", "#e4e3df", "#b8b7b1"
 def _drift(x: float) -> str:
@@ -1237,21 +1237,23 @@ def overview() -> None:
     so the real-data panel became its own figure (:func:`heldout_shift`) and every body figure
     uses outage-equivalent minutes per 1,000 releases, the unit of the per-1,000 table.
     """
-    rows, oracle = ladder_rows(MEASURED, full=False)
-    oracle *= BAD
+    rows, _ = ladder_rows(MEASURED, full=False)
+    # D100: shares only (the user: absolute values can't be judged from the figure alone), framed
+    # as the gain from reading telemetry: 0% = a plan that ignores it, 100% = told about every visible bug.
     fig, a = plt.subplots(figsize=(3.5, 2.9))
     for i, r in enumerate(rows):
-        g, h = BAD * r["gain"], BAD * r["half"]
+        g, h = 100 * r["share"], 100 * r["half"] / (r["gain"] / r["share"])
         a.barh(i, g, color=r["color"], height=0.62, zorder=3)
         a.errorbar(g, i, xerr=h, fmt="none", ecolor=INK, lw=0.7, zorder=4)
-        a.text(oracle * 1.02, i, f"{g:.0f}  ({100 * r['share']:.0f}% of max)", va="center", fontsize=7.5, color=INK)
+        a.text(103, i, f"{g:.0f}%", va="center", fontsize=7.5, color=INK)
     a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=7.3)
-    a.axvline(oracle, color=MUTED, lw=0.8, ls="--")
-    a.text(oracle, len(rows) - 0.4, f"visible-bug oracle {oracle:.0f}", ha="right", va="bottom", fontsize=7,
+    a.axvline(100, color=MUTED, lw=0.8, ls="--")
+    a.text(100, len(rows) - 0.4, "told about every\nvisible bug", ha="right", va="bottom", fontsize=7,
            color=MUTED)
-    a.set_xlim(0, oracle * 1.7)
-    a.set_ylim(-0.6, len(rows) + 0.2)
-    a.set_xlabel(f"Total cost saved over ignoring telemetry\n({COST_AXIS})")
+    a.set_xlim(0, 115)
+    a.set_xticks([0, 25, 50, 75, 100])
+    a.set_ylim(-0.6, len(rows) + 0.6)
+    a.set_xlabel("Gain from reading telemetry\n(% of the most it can bring)")
     a.grid(axis="y", visible=False)
     fig.tight_layout()
     save(fig, "overview")

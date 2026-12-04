@@ -944,3 +944,13 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** keep one clause on the split; define all three labels.
 - **Reason:** one home per fact (D93); define only what the paper uses.
 - **Would reopen:** a section that needs "planned".
+
+### D100. The ladder figure: moved to Section IV, shares only, "bad requests" (2026-12-04, User)
+- **Decided by:** the user: "That figure is at the very beginning of the paper for some reason, while we talk about it far later … Can you move it to the correct spot?" and, on the axis "Total cost saved over ignoring telemetry (bad-request equivalents per release)": "Ignoring telemetry is … a scarecrow. Maybe turning it around would be better - present it as gains from seeing telemetry. Also let's just phrase it as bad-requests … I would also stick to just percentage value."
+- **Decision:**
+  - `fig:overview` moves from the Introduction to Section IV (Results in Simulation), where ¶2 discusses it. It was placed first after a trial review asked for a key result up front (D77); the Introduction now cites no result figure.
+  - The figure shows only shares: the gain from reading telemetry as a percentage of the most it can bring (0% = a plan that ignores telemetry, 100% = told about every visible bug), with 95% intervals. The absolute values (634 for the oracle) stay in the pack's context part.
+  - Figure axes say "bad requests per release" instead of "bad-request equivalents per release" (`make_figures.COST_AXIS`; the forest figure too). Table `tab:per1000`'s note already says total cost includes the prices.
+- **Alternatives:** keep the figure first as a teaser; keep absolute values.
+- **Reason:** a figure belongs next to its discussion; a share needs no sense of scale; the reader sees what telemetry buys, not a gain over a strawman.
+- **Would reopen:** a reviewer asking for absolute sizes in the figure.
