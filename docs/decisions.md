@@ -1002,3 +1002,10 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
   Watching the first stage once costs SARSOP about 5 minutes per healthy release; it stays 1 minute faster than the SPRT and keeps a positive lead in total cost, about a third of the headline one. With both changes it matches the SPRT on mild bugs shipped, on mild bugs reaching 50% and on critical bugs stopped at 1%, and is still ahead by 18 [8, 29]. Prediction: minutes right (about 32); the lead shrank to a third, not a fifth.
 - **Reading:** most of the headline's speed gain is SARSOP's judgement, under our prices and a 300-request 1% window, that the first stage is not worth watching. Real tools watch it. What survives a like-for-like first stage is a smaller but clear cost lead and about 1 minute.
 - **Open (the user's call):** how the paper reports this, and whether the headline should use the first-look variant.
+
+### D104. First look at 1% becomes the main comparison (2026-12-04, User; post hoc)
+- **Decided by:** the user, asking "Which option is the most honest and will result in the most useful paper to the engineers?", then choosing the recommended plan.
+- **Decision:** SARSOP made to watch one 1% window before its first decision (D103's `FirstLook`) is the main SARSOP in Table `tab:per1000` (9- and 16-symbol blocks), the ladder figure gets its bar, and the 72 robustness comparisons are re-scored with it (`scripts/first_look_robustness.py`; same solved policies, same best rules, same evaluation releases; the run without the first look must reproduce the committed margins). SARSOP as solved stays in the table as "skips the 1% window". The exposure price (D102) is one sentence (one setting).
+- **Alternatives:** report only (headline unchanged); add rows only.
+- **Reason:** the headline's speed came mostly from skipping a step every real tool keeps (D103); a comparison under the same first-stage check is the one engineers can act on, and the skip itself is reported as what the POMDP trades away.
+- **Would reopen:** none planned; the pre-registered comparison (SARSOP as solved against the SPRT) is still reported.
