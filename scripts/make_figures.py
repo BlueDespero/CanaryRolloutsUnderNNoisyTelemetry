@@ -669,7 +669,7 @@ def scorecard() -> None:
     save(fig, "scorecard")
 
 
-def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
+def ladder_rows(drift: float, full: bool, ceiling: str = "visible_oracle") -> tuple[list[dict], float]:
     """The ablation ladder at ``drift`` in absolute units (D77 item 7): gain over ignoring telemetry.
 
     Returns rows (label, gain and 95% half-width in outage-min per 100 releases, share of the
@@ -679,7 +679,7 @@ def ladder_rows(drift: float, full: bool) -> tuple[list[dict], float]:
     vc = pd.read_csv(D57 / "value_ceiling.csv")
     v = vc[np.isclose(vc.main_drift, drift)]
     ref = v[v.kind == "reference"].set_index("row")["return"]
-    blind, span = ref["blind"], ref["visible_oracle"] - ref["blind"]
+    blind, span = ref["blind"], ref[ceiling] - ref["blind"]  # D101: the overview passes "sarsop_upper_bound"
     pol = v[v.kind == "policy"]
     rows = []
 
@@ -1237,9 +1237,11 @@ def overview() -> None:
     so the real-data panel became its own figure (:func:`heldout_shift`) and every body figure
     uses outage-equivalent minutes per 1,000 releases, the unit of the per-1,000 table.
     """
-    rows, _ = ladder_rows(MEASURED, full=False)
+    rows, _ = ladder_rows(MEASURED, full=False, ceiling="sarsop_upper_bound")
     # D100: shares only (the user: absolute values can't be judged from the figure alone), framed
-    # as the gain from reading telemetry: 0% = a plan that ignores it, 100% = told about every visible bug.
+    # as the gain from reading telemetry: 0% = a plan that ignores it. D101: 100% = SARSOP's upper
+    # bound, the most any policy on the 16-symbol set can gain with the health hidden (the user:
+    # being told about bugs contradicts the hidden health).
     fig, a = plt.subplots(figsize=(3.5, 2.9))
     for i, r in enumerate(rows):
         g, h = 100 * r["share"], 100 * r["half"] / (r["gain"] / r["share"])
@@ -1248,12 +1250,12 @@ def overview() -> None:
         a.text(103, i, f"{g:.0f}%", va="center", fontsize=7.5, color=INK)
     a.set_yticks(range(len(rows)), [r["label"] for r in rows], fontsize=7.3)
     a.axvline(100, color=MUTED, lw=0.8, ls="--")
-    a.text(100, len(rows) - 0.4, "told about every\nvisible bug", ha="right", va="bottom", fontsize=7,
+    a.text(100, len(rows) - 0.4, "upper bound,\nhealth hidden", ha="right", va="bottom", fontsize=7,
            color=MUTED)
     a.set_xlim(0, 115)
     a.set_xticks([0, 25, 50, 75, 100])
     a.set_ylim(-0.6, len(rows) + 0.6)
-    a.set_xlabel("Gain from reading telemetry (% of the gain\nfrom being told about every visible bug)")
+    a.set_xlabel("Gain from reading telemetry (% of the most any\npolicy on the 16-symbol set can gain)")
     a.grid(axis="y", visible=False)
     fig.tight_layout()
     save(fig, "overview")
