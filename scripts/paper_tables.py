@@ -223,35 +223,42 @@ def realdata_verdicts_table() -> str:
     ibm = {k: v[v.rule.str.startswith("B6 SPRT")].iloc[0] for k, v in ibm.items()}
 
     def iv(x, lo, hi, scale=100.0, digits=1):
-        return f"{scale * x:+.{digits}f} [{scale * lo:+.{digits}f}, {scale * hi:+.{digits}f}]"
+        f = lambda v: f"{scale * v:+.{digits}f}".replace("-", "$-$")  # a minus sign, not a hyphen
+        return f"{f(x)} [{f(lo)}, {f(hi)}]"
 
+    MODEL = {"static": "basic", "onset": "late bug"}  # plain names for the static and onset models
     rows = []
     for name, variant in (("static", "static"), ("onset", "onset q 0.002")):
         r = dec[dec.variant == variant].iloc[0]
-        rows.append(("Mozilla, Rust, Firefox, pooled (post hoc)", name,
+        rows.append(("Mozilla, Rust, Firefox (pooled, post hoc)", MODEL[name],
                      iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
                      iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi), r.verdict))
     for name in ("static", "onset"):
         h = pd.read_csv(CAL_RESULTS / f"heldout_t6h_{name}_decisions.csv")
         r = h[np.isclose(h.main_drift, d0) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
-        rows.append(("Mozilla 2023--24, held out", name, iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
+        rows.append(("Mozilla 2023--24 (held out)", MODEL[name], iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
                      iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi), r.verdict))
     for name in ("static", "onset"):
         r = ibm[name]
-        rows.append(("IBM incidents", name, iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.fa_diff, r.fa_diff_lo, r.fa_diff_hi, scale=1.0, digits=2) + "$^\\dagger$", r.verdict))
+        rows.append(("IBM incidents", MODEL[name], iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
+                     iv(r.fa_diff, r.fa_diff_lo, r.fa_diff_hi, scale=1.0) + "$^\\dagger$", r.verdict))
     body, last = [], None
     for test, model, det, noise, verdict in rows:
         body.append(f"{test if test != last else ''} & {model} & {det} & {noise} & {verdict} \\\\")
         last = test
-    return ("\\begin{tabular}{@{}p{0.22\\linewidth}lllp{0.14\\linewidth}@{}}\n\\toprule\n"
-            "Test & SARSOP & Detected & Noise flagged & Verdict \\\\\n\\midrule\n" + "\n".join(body)
-            + "\n\\bottomrule\n\\multicolumn{5}{@{}l}{\\parbox{\\linewidth}{\\footnotesize SARSOP minus the tuned SPRT, percentage points "
-            "[95\\%]. Detected: share of real regressions (IBM: incident replays) flagged after they start. "
-            "Noise flagged: share of alerts labelled as noise by their developers that are flagged. "
-            "$^\\dagger$False alarms per 100 calm windows. "
-            "SARSOP static: the model of Section~II; onset: a release may turn bad part-way (Section~VI). "
-            "Verdict: the strict rule of Section~IV.}}\n\\end{tabular}\n")
+    # one note line per column mark, as in tab:per1000 (D93); the verdict rule is d75_stats.verdict (D68)
+    notes = ("SARSOP minus the tuned SPRT, in percentage points [95\\% interval].",
+             "$^a$Basic: the model of Section~II. Late bug: a release may turn bad partway through (Section~VI).",
+             "$^b$Share of real regressions caught after they start (IBM: replayed incidents). Higher is better.",
+             "$^c$Share of alerts that developers marked as noise but the policy flags. Lower is better.",
+             "$^\\dagger$IBM has no noise labels: false alarms per 100 incident-free windows.",
+             "$^d$SARSOP better: one column's interval lies wholly on SARSOP's side and the other column "
+             "is not worse. Otherwise, no clear difference.")
+    return ("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.22\\linewidth}lll>{\\raggedright\\arraybackslash}p{0.14\\linewidth}@{}}\n\\toprule\n"
+            "Test & SARSOP model$^a$ & Detected$^b$ & Noise flagged$^c$ & Verdict$^d$ \\\\\n\\midrule\n"
+            + "\n".join(body) + "\n\\bottomrule\n"
+            + "".join(f"\\multicolumn{{5}}{{@{{}}p{{\\linewidth}}@{{}}}}{{\\footnotesize {n}}} \\\\\n" for n in notes)
+            + "\\end{tabular}\n")
 
 
 def realdata_table() -> str:

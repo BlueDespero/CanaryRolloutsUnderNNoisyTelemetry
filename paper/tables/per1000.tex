@@ -4,7 +4,7 @@
  & Healthy & Mild-bug & Minutes & Time & Harm & Total cost \\
 Policy & releases & releases & to ship & saved & (bad & above \\
  & rolled & shipped$^b$ & a healthy & by & requests & SARSOP \\
- & back$^a$ & & release$^c$ & SARSOP$^d$ & per release)$^e$ & $^f$ \\
+ & back$^a$ & & release$^c$ & SARSOP$^d$ & per release) & $^f$ \\
 \midrule
 \multicolumn{7}{@{}l}{\textit{Each reads the 9-symbol set}} \\
 \quad Belief threshold & 0.4\% & 34.7\% & \textbf{25} & $-$8\% & 425 & +125 \\
@@ -27,6 +27,5 @@ Policy & releases & releases & to ship & saved & (bad & above \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^b$Reaching every user; share of mild-bug releases.} \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^c$From the 1\% stage to 100\%, 5 minutes per check, so at least 25.} \\
 \multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^d$Share of the rule's minutes to ship.} \\
-\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^e$Bad request: Table~\ref{tab:model}.} \\
-\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^f$Bad-request equivalents per release: the objective of Eq.~(\ref{eq:objective}) times $C$ (harm plus the Table~\ref{tab:reward} prices for checks and wrong rollbacks, minus the discounted reward for shipping a healthy release).} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^f$The objective of Eq.~(\ref{eq:objective}) times $C$ (harm plus rewards in Table~\ref{tab:reward}).} \\
 \end{tabular}
