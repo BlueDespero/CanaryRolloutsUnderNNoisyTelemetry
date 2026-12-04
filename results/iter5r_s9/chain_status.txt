@@ -23,3 +23,5 @@
 01:34 start d68_ibm
 02:14 restart (container recycled)
 02:14 start d68_ibm
+02:44 restart (process lost)
+02:44 start d68_ibm
