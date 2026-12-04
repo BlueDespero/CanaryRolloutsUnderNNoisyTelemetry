@@ -20,7 +20,7 @@ from exposure_price import BAD_REQUESTS_PER_OUTAGE_MIN_100, DRIFT, N_EVAL, descr
 
 from canary import experiment as ex, simulate as sim  # noqa: E402
 from canary.models import canary as cm  # noqa: E402
-from canary.policies import AlphaVectorPolicy  # noqa: E402
+from canary.policies import AlphaVectorPolicy, Policy  # noqa: E402
 
 PRICE = 0.1
 
@@ -38,6 +38,29 @@ class FirstLook(AlphaVectorPolicy):
             self.looked = True
             return cm.HOLD
         return super().act(stage)
+
+
+class Looked(Policy):
+    """Any policy made to watch one 1% window before its first decision (D104: the belief threshold skips it)."""
+
+    def __init__(self, inner: Policy):
+        self.inner, self.name = inner, f"{inner.name} [first look]"
+
+    def reset(self, model) -> None:
+        self.inner.reset(model)
+        self.looked = False
+
+    def act(self, stage: int) -> int:
+        if stage == 0 and not self.looked:
+            self.looked = True
+            return cm.HOLD
+        return self.inner.act(stage)
+
+    def observe(self, action: int, observation: int) -> None:
+        self.inner.observe(action, observation)
+
+    def see_telemetry(self, telemetry) -> None:
+        self.inner.see_telemetry(telemetry)
 
 
 def main() -> None:
