@@ -235,17 +235,22 @@ def latex_per_1000(df: pd.DataFrame) -> str:
             "\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
             " & Healthy & Mild-bug & Minutes & Time & Harm & Total cost \\\\\n"
             "Policy & releases & releases & to ship & saved & (bad & above \\\\\n"
-            " & rolled & shipped & a healthy & by & requests & SARSOP \\\\\n"
-            " & back & & release & SARSOP & per release) & $^\\ast$ \\\\\n\\midrule\n"
+            " & rolled & shipped$^b$ & a healthy & by & requests & SARSOP \\\\\n"
+            " & back$^a$ & & release$^c$ & SARSOP$^d$ & per release)$^e$ & $^f$ \\\\\n\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\n"
-            # D91: the last column is the objective, not harm; say so in the table itself
-            "\\multicolumn{7}{@{}p{13cm}@{}}{\\footnotesize "
-            # D93: the metric definitions live here, next to the numbers
-            "Simulated releases of every health, weighted by the initial belief. Healthy releases rolled back: share of healthy releases wrongly rolled back. Mild-bug releases shipped: share of mild-bug releases that reach every user. Minutes to ship: from the 1\\% stage to 100\\% for a healthy release, 5 minutes per check (at least 25). Time saved by SARSOP: SARSOP's time to ship below the rule's, as a share of the rule's, with SARSOP reading the same input. Harm: bad requests users received (Table~\\ref{tab:model}). "
-            "$^\\ast$In bad-request equivalents per release: "
-            "the objective of Eq.~(\\ref{eq:objective}) times $C$, i.e.\\ the harm plus the prices of "
-            "Table~\\ref{tab:reward} for each check and each wrong rollback, minus the reward for shipping "
-            "a healthy release (worth less the later it ships).} \\\\\n\\end{tabular}\n")
+            # D93: one note line per metric, marked on its column; D91: the last column is the objective
+            + "".join(f"\\multicolumn{{7}}{{@{{}}p{{13cm}}@{{}}}}{{\\footnotesize {note}}} \\\\\n" for note in (
+                "Simulated releases, weighted by the initial belief. Each rule is compared with SARSOP in its block.",
+                "$^a$Share of healthy releases.",
+                "$^b$Reaching every user; share of mild-bug releases.",
+                "$^c$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 25.",
+                "$^d$Share of the rule's minutes to ship.",
+                "$^e$Bad request: Table~\\ref{tab:model}.",
+                "$^f$Bad-request equivalents per release: the objective of Eq.~(\\ref{eq:objective}) times $C$ "
+                "(harm plus the Table~\\ref{tab:reward} prices for checks and wrong rollbacks, "
+                "minus the discounted reward for shipping a healthy release).",
+            ))
+            + "\\end{tabular}\n")
 
 
 def latex_compute(df: pd.DataFrame) -> str:

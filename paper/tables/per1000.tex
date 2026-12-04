@@ -3,8 +3,8 @@
 \toprule
  & Healthy & Mild-bug & Minutes & Time & Harm & Total cost \\
 Policy & releases & releases & to ship & saved & (bad & above \\
- & rolled & shipped & a healthy & by & requests & SARSOP \\
- & back & & release & SARSOP & per release) & $^\ast$ \\
+ & rolled & shipped$^b$ & a healthy & by & requests & SARSOP \\
+ & back$^a$ & & release$^c$ & SARSOP$^d$ & per release)$^e$ & $^f$ \\
 \midrule
 \multicolumn{7}{@{}l}{\textit{Each reads the 9-symbol set}} \\
 \quad Belief threshold & 0.4\% & 34.7\% & \textbf{25} & $-$8\% & 425 & +125 \\
@@ -22,5 +22,11 @@ Policy & releases & releases & to ship & saved & (bad & above \\
 \quad SPRT & 0.1\% & \textbf{0.5\%} & 34 & +25\% & \textbf{268} & +68 \\
 \quad Argo gate & 0.5\% & 0.7\% & 45 & +43\% & 271 & +188 \\
 \bottomrule
-\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^\ast$In bad-request equivalents per release: the objective of Eq.~(\ref{eq:objective}) times $C$, i.e.\ the harm plus the prices of Table~\ref{tab:reward} for each check and each wrong rollback, minus the reward for shipping a healthy release (worth less the later it ships).} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize Simulated releases, weighted by the initial belief. Each rule is compared with SARSOP in its block.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^a$Share of healthy releases.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^b$Reaching every user; share of mild-bug releases.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^c$From the 1\% stage to 100\%, 5 minutes per check, so at least 25.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^d$Share of the rule's minutes to ship.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^e$Bad request: Table~\ref{tab:model}.} \\
+\multicolumn{7}{@{}p{13cm}@{}}{\footnotesize $^f$Bad-request equivalents per release: the objective of Eq.~(\ref{eq:objective}) times $C$ (harm plus the Table~\ref{tab:reward} prices for checks and wrong rollbacks, minus the discounted reward for shipping a healthy release).} \\
 \end{tabular}
