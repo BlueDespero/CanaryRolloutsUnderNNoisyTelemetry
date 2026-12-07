@@ -249,7 +249,7 @@ def latex_per_1000(df: pd.DataFrame) -> str:
             " & Healthy & Mild-bug & Minutes & Time & Harm & Total cost \\\\\n"
             "Policy & releases & releases & to ship & saved & (bad & above \\\\\n"
             " & rolled & shipped$^b$ & a healthy & by & requests & SARSOP \\\\\n"
-            " & back$^a$ & & release$^c$ & SARSOP$^d$ & per release) & $^f$ \\\\\n\\midrule\n"
+            " & back$^a$ & & release$^c$ & SARSOP$^d$ & per release) & $^e$ \\\\\n\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\n"
             # D93: one note line per metric, marked on its column; D91: the last column is the objective
             + "".join(f"\\multicolumn{{7}}{{@{{}}p{{13cm}}@{{}}}}{{\\footnotesize {note}}} \\\\\n" for note in (
@@ -259,7 +259,7 @@ def latex_per_1000(df: pd.DataFrame) -> str:
                 "$^b$Reaching every user; share of mild-bug releases.",
                 "$^c$Mean over healthy releases, 5 minutes per check: one that ships takes at least 30; one rolled back counts until the rollback.",
                 "$^d$Share of the rule's minutes to ship.",
-                "$^f$The objective of Eq.~(\\ref{eq:objective}) times $C$ (harm plus rewards in Table~\\ref{tab:reward}).",
+                "$^e$The objective of Eq.~(\\ref{eq:objective}) times $C$ (harm plus rewards in Table~\\ref{tab:reward}).",
             ))
             + "\\end{tabular}\n")
 
