@@ -1101,3 +1101,10 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** keep all three (about 280 words of prose plus three captions); the forest only; the overview and the forest.
 - **Why:** the paper was already 6 full pages with about 800 words of Abstract, Introduction, Related Work and Conclusion still to write. The forest carries the robustness claim; the policy figure is the only picture of what the POMDP policy does. The ladder's point (most of the lead comes from holding with per-stage bars, not from planning) is lost from the paper.
 - **Reopen if:** the course confirms references do not count and space remains after the other sections are written.
+
+### D113. A counts table replaces the robustness forest figure (2026-12-07, User)
+
+- **Decision:** Table `tab:robustness` (`scripts/robustness_table.py`, from `results/iter5r/stats_margins_first_look.csv`) replaces Fig. `fig:forest` in Section IV: one row per kind of change (one model setting, wrong model, prices, against CUSUM, all), counting the comparisons SARSOP is better in, ties and is worse in (95% interval of its saving above, containing, below zero), with the median and range of its saving over the wins in bad requests per release. The three losses, Holm and TOST go in the prose.
+- **Alternatives:** keep the forest with an explanation; one stacked bar per kind of change; two sentences without a float.
+- **Why:** the student said they "would have no idea what to make of" the forest. The table reads without a key, shows counts and sizes, and is smaller than the figure.
+- **Reopen if:** a reviewer asks to see each comparison's interval (the forest stays in `figures/paper/iter5r/`).
