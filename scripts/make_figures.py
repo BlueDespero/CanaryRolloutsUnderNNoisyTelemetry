@@ -1461,77 +1461,76 @@ def key_results() -> None:
 # ----------------------------------------------------------------------------- D77 additions
 
 def policy_bands() -> None:
-    """D77 review round: SARSOP's action against P(bad) at each stage, beside the belief threshold's one line.
+    """D115: the share of SARSOP's decisions at each stage, split by the release's true health.
 
-    The belief puts 1 - p on "healthy" and p on the bad healths in the prior's proportions
-    (a one-dimensional slice of the 3-simplex at each stage). SARSOP's action comes from its
-    alpha vectors at the measured drift; the tuned belief threshold rolls back above its
-    single theta at every stage and never holds.
+    SARSOP on the 16-symbol set at the fitted drift, with the first look (one forced hold at
+    1%, D104) as in Table III; that forced hold is left out of the shares. 1,500 releases per
+    health on the evaluation seed. Silent releases look exactly like healthy ones to every
+    window, so their shares are the same and they share a panel. Replaces the belief-slice map
+    (7 Dec): its slice held the unhealthy part of the belief at the prior mix, which no real
+    belief keeps after the first window, so its 50% row looked like a near-permanent hold.
     """
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))
+    from first_look import FirstLook
     from run_iter2 import MAIN, realistic_params
 
     from canary import experiment as ex
+    from canary import simulate as sim
     from canary.models import canary as cm
 
     sol = ex.solve_scenario(realistic_params(**dict(MAIN, drift=MEASURED)), n_tune=200)
     model, params = sol.sarsop_model, sol.sarsop_params
-    C = cm.n_stages(params)
-    prior = np.asarray(params.prior, float)
-    bad = prior.copy()
-    bad[0] = 0.0
-    bad /= bad.sum()
     live = len(params.stages)
-    # D104: the belief threshold that watches 1% first, re-tuned that way (first_look_main.csv)
-    fl = pd.read_csv(D57 / "first_look_main.csv")
-    b7 = fl[np.isclose(fl.main_drift, MEASURED) & fl.policy.str.startswith("Belief threshold")].iloc[0].policy
-    theta = float(b7.split("theta=")[1].split(")")[0])
-    # 7 Dec: the colours of Fig. 1's arrows; a linear axis so the rollback edge (~46%) reads off the ticks
+    log: list[tuple[int, int, int]] = []
+
+    class Recorded(FirstLook):
+        def act(self, stage: int) -> int:
+            forced = stage == 0 and not self.looked
+            a = super().act(stage)
+            if not forced:
+                log.append((self.health, stage, a))
+            return a
+
+    pol = Recorded(sol.sarsop.policy, name="SARSOP 16, first look")
+    for h in range(len(cm.HEALTH)):
+        pol.health = h
+        for i in range(1500):
+            sim.run_episode(model, params, pol, h, ex.SEED_EVAL, i)
+    d = pd.DataFrame(log, columns=["health", "stage", "action"])
     colors = {cm.PROGRESS: BLUE, cm.HOLD: CONTEXT, cm.ROLLBACK: ORANGE}
     names = {cm.PROGRESS: "progress", cm.HOLD: "hold", cm.ROLLBACK: "roll back"}
-    ps = np.linspace(1e-4, 0.9999, 4000)
-    fig, ax = plt.subplots(figsize=(3.5, 2.2))
-    edges = []
-    for c in range(live):
-        acts = []
-        for p in ps:
-            w = (1 - p) * np.eye(len(cm.HEALTH))[0] + p * bad
-            b = np.zeros(model.n_states)
-            for h in range(len(cm.HEALTH)):
-                b[h * C + c] = w[h]
-            acts.append(sol.sarsop.policy.action(b))
-        acts = np.array(acts)
-        edges.append(ps[np.argmax(acts == cm.ROLLBACK)])
-        start = 0
-        for i in range(1, len(ps) + 1):
-            if i == len(ps) or acts[i] != acts[start]:
-                lo = 0.0 if start == 0 else ps[start]
-                hi = ps[i] if i < len(ps) else 1.0
-                ax.barh(c, hi - lo, left=lo, height=0.62, color=colors[acts[start]], lw=0, zorder=2)
-                start = i
-    edge = float(np.mean(edges))
-    print(f"policy_bands: rollback edge per stage {[round(float(e), 3) for e in edges]}")
-    top = live - 0.5
-    ax.axvline(edge, color=INK, lw=0.9, zorder=3)
-    ax.text(edge + 0.015, top + 0.08, f"SARSOP rolls back\nabove {100 * edge:.0f}%", ha="left", va="bottom",
-            fontsize=7, color=INK)
-    ax.axvline(theta, color=INK, lw=0.9, ls="--", zorder=3)
-    ax.text(theta - 0.015, top + 0.08, f"belief threshold\nrule: {100 * theta:.0f}%", ha="right", va="bottom",
-            fontsize=7, color=INK)
-    ax.set_xlim(0, 1)
-    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1], ["0", "20%", "40%", "60%", "80%", "100%"])
-    ax.minorticks_off()
-    ax.set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=7.8)
-    ax.set_ylim(-0.5, live + 0.55)
-    ax.set_ylabel("Stage")
-    ax.set_xlabel("Belief that the release is unhealthy")
-    ax.grid(False)
+    panels = [(0, "Healthy (silent: same)"), (1, "Mild bug"), (2, "Critical bug")]
+    fig, axes = plt.subplots(1, 3, figsize=(3.5, 2.1), sharey=True)
+    for ax, (h, title) in zip(axes, panels):
+        g = d[d.health == h]
+        for c in range(live):
+            gg = g[g.stage == c]
+            if gg.empty:
+                continue
+            left = 0.0
+            for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK):
+                share = float((gg.action == a).mean())
+                ax.barh(c, share, left=left, height=0.62, color=colors[a], lw=0)
+                left += share
+        print(f"policy_bands: {cm.HEALTH[h]} " + ", ".join(
+            f"{100 * params.stages[c]:g}%: " + "/".join(f"{100 * (g[g.stage == c].action == a).mean():.1f}"
+                                                      for a in (0, 1, 2))
+            for c in range(live) if (g.stage == c).any()))
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, 0.5, 1], ["0", "50", "100"])
+        ax.tick_params(labelsize=6.8)
+        ax.set_title(title, fontsize=7.2)
+        ax.grid(False)
+    axes[0].set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=7.4)
+    axes[0].set_ylabel("Stage")
+    axes[0].set_ylim(-0.5, live - 0.5)
+    fig.text(0.56, 0.17, "Share of SARSOP's decisions at that stage (%)", ha="center", fontsize=7.2)
     handles = [plt.Rectangle((0, 0), 1, 1, color=colors[a]) for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)]
     fig.legend(handles, [names[a] for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)], loc="lower center", ncol=3,
-               fontsize=7.2, bbox_to_anchor=(0.55, -0.02), frameon=False)
-    fig.subplots_adjust(left=0.16, right=0.97, top=0.98, bottom=0.28)
+               fontsize=7, bbox_to_anchor=(0.56, -0.02), frameon=False)
+    fig.subplots_adjust(left=0.15, right=0.97, top=0.9, bottom=0.33, wspace=0.22)
     save(fig, "policy_bands")
 
 
