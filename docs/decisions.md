@@ -1110,3 +1110,11 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Reopen if:** a reviewer asks to see each comparison's interval (the forest stays in `figures/paper/iter5r/`).
 - **Amended 7 Dec:** the main setting gets its own row (4 comparisons: against the best rule, the SPRT, and against CUSUM, each at both drifts). Before, its two SPRT comparisons sat in "One model setting changed", where nothing was changed.
 - **Amended again 7 Dec (User):** the main setting is left out altogether. The student: it "doesn't seem like a robustness check... it doesn't state how the world has changed." The main setting against the SPRT and CUSUM is Table `tab:per1000`'s headline (one home per number). The table now counts 68 comparisons in 34 changed settings: 52 better (40 after Holm's correction over 68), 13 ties (6 equivalent), 3 worse.
+
+### D114. Table tab:per1000 in the real-data tables' columns (2026-12-07, User; post hoc)
+
+- **Decision:** the simulation table uses the columns of Tables `tab:realverdict` and `tab:realnoise`: mild bugs stopped, stopped at 1% or 5%, healthy releases rolled back, minutes to ship a healthy release (over those that ship), harm; it keeps its own last column, the total cost above SARSOP (the objective). "Time saved by SARSOP" is dropped. Same group headings (9-symbol set, 16-symbol set, raw numbers) and the same bolding (best in its group). The three tables stay separate.
+- **Alternatives:** one merged page-wide table (about 18 number columns, many blanks: the Argo gate is absent from the latency-only Mozilla and Rust tests); leave as is.
+- **How:** `scripts/table3_stages.py` re-runs the ten policies with their committed settings on the evaluation seed and records the stage of each rollback; every committed rate, minute and harm value is reproduced exactly (`results/iter5r/table3_stages.csv`). `reviewer_tables.latex_per_1000` writes the table from it.
+- **New number:** SARSOP stops 0.0% (9-symbol set) and 0.5% (16-symbol set) of mild bugs at 1% or 5%, against 14-77% for the rules; the same pattern as on the real data.
+- **Reopen if:** space runs out (the table is one column wide, as before).
