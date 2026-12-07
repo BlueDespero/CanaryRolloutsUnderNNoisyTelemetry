@@ -1523,6 +1523,9 @@ def policy_bands() -> None:
         ax.tick_params(labelsize=6.8)
         ax.set_title(title, fontsize=7.2)
         ax.grid(False)
+    reached = d[d.health == 2].stage.max()
+    axes[2].text(0.5, (reached + live - 1) / 2 + 0.5, f"none reach {100 * params.stages[reached + 1]:g}%:\nall rolled back\nby {100 * params.stages[reached]:g}%",
+                 ha="center", va="center", fontsize=6.6, color=MUTED)
     axes[0].set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=7.4)
     axes[0].set_ylabel("Stage")
     axes[0].set_ylim(-0.5, live - 0.5)

@@ -1127,3 +1127,9 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Numbers (progress/hold/roll back, %):** healthy 100/0/0 at 1-10%, 98.6/1.4/0 at 25%, 90.4/9.6/0 at 50%; mild bug 100/0/0 at 1%, 99.5/0/0.5 at 5%, 86.7/0/13.3 at 10%, 10.4/46.2/43.3 at 25%, 3.7/65.3/30.9 at 50%; critical 1.2/49.5/49.3 at 1%, 0/0/100 at 5%.
 - **Lost:** the figure no longer shows a belief, so "the rollback threshold is the same at every stage" has no support in it (true on both slices: 46% on the prior mix, 88-89% on the mild-bug slice; draft A is in the scratchpad history of this session, not committed).
 - **Reopen if:** the paper needs the belief view back (draft A's code is a few lines on top of this function).
+
+### D116. Robustness count corrected to 66; a per-setting table drafted (2026-12-07, Claude, found while drafting the per-setting table)
+
+- **Correction:** the price sweep includes its own centre point, `main = None`, which is the main setting (the same margins: 18 [6, 30] and 27 [15, 39]). D113's amendment removed `case == "main"` but not this copy, so the table counted the main setting twice. Without it: 66 comparisons in 33 changed settings (22 model-and-world, 28 world-only, 16 price); 50 better (40 after Holm's correction over 66), 13 ties (6 equivalent within ±30), 3 worse; typical saving 26 (7 to 89). `scripts/robustness_table.changed` drops it; the paper table and packs updated.
+- **Row names:** "Model and world changed", "Only the world changed", "Prices changed" (the student: the table was "very vague about how the worlds were changed").
+- **Drafted, not yet chosen:** `robustness_table.py --full` writes one row per changed setting (main value, changed to, SARSOP's saving at the fitted and the doubled drift; "tie" when the 95% interval contains zero). The student chooses between it and prose.
