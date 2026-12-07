@@ -907,12 +907,22 @@ def model_diagram() -> None:
         _box(ax, x, yb, wb, hb, text, fs=6.2)
     for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
         _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
-    # D77 review round: the action applies at whatever stage the release is in, so the arrow goes
-    # up to the stage row's rail, not to one stage box.
-    _arrow(ax, (0.79, yb + hb), (0.71, rail - 0.005), color=INK)
-    ax.text(0.735, (yb + hb + rail) / 2, "action at the\ncurrent stage", fontsize=7.5, color=INK,
-            ha="right", va="center")
-    _arrow(ax, (0.1, rail - 0.005), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
+    # The action applies at whatever stage the release is in (7 Dec: an arrow ending after the 50% box
+    # read as "SARSOP decides only after 50%"). A brace under the whole stage row stands for "the current
+    # stage"; SARSOP's action goes to its nub, and the stage's request count comes out of it.
+    x0, x1, yr = xs[0] + 0.005, xs[-1] + w - 0.005, rail - 0.035
+    xc = (x0 + x1) / 2
+    ax.plot([x0, x0, x1, x1], [yr + 0.015, yr, yr, yr + 0.015], color=INK, lw=0.8)
+    ax.plot([xc, xc], [yr, yr - 0.02], color=INK, lw=0.8)
+    ax.text(xc - 0.01, yr - 0.022, "current stage (any of 1%–50%)", fontsize=7.0, color=INK, ha="right",
+            va="center")
+    ylane = yb + hb + 0.09
+    xs_box = boxes[-1][0] + wb / 2
+    ax.plot([xs_box, xs_box, xc], [yb + hb, ylane, ylane], color=INK, lw=0.9)
+    _arrow(ax, (xc, ylane), (xc, yr - 0.02), color=INK, rad=0.0)
+    ax.text((xc + xs_box) / 2 + 0.03, ylane - 0.015, "SARSOP's action at the current stage", fontsize=7.5,
+            color=INK, ha="center", va="top")
+    _arrow(ax, (0.1, yr), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
     ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=7.5, color=MUTED, ha="left", va="center")
     # Where baselines read the evidence
     readers = ["the rules' static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate) decide here",
