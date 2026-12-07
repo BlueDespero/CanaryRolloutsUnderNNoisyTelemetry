@@ -85,7 +85,7 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing and first look post hoc", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "model_diagram": "the model", "overview": "simulation; 16-symbol rule rows, first look and its bound post hoc", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
+          "overview": "simulation; 16-symbol rule rows, first look and its bound post hoc", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
           "policy_bands": "simulation; SARSOP on the 16-symbol set, fitted drift"}
 
 
@@ -868,9 +868,9 @@ def _arrow(ax, a, b, color=None, text=None, fs=6.5, rad=0.0, ls="-"):
 def model_diagram() -> None:
     """The rollout POMDP at a glance: stages and actions (top), the monitoring loop (bottom),
     and where each family of baselines reads the evidence."""
-    fig, ax = plt.subplots(figsize=(7.0, 3.4))
+    fig, ax = plt.subplots(figsize=(7.0, 3.8))
     ax.set_xlim(-0.01, 1)
-    ax.set_ylim(0, 1)
+    ax.set_ylim(-0.1, 1)
     ax.axis("off")
     ax.text(0.0, 1.075, "State: stage (observed) × release health (hidden, fixed for the rollout):\nhealthy, mild bug, "
             "critical bug, or silent bug (a bug with healthy-looking telemetry)", fontsize=7.8, color=INK, ha="left",
@@ -897,40 +897,48 @@ def model_diagram() -> None:
     ax.text(0.0, 0.965, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
             "roll back from any stage (orange).\nEvery policy watches one window at 1% first. "
             "Harm to users grows with the share exposed to a bug; waiting costs time.", fontsize=7.5, color=MUTED, ha="left", va="top")
-    # Bottom row: the monitoring loop
-    yb, hb, wb = 0.2, 0.2, 0.215
-    boxes = [(0.005, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
-             (0.255, "symbols: each channel\nnormal / elevated / severe\n(+ slight: 16-symbol set)"),
-             (0.51, "belief: P(healthy, mild,\ncritical, silent) from\nan exact Bayes filter"),
-             (0.765, "SARSOP policy: the\nbest action for this\nbelief and stage")]
+    # Middle row: the evidence, one 5-minute window summarised step by step (data only, no decisions).
+    # Bottom row: the policies, each a separate alternative that reads one step and picks the action on its
+    # own (7 Dec: arrows from one "decides here" to the next read as one policy feeding the next).
+    yb, hb, wb = 0.25, 0.14, 0.2
+    boxes = [(0.02, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
+             (0.3, "symbols: each channel\nnormal / elevated / severe\n(+ slight: 16-symbol set)"),
+             (0.58, "belief: P(healthy, mild,\ncritical, silent) from\nan exact Bayes filter")]
     for x, text in boxes:
         _box(ax, x, yb, wb, hb, text, fs=6.2)
     for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
         _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
-    # The action applies at whatever stage the release is in (7 Dec: an arrow ending after the 50% box
-    # read as "SARSOP decides only after 50%"). A brace under the whole stage row stands for "the current
-    # stage"; SARSOP's action goes to its nub, and the stage's request count comes out of it.
+    ax.text(0.81, yb + hb / 2, "the evidence,\nsummarised\nstep by step", fontsize=7.5, color=MUTED, ha="left",
+            va="center")
+    # The action applies at whatever stage the release is in: a brace under the whole stage row stands for
+    # "the current stage" (7 Dec: an arrow ending after the 50% box read as "decides only after 50%").
     x0, x1, yr = xs[0] + 0.005, xs[-1] + w - 0.005, rail - 0.035
     xc = (x0 + x1) / 2
     ax.plot([x0, x0, x1, x1], [yr + 0.015, yr, yr, yr + 0.015], color=INK, lw=0.8)
     ax.plot([xc, xc], [yr, yr - 0.02], color=INK, lw=0.8)
     ax.text(xc - 0.01, yr - 0.022, "current stage (any of 1%–50%)", fontsize=7.0, color=INK, ha="right",
             va="center")
-    ylane = yb + hb + 0.09
-    xs_box = boxes[-1][0] + wb / 2
-    ax.plot([xs_box, xs_box, xc], [yb + hb, ylane, ylane], color=INK, lw=0.9)
-    _arrow(ax, (xc, ylane), (xc, yr - 0.02), color=INK, rad=0.0)
-    ax.text((xc + xs_box) / 2 + 0.03, ylane - 0.015, "SARSOP's action at the current stage", fontsize=7.5,
-            color=INK, ha="center", va="top")
     _arrow(ax, (0.1, yr), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
-    ax.text(0.115, 0.47, "the stage sets the\nrequests per window", fontsize=7.5, color=MUTED, ha="left", va="center")
-    # Where baselines read the evidence
-    readers = ["the rules' static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate) decide here",
-               "Flagger's failure counter\nand a Kayenta-style score\ndecide here",
-               "SPRT, CUSUM and the\nbelief threshold\ndecide here",
-               "SARSOP\ndecides here"]
-    for (x, _), text in zip(boxes, readers):
-        ax.text(x + wb / 2, 0.09, text, fontsize=7.5, color=MUTED, ha="center", va="center")
+    ax.text(0.115, (yr + yb + hb) / 2, "sets the requests\nper window", fontsize=7.5, color=MUTED, ha="left",
+            va="center")
+    ax.annotate("the policy in use picks the action\nat the current stage", xy=(xc, yr - 0.02),
+                xytext=(0.62, (yr + yb + hb) / 2 - 0.005), fontsize=7.5, color=INK, ha="left", va="center",
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.8, shrinkA=2, shrinkB=1))
+    # The policies: separate boxes, each fed by a dotted "reads" line from the step it uses
+    yp, hp, wp = -0.09, 0.16, 0.225
+    policies = [(0.008, 0, "static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate)"),
+                (0.255, 1, "Flagger's failure counter,\nKayenta-style score"),
+                (0.51, 2, "SPRT, CUSUM,\nbelief threshold"),
+                (0.765, 2, "SARSOP policy:\nbest action for this\nbelief and stage")]
+    for x, src, text in policies:
+        bold = text.startswith("SARSOP")
+        _box(ax, x, yp, wp, hp, text + "\n→ progress, hold or roll back", fc="#eef4fc" if bold else "#f6f6f6",
+             ec=BLUE if bold else MUTED, fs=6.2)
+        bx = boxes[src][0] + wb / 2 + (0.03 if (src == 2 and bold) else (-0.03 if src == 2 else 0))
+        ax.plot([bx, bx, x + wp / 2, x + wp / 2], [yb, yb - 0.04, yb - 0.04, yp + hp], color=MUTED, lw=0.7,
+                ls=":")
+    ax.text(0.5, yb - 0.09, "each policy reads one step and decides alone; one policy runs per rollout",
+            fontsize=7.0, color=MUTED, ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.5))
     save(fig, "model_diagram")
 
 
