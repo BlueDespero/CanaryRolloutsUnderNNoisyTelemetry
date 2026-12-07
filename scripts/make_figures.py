@@ -866,79 +866,74 @@ def _arrow(ax, a, b, color=None, text=None, fs=6.5, rad=0.0, ls="-"):
 
 
 def model_diagram() -> None:
-    """The rollout POMDP at a glance: stages and actions (top), the monitoring loop (bottom),
-    and where each family of baselines reads the evidence."""
-    fig, ax = plt.subplots(figsize=(7.0, 3.8))
+    """The rollout POMDP at a glance: stages and actions (top), the evidence from one window (middle), and the
+    policies compared, each reading one step of the evidence (bottom). Simplified 7 Dec: wording follows
+    Sections II-III, only the policies the paper compares, one colour per arrow meaning with a key."""
+    fig, ax = plt.subplots(figsize=(7.0, 3.3))
     ax.set_xlim(-0.01, 1)
-    ax.set_ylim(-0.1, 1)
+    ax.set_ylim(-0.15, 0.92)
     ax.axis("off")
-    ax.text(0.0, 1.075, "State: stage (observed) × release health (hidden, fixed for the rollout):\nhealthy, mild bug, "
-            "critical bug, or silent bug (a bug with healthy-looking telemetry)", fontsize=7.8, color=INK, ha="left",
-            va="top")
-    # Top row: stages, with hold loops, progress arrows and a rollback rail under them
+    # Key: every arrow colour and style has one meaning
+    key = [(BLUE, "-", "progress"), (MUTED, "-", "hold (loop)"), (ORANGE, "-", "roll back"),
+           (INK, "-", "chosen action"), (MUTED, ":", "information")]
+    kx = 0.0
+    for color, ls, label in key:
+        ax.plot([kx, kx + 0.03], [0.89, 0.89], color=color, lw=1.2, ls=ls)
+        ax.text(kx + 0.036, 0.89, label, fontsize=7.5, color=INK, va="center")
+        kx += 0.06 + 0.0105 * len(label)
+    # Top row: stages, hold loops, progress arrows, the rollback rail
     stages = ["1%", "5%", "10%", "25%", "50%"]
-    w, h, top = 0.075, 0.12, 0.66
+    w, h, top = 0.075, 0.1, 0.68
     xs = np.linspace(0.02, 0.6, len(stages))
-    for i, (x, s) in enumerate(zip(xs, stages)):
-        _box(ax, x, top, w, h, f"{s}\nof users", fc="#eef4fc", ec=BLUE, fs=6.3)
+    for i, (x, s_) in enumerate(zip(xs, stages)):
+        _box(ax, x, top, w, h, s_, fc="#eef4fc", ec=BLUE, fs=7.5)
         ax.annotate("", xy=(x + 0.058, top + h), xytext=(x + 0.027, top + h),
                     arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.7, connectionstyle="arc3,rad=-1.3",
                                     shrinkA=0, shrinkB=0))
         if i:
             _arrow(ax, (xs[i - 1] + w, top + h / 2), (x, top + h / 2), color=BLUE)
-        ax.plot([x + w / 2, x + w / 2], [top, top - 0.06], color=ORANGE, lw=0.8)
-    rail = top - 0.06
+        ax.plot([x + w / 2, x + w / 2], [top, top - 0.05], color=ORANGE, lw=0.8)
+    rail = top - 0.05
     ax.plot([xs[0] + w / 2, 0.75], [rail, rail], color=ORANGE, lw=0.8)
-    _box(ax, 0.75, top + 0.02, 0.13, 0.08, "100%: shipped", fc="#e8f7f1", ec=AQUA, fs=6.3)
-    _box(ax, 0.75, rail - 0.04, 0.13, 0.08, "rolled back", fc="#fdeee7", ec=ORANGE, fs=6.3)
-    _arrow(ax, (xs[-1] + w, top + h / 2), (0.75, top + 0.06), color=BLUE)
-    ax.text(0.89, top + 0.06, "+ value of shipping", fontsize=7.5, color=MUTED, va="center")
-    ax.text(0.89, rail, "− cost if it was healthy", fontsize=7.5, color=MUTED, va="center")
-    ax.text(0.0, 0.965, "Every 5 minutes: progress (blue arrow), hold one more window (grey loop) or "
-            "roll back from any stage (orange).\nEvery policy watches one window at 1% first. "
-            "Harm to users grows with the share exposed to a bug; waiting costs time.", fontsize=7.5, color=MUTED, ha="left", va="top")
-    # Middle row: the evidence, one 5-minute window summarised step by step (data only, no decisions).
-    # Bottom row: the policies, each a separate alternative that reads one step and picks the action on its
-    # own (7 Dec: arrows from one "decides here" to the next read as one policy feeding the next).
-    yb, hb, wb = 0.25, 0.14, 0.2
-    boxes = [(0.02, "5-minute window:\nerrors and latency of\nthe canary vs baseline"),
-             (0.3, "symbols: each channel\nnormal / elevated / severe\n(+ slight: 16-symbol set)"),
-             (0.58, "belief: P(healthy, mild,\ncritical, silent) from\nan exact Bayes filter")]
-    for x, text in boxes:
-        _box(ax, x, yb, wb, hb, text, fs=6.2)
-    for (x1, _), (x2, _) in zip(boxes, boxes[1:]):
-        _arrow(ax, (x1 + wb, yb + hb / 2), (x2, yb + hb / 2))
-    ax.text(0.81, yb + hb / 2, "the evidence,\nsummarised\nstep by step", fontsize=7.5, color=MUTED, ha="left",
-            va="center")
-    # The action applies at whatever stage the release is in: a brace under the whole stage row stands for
-    # "the current stage" (7 Dec: an arrow ending after the 50% box read as "decides only after 50%").
+    _box(ax, 0.75, top + 0.015, 0.12, 0.07, "shipped (100%)", fc="#e8f7f1", ec=AQUA, fs=7.5)
+    _box(ax, 0.75, rail - 0.035, 0.12, 0.07, "rolled back", fc="#fdeee7", ec=ORANGE, fs=7.5)
+    _arrow(ax, (xs[-1] + w, top + h / 2), (0.75, top + 0.05), color=BLUE)
+    ax.text(0.885, top + h / 2 - 0.02, "stage: observed\nhealth: hidden", fontsize=7.5, color=MUTED, va="center")
+    # A brace under the whole stage row stands for "the current stage" (7 Dec)
     x0, x1, yr = xs[0] + 0.005, xs[-1] + w - 0.005, rail - 0.035
     xc = (x0 + x1) / 2
     ax.plot([x0, x0, x1, x1], [yr + 0.015, yr, yr, yr + 0.015], color=INK, lw=0.8)
     ax.plot([xc, xc], [yr, yr - 0.02], color=INK, lw=0.8)
-    ax.text(xc - 0.01, yr - 0.022, "current stage (any of 1%–50%)", fontsize=7.0, color=INK, ha="right",
-            va="center")
-    _arrow(ax, (0.1, yr), (0.1, yb + hb), color=MUTED, rad=0.0, ls="--")
-    ax.text(0.115, (yr + yb + hb) / 2, "sets the requests\nper window", fontsize=7.5, color=MUTED, ha="left",
-            va="center")
-    ax.annotate("the policy in use picks the action\nat the current stage", xy=(xc, yr - 0.02),
-                xytext=(0.62, (yr + yb + hb) / 2 - 0.005), fontsize=7.5, color=INK, ha="left", va="center",
+    ax.text(xc - 0.01, yr - 0.022, "current stage", fontsize=7.5, color=INK, ha="right", va="center")
+    # Middle row: the evidence from one 5-minute window, step by step (information only)
+    yb, hb, wb = 0.25, 0.12, 0.2
+    boxes = [(0.02, "window: errors\nand latency"), (0.3, "symbols\n(9 or 16)"), (0.58, "belief over\nthe four healths")]
+    for x, text in boxes:
+        _box(ax, x, yb, wb, hb, text, fs=7.5)
+    for (xa, _), (xb_, _) in zip(boxes, boxes[1:]):
+        ax.annotate("", xy=(xb_, yb + hb / 2), xytext=(xa + wb, yb + hb / 2),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8, ls=":", shrinkA=1, shrinkB=1))
+    ax.annotate("", xy=(0.1, yb + hb), xytext=(0.1, yr),
+                arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8, ls=":", shrinkA=1, shrinkB=1))
+    ax.text(0.115, (yr + yb + hb) / 2, "requests per window", fontsize=7.5, color=MUTED, ha="left", va="center")
+    ax.annotate("chosen action", xy=(xc, yr - 0.02), xytext=(0.62, (yr + yb + hb) / 2),
+                fontsize=7.5, color=INK, ha="left", va="center",
                 arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.8, shrinkA=2, shrinkB=1))
-    # The policies: separate boxes, each fed by a dotted "reads" line from the step it uses
-    yp, hp, wp = -0.09, 0.16, 0.225
-    policies = [(0.008, 0, "static gates\n(Flagger, Argo, CodeDeploy,\nSLO burn rate)"),
-                (0.255, 1, "Flagger's failure counter,\nKayenta-style score"),
-                (0.51, 2, "SPRT, CUSUM,\nbelief threshold"),
-                (0.765, 2, "SARSOP policy:\nbest action for this\nbelief and stage")]
+    # Bottom row: the policies compared, separate alternatives; each reads one step of the evidence
+    yp, hp, wp = -0.09, 0.12, 0.225
+    policies = [(0.008, 0, "Flagger-style and\nArgo-style rules"), (0.255, 1, "SPRT, CUSUM"),
+                (0.51, 2, "belief threshold"), (0.765, 2, "SARSOP")]
     for x, src, text in policies:
-        bold = text.startswith("SARSOP")
-        _box(ax, x, yp, wp, hp, text + "\n→ progress, hold or roll back", fc="#eef4fc" if bold else "#f6f6f6",
-             ec=BLUE if bold else MUTED, fs=6.2)
-        bx = boxes[src][0] + wb / 2 + (0.03 if (src == 2 and bold) else (-0.03 if src == 2 else 0))
-        ax.plot([bx, bx, x + wp / 2, x + wp / 2], [yb, yb - 0.04, yb - 0.04, yp + hp], color=MUTED, lw=0.7,
-                ls=":")
-    ax.text(0.5, yb - 0.09, "each policy reads one step and decides alone; one policy runs per rollout",
-            fontsize=7.0, color=MUTED, ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.5))
+        sar = text == "SARSOP"
+        _box(ax, x, yp, wp, hp, text, fc="#eef4fc" if sar else "#f6f6f6", ec=BLUE if sar else MUTED, fs=7.5,
+             weight="bold" if sar else "normal")
+        bx = boxes[src][0] + wb / 2 + (0.03 if (src == 2 and sar) else (-0.03 if src == 2 else 0))
+        yk = yb - 0.07
+        ax.plot([bx, bx, x + wp / 2], [yb, yk, yk], color=MUTED, lw=0.8, ls=":")
+        ax.annotate("", xy=(x + wp / 2, yp + hp), xytext=(x + wp / 2, yk),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8, ls=":", shrinkA=0, shrinkB=1))
+    ax.text(0.5, yp - 0.045, "the policies compared: each decides alone, one per rollout", fontsize=7.5,
+            color=MUTED, ha="center", va="center")
     save(fig, "model_diagram")
 
 
