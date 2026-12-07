@@ -20,12 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_iter2 import CAL_RESULTS  # noqa: E402
 
 C = 17_640  # bad requests: one hour of a critical bug serving every user (Table tab:reward)
-ROWS = [("sweep", "One model setting changed"), ("wrong-model world", "Wrong model"),
-        ("price", "Different prices"), ("CUSUM (D57)", "Main setting, against CUSUM")]
+ROWS = [("main", "Main setting$^e$"), ("sweep", "One model setting changed"), ("wrong-model world", "Wrong model"),
+        ("price", "Different prices")]
 
 
 def summary(d: pd.DataFrame) -> list[tuple[str, int, int, int, int, str]]:
     d = d.assign(saving=d["margin"] * C)
+    # the main setting (against the best rule, the SPRT, and against CUSUM, which was added later, D57) is its own row
+    main = (d["case"] == "main") | (d["family"] == "CUSUM (D57)")
+    d.loc[main, "family"] = "main"
     out = []
     for name, x in [(label, d[d["family"] == fam]) for fam, label in ROWS] + [("All", d)]:
         wins = x[x["verdict_95"] == "win"]["saving"]
@@ -52,6 +55,7 @@ def latex(rows: list[tuple[str, int, int, int, int, str]]) -> str:
               note + r"$^b$The interval contains zero.} \\",
               note + r"$^c$The interval is below zero.} \\",
               note + r"$^d$Median (range) over the comparisons SARSOP is better in; total cost saved, in bad requests per release.} \\",
+              note + r"$^e$Against the best tuned rule (the SPRT) and against CUSUM.} \\",
               r"\end{tabular}", ""]
     return "\n".join(lines)
 

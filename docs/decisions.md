@@ -1108,3 +1108,4 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
 - **Alternatives:** keep the forest with an explanation; one stacked bar per kind of change; two sentences without a float.
 - **Why:** the student said they "would have no idea what to make of" the forest. The table reads without a key, shows counts and sizes, and is smaller than the figure.
 - **Reopen if:** a reviewer asks to see each comparison's interval (the forest stays in `figures/paper/iter5r/`).
+- **Amended 7 Dec:** the main setting gets its own row (4 comparisons: against the best rule, the SPRT, and against CUSUM, each at both drifts). Before, its two SPRT comparisons sat in "One model setting changed", where nothing was changed.
