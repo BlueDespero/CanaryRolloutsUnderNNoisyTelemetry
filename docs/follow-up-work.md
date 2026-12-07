@@ -15,7 +15,10 @@ Sources are decision numbers in `docs/decisions.md` and dates from the working c
 
 ## 1. The model
 
-### 1.1 Latency noise with the right shape
+### 1.1 Latency noise with the right level and offset (revised 7 Dec)
+- **Revised after the D109 diagnosis:** the larger problems are a steady canary-vs-main offset (removable with a pre-deployment comparison) and a noise level that changes from week to week (week C: spread 0.080 against the fitted 0.034). Fit the noise per service and per period, with the offset removed, before changing the shape. The original item follows.
+
+#### Original item: latency noise with the right shape
 - **What:** replace the Normal latency noise with one of these:
   - a two-part mixture (a "contaminated Normal": most windows from the fitted Normal, τ = 0.0344, and a small share ε, say 2–5%, from a much wider Normal, the jumps);
   - a hidden "noisy period" switch that stays on for several windows. This is one more hidden variable in the state. SARSOP could then learn to discount latency while the switch is on.
