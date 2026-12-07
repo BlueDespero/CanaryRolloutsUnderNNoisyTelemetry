@@ -257,7 +257,7 @@ def latex_per_1000(df: pd.DataFrame) -> str:
                 "Every policy watches one 1\\% window before its first decision.",
                 "$^a$Share of healthy releases.",
                 "$^b$Reaching every user; share of mild-bug releases.",
-                "$^c$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 30.",
+                "$^c$Mean over healthy releases, 5 minutes per check: one that ships takes at least 30; one rolled back counts until the rollback.",
                 "$^d$Share of the rule's minutes to ship.",
                 "$^f$The objective of Eq.~(\\ref{eq:objective}) times $C$ (harm plus rewards in Table~\\ref{tab:reward}).",
             ))
