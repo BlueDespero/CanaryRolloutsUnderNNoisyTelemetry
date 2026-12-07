@@ -1,0 +1,13 @@
+budget,family,chosen_on_t6_t6b,selection_detected,selection_wrong,heldout_detected,heldout_wrong,best_on_t6h_itself,t6h_itself_detected,t6h_itself_wrong
+0.1,dial static / symbols,,,,,,,,
+0.1,dial static / raw,,,,,,,,
+0.1,SARSOP static,,,,,,,,
+0.1,SPRT,,,,,,,,
+0.1,CUSUM,,,,,,,,
+0.1,GLR,GLR (h=242.4),0.2435,0.1,0.1932,0.2167,,,
+0.15,dial static / symbols,,,,,,,,
+0.15,dial static / raw,,,,,,,,
+0.15,SARSOP static,,,,,,,,
+0.15,SPRT,,,,,,,,
+0.15,CUSUM,,,,,,,,
+0.15,GLR,GLR (h=100),0.3565,0.1489,0.3409,0.266,,,

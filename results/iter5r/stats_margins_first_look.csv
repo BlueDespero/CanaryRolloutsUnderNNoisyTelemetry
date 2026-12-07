@@ -1,0 +1,73 @@
+family,main_drift,case,versus,margin,se,post_hoc,z,p_one_sided,p_holm,win_after_holm,verdict_95,tost,margin_min_per_100,se_min_per_100
+sweep,0.0344,main,"B6 SPRT (alpha=0.001, beta=0.8)",0.000996891,0.000348568,False,2.85997,0.00211843,0.0600136,False,win,,0.293086,0.102479
+sweep,0.0688,main,"B6 SPRT (alpha=0.001, beta=0.8)",0.00153713,0.000351637,False,4.37137,6.17356e-06,0.000290157,True,win,,0.451917,0.103381
+sweep,0,drift 0 (drift sweep point),B7 belief-threshold (theta=0.9) [first look],0.000389426,9.17456e-05,False,4.24463,1.09478e-05,0.000481703,True,win,,0.114491,0.0269732
+sweep,0.3359,drift 0.3359 (drift sweep point),"B6 SPRT (alpha=0.001, beta=0.8)",0.00125385,0.000303121,False,4.13647,1.76347e-05,0.000758292,True,win,,0.368631,0.0891175
+sweep,0.0344,error_cv = 0.0,B7 belief-threshold (theta=0.7) [first look],0.000554393,0.00030275,False,1.83119,0.0335362,0.507207,False,tie,equivalent (+/-0.5),0.162992,0.0890086
+sweep,0.0344,error_cv = 0.6372,"B6 SPRT (alpha=0.0001, beta=0.95)",0.00203112,0.000258537,False,7.85617,1.98021e-15,1.34654e-13,True,win,,0.597148,0.07601
+sweep,0.0344,error_cv = 0.9255,"B6 SPRT (alpha=0.001, beta=0.8)",0.00323358,0.000348346,False,9.28266,8.26459e-21,5.70257e-19,True,win,,0.950673,0.102414
+sweep,0.0344,silent_share = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00127253,0.000323441,False,3.93436,4.17085e-05,0.00162663,True,win,,0.374125,0.0950916
+sweep,0.0344,silent_share = 0.7,"B6 SPRT (alpha=0.001, beta=0.8)",0.000927517,0.000334164,False,2.77563,0.00275471,0.0648334,False,win,,0.27269,0.0982442
+sweep,0.0344,inflight = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.000884375,0.000308426,False,2.86738,0.00206943,0.0600136,False,win,,0.260006,0.0906773
+sweep,0.0344,inflight = 0.02,"B6 SPRT (alpha=0.001, beta=0.8)",0.00184518,0.000393734,False,4.68637,1.39044e-06,7.23031e-05,True,win,,0.542484,0.115758
+sweep,0.0344,requests = 10000.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00197474,0.00029865,False,6.61222,1.89301e-11,1.1926e-09,True,win,,0.580573,0.087803
+sweep,0.0344,requests = 100000.0,"B6 SPRT (alpha=0.0001, beta=0.95)",0.000641148,0.000109289,False,5.86652,2.22523e-09,1.29063e-07,True,win,,0.188498,0.0321311
+sweep,0.0344,p_bad = 0.15,"B6 SPRT (alpha=0.01, beta=0.8)",0.00208484,0.000624603,False,3.33787,0.000422118,0.0139299,True,win,,0.612944,0.183633
+sweep,0.0688,error_cv = 0.0,B7 belief-threshold (theta=0.7) [first look],0.000355409,0.000251324,False,1.41415,0.0786591,1,False,tie,equivalent (+/-0.5),0.10449,0.0738891
+sweep,0.0688,error_cv = 0.6372,"B6 SPRT (alpha=0.001, beta=0.8)",0.00251636,0.000342445,False,7.34822,1.00429e-13,6.52787e-12,True,win,,0.739811,0.100679
+sweep,0.0688,error_cv = 0.9255,"Flagger static (success>=0.999, latency<=1.1x, threshold 10)",0.000149148,0.000774353,False,0.192609,0.423633,1,False,tie,equivalent (+/-0.5),0.0438494,0.22766
+sweep,0.0688,silent_share = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00221867,0.00034471,False,6.43633,6.12004e-11,3.79442e-09,True,win,,0.652288,0.101345
+sweep,0.0688,silent_share = 0.7,"B6 SPRT (alpha=0.001, beta=0.8)",0.0011604,0.000288303,False,4.02492,2.8497e-05,0.00116838,True,win,,0.341156,0.084761
+sweep,0.0688,inflight = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00138449,0.000311824,False,4.43997,4.49864e-06,0.000220433,True,win,,0.407039,0.0916763
+sweep,0.0688,inflight = 0.02,"B6 SPRT (alpha=0.001, beta=0.8)",0.0024563,0.000395066,False,6.21744,2.52661e-10,1.54123e-08,True,win,,0.722152,0.116149
+sweep,0.0688,requests = 10000.0,"B6 SPRT (alpha=0.001, beta=0.95)",0.00272491,0.000388885,False,7.00696,1.21775e-12,7.79359e-11,True,win,,0.801122,0.114332
+sweep,0.0688,requests = 100000.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00059004,0.000258914,False,2.2789,0.0113364,0.204055,False,win,,0.173472,0.0761208
+sweep,0.0688,p_bad = 0.15,"B6 SPRT (alpha=0.001, beta=0.8)",0.00504101,0.000652204,False,7.72919,5.41145e-15,3.57156e-13,True,win,,1.48206,0.191748
+wrong-model world,0.0344,P(bad) 0.0167,"B6 SPRT (alpha=0.001, beta=0.8)",0.000925189,0.000339314,False,2.72665,0.00319908,0.0703797,False,win,,0.272005,0.0997582
+wrong-model world,0.0344,P(bad) 0.10,"B6 SPRT (alpha=0.001, beta=0.8)",0.00110455,0.000397038,False,2.78198,0.00270139,0.0648334,False,win,,0.324739,0.116729
+wrong-model world,0.0344,silent share 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00106129,0.000371215,False,2.85897,0.00212513,0.0600136,False,win,,0.312019,0.109137
+wrong-model world,0.0344,silent share 0.6,"B6 SPRT (alpha=0.001, beta=0.8)",0.000932493,0.000333095,False,2.79948,0.00255926,0.0639815,False,win,,0.274153,0.09793
+wrong-model world,0.0344,"weaker regression (0.2% errors, +2.5% latency)","Argo static (success>=0.999, failureLimit 10)",-0.000666664,0.00066228,False,-1.00662,0.842941,1,False,tie,inconclusive,-0.195999,0.19471
+wrong-model world,0.0344,"stronger regression (0.5% errors, +10% latency)","Kayenta score (fail<25.0, pass>=95.0)",-0.000413232,0.000243398,False,-1.69776,0.955223,1,False,tie,equivalent (+/-0.5),-0.12149,0.0715591
+wrong-model world,0.0344,milder critical bug (2% errors),"B6 SPRT (alpha=0.001, beta=0.8)",0.0010131,0.000348569,False,2.90646,0.00182771,0.0548313,False,win,,0.297852,0.102479
+wrong-model world,0.0344,latency drift 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00152305,0.000333039,False,4.57319,2.40179e-06,0.00012009,True,win,,0.447777,0.0979136
+wrong-model world,0.0344,latency drift 0.3626,"Argo static (success>=0.999, failureLimit 10)",-0.0439933,0.00249556,False,-17.6286,1,1,False,loss,,-12.934,0.733695
+wrong-model world,0.0344,error wobble 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.000785527,5.14865e-05,False,15.257,7.39949e-53,5.32763e-51,True,win,,0.230945,0.015137
+wrong-model world,0.0344,error wobble 0.9255,"B1 flagger (k=1, N=3)",0.00301164,0.000736938,False,4.08669,2.18787e-05,0.000918906,True,win,,0.885421,0.21666
+wrong-model world,0.0344,healthy errors 0.15% (monitoring assumes 0.1%),"Kayenta score (fail<25.0, pass>=95.0)",-0.00144893,0.00123228,False,-1.17582,0.880166,1,False,tie,inconclusive,-0.425986,0.36229
+wrong-model world,0.0344,reverse: assumed world ignores wobble,"B1 flagger default (k=1, N=10)",0.00104859,0.000857457,False,1.22291,0.110682,1,False,tie,inconclusive,0.308286,0.252092
+wrong-model world,0.0344,post-hoc: canary 5.3% slower for every release,"B1 flagger default (k=1, N=10)",-0.0329424,0.00219959,True,-14.9766,1,1,False,loss,,-9.68507,0.64668
+wrong-model world,0.0688,P(bad) 0.0167,"B6 SPRT (alpha=0.001, beta=0.8)",0.00087727,0.000334264,False,2.62448,0.00433903,0.0911196,False,win,,0.257917,0.0982735
+wrong-model world,0.0688,P(bad) 0.10,"B6 SPRT (alpha=0.001, beta=0.8)",0.00252792,0.000421909,False,5.99163,1.03872e-09,6.12844e-08,True,win,,0.743209,0.124041
+wrong-model world,0.0688,silent share 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00198096,0.000382276,False,5.18201,1.09751e-07,5.81679e-06,True,win,,0.582403,0.112389
+wrong-model world,0.0688,silent share 0.6,"B6 SPRT (alpha=0.001, beta=0.8)",0.00109331,0.000330302,False,3.31002,0.000466445,0.0149262,True,win,,0.321432,0.0971089
+wrong-model world,0.0688,"weaker regression (0.2% errors, +2.5% latency)","Flagger static (success>=0.999, latency<=1.5x, threshold 10)",-0.00100969,0.000799589,False,-1.26276,0.896663,1,False,tie,inconclusive,-0.29685,0.235079
+wrong-model world,0.0688,"stronger regression (0.5% errors, +10% latency)",B7 belief-threshold (theta=0.5) [first look],7.65947e-05,0.000379873,False,0.201633,0.420102,1,False,tie,equivalent (+/-0.5),0.0225188,0.111683
+wrong-model world,0.0688,milder critical bug (2% errors),"B6 SPRT (alpha=0.001, beta=0.8)",0.00155336,0.000351638,False,4.41751,4.99227e-06,0.000239629,True,win,,0.456689,0.103382
+wrong-model world,0.0688,latency drift 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00167695,0.000319091,False,5.2554,7.38496e-08,3.98788e-06,True,win,,0.493024,0.0938127
+wrong-model world,0.0688,latency drift 0.3626,"Argo static (success>=0.999, failureLimit 10)",-0.00191845,0.000799533,False,-2.39947,0.991791,1,False,loss,,-0.564026,0.235063
+wrong-model world,0.0688,error wobble 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.000615591,5.30083e-05,False,11.6131,1.76763e-31,1.25501e-29,True,win,,0.180984,0.0155844
+wrong-model world,0.0688,error wobble 0.9255,"B6 SPRT (alpha=0.001, beta=0.8)",0.00401246,0.00110603,False,3.6278,0.000142922,0.00501514,True,win,,1.17966,0.325173
+wrong-model world,0.0688,healthy errors 0.15% (monitoring assumes 0.1%),"B6 SPRT (alpha=0.001, beta=0.8)",-0.00101794,0.00155179,False,-0.655979,0.744081,1,False,tie,inconclusive,-0.299276,0.456227
+wrong-model world,0.0688,reverse: assumed world ignores wobble,"B1 flagger default (k=1, N=10)",0.000659364,0.00129328,False,0.509839,0.305082,1,False,tie,inconclusive,0.193853,0.380224
+wrong-model world,0.0688,post-hoc: canary 5.3% slower for every release,"B6 SPRT (alpha=0.001, beta=0.8)",0.000859912,0.000412091,True,2.08671,0.0184574,0.313776,False,win,,0.252814,0.121155
+price,0.0344,false_rollback = 0.01,"B6 SPRT (alpha=0.001, beta=0.8)",0.000835125,0.000359402,False,2.32365,0.010072,0.191368,False,win,,0.245527,0.105664
+price,0.0344,main = None,"B6 SPRT (alpha=0.001, beta=0.8)",0.000996891,0.000348568,False,2.85997,0.00211843,0.0600136,False,win,,0.293086,0.102479
+price,0.0344,false_rollback = 0.1,"B6 SPRT (alpha=0.001, beta=0.8)",0.000873063,0.000474832,False,1.83868,0.0329813,0.507207,False,tie,equivalent (+/-0.5),0.25668,0.139601
+price,0.0344,healthy_completion = 0.05,"B6 SPRT (alpha=0.01, beta=0.8)",0.000709521,0.000196878,False,3.60386,0.000156761,0.00532988,True,win,,0.208599,0.0578821
+price,0.0344,regression_cost_ratio = 0.1,B7 belief-threshold (theta=0.9) [first look],0.000604206,0.000166246,False,3.63441,0.000139309,0.00501514,True,win,,0.177636,0.0488763
+price,0.0344,healthy_completion = 1.0,"B6 SPRT (alpha=0.0001, beta=0.95)",0.00115427,0.00062179,False,1.85637,0.0317004,0.507207,False,tie,inconclusive,0.339356,0.182806
+price,0.0344,regression_cost_ratio = 3.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00194291,0.000444683,False,4.36921,6.23481e-06,0.000290157,True,win,,0.571217,0.130737
+price,0.0344,time_cost = 0.005,"B6 SPRT (alpha=0.001, beta=0.8)",0.00217059,0.000376796,False,5.76066,4.1894e-09,2.38796e-07,True,win,,0.638154,0.110778
+price,0.0344,time_cost = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00115204,0.000306781,False,3.75525,8.65855e-05,0.00329025,True,win,,0.3387,0.0901937
+price,0.0688,main = None,"B6 SPRT (alpha=0.001, beta=0.8)",0.00153713,0.000351637,False,4.37137,6.17356e-06,0.000290157,True,win,,0.451917,0.103381
+price,0.0688,false_rollback = 0.01,"B6 SPRT (alpha=0.001, beta=0.8)",0.0015138,0.000329645,False,4.59221,2.19292e-06,0.000111839,True,win,,0.445057,0.0969157
+price,0.0688,false_rollback = 0.1,"B6 SPRT (alpha=0.001, beta=0.8)",0.00160644,0.000430507,False,3.73151,9.51682e-05,0.00352122,True,win,,0.472294,0.126569
+price,0.0688,healthy_completion = 1.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00349906,0.00105947,False,3.30265,0.000478874,0.0149262,True,win,,1.02872,0.311484
+price,0.0688,healthy_completion = 0.05,"B6 SPRT (alpha=0.001, beta=0.95)",0.00105574,0.000171198,False,6.16677,3.48485e-10,2.09091e-08,True,win,,0.310387,0.0503322
+price,0.0688,regression_cost_ratio = 0.1,B7 belief-threshold (theta=0.9) [first look],0.000445028,4.10125e-05,False,10.851,9.85859e-28,6.90101e-26,True,win,,0.130838,0.0120577
+price,0.0688,regression_cost_ratio = 3.0,"Argo static (success>=0.999, failureLimit 10)",0.00367976,0.000657787,False,5.59415,1.10851e-08,6.20767e-07,True,win,,1.08185,0.193389
+price,0.0688,time_cost = 0.005,"B6 SPRT (alpha=0.001, beta=0.8)",0.00241295,0.00030966,False,7.79226,3.29097e-15,2.20495e-13,True,win,,0.709408,0.0910401
+price,0.0688,time_cost = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00172632,0.000320902,False,5.37959,3.73282e-08,2.05305e-06,True,win,,0.507539,0.0943453
+CUSUM (D57),0.0344,main,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.000883675,0.000355517,False,2.4856,0.00646662,0.129332,False,win,,0.2598,0.104522
+CUSUM (D57),0.0688,main,"B8 CUSUM (h=5, bake 1, clear 0)",0.00140528,0.000352279,False,3.9891,3.31628e-05,0.00132651,True,win,,0.413151,0.10357

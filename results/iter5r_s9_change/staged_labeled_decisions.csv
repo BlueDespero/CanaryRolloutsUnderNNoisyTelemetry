@@ -1,0 +1,15 @@
+pool,block,rule,stopped_diff,stopped_diff_lo,stopped_diff_hi,noise_rolled_back_diff,noise_diff_lo,noise_diff_hi,verdict,stopped_by_5pct_diff,by_5pct_lo,by_5pct_hi
+"pooled (T6, T6b, T8)",9,SPRT,0.04615,0.02051,0.07692,0.06625,0.04555,0.08903,no clear difference,-0.1897,-0.2462,-0.1385
+"pooled (T6, T6b, T8)",9,CUSUM,0.03077,0.01026,0.05641,0.06418,0.04348,0.08696,no clear difference,-0.1795,-0.2359,-0.1282
+"pooled (T6, T6b, T8)",9,Belief threshold,0.06667,0.03077,0.1077,0.04762,0.02277,0.07039,no clear difference,-0.1128,-0.159,-0.07179
+"pooled (T6, T6b, T8)",16,SPRT,0.02564,0,0.05128,0.01656,-0.006211,0.03934,no clear difference,-0.2564,-0.3179,-0.2
+"pooled (T6, T6b, T8)",16,CUSUM,0.02051,-0.005128,0.04615,0.02899,0.01242,0.04762,no clear difference,-0.2256,-0.2872,-0.1692
+"pooled (T6, T6b, T8)",raw,SPRT,0.04103,0.01026,0.07692,0.02484,0,0.04969,no clear difference,-0.2769,-0.3385,-0.2205
+"pooled (T6, T6b, T8)",raw,CUSUM,0.02564,0,0.05128,0.01242,-0.006211,0.03106,no clear difference,-0.2615,-0.3231,-0.2051
+held out (T6h),9,SPRT,0.04545,0,0.1023,0.03448,0.009852,0.05911,no clear difference,-0.2386,-0.3295,-0.1477
+held out (T6h),9,CUSUM,0.03409,-0.01136,0.07983,0.03941,0.01478,0.06897,no clear difference,-0.2045,-0.2955,-0.125
+held out (T6h),9,Belief threshold,0.02273,-0.02273,0.06818,0.02956,0.009852,0.05419,no clear difference,-0.125,-0.1932,-0.0679
+held out (T6h),16,SPRT,0.04545,-0.01136,0.1136,0.004926,-0.01478,0.02956,no clear difference,-0.3182,-0.4205,-0.2159
+held out (T6h),16,CUSUM,0.04545,-0.01136,0.1136,0.03941,0.01478,0.06897,no clear difference,-0.25,-0.3409,-0.1591
+held out (T6h),raw,SPRT,0.1136,0.04545,0.1932,0.01478,-0.009852,0.03941,no clear difference,-0.3182,-0.4205,-0.2273
+held out (T6h),raw,CUSUM,0.05682,0.01136,0.1023,0.0197,0,0.04433,no clear difference,-0.25,-0.3409,-0.1591

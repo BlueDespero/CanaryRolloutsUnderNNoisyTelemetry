@@ -73,6 +73,9 @@ Unless stated otherwise:
 
 The headline margins, Holm and TOST results, the ladder and the value ceiling are in `results/iter5r/stats.md` (written by `scripts/paper_stats.py`) and `results/iter5r_findings.md` sections 1-5. Quote them from `stats.md`, which is the generated file.
 
+- Robustness count (figure `fig:forest`, `CLAIMS.md` P): **69 of 72** margins are wins, from **36** settings (noise levels, prices, wrong-model worlds) at **2** drifts; two ties and one loss (A, B, C). Source: `results/iter5r/stats.md`.
+- Speed in wrong-model worlds (D87, post hoc; `frontier_worlds_budget.csv`, `frontier_worlds_describe.csv`, findings §17): 5.1 to 8.2 minutes faster with 60% silent bad releases; rules wrongly roll back at least 48.6% under 10× latency drift; SARSOP's lowest mild-bug rate 7.7% under twice-as-noisy errors, 7.9 [7.6, 8.3] minutes faster at its most cautious weight.
+
 ## Per-stage belief rules (D77, post hoc; `stage_thresholds.csv`)
 
 | Quantity | Value (fitted / 2× drift) | Column |

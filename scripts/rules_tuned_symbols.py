@@ -53,7 +53,7 @@ def summary(sol, eps, prior, sar) -> dict:
     span = ref["visible_oracle"] - ref["blind"]
     s = sim.summarise(eps, prior)
     d, se = sim.paired_difference(sar, eps, prior)  # SARSOP minus this policy
-    return {"return": s["return"], "share_of_attainable_gain": (s["return"] - ref["blind"]) / span,
+    return {"return": s["return"], "return_se": s["return_se"], "share_of_attainable_gain": (s["return"] - ref["blind"]) / span,
             "healthy_rolled_back": s["false_rollback_rate"], "mild_shipped": s["escape_rate_regression"],
             "minutes_to_ship": 5 * s["healthy_mean_steps"], "harm_min_per_100": s["harm_minutes_per_100"],
             "sarsop_minus_policy_min_per_100": d * OUTAGE_MIN_PER_100,

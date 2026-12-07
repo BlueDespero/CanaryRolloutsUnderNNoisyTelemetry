@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 from d76_real import dial_rows, t6h_grid_rows
 from fair_tests import _verdict
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
 
 BUDGETS = (0.10, 0.15)
 EQUIV_MARGINS = (10, 5)  # D82: equivalence margins in points of detection (primary 10)
@@ -38,6 +38,9 @@ REPS, SEED = 2000, 79
 D0 = MAIN_DRIFTS[0]
 DIALS = ("static / symbols", "static / raw", "onset / symbols", "onset / raw")
 AS_SOLVED = {"static / symbols": "SARSOP static", "onset / symbols": "SARSOP onset"}
+if FROM_CHANGE:  # D96: the fixed-health model only
+    DIALS = ("static / symbols", "static / raw")
+    AS_SOLVED = {"static / symbols": "SARSOP static"}
 MODEL_FAMILIES = tuple(f"dial {f}" for f in DIALS) + tuple(AS_SOLVED.values())
 RULE_FAMILIES = ("SPRT", "CUSUM", "GLR")
 
@@ -168,6 +171,8 @@ def main() -> None:
                 continue
             print(f"  {r.family:<24} {r.selection_detected:6.1%} / {r.selection_wrong:5.1%} -> held out "
                   f"{r.heldout_detected:6.1%} / {r.heldout_wrong:5.1%}   ({r.chosen_on_t6_t6b})")
+        if "detected_diff" not in dec:  # D96: no model or rule met any budget, so nothing to compare
+            continue
         for r in dec[(dec.budget == budget) & dec.detected_diff.notna()].itertuples():
             print(f"  {r.model_family:<24} - {r.rule_family:<5} detection {r.detected_diff:+.3f} "
                   f"[{r.detected_diff_lo:+.3f}, {r.detected_diff_hi:+.3f}], wrong flags {r.wrong_diff:+.3f} "

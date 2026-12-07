@@ -4,6 +4,7 @@ main_drift,row,kind,return,return_se,share_of_attainable_gain,share_se,gap_to_vi
 0.0344,full_information,reference,0.228074,0,,,,
 0.0344,qmdp_at_b0,reference,0.227691,0,,,,
 0.0344,sarsop_lower_bound,reference,0.211349,0,,,,
+0.0344,sarsop_upper_bound,reference,0.211449,0,,,,
 0.0344,SARSOP,policy,0.21122,9e-05,0.951732,0.00250458,0.509937,10.0547
 0.0344,QMDP,policy,-0.21408,1e-05,-10.8838,0.000278287,125.548,-114.984
 0.0344,FIB,policy,-0.21408,1e-05,-10.8838,0.000278287,125.548,-114.984
@@ -39,6 +40,7 @@ main_drift,row,kind,return,return_se,share_of_attainable_gain,share_se,gap_to_vi
 0.0688,full_information,reference,0.228074,0,,,,
 0.0688,qmdp_at_b0,reference,0.227691,0,,,,
 0.0688,sarsop_lower_bound,reference,0.210864,0,,,,
+0.0688,sarsop_upper_bound,reference,0.210963,0,,,,
 0.0688,SARSOP,policy,0.2109,0.0001,0.942827,0.00278287,0.604017,9.96062
 0.0688,QMDP,policy,-0.21412,0.00011,-10.8849,0.00306116,125.56,-114.995
 0.0688,FIB,policy,-0.21412,0.00011,-10.8849,0.00306116,125.56,-114.995

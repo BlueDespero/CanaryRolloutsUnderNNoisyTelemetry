@@ -1,0 +1,5 @@
+main_drift,symbols,first_look_lower,first_look_upper,first_look_gap,converged,seconds,as_solved_lower,as_solved_upper
+0.0344,16-symbol set,0.209274,0.209287,6.2115659e-05,False,307.44079,0.211349,0.211449
+0.0344,9-symbol set,0.207711,0.207721,4.8141497e-05,True,17.900682,0.209778,0.209876
+0.0688,16-symbol set,0.208828,0.208857,0.00013885098,False,306.96499,0.210864,0.210963
+0.0688,9-symbol set,0.206766,0.206776,4.8361512e-05,True,27.935372,0.20878,0.208879

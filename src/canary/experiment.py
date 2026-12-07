@@ -418,7 +418,7 @@ class Solution:
     alphabets: tuple[dict, ...] = ()
 
 
-def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
+def _solve_scenario_cached(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float = 300.0,
                    tune_alphabet: bool = True, tune_baselines: bool = True) -> Solution:
     """Solve ``params`` with SARSOP, compute QMDP/FIB/BAWS and tune every baseline family.
 
@@ -440,6 +440,20 @@ def solve_scenario(params: cm.CanaryParams, n_tune: int, sarsop_timeout: float =
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_bytes(pickle.dumps(solution))
         tmp.replace(path)  # atomic: parallel workers never read a half-written file
+    return solution
+
+
+def solve_scenario(*args, **kwargs) -> Solution:
+    """:func:`_solve_scenario_cached`; with ``CANARY_SYMBOLS=9`` (decision D90) SARSOP is its 9-symbol-set policy.
+
+    The real-data replays read ``sarsop``, ``sarsop_params`` and ``sarsop_model``; under the switch
+    they get the policy solved on the default alphabet (``fixed``), the alphabet the rules read, so
+    every comparison is like for like. The bounds (QMDP, FIB, BAWS) are left as solved.
+    """
+    solution = _solve_scenario_cached(*args, **kwargs)
+    if os.environ.get("CANARY_SYMBOLS") == "9":
+        solution = replace(solution, sarsop=solution.fixed, sarsop_params=solution.params,
+                           sarsop_model=solution.model)
     return solution
 
 
@@ -648,6 +662,7 @@ def run_scenario(
     checks["best_baseline"] = best_baseline["policy"]
     checks["sarsop_minus_best_baseline"] = best_baseline["sarsop_minus_policy"]
     checks["sarsop_minus_best_baseline_se"] = best_baseline["se_paired"]
+    checks.update(like_for_like(runs, honest, params.prior))
     if oracle:
         best_oracle = max((r for r in rows if r["policy"].endswith("[oracle-tuned]")), key=lambda r: r["return"])
         checks["best_oracle_baseline"] = best_oracle["policy"]
@@ -661,6 +676,19 @@ def run_scenario(
         policy_maps(smodel, sparams, result.policy, figures["policy_maps"])
         belief_traces(smodel, sparams, result.policy, figures["belief_traces"])
     return rows, checks
+
+
+def like_for_like(runs: dict[str, list], honest: list[dict], prior) -> dict:
+    """SARSOP on the 9 default symbols minus the best rule on the same symbols (decision D88).
+
+    The pre-registered margin compares SARSOP with its tuned alphabet against rules on the
+    default one; this one gives both the same input. ``honest`` are the rule rows (tuned
+    rules and documented defaults); the paired difference uses the same episodes.
+    """
+    best = max(honest, key=lambda r: r["return"])
+    margin, se = sim.paired_difference(runs[FIXED_SARSOP], runs[best["policy"]], prior)
+    return {"best_baseline_9": best["policy"], "fixed_minus_best_baseline": margin,
+            "fixed_minus_best_baseline_se": se}
 
 
 def solve_and_run(params: cm.CanaryParams, **kwargs) -> tuple[Solution, list[dict], dict]:
@@ -774,6 +802,7 @@ def run_misspecified(
     checks["best_baseline"] = best["policy"]
     checks["sarsop_minus_best_baseline"] = best["sarsop_minus_policy"]
     checks["sarsop_minus_best_baseline_se"] = best["se_paired"]
+    checks.update(like_for_like(runs, honest, world.prior))
     best_tuned = max((r for r in rows if r["policy"] in tuned_names), key=lambda r: r["return"])
     checks["best_tuned"] = best_tuned["policy"]
     checks["sarsop_minus_best_tuned"] = best_tuned["sarsop_minus_policy"]

@@ -109,7 +109,7 @@ def cmd_replay() -> None:
     import perfherder_test as t6
     from kayenta_benchmark import policies
     from onset_real import Q_CHECK, Q_MAIN, onset_policies
-    from run_iter2 import CAL_RESULTS
+    from run_iter2 import CAL_RESULTS, FROM_CHANGE
 
     t6.DATA = OUT
     t6.SEED = SEED_T6H  # the plan's bootstrap seed for this test
@@ -117,6 +117,15 @@ def cmd_replay() -> None:
     corrected, _ = t6.replay_all(lo.corrected_policies)
     base = lo.merge(original, corrected)
     print(f"dropped by the segment filters (per class): {dropped}", flush=True)
+    if FROM_CHANGE:  # D96: the fixed-health SARSOP only
+        base.to_csv(CAL_RESULTS / "heldout_t6h_runs.csv", index=False, float_format="%.6g")
+        t6.summarise(base, "heldout_t6h_static")
+        path = CAL_RESULTS / "heldout_t6h_static_decisions.csv"
+        dec = pd.read_csv(path)
+        dec["margin_verdict"] = np.where((dec.detected_diff_lo > 0) & (dec.wrong_flag_diff_hi <= MARGIN),
+                                         "better with a margin", "not shown")
+        dec.to_csv(path, index=False, float_format="%.4g")
+        return
     for q in (Q_MAIN, Q_CHECK):
         onset, _ = t6.replay_all(onset_policies("latency", q))
         onset = onset.assign(policy=onset.policy.replace({"SARSOP": "SARSOP onset"}))

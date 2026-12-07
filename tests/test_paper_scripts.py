@@ -46,7 +46,7 @@ def test_value_references_are_ordered():
     sol = Sol()
     sol.model, sol.params, sol.sarsop_model = model, params, model
     sol.qmdp = qmdp(model)
-    sol.sarsop = type("R", (), {"lower": 0.0})()
+    sol.sarsop = type("R", (), {"lower": 0.0, "upper": 0.0})()
     ref = value_ceiling.references(sol)
     # ignoring telemetry <= seeing visible bugs <= seeing everything; QMDP's single first
     # action for the average state cannot beat choosing per state

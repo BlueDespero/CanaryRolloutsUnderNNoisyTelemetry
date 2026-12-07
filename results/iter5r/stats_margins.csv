@@ -51,23 +51,23 @@ wrong-model world,0.0688,error wobble 0.9255,"B6 SPRT (alpha=0.001, beta=0.8)",0
 wrong-model world,0.0688,healthy errors 0.15% (monitoring assumes 0.1%),"B6 SPRT (alpha=0.001, beta=0.8)",0.00191699,0.00160728,False,1.1927,0.116494,0.232988,False,tie,inconclusive,0.563596,0.472539
 wrong-model world,0.0688,reverse: assumed world ignores wobble,"B1 flagger default (k=1, N=10)",0.00506397,0.00110703,False,4.57437,2.38828e-06,1.91062e-05,True,win,,1.48881,0.325467
 wrong-model world,0.0688,post-hoc: canary 5.3% slower for every release,"B6 SPRT (alpha=0.001, beta=0.8)",0.00499496,0.0004156,True,12.0187,1.41755e-33,3.68562e-32,True,win,,1.46852,0.122186
+price,0.0344,false_rollback = 0.01,"B6 SPRT (alpha=0.001, beta=0.8)",0.00478337,0.000312781,False,15.293,4.25391e-53,1.99934e-51,True,win,,1.40631,0.0919575
 price,0.0344,main = None,"B6 SPRT (alpha=0.001, beta=0.8)",0.00481574,0.000331269,False,14.5372,3.51871e-48,1.3723e-46,True,win,,1.41583,0.0973932
 price,0.0344,false_rollback = 0.1,"B6 SPRT (alpha=0.001, beta=0.8)",0.00492459,0.000398149,False,12.3687,1.92953e-35,5.20974e-34,True,win,,1.44783,0.117056
-price,0.0344,false_rollback = 0.01,"B6 SPRT (alpha=0.001, beta=0.8)",0.00478337,0.000312781,False,15.293,4.25391e-53,1.99934e-51,True,win,,1.40631,0.0919575
-price,0.0344,regression_cost_ratio = 0.1,B7 belief-threshold (theta=0.9),0.00122168,0.000239688,False,5.09695,1.72585e-07,1.72585e-06,True,win,,0.359174,0.0704684
 price,0.0344,healthy_completion = 0.05,"B6 SPRT (alpha=0.01, beta=0.8)",0.00314532,0.000238928,False,13.1643,7.04298e-40,2.25375e-38,True,win,,0.924724,0.0702449
+price,0.0344,regression_cost_ratio = 0.1,B7 belief-threshold (theta=0.9),0.00122168,0.000239688,False,5.09695,1.72585e-07,1.72585e-06,True,win,,0.359174,0.0704684
 price,0.0344,healthy_completion = 1.0,"B6 SPRT (alpha=0.0001, beta=0.95)",0.00953,0.000231686,False,41.1333,0,0,True,win,,2.80182,0.0681156
-price,0.0344,time_cost = 0.005,B7 belief-threshold (theta=0.7),0.00796046,0.000530244,False,15.0128,3.02567e-51,1.3313e-49,True,win,,2.34038,0.155892
 price,0.0344,regression_cost_ratio = 3.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00674828,0.000538022,False,12.5427,2.17824e-36,6.09907e-35,True,win,,1.98399,0.158179
+price,0.0344,time_cost = 0.005,B7 belief-threshold (theta=0.7),0.00796046,0.000530244,False,15.0128,3.02567e-51,1.3313e-49,True,win,,2.34038,0.155892
 price,0.0344,time_cost = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00350131,0.000326528,False,10.7229,3.97564e-27,9.14398e-26,True,win,,1.02938,0.0959991
 price,0.0688,main = None,"B6 SPRT (alpha=0.001, beta=0.8)",0.0058238,0.000349079,False,16.6833,8.66272e-63,4.67787e-61,True,win,,1.7122,0.102629
 price,0.0688,false_rollback = 0.01,"B6 SPRT (alpha=0.001, beta=0.8)",0.00579121,0.000331805,False,17.4536,1.61464e-68,9.68782e-67,True,win,,1.70262,0.0975507
 price,0.0688,false_rollback = 0.1,"B6 SPRT (alpha=0.001, beta=0.8)",0.00594223,0.000412486,False,14.4059,2.37556e-47,8.55203e-46,True,win,,1.74701,0.121271
-price,0.0688,regression_cost_ratio = 0.1,B7 belief-threshold (theta=0.9),0.0011188,0.000168811,False,6.62753,1.70673e-11,2.04808e-10,True,win,,0.328928,0.0496305
 price,0.0688,healthy_completion = 1.0,B7 belief-threshold (theta=0.5),0.011625,0.00168866,False,6.88414,2.9068e-12,3.77884e-11,True,win,,3.41775,0.496467
 price,0.0688,healthy_completion = 0.05,"B6 SPRT (alpha=0.001, beta=0.95)",0.00386277,0.000226688,False,17.04,2.0724e-65,1.18127e-63,True,win,,1.13566,0.0666463
+price,0.0688,regression_cost_ratio = 0.1,B7 belief-threshold (theta=0.9),0.0011188,0.000168811,False,6.62753,1.70673e-11,2.04808e-10,True,win,,0.328928,0.0496305
 price,0.0688,regression_cost_ratio = 3.0,"Argo static (success>=0.999, failureLimit 10)",0.00989283,0.000556433,False,17.779,5.13779e-71,3.18543e-69,True,win,,2.90849,0.163591
-price,0.0688,time_cost = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00450753,0.000348249,False,12.9434,1.28007e-38,3.8402e-37,True,win,,1.32521,0.102385
 price,0.0688,time_cost = 0.005,B7 belief-threshold (theta=0.5),0.0082105,0.000549685,False,14.9367,9.50179e-51,4.08577e-49,True,win,,2.41389,0.161607
+price,0.0688,time_cost = 0.0,"B6 SPRT (alpha=0.001, beta=0.8)",0.00450753,0.000348249,False,12.9434,1.28007e-38,3.8402e-37,True,win,,1.32521,0.102385
 CUSUM (D57),0.0344,main,"B8 CUSUM (h=5, bake 1, clear 0.25)",0.00470252,0.000339844,False,13.8373,7.59116e-44,2.50508e-42,True,win,,1.38254,0.0999141
 CUSUM (D57),0.0688,main,"B8 CUSUM (h=5, bake 1, clear 0)",0.00569194,0.000349252,False,16.2975,5.13928e-60,2.62103e-58,True,win,,1.67343,0.10268

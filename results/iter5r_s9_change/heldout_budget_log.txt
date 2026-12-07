@@ -1,0 +1,20 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+selection: 115 regressions, 450 noise (T6 + T6b); held out: 88, 203 (T6h); 392 settings
+
+=== budget 10%: chosen on T6 + T6b, scored on T6h ===
+  dial static / symbols    no setting within the budget on T6 + T6b
+  dial static / raw        no setting within the budget on T6 + T6b
+  SARSOP static            no setting within the budget on T6 + T6b
+  SPRT                     no setting within the budget on T6 + T6b
+  CUSUM                    no setting within the budget on T6 + T6b
+  GLR                       24.3% / 10.0% -> held out  19.3% / 21.7%   (GLR (h=242.4))
+Traceback (most recent call last):
+  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/scripts/heldout_budget.py", line 181, in <module>
+    main()
+  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/scripts/heldout_budget.py", line 174, in main
+    for r in dec[(dec.budget == budget) & dec.detected_diff.notna()].itertuples():
+                                          ^^^^^^^^^^^^^^^^^
+  File "/home/user/CanaryRolloutsUnderNNoisyTelemetry/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 6434, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'detected_diff'

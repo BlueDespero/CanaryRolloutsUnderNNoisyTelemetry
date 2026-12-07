@@ -43,7 +43,7 @@ from fair_tests import REPS, STAGE, OffsetReplayer, main_solution
 from latency_only import LatencyReplayer, sarsop_latency
 from offset_model import OFFSET_PRIOR, OFFSETS
 from onset_real import Q_MAIN, OnsetViewReplayer, onset_view
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN, MAIN_DRIFTS
 
 from canary import experiment as ex
 from canary import replay
@@ -63,6 +63,10 @@ ONSET_RUNS = {"t6": "onset_real_t6", "t6b": "onset_real_t6b", "t7": "onset_real_
 MODELS = ("static", "onset", "offset+onset")
 MODES = {"symbols": None, "raw": "normal", "raw t3": "t3"}
 FILTERS = tuple(f"{m} / {mode}" for m in MODELS for mode in MODES) + ("fine static / symbols", "fine onset / symbols")
+if FROM_CHANGE:  # D96: the fixed-health model only, on the Mozilla tests behind the held-out figure
+    MODELS = ("static",)
+    FILTERS = ("static / symbols", "static / raw")
+    TESTS = ("t6", "t6b", "t6h")
 THETAS = 1 / (1 + np.exp(-np.linspace(np.log(0.01 / 0.99), np.log(0.999 / 0.001), 40)))
 H = 3600
 
@@ -151,7 +155,10 @@ def _trace_job(job) -> list[dict]:
 
 def cmd_traces() -> None:
     out = CAL_RESULTS / "d76_case_traces.csv"
-    ckpt = ds.CACHE / "case_traces_checkpoint.csv"  # kept out of results/ while the run is going
+    # kept out of results/ while the run is going; one file per results folder, so another run's
+    # unfinished checkpoint is never reused (D96: a stale iter5r checkpoint was picked up)
+    ckpt = ds.CACHE / ("case_traces_checkpoint.csv" if CAL_RESULTS.name == "iter5r"
+                       else f"case_traces_checkpoint_{CAL_RESULTS.name}.csv")
     src = ckpt if ckpt.exists() else out
     done = pd.read_csv(src) if src.exists() else pd.DataFrame()
     seen = set(zip(done.test, done.main_drift, done["filter"])) if len(done) else set()
@@ -182,7 +189,7 @@ def check(tr: pd.DataFrame) -> None:
     for test in TESTS:
         for filt, file, name in (("static / symbols", REGISTERED[test], "SARSOP"),
                                  ("onset / symbols", ONSET_RUNS[test],
-                                  "SARSOP onset" if test == "t6h" else "SARSOP")):
+                                  "SARSOP onset" if test == "t6h" else "SARSOP"))[:1 if FROM_CHANGE else 2]:
             reg = pd.read_csv(CAL_RESULTS / f"{file}_runs.csv")
             reg = reg[(reg.policy == name) & (reg.get("hazard", Q_MAIN) == Q_MAIN)]
             got = tr[(tr.test == test) & (tr["filter"] == filt)]
@@ -191,11 +198,19 @@ def check(tr: pd.DataFrame) -> None:
             print(f"check {test} {filt}: {len(m)} of {len(got)} cases matched, {int(diff.sum())} differ")
             bad += int(diff.sum()) + (len(m) != len(got)) + (len(m) == 0)
     scores = pd.read_csv(CAL_RESULTS / "evidence_auc_scores.csv")
-    for filt, col in (("static / symbols", "static P(bad)"), ("onset / symbols", "onset P(bad)")):
+    for filt, col in (("static / symbols", "static P(bad)"), ("onset / symbols", "onset P(bad)"))[:1 if FROM_CHANGE else 2]:
         m = tr[tr["filter"] == filt].merge(scores, on=["test", "main_drift", "case"])
-        err = np.abs(m.pbad_post_max - m[col]).max()
+        want = m[col]
+        if FROM_CHANGE:  # D96: the start belief sits at the change, so the trace's maximum also counts it
+            want = np.maximum(want, MAIN["p_bad"])
+        err = np.abs(m.pbad_post_max - want).max()
         print(f"check AUC score {filt}: {len(m)} cases, max difference {err:.2e}")
         bad += len(m) == 0 or not err <= 1e-9  # an empty merge or a NaN fails too
+    if "t7" not in TESTS:  # D96 traces the Mozilla tests only
+        if bad:
+            raise SystemExit(f"CHECKS FAILED ({bad})")
+        print("checks passed")
+        return
     t7o = tr[(tr.test == "t7") & tr["filter"].isin(["onset / raw", "offset+onset / raw"])]
     spread = t7o.groupby(["main_drift", "case"]).pbad_post_max.agg(np.ptp).max()
     print(f"check T7 offset+onset = onset (raw): max difference {spread:.2e}")
@@ -279,8 +294,12 @@ def cmd_auc() -> None:
         tuple((f"{m} / raw", "GLR") for m in MODELS) + tuple((f"{m} / raw", "CUSUM") for m in MODELS) + \
         (("fine static / symbols", "static / symbols"), ("fine onset / symbols", "onset / symbols"),
          ("offset+onset / symbols", "onset / symbols"))
+    pooled = POOLED
+    if FROM_CHANGE:  # D96: only the static filters on T6, T6b and T6h were traced
+        d75_stats.CONTRASTS = tuple(c for c in d75_stats.CONTRASTS if set(c) <= set(d75_stats.SCORES))
+        pooled = tuple(t for t in POOLED if t in TESTS)
     rng = np.random.default_rng(SEED_D76)
-    a1, c1 = d75_stats.auc_tables(scores, POOLED, "pooled", rng, MAIN_DRIFTS, REPS)
+    a1, c1 = d75_stats.auc_tables(scores, pooled, "pooled", rng, MAIN_DRIFTS, REPS)
     a2, c2 = d75_stats.auc_tables(scores, ("t6h",), "t6h (alone)", rng, MAIN_DRIFTS, REPS)
     auc = pd.DataFrame(a1 + [r for r in a2 if r["test"] == "t6h"])
     con = pd.DataFrame(c1 + [r for r in c2 if r["test"] == "t6h"])

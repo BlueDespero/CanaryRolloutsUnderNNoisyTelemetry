@@ -47,6 +47,12 @@ RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 CALIBRATION = os.environ.get("CANARY_CALIBRATION", "iter3")
 ITER5_FAMILY = CALIBRATION in ("iter5", "iter5r")  # both use the iteration 5 protocol and scripts
 CAL_RESULTS = ROOT / "results" / CALIBRATION  # where iteration 5-style scripts write (iter5 or iter5r)
+if os.environ.get("CANARY_SYMBOLS") == "9":  # D90: SARSOP on the 9-symbol set, results kept apart
+    CAL_RESULTS = ROOT / "results" / f"{CALIBRATION}_s9"
+# D96: real-data replays start at the code change (baselines unchanged), results kept apart
+FROM_CHANGE = os.environ.get("CANARY_REPLAY_FROM_CHANGE") == "1"
+if FROM_CHANGE:
+    CAL_RESULTS = CAL_RESULTS.parent / f"{CAL_RESULTS.name}_change"
 if ITER5_FAMILY:
     _FIT = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
     MAIN = {"drift": _FIT["tau_main"], "error_cv": _FIT["s_main"], "silent_share": 0.3, "inflight": 0.005,

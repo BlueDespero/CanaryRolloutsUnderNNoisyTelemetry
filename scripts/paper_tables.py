@@ -42,39 +42,86 @@ def pct(x: float, digits: int = 1) -> str:
 
 
 def model_table() -> str:
+    """Every model value, what it is based on and what else was tested (3 Dec: the student asked for named
+    sources instead of "assumed, swept", the basis of each assumption, and rows that do not blend; then dropped the
+    standard rollout choices, the prices and the discount, which Table I and the objective already give)."""
     p = realistic_params(**MAIN)
     t = p.telemetry
     fit = json.loads((CAL_RESULTS / "noise_fit.json").read_text())
-    prior = ", ".join(f"{x:.4g}" for x in p.prior)
+    ibm = fit["sources"]["ibm"]
+    s_lo, s_hi = min(x["s"] for x in ibm), max(x["s"] for x in ibm)
+    t_lo, t_hi = min(x["tau"] for x in ibm), max(x["tau"] for x in ibm)
     n = [round(s * t.requests_per_window) for s in p.stages]
-    # D77: a "Source" column (fitted, documented, assumed) replaces the internal decision numbers; after the
-    # trial review, only the values a reader needs (exact parameters are in the repository).
-    rows = [
-        ("Hidden health", "healthy (errors 0.1\\%); mild bug (errors 0.3\\%, latency +5\\%); critical bug (errors 5\\%, "
-         "latency doubled); silent bug (looks healthy)", "assumed, swept"),
-        ("Stages (observed)", "1, 5, 10, 25, 50\\% of users; then shipped (100\\%) or rolled back",
-         "industry stage sets"),
-        ("Actions", "progress, hold one more 5-minute window, roll back", "design"),
-        ("Observations", f"one symbol per window from errors and latency ({t.n_symbols} symbols by default; "
-         "SARSOP's cut-offs tuned)", "tuned like the rules"),
-        ("Canary traffic", f"{', '.join(f'{x:,}' for x in n)} requests per window, by stage", "assumed"),
-        ("Healthy noise", "latency drift and error-rate wobble from window to window",
-         "fitted, public data"),
-        ("Prior", f"{pct(MAIN['p_bad'], 0)} of releases are bad; {pct(MAIN['silent_share'], 0)} of those are silent",
-         "assumed, swept"),
-        ("Rewards", f"ship a healthy release $+${p.healthy_completion:g}; wrong rollback $-${p.false_rollback:g}; "
-         f"harm in outage-minutes; small cost per window", "assumed, swept"),
-        ("Unit", f"critical bug at 100\\% = {p.critical_outage_minutes:.2f} outage-minutes", "documented"),
-        ("Discount $\\gamma$", f"{p.gamma:g}", "assumed"),
+    rps = t.requests_per_window / 300
+
+    def pct_(x: float) -> str:
+        return f"{100 * x:g}\\%"
+
+    groups = [
+        ("Health of a release (hidden, fixed during a rollout)", [
+            ("Healthy", "errors 0.1\\%; latency unchanged",
+             "Assumed baseline, well inside the 99\\% success rate of Flagger's example gate~\\cite{flagger}",
+             "0.15\\% while the model assumes 0.1\\%"),
+            ("Mild bug", "errors 0.3\\%; latency $+$5\\%",
+             "Set below Kayenta's example latency tolerance ($+$10\\%), so it is hard to catch~\\cite{kayenta}",
+             "0.2\\% and $+$2.5\\%; 0.5\\% and $+$10\\%"),
+            ("Critical bug", "errors 5\\%; latency doubled",
+             "The mild end of public examples: the SRE Workbook's bad canary fails 20\\% of requests~\\cite{sre_workbook}",
+             "2\\% errors"),
+            ("Silent bug", "telemetry identical to healthy",
+             "21 of 30 injected faults in the RCAEval benchmark do not show in front-end metrics~\\cite{pham2025rcaeval}",
+             "--"),
+        ]),
+        ("Initial belief $b_0$ (the prior, before any window is seen)", [
+            ("Unhealthy releases", f"{pct_(MAIN['p_bad'])} of releases; {pct_(MAIN['silent_share'])} of them silent",
+             "5\\%: change-failure rate of elite teams~\\cite{dora2024}. 30\\%: assumed, below RCAEval's 70\\%",
+             "unhealthy: 1.7, 10, 15\\%; silent: 0, 60, 70\\%"),
+        ]),
+        ("Telemetry (observation model)", [
+            ("Traffic", f"{t.requests_per_window:,.0f} requests per window ({rps:.0f}/s); the new version serves "
+             f"{n[0]:,} at 1\\% to {n[-1]:,} at 50\\%",
+             "Assumed mid-size service; RCAEval's benchmark loads are 10--200 requests/s~\\cite{pham2025rcaeval}",
+             "10,000 and 100,000 per window"),
+            ("Latency spread $\\sigma$", f"{t.sigma_log:g} (per request, log scale)",
+             "Assumed: a 99th percentile 10 times the median; long latency tails are common~\\cite{dean2013tail}",
+             "--"),
+            ("Error wobble $\\kappa$", f"{t.error_rate_cv:.2f}",
+             "Fitted: Wikimedia's canary against its main servers, 3,767 five-minute windows~\\cite{data_wikimedia}",
+             f"0 to {2 * t.error_rate_cv:.2f}; IBM data centres show {s_lo:.1f}--{s_hi:.1f}~\\cite{{data_ibm}}"),
+            ("Latency drift $\\tau$", f"{t.latency_drift:.3f} ({100 * t.latency_drift:.1f}\\%)",
+             "Fitted on the same Wikimedia windows~\\cite{data_wikimedia}, from windows 5 minutes apart; this estimator was revised after a code review (post hoc), and the pre-registered estimate (0.037) gives the same result",
+             f"0 to 0.36; IBM data centres show {t_lo:.2f}--{t_hi:.1f}~\\cite{{data_ibm}}"),
+            ("Symbols", r"the 9-symbol set; the 16-symbol set adds a slight level per signal (Table~\ref{tab:symbols})",
+             r"Elevated from two standard deviations above healthy (a one-sided 2.3\%, from the 68--95--99.7 rule); the severe level mirrors Kayenta's allowed/critical "
+             "split~\\cite{kayenta}",
+             "the rules on 16 symbols and on raw numbers"),
+        ]),
+        ("Rewards (Table~\\ref{tab:reward})", [
+            ("Harm unit", "a bad request: one that fails, above the healthy rate",
+             "Bad requests counted against an error budget, as in the SRE Workbook~\\cite{sre_workbook}; a request "
+             "too slow for its deadline fails, so latency is a signal only and is not counted twice",
+             "harm weighted 0.25 to 8 times"),
+        ]),
     ]
-    body = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows)
-    return ("\\begin{tabular}{@{}p{0.19\\linewidth}p{0.5\\linewidth}p{0.21\\linewidth}@{}}\n\\toprule\n"
-            "Element & Value & Source \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n")
+    lines = []
+    for k, (title, rows) in enumerate(groups):
+        if k:
+            lines.append("\\addlinespace[4pt]")
+        lines.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\")
+        lines.append("\\cmidrule(r){1-4}")
+        for i, (a, b, c, d) in enumerate(rows):
+            if i:
+                lines.append("\\addlinespace[2pt]")
+            lines.append(f"\\textbf{{{a}}} & {b} & {c} & {d} \\\\")
+    head = ("% generated by scripts/paper_tables.py from " + CAL_RESULTS.name + "; set as a full-width table (table*); needs \\usepackage{array}\n"
+            "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.11\\textwidth}>{\\raggedright\\arraybackslash}p{0.22\\textwidth}>{\\raggedright\\arraybackslash}p{0.40\\textwidth}>{\\raggedright\\arraybackslash}p{0.19\\textwidth}@{}}\n"
+            "\\toprule\nElement & Value & Based on & Also tested \\\\\n\\midrule\n")
+    return head + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n"
 
 
 STAGE_RULES = {"per-stage threshold": "belief threshold per stage, no hold$^*$",
                "per-stage band": "belief rule per stage, with hold$^*$",
-               "per-stage band, SARSOP's symbols": "the same on SARSOP's symbols$^*$"}
+               "per-stage band, SARSOP's symbols": "the same on the 16-symbol set$^*$"}
 
 
 def stage_rule_lines() -> list[str]:
@@ -160,47 +207,38 @@ def realdata_main_table() -> str:
 
 
 def realdata_verdicts_table() -> str:
-    """D77 review round 2: the body's real-data table: SARSOP minus the tuned SPRT, three tests x two models.
+    """The body's real-data table: SARSOP minus the tuned SPRT on the pooled and held-out Mozilla tests.
 
-    Replaces the real-data forest in the body (readers found the two-panel forest slow to read);
-    the forest stays in the appendix. Detection and noise in percentage points; IBM has no noise
-    alerts, so its second column is false alarms per 100 calm windows.
+    D77 review round 2 replaced the real-data forest with this table. D95 drops the IBM
+    outage test (outages are not releases); D96 starts every replay at the code change, so
+    only the fixed-health SARSOP remains (run with CANARY_REPLAY_FROM_CHANGE=1, CANARY_SYMBOLS=9).
     """
     d0 = MAIN_DRIFTS[0]
     dec = pd.read_csv(CAL_RESULTS / "pooled_real_decisions.csv")
     dec = dec[np.isclose(dec.main_drift, d0) & (dec.test == "pooled (cases)") & dec.rule.str.startswith("B6 SPRT (")]
-    ibm = {"static": pd.read_csv(CAL_RESULTS / "fair_tests_decisions.csv").query(
-               "group == 'V0 drift 0.0344' and segments == 'preregistered' and sarsop == 'SARSOP'"),
-           "onset": pd.read_csv(CAL_RESULTS / "onset_ibm_decisions.csv").query(
-               "group == 'headline drift 0.0344, q 0.002' and segments == 'preregistered'")}
-    ibm = {k: v[v.rule.str.startswith("B6 SPRT")].iloc[0] for k, v in ibm.items()}
+    pooled = dec[dec.variant == "static"].iloc[0]
+    h = pd.read_csv(CAL_RESULTS / "heldout_t6h_static_decisions.csv")
+    held = h[np.isclose(h.main_drift, d0) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
 
-    def iv(x, lo, hi, scale=100.0, digits=1):
-        return f"{scale * x:+.{digits}f} [{scale * lo:+.{digits}f}, {scale * hi:+.{digits}f}]"
+    def iv(x, lo, hi):
+        f = lambda v: f"{100 * v:+.1f}".replace("-", "$-$")  # a minus sign, not a hyphen
+        return f"{f(x)} [{f(lo)}, {f(hi)}]"
 
-    rows = []
-    for name, variant in (("static", "static"), ("onset", "onset q 0.002")):
-        r = dec[dec.variant == variant].iloc[0]
-        rows.append(("Mozilla, Rust, Firefox, pooled (post hoc)", name,
-                     iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi), r.verdict))
-    for name in ("static", "onset"):
-        h = pd.read_csv(CAL_RESULTS / f"heldout_t6h_{name}_decisions.csv")
-        r = h[np.isclose(h.main_drift, d0) & h.rule.str.startswith("B6 SPRT (")].iloc[0]
-        rows.append(("Mozilla 2023--24, held out", name, iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi), r.verdict))
-    for name in ("static", "onset"):
-        r = ibm[name]
-        rows.append(("IBM incidents", name, iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi),
-                     iv(r.fa_diff, r.fa_diff_lo, r.fa_diff_hi, scale=1.0, digits=2) + "$^\\dagger$", r.verdict))
-    body, last = [], None
-    for test, model, det, noise, verdict in rows:
-        body.append(f"{test if test != last else ''} & {model} & {det} & {noise} & {verdict} \\\\")
-        last = test
-    return ("\\begin{tabular}{@{}p{0.22\\linewidth}lllp{0.14\\linewidth}@{}}\n\\toprule\n"
-            "Test & SARSOP & Detected & Noise flagged & Verdict \\\\\n\\midrule\n" + "\n".join(body)
-            + "\n\\bottomrule\n\\multicolumn{5}{@{}l}{\\footnotesize SARSOP minus the tuned SPRT, percentage points "
-            "[95\\%]; $^\\dagger$false alarms per 100 calm windows.}\n\\end{tabular}\n")
+    body = [f"{name} & {iv(r.detected_diff, r.detected_diff_lo, r.detected_diff_hi)} & "
+            f"{iv(r.wrong_flag_diff, r.wrong_flag_diff_lo, r.wrong_flag_diff_hi)} & {r.verdict} \\\\"
+            for name, r in (("Mozilla, Rust, Firefox (pooled)", pooled), ("Mozilla 2023--24 (held out)", held))]
+    # one note line per column mark, as in tab:per1000 (D93); the verdict rule is d75_stats.verdict (D68)
+    notes = ("SARSOP minus the tuned SPRT, in percentage points [95\\% interval]. Post hoc (Section~\\ref{sec:real}).",
+             "$^a$Share of real regressions caught. Higher is better.",
+             "$^b$Share of alerts that developers marked as noise but the policy flags. Lower is better.",
+             "$^c$SARSOP better: one column's interval lies wholly on SARSOP's side and the other column "
+             "is not worse. Otherwise, no clear difference.")
+    return ("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.26\\linewidth}ll"
+            ">{\\raggedright\\arraybackslash}p{0.16\\linewidth}@{}}\n\\toprule\n"
+            "Test & Detected$^a$ & Noise flagged$^b$ & Verdict$^c$ \\\\\n\\midrule\n"
+            + "\n".join(body) + "\n\\bottomrule\n"
+            + "".join(f"\\multicolumn{{4}}{{@{{}}p{{\\linewidth}}@{{}}}}{{\\footnotesize {n}}} \\\\\n" for n in notes)
+            + "\\end{tabular}\n")
 
 
 def realdata_table() -> str:
@@ -279,7 +317,7 @@ def realdata_rows() -> list[tuple[str, str, str]]:
         return f"151.0 {hour}, {good} of {n_good} good flagged"
 
     sprt = lambda s: s.startswith("B6 SPRT (")  # noqa: E731  (the tuned SPRT)
-    rows.append(("T3 Firefox 151.0 (exploratory)", "when the bad release is flagged; good releases flagged",
+    rows.append(("T3 Firefox 151.0 (exploratory)", "when the unhealthy release is flagged; healthy releases flagged",
                  f"SARSOP: {firefox(lambda s: s == 'SARSOP')}; SPRT: {firefox(sprt)}"))
     gl = pd.read_csv(CAL_RESULTS / "gitlab_false_alarms.csv")
     a = gl[gl.policy.isna() & (gl.year.astype(str) == "all")].iloc[0]  # the all-years row
@@ -368,7 +406,7 @@ def d76_rows() -> list[tuple[str, str, str]]:
 
 FIGURES = ("model_diagram", "scorecard", "pareto_simple", "margins_forest", "policy_map_row", "value_ceiling",
            "belief_traces_vs_sprt", "realdata_forest", "worked_example", "curves_mozilla", "overview",
-           "injection", "key_results", "bounds", "policy_bands", "heldout_shift", "tradeoff", "tradeoff_2x")  # main-text candidates (D59); PDFs copied into paper/figures
+           "injection", "key_results", "bounds", "policy_bands", "tradeoff", "tradeoff_2x")  # main-text candidates (D59; heldout_shift dropped, D97); PDFs copied into paper/figures
 
 
 def main() -> None:

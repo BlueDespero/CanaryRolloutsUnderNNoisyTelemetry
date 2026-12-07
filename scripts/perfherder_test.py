@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 from fair_tests import REPS, SEED, STAGE, _verdict
 from kayenta_benchmark import policies
-from run_iter2 import CAL_RESULTS, MAIN_DRIFTS
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN_DRIFTS
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data")) / "perfherder" / os.environ.get("PERFHERDER_SET", "t6")
@@ -49,7 +49,8 @@ def segment(s: dict, points: list, n: int, rate: float) -> tuple[pd.DataFrame, i
     p = p[p.value > 0]
     t0 = s["push_timestamp"]
     base = p[(p.t >= t0 - 72 * H) & (p.t < t0 - 24 * H)].value
-    seg = p[(p.t >= t0 - 24 * H) & (p.t <= t0 + 48 * H)].groupby(["t", "push_id"], as_index=False).value.mean()
+    start = t0 if FROM_CHANGE else t0 - 24 * H  # D96: a canary starts at the change
+    seg = p[(p.t >= start) & (p.t <= t0 + 48 * H)].groupby(["t", "push_id"], as_index=False).value.mean()
     seg = seg.sort_values("t").reset_index(drop=True)
     if len(base) < 5 or (seg.t >= t0).sum() < 5:
         return None

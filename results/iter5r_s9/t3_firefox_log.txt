@@ -1,0 +1,3 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+/home/user/CanaryRolloutsUnderNNoisyTelemetry/scripts/firefox_replay.py:58: RuntimeWarning: All-NaN slice encountered
+  m = np.nanmedian(others, axis=0)

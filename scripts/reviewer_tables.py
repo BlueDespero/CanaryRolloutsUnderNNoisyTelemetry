@@ -28,6 +28,9 @@ from fair_tests import ibm_solution, main_solution
 from run_iter2 import CAL_RESULTS, MAIN, MAIN_DRIFTS, realistic_params
 from value_ceiling import OUTAGE_MIN_PER_100
 
+BAD_PER_UNIT = realistic_params(**MAIN).bad_requests_per_unit  # D89: bad requests per score unit (17,640)
+BAD_PER_MIN100 = BAD_PER_UNIT / OUTAGE_MIN_PER_100  # outage-min per 100 releases -> bad requests per release (60)
+
 from canary.models import canary as cm
 from canary.policies import AlphaVectorPolicy
 
@@ -37,8 +40,8 @@ LADDER_ROWS = ("B7", "CUSUM", "SPRT", "SARSOP on the default", "SARSOP on its tu
 
 
 PLAIN = {"belief threshold B7": "Belief threshold (one threshold)", "CUSUM, tuned": "CUSUM, tuned",
-         "SPRT, tuned": "SPRT, tuned (pre-registered)", "SARSOP on the default 9 symbols": "SARSOP, 9 fixed symbols",
-         "SARSOP on its tuned symbols": "SARSOP, tuned symbols", "SARSOP as a points table": "SARSOP as a points table",
+         "SPRT, tuned": "SPRT, tuned (pre-registered)", "SARSOP on the default 9 symbols": "SARSOP, 9-symbol set",
+         "SARSOP on its tuned symbols": "SARSOP, 16-symbol set", "SARSOP as a points table": "SARSOP as a points table",
          "Argo static": "Argo static gate, tuned"}
 
 
@@ -138,36 +141,120 @@ def md_table(df: pd.DataFrame) -> str:
     return "\n".join([head, *rows])
 
 
+def like_for_like(df: pd.DataFrame) -> pd.DataFrame:
+    """D88: the body table in three blocks by input, each measured against the SARSOP with the same input.
+
+    9 symbols: the ladder's rules against SARSOP on the default 9 symbols. 16 symbols: the SPRT and CUSUM
+    tuned on SARSOP's symbols (``rules_tuned_symbols.csv``) against SARSOP on them. Raw numbers: the SPRT and
+    CUSUM reading raw numbers (``frontier_headline.csv``, best return on the tuning releases) and the tuned
+    Argo gate, against SARSOP on its 16 symbols (the rules see more than SARSOP here). Gaps are point
+    estimates from the same evaluation releases (common random numbers)."""
+    d0 = MAIN_DRIFTS[0]
+    d = df[np.isclose(df.main_drift, d0)].set_index("policy")
+    lad = pd.read_csv(CAL_RESULTS / "stats_ladder.csv")
+    lad = lad[np.isclose(lad.main_drift, d0)]
+    ret = {r.step.split(" (")[0]: r["return"] for _, r in lad.iterrows()}
+    sym = pd.read_csv(CAL_RESULTS / "rules_tuned_symbols.csv")
+    sym = sym[np.isclose(sym.main_drift, d0) & sym.symbols.str.startswith("16")].set_index("family")
+    raw = pd.read_csv(CAL_RESULTS / "frontier_headline.csv")
+    raw = raw[np.isclose(raw.main_drift, d0) & (raw.rules_read == "raw numbers")
+              & (raw.sarsop == "SARSOP, tuned symbols")].set_index("rule")
+    sweep = pd.read_csv(CAL_RESULTS / "sweep_table.csv")
+    m = sweep[(sweep.varied == "main") & np.isclose(sweep.drift, d0)]
+    argo_ret = m[m.policy.str.startswith("Argo static (")].iloc[0]["return"]
+
+    def row(block, label, fr, mild, minutes, harm, r, ref):
+        return {"block": block, "policy": label, "healthy_rolled_back_share": fr, "mild_bugs_shipped_share": mild,
+                "minutes_to_ship": minutes, "harm_bad_requests_per_release": BAD_PER_MIN100 * harm, "ret": r,
+                "ref": ref}
+
+    def from_df(block, name, label, r, ref):
+        x = d.loc[name]
+        return row(block, label, x.healthy_rolled_back_share, x.mild_bugs_shipped_share, x.minutes_to_ship,
+                   x.outage_minutes_per_1000 / 10, r, ref)  # outage-min per 100 releases
+
+    # D104: SARSOP and the belief threshold watch one 1% window first, as every other rule does by itself;
+    # SARSOP as solved stays as "skips the 1% window" (first_look_main.py)
+    fl = pd.read_csv(CAL_RESULTS / "first_look_main.csv")
+    fl = fl[np.isclose(fl.main_drift, d0)].set_index("policy")
+
+    def from_fl(block, name, label, ref):
+        x = fl.loc[next(p for p in fl.index if p.startswith(name))]
+        return row(block, label, x.healthy_rolled_back, x.mild_shipped, x.minutes_to_ship, x.harm_min_per_100,
+                   x["return"], ref)
+
+    s9 = fl.loc["SARSOP, 9-symbol set, first look", "return"]
+    s16 = fl.loc["SARSOP, 16-symbol set, first look", "return"]
+    t9 = fl.loc["SARSOP, 9-symbol set, first look", "minutes_to_ship"]
+    t16 = fl.loc["SARSOP, 16-symbol set, first look", "minutes_to_ship"]
+    rows = [
+        from_fl("9", "Belief threshold, first look", "Belief threshold", False),
+        from_df("9", "CUSUM, tuned", "CUSUM", ret["CUSUM, tuned"], False),
+        from_df("9", "SPRT, tuned", "SPRT (pre-registered)", ret["SPRT, tuned"], False),
+        from_fl("9", "SARSOP, 9-symbol set, first look", "SARSOP", True),
+    ]  # D106: SARSOP as solved (skips the 1% window) is a sentence in the text, not a row
+    for fam in ("CUSUM", "SPRT"):
+        x = sym.loc[fam]
+        rows.append(row("16", fam, x.healthy_rolled_back, x.mild_shipped, x.minutes_to_ship, x.harm_min_per_100,
+                        x["return"], False))
+    rows.append(from_fl("16", "SARSOP, 16-symbol set, first look", "SARSOP", True))
+    for fam in ("CUSUM", "SPRT"):
+        x = raw.loc[f"{fam} (best return)"]
+        rows.append(row("raw", fam, x.rule_fr, x.rule_mild, x.rule_minutes, x.rule_harm, x.rule_return, False))
+    rows.append(from_df("raw", "Argo static", "Argo gate", argo_ret, False))
+    out = pd.DataFrame(rows)
+    ref = {"9": (s9, t9), "16": (s16, t16), "raw": (s16, t16)}
+    out["behind_sarsop_bad_requests_per_release"] = [BAD_PER_UNIT * (ref[b][0] - r)
+                                                     for b, r in zip(out.block, out.ret)]
+    out["sarsop_time_saving"] = [1 - ref[b][1] / t for b, t in zip(out.block, out.minutes_to_ship)]
+    return out
+
+
 def latex_per_1000(df: pd.DataFrame) -> str:
-    """The body's outcome table at the fitted drift (D79): rates per kind of release, time to ship and SARSOP's
-    time saving, harm and the overall score per 1,000 releases; each header states its denominator; the best
-    value per outcome column in bold (the two gap-to-SARSOP columns have no "best")."""
-    d = df[np.isclose(df.main_drift, MAIN_DRIFTS[0])].copy()
-    d = d[~d.policy.str.contains("points table")]  # D77 round 3: readers took it for a separate method
-    pc = lambda v: f"{100 * v:.1f}\\%"
-    cols = [("healthy_rolled_back_share", pc), ("mild_bugs_shipped_share", pc),
-            ("minutes_to_ship", "{:.0f}".format), ("sarsop_time_saving", lambda v: f"{100 * v:+.0f}\\%".replace("-", "$-$")),
-            ("outage_minutes_per_1000", "{:.0f}".format), ("behind_sarsop_outage_min_per_1000", "{:+.1f}".format)]
-    gaps = ("sarsop_time_saving", "behind_sarsop_outage_min_per_1000")
-    best = {c: f(d[c].min()) for c, f in cols if c not in gaps}
-
-    def cell(c, f, v, sarsop):
-        if c in gaps and sarsop:
-            return "---"
-        t = f(v)
-        return f"\\textbf{{{t}}}" if c in best and t == best[c] else t
-
-    short = {**PLAIN, "belief threshold B7": "Belief threshold", "SPRT, tuned": "SPRT, tuned (pre-registered)",
-             "Argo static": "Argo gate, tuned"}  # short labels: the table is scaled to the column width
-    body = "\n".join(f"{short.get(r.policy, r.policy)} & "
-                      + " & ".join(cell(c, f, getattr(r, c), r.policy == "SARSOP on its tuned symbols") for c, f in cols)
-                      + " \\\\" for r in d.itertuples())
-    return ("\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
-            " & Healthy & Mild-bug & Minutes & Time & Harm & Overall \\\\\n"
-            "Policy & releases & releases & to ship & saved & (outage- & score \\\\\n"
-            " & rolled & shipped & a healthy & by & min per & vs SARSOP \\\\\n"
-            " & back & & release & SARSOP & 1,000) & (per 1,000) \\\\\n\\midrule\n"
-            + body + "\n\\bottomrule\n\\end{tabular}\n")
+    """The body's simulation table in the real-data tables' columns (D114): mild bugs stopped, stopped at 1% or
+    5%, healthy releases rolled back, minutes to ship (over the healthy releases that ship), harm, plus the total
+    cost (the objective) above the SARSOP with the same input. From ``table3_stages.csv``, which re-runs the
+    policies of D88/D104 and reproduces their committed rates. Bold: best in its group, as in the real-data
+    tables (stopped and early stops: highest; the rest: lowest)."""
+    t = pd.read_csv(CAL_RESULTS / "table3_stages.csv", dtype={"block": str})
+    sar = t[t.policy == "SARSOP"].set_index("block")["return"]
+    t["behind"] = [BAD_PER_UNIT * (sar["16" if b == "raw" else b] - r) for b, r in zip(t.block, t["return"])]
+    t["harm"] = 60 * t.harm_min_per_100  # D89: 1 outage-minute per 100 releases = 60 bad requests per release
+    pc = lambda v: f"{100 * v:.1f}\\%"  # noqa: E731
+    n0 = lambda v: f"{v:.0f}"  # noqa: E731
+    cols = [("mild_stopped", pc, "max"), ("mild_stopped_by_5pct", pc, "max"), ("healthy_rolled_back", pc, "min"),
+            ("minutes_to_ship_shipped", n0, "min"), ("harm", n0, "min")]
+    titles = {"9": "9-symbol set", "16": "16-symbol set", "raw": "Raw numbers"}
+    lines = ["\\multicolumn{7}{@{}l}{\\textit{Simulation, main setting: 1,500 releases per health}} \\\\"]
+    for k, (b, g) in enumerate(t.groupby("block", sort=False)):
+        if k:
+            lines.append("\\addlinespace[3pt]")
+        lines.append(f"\\multicolumn{{7}}{{@{{}}l}}{{\\quad {titles[b]}}} \\\\")
+        best = {c: (g[c].map(f).loc[(g[c] == (g[c].max() if how == "max" else g[c].min()))].iloc[0])
+                for c, f, how in cols}
+        for r in g.itertuples():
+            cells = []
+            for c, f, _ in cols:
+                s_ = f(getattr(r, c))
+                cells.append(f"\\textbf{{{s_}}}" if s_ == best[c] else s_)
+            gap = "---" if r.policy == "SARSOP" else f"{r.behind:+.0f}".replace("-", "$-$")
+            lines.append(f"\\qquad {r.policy} & " + " & ".join(cells) + f" & {gap} \\\\")
+    notes = ("Simulated. Every policy watches one 1\\% window first. Bold: best in its group.",
+             "$^a$Rolled back before 100\\%; share of mild-bug releases.",
+             "$^b$Share of mild-bug releases rolled back at the 1\\% or 5\\% stage.",
+             "$^c$Share of healthy releases.",
+             "$^d$Over the healthy releases that ship; from the 1\\% stage to 100\\%, 5 minutes per check, so at least 30.",
+             "$^e$Bad requests per release, weighted by the initial belief.",
+             "$^f$The objective of Eq.~(\\ref{eq:objective}) times $C$ (harm plus rewards in Table~\\ref{tab:reward}), "
+             "above SARSOP in the same group; the raw-number rules against SARSOP on the 16-symbol set.")
+    return ("% generated by scripts/reviewer_tables.py from results/iter5r/table3_stages.csv (D88, D104, D114)\n"
+            "\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n"
+            " & Mild bugs & Stopped & Healthy & Minutes & & Total cost \\\\\n"
+            "Policy & stopped$^a$ & at 1\\% & releases & to ship a & Harm$^e$ & above \\\\\n"
+            " & & or 5\\%$^b$ & rolled back$^c$ & healthy release$^d$ & & SARSOP$^f$ \\\\\n\\midrule\n"
+            + "\n".join(lines) + "\n\\bottomrule\n"
+            + "".join(f"\\multicolumn{{7}}{{@{{}}p{{11cm}}@{{}}}}{{\\footnotesize {note}}} \\\\\n" for note in notes)
+            + "\\end{tabular}\n")
 
 
 def latex_compute(df: pd.DataFrame) -> str:

@@ -274,4 +274,5 @@ Reproduced: sweep, misspec, cusum, T1-T4, costs, pareto (both), d64, d62, d68 wi
 
 - **D86 (findings §16):** a heavy-tailed (t3) latency model helps the rules more than SARSOP on real alerts; held-out verdict still "no clear difference".
 - **D87 (findings §17, CLAIMS E14):** the speed headline in three wrong-model worlds. Held at every budget with 60% silent bad releases (+5.1 to +8.2 min); with 10× latency drift every raw-number rule wrongly rolls back about half of healthy releases (no matched budget, SARSOP far ahead); with twice-as-noisy errors SARSOP cannot get below about 8% mild bugs, so the pre-registered budgets fail (descriptive: at its most cautious weight it is 7.9 min faster at equal mild bugs).
-- **Waiting on the student:** OK to merge `iter-4` (D86, D87) into `master` (the auto-mode classifier blocked an unasked merge); the `paper-freeze` tag (student said wait).
+- **Merged** `iter-4` into `master` (D86, D87) at 03:36 UTC with the student's OK. Waiting on the student: the `paper-freeze` tag (student said wait).
+- **Number checker:** `scripts/check_paper_numbers.py` flags numbers in `main.tex` that no fact sheet or result file contains; on 3 Dec 03:55 it flagged one (a skeleton note's "36"). Run it on each section the student pushes.

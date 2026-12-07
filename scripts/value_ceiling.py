@@ -14,6 +14,9 @@ known or unknowable the problem is an MDP over stages):
 * **full information**: the health, silent bugs included, is known before the first
   action. QMDP's value at the start belief is lower than this: it takes the best single
   first action for the average state, then assumes the state is revealed (AFDM §21.1).
+* **SARSOP upper bound** (D101): SARSOP's own bound at the start belief, the most any
+  policy reading SARSOP's symbol set can earn with the health hidden. The paper's ladder
+  figure uses it as 100%, since the two oracles describe a scenario that cannot happen.
 
 Each policy's "share of the attainable gain" is (its return - blind) / (visible - blind),
 from its evaluation-seed return in ``results/iter5/sweep_table.csv`` (CUSUM from
@@ -79,7 +82,9 @@ def references(sol) -> dict[str, float]:
                + sum(prior[h] * per_health[h] for h in range(len(cm.HEALTH)) if looks_healthy[h] == 0))
     return {"blind": stage_chain_value(model, params, prior), "visible_oracle": visible,
             "full_information": float(prior @ per_health), "qmdp_at_b0": float(sol.qmdp.value(sol.sarsop_model.b0)),
-            "sarsop_lower_bound": float(sol.sarsop.lower)}
+            "sarsop_lower_bound": float(sol.sarsop.lower),
+            # D101: the ceiling with the health kept hidden, for any policy on SARSOP's symbol set
+            "sarsop_upper_bound": float(sol.sarsop.upper)}
 
 
 def policy_returns(drift: float) -> pd.DataFrame:
