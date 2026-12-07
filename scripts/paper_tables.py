@@ -73,9 +73,9 @@ def model_table() -> str:
              "--"),
         ]),
         ("Initial belief $b_0$ (the prior, before any window is seen)", [
-            ("Bad releases", f"{pct_(MAIN['p_bad'])} of releases; {pct_(MAIN['silent_share'])} of them silent",
+            ("Unhealthy releases", f"{pct_(MAIN['p_bad'])} of releases; {pct_(MAIN['silent_share'])} of them silent",
              "5\\%: change-failure rate of elite teams~\\cite{dora2024}. 30\\%: assumed, below RCAEval's 70\\%",
-             "bad: 1.7, 10, 15\\%; silent: 0, 60, 70\\%"),
+             "unhealthy: 1.7, 10, 15\\%; silent: 0, 60, 70\\%"),
         ]),
         ("Telemetry (observation model)", [
             ("Traffic", f"{t.requests_per_window:,.0f} requests per window ({rps:.0f}/s); the new version serves "
@@ -317,7 +317,7 @@ def realdata_rows() -> list[tuple[str, str, str]]:
         return f"151.0 {hour}, {good} of {n_good} good flagged"
 
     sprt = lambda s: s.startswith("B6 SPRT (")  # noqa: E731  (the tuned SPRT)
-    rows.append(("T3 Firefox 151.0 (exploratory)", "when the bad release is flagged; good releases flagged",
+    rows.append(("T3 Firefox 151.0 (exploratory)", "when the unhealthy release is flagged; healthy releases flagged",
                  f"SARSOP: {firefox(lambda s: s == 'SARSOP')}; SPRT: {firefox(sprt)}"))
     gl = pd.read_csv(CAL_RESULTS / "gitlab_false_alarms.csv")
     a = gl[gl.policy.isna() & (gl.year.astype(str) == "all")].iloc[0]  # the all-years row

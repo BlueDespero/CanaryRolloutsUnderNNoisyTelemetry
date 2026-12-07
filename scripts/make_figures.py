@@ -85,8 +85,8 @@ plt.rcParams.update({
 STATUS = {"scorecard": "simulation; pre-registered", "margins_forest": "simulation; worlds pre-registered except one; 9-vs-9 pairing and first look post hoc", "pareto_simple": "simulation; planned (iteration 4)",
           "policy_map_row": "simulation; illustration", "belief_traces_vs_sprt": "simulation; illustration",
           "worked_example": "real data; post hoc (cases chosen by the D75 plan's rule)",
-          "overview": "simulation; 16-symbol rule rows, first look and its bound post hoc", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)",
-          "policy_bands": "simulation; SARSOP on the 16-symbol set, fitted drift"}
+          "overview": "simulation; 16-symbol rule rows, first look and its bound post hoc", "heldout_shift": "real data; post hoc", "tradeoff": "simulation; post hoc (D81)", "tradeoff_2x": "simulation, 2x drift; post hoc (D81)"}
+# policy_bands carries no tag (7 Dec, less text): its caption names the 16-symbol set and the fitted drift
 
 
 def save(fig, name: str) -> None:
@@ -1483,15 +1483,17 @@ def policy_bands() -> None:
     bad = prior.copy()
     bad[0] = 0.0
     bad /= bad.sum()
-    ps = np.geomspace(1e-3, 0.999, 600)
     live = len(params.stages)
     # D104: the belief threshold that watches 1% first, re-tuned that way (first_look_main.csv)
     fl = pd.read_csv(D57 / "first_look_main.csv")
     b7 = fl[np.isclose(fl.main_drift, MEASURED) & fl.policy.str.startswith("Belief threshold")].iloc[0].policy
     theta = float(b7.split("theta=")[1].split(")")[0])
-    colors = {cm.PROGRESS: "#eda100", cm.HOLD: "#e87ba4", cm.ROLLBACK: "#008300"}
-    names = {cm.PROGRESS: "progress", cm.HOLD: "hold (wait one more window)", cm.ROLLBACK: "roll back"}
-    fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    # 7 Dec: the colours of Fig. 1's arrows; a linear axis so the rollback edge (~46%) reads off the ticks
+    colors = {cm.PROGRESS: BLUE, cm.HOLD: CONTEXT, cm.ROLLBACK: ORANGE}
+    names = {cm.PROGRESS: "progress", cm.HOLD: "hold", cm.ROLLBACK: "roll back"}
+    ps = np.linspace(1e-4, 0.9999, 4000)
+    fig, ax = plt.subplots(figsize=(3.5, 2.2))
+    edges = []
     for c in range(live):
         acts = []
         for p in ps:
@@ -1501,33 +1503,35 @@ def policy_bands() -> None:
                 b[h * C + c] = w[h]
             acts.append(sol.sarsop.policy.action(b))
         acts = np.array(acts)
+        edges.append(ps[np.argmax(acts == cm.ROLLBACK)])
         start = 0
         for i in range(1, len(ps) + 1):
             if i == len(ps) or acts[i] != acts[start]:
-                lo = ps[start] if start else ps[0]
+                lo = 0.0 if start == 0 else ps[start]
                 hi = ps[i] if i < len(ps) else 1.0
                 ax.barh(c, hi - lo, left=lo, height=0.62, color=colors[acts[start]], lw=0, zorder=2)
                 start = i
-    ax.axvline(theta, color=INK, lw=1.0, ls="--", zorder=3)
-    ax.text(theta * 0.93, live - 0.45, f"belief threshold\n(rolls back above {theta:g})", ha="right",
-            va="bottom", fontsize=7.2, color=INK)
-    ax.set_xscale("log")
-    ax.set_xlim(1e-3, 1)
-    ax.set_xticks([0.001, 0.01, 0.05, 0.2, 1], ["0.1%", "1%", "5%", "20%", "100%"])
+    edge = float(np.mean(edges))
+    print(f"policy_bands: rollback edge per stage {[round(float(e), 3) for e in edges]}")
+    top = live - 0.5
+    ax.axvline(edge, color=INK, lw=0.9, zorder=3)
+    ax.text(edge + 0.015, top + 0.08, f"SARSOP rolls back\nabove {100 * edge:.0f}%", ha="left", va="bottom",
+            fontsize=7, color=INK)
+    ax.axvline(theta, color=INK, lw=0.9, ls="--", zorder=3)
+    ax.text(theta - 0.015, top + 0.08, f"belief threshold\nrule: {100 * theta:.0f}%", ha="right", va="bottom",
+            fontsize=7, color=INK)
+    ax.set_xlim(0, 1)
+    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1], ["0", "20%", "40%", "60%", "80%", "100%"])
     ax.minorticks_off()
-    ax.axvline(prior[1:].sum(), color=MUTED, lw=0.6, ls=":", zorder=3)
-    ax.set_yticks(range(live), [f"{100 * s:g}%" + ("*" if i == 0 else "") for i, s in enumerate(params.stages)],
-                  fontsize=7.8)
-    ax.set_ylim(-0.5, live + 0.35)
-    ax.set_ylabel("Share of traffic on\nthe new version")
-    ax.set_xlabel("Belief that the release is bad, P(bad)  (dotted: before any data, 5%)")
+    ax.set_yticks(range(live), [f"{100 * s:g}%" for s in params.stages], fontsize=7.8)
+    ax.set_ylim(-0.5, live + 0.55)
+    ax.set_ylabel("Stage")
+    ax.set_xlabel("Belief that the release is unhealthy")
     ax.grid(False)
     handles = [plt.Rectangle((0, 0), 1, 1, color=colors[a]) for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)]
     fig.legend(handles, [names[a] for a in (cm.PROGRESS, cm.HOLD, cm.ROLLBACK)], loc="lower center", ncol=3,
-               fontsize=7.2, bbox_to_anchor=(0.55, 0.04))
-    fig.text(0.02, 0.005, "*Every policy first watches one window at 1% (holds), then follows this map.",
-             fontsize=6.5, color=MUTED, ha="left", va="bottom")
-    fig.subplots_adjust(left=0.2, right=0.97, top=0.9, bottom=0.36)
+               fontsize=7.2, bbox_to_anchor=(0.55, -0.02), frameon=False)
+    fig.subplots_adjust(left=0.16, right=0.97, top=0.98, bottom=0.28)
     save(fig, "policy_bands")
 
 
