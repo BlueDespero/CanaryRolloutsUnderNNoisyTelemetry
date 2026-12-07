@@ -6,8 +6,11 @@ rollout through the main model's stages: step t reads the case's t-th real point
 code change (shift = sign x ln(value / baseline median), D96 baselines) plus the stage's
 per-request noise sigma / sqrt(n_k) * z. Plan fixed in docs/decisions.md (D110) before the run.
 
-Policies (9-symbol set, latency only as in D71/D90, settings from simulation): SARSOP with
-the first look (D104), the tuned SPRT and CUSUM, the belief threshold with the first look.
+Policies (latency only as in D71, settings from simulation), in the blocks of Table tab:per1000
+(D110b, 7 Dec, the student's choice to match Table tab:realnoise): the 9-symbol set (SARSOP with
+the first look, D104; the tuned SPRT and CUSUM; the belief threshold with the first look), the
+16-symbol set (SARSOP, CUSUM, SPRT) and the rules on the raw numbers (CUSUM, SPRT; the Argo gate
+reads only errors, which these data lack). The 9-symbol block is unchanged from D110.
 
     CANARY_CALIBRATION=iter5r CANARY_SOLUTION_CACHE=.cache/solutions CANARY_SYMBOLS=9 \
         CANARY_REPLAY_FROM_CHANGE=1 uv run python scripts/staged_labeled.py
@@ -18,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import dataclass
 import sys
 from pathlib import Path
 
@@ -29,13 +33,16 @@ import latency_only as lo  # noqa: E402
 import series_tests as st  # noqa: E402
 from fair_tests import _verdict, main_solution  # noqa: E402
 from first_look import FirstLook, Looked  # noqa: E402
-from run_iter2 import CAL_RESULTS, FROM_CHANGE  # noqa: E402
+from run_iter2 import CAL_RESULTS, FROM_CHANGE, MAIN, realistic_params  # noqa: E402
+from staged_real_noise import _setting  # noqa: E402
 
 from canary import experiment as ex  # noqa: E402
 from canary.models import canary as cm  # noqa: E402
 from canary.models import observation as obs  # noqa: E402
 from canary.models.latency_only import latency_map, latency_only  # noqa: E402
-from canary.policies import AlphaVectorPolicy, CusumPolicy, terminal_index  # noqa: E402
+from canary.policies import CusumPolicy, SprtPolicy, terminal_index  # noqa: E402
+from scipy import stats  # noqa: E402
+from scipy.special import logsumexp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CANARY_DATA_DIR", ROOT / "data"))
@@ -79,20 +86,80 @@ def rust_cases():
         yield key, label, sign * np.log(seg / np.median(base))
 
 
+class _LatencyRatio:
+    """SPRT/CUSUM evidence from the raw latency shift alone (these data have no error counts)."""
+
+    def reset(self, model) -> None:
+        super().reset(model)
+        self.tel = None
+
+    def see_telemetry(self, telemetry) -> None:
+        self.tel = telemetry
+
+    def log_ratio(self, action: int, observation: int) -> float:
+        if self.tel is None:
+            return super().log_ratio(action, observation)
+        tel, t = self.params.telemetry, self.tel
+        self.tel = None
+        se = tel.latency_se(tel.n_requests(self.params.stages[self.stage]))
+        ll = stats.norm.logpdf(t.latency_shift, tel.delta, se)
+        bad = [cm.HEALTH.index("regression"), cm.HEALTH.index("critical")]
+        with np.errstate(divide="ignore"):
+            lw = np.log(self.bad_weights)
+        return float(logsumexp(ll[bad] + lw) - ll[cm.HEALTH.index("healthy")])
+
+
+@dataclass
+class LatencySprt(_LatencyRatio, SprtPolicy):
+    params: cm.CanaryParams | None = None
+
+
+@dataclass
+class LatencyCusum(_LatencyRatio, CusumPolicy):
+    params: cm.CanaryParams | None = None
+
+
+def full_solution() -> ex.Solution:
+    """The main solution as solved (SARSOP on the 16-symbol set in ``sarsop``), whatever CANARY_SYMBOLS says."""
+    return ex._solve_scenario_cached(realistic_params(**dict(MAIN, drift=DRIFT)), n_tune=200)
+
+
 def policies(sol):
-    lat = latency_only(sol.model)[0]
-    sar = lo.sarsop_latency(DRIFT)["policy"]
+    """(block, name, policy, (model, params, symbol index, raw)) for each row; sol is the 9-symbol view."""
+    lat9, idx9 = latency_only(sol.model)[0], latency_map(tuple(sol.model.observations))[1]
+    full = full_solution()
+    p16 = full.sarsop_params
+    lat16, idx16 = latency_only(full.sarsop_model)[0], latency_map(tuple(full.sarsop_model.observations))[1]
+    sar9 = lo.sarsop_latency(DRIFT)["policy"]
+    os.environ.pop("CANARY_SYMBOLS")  # lo.sarsop_latency reads main_solution, which follows the switch
+    try:
+        sar16 = lo.sarsop_latency(DRIFT)["policy"]
+    finally:
+        os.environ["CANARY_SYMBOLS"] = "9"
     fl = pd.read_csv(ROOT / "results" / "iter5r" / "first_look_main.csv")
     theta = float(fl.policy[fl.policy.str.startswith("Belief")].iloc[0].split("theta=")[1].split(")")[0])
     b7 = next(p for _, p in ex.configurations(ex.GRID["B7 belief-threshold"]) if p.theta == theta)
-    c = json.loads((CAL_RESULTS / "cusum_tuned.json").read_text())[f"{DRIFT:g}"]
-    return lat, [("SARSOP", FirstLook(sar, name="SARSOP, first look")),
-                 ("SPRT", sol.tuned["B6 SPRT"]),
-                 ("CUSUM", CusumPolicy(h=c["h"], bake=int(c["bake"]), clear=c["clear"], name=c["name"])),
-                 ("Belief threshold", Looked(b7))]
+    c = json.loads((ROOT / "results" / "iter5r" / "cusum_tuned.json").read_text())[f"{DRIFT:g}"]
+    sym = pd.read_csv(ROOT / "results" / "iter5r" / "rules_tuned_symbols.csv")
+    sym = sym[np.isclose(sym.main_drift, DRIFT) & sym.symbols.str.startswith("16")].set_index("family")
+    raw = pd.read_csv(ROOT / "results" / "iter5r" / "frontier_headline.csv")
+    raw = raw[np.isclose(raw.main_drift, DRIFT) & (raw.rules_read == "raw numbers")
+              & (raw.sarsop == "SARSOP, tuned symbols")].set_index("rule")
+    c16, s16 = _setting(sym.loc["CUSUM", "setting"]), _setting(sym.loc["SPRT", "setting"])
+    craw, sraw = (_setting(raw.loc[f"{f} (best return)", "rule_setting"]) for f in ("CUSUM", "SPRT"))
+    k9, k16, kraw = (lat9, sol.params, idx9, False), (lat16, p16, idx16, False), (lat9, sol.params, idx9, True)
+    return [("9", "SARSOP", FirstLook(sar9, name="SARSOP, first look"), k9),
+            ("9", "SPRT", sol.tuned["B6 SPRT"], k9),
+            ("9", "CUSUM", CusumPolicy(h=c["h"], bake=int(c["bake"]), clear=c["clear"], name=c["name"]), k9),
+            ("9", "Belief threshold", Looked(b7), k9),
+            ("16", "SARSOP", FirstLook(sar16, name="SARSOP 16, first look"), k16),
+            ("16", "SPRT", SprtPolicy(**s16, name=sym.loc["SPRT", "setting"]), k16),
+            ("16", "CUSUM", CusumPolicy(**c16, name=sym.loc["CUSUM", "setting"]), k16),
+            ("raw", "SPRT", LatencySprt(**sraw, name="raw SPRT, latency", params=sol.params), kraw),
+            ("raw", "CUSUM", LatencyCusum(**craw, name="raw CUSUM, latency", params=sol.params), kraw)]
 
 
-def episode(model, params, index, policy, shifts: np.ndarray, key: int):
+def episode(model, params, index, policy, shifts: np.ndarray, key: int, raw: bool = False):
     """One staged rollout reading real point t at step t; returns (outcome, steps, stage)."""
     C = cm.n_stages(params)
     done, back = cm.done_stage(params), cm.rolled_back_stage(params)
@@ -112,6 +179,8 @@ def episode(model, params, index, policy, shifts: np.ndarray, key: int):
         z = np.random.default_rng((SEED, key, t)).standard_normal()
         shift = float(shifts[t] + tel.sigma_log / np.sqrt(n) * z)
         sym = int(index[obs.classify(tel, share, 0, shift)])
+        if raw:
+            policy.see_telemetry(obs.Telemetry(n, 0, shift))
         policy.observe(a, sym)
         s = s_next
     return "truncated", len(shifts), s % C
@@ -119,8 +188,7 @@ def episode(model, params, index, policy, shifts: np.ndarray, key: int):
 
 def run() -> pd.DataFrame:
     sol = main_solution(DRIFT)
-    lat, pols = policies(sol)
-    index = latency_map(tuple(sol.model.observations))[1]
+    pols = policies(sol)
     cases = [(t, *c) for t, f in TESTS.items() for c in mozilla_cases(f)] + [("T8", *c) for c in rust_cases()]
     rows = []
     if CHECK:  # code check: the model's own latency (tau * z, plus a mild bug's shift for regressions)
@@ -129,10 +197,10 @@ def run() -> pd.DataFrame:
                   + tel.latency_drift * np.random.default_rng((SEED + 1, k)).standard_normal(len(x)))
                  for k, (t, c, lab, x) in enumerate(cases)]
     for k, (test, cid, label, shifts) in enumerate(cases):
-        for name, pol in pols:
-            out, steps, stage = episode(lat, sol.params, index, pol, shifts, k)
-            rows.append({"test": test, "case": cid, "label": label, "policy": name, "outcome": out,
-                         "steps": steps, "stage": stage, "points": len(shifts)})
+        for block, name, pol, (model, params, index, raw) in pols:
+            out, steps, stage = episode(model, params, index, pol, shifts, k, raw)
+            rows.append({"test": test, "case": cid, "label": label, "block": block, "policy": name,
+                         "outcome": out, "steps": steps, "stage": stage, "points": len(shifts)})
     return pd.DataFrame(rows)
 
 
@@ -154,16 +222,17 @@ def summarise(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     pools = {"pooled (T6, T6b, T8)": runs[runs.test != "T6h"], "held out (T6h)": runs[runs.test == "T6h"]}
     summary, decisions = [], []
     for pool, g in pools.items():
+        g = g.assign(bp=g.block.astype(str) + "|" + g.policy)
         stop = g.assign(v=(g.outcome == "rolled back").astype(float)).pivot_table(
-            index=["test", "case", "label"], columns="policy", values="v", aggfunc="first")
+            index=["test", "case", "label"], columns="bp", values="v", aggfunc="first")
         early = g.assign(v=((g.outcome == "rolled back") & (g.stage <= 1)).astype(float)).pivot_table(
-            index=["test", "case", "label"], columns="policy", values="v", aggfunc="first").loc[stop.index]
+            index=["test", "case", "label"], columns="bp", values="v", aggfunc="first").loc[stop.index]
         strata = {k: v.index for k, v in stop.groupby(level=["test", "label"])}
         pos = [stop.index.get_indexer(ix) for ix in strata.values()]
         draws = [np.concatenate([rng.choice(q, len(q)) for q in pos]) for _ in range(REPS)]
         is_bad = (stop.index.get_level_values("label") == "bad")
-        for p, gp in g.groupby("policy"):
-            summary.append({"pool": pool, "policy": p, **rates(gp)})
+        for (b, p), gp in g.groupby(["block", "policy"]):
+            summary.append({"pool": pool, "block": b, "policy": p, **rates(gp)})
 
         def boot(p):
             x = stop[p].to_numpy()
@@ -171,17 +240,22 @@ def summarise(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         def boot_early(p):  # descriptive, not in the verdict: regressions stopped at 1% or 5%
             x = early[p].to_numpy()
             return np.array([x[d][is_bad[d]].mean() for d in draws])
-        bs, be = boot("SARSOP"), boot_early("SARSOP")
-        s_rates = rates(g[g.policy == "SARSOP"])
-        for p in ("SPRT", "CUSUM", "Belief threshold"):
-            br, r = boot(p), rates(g[g.policy == p])
+        for block, ref, rules in (("9", "9|SARSOP", ("SPRT", "CUSUM", "Belief threshold")),
+                                  ("16", "16|SARSOP", ("SPRT", "CUSUM")), ("raw", "16|SARSOP", ("SPRT", "CUSUM"))):
+          bs, be = boot(ref), boot_early(ref)
+          s_rates = rates(g[g.bp == ref])
+          for p in rules:
+            bp = f"{block}|{p}"
+            if bp not in stop.columns:
+                continue
+            br, r = boot(bp), rates(g[g.bp == bp])
             d_lo, d_hi = np.quantile(bs[:, 0] - br[:, 0], [0.025, 0.975])
             f_lo, f_hi = np.quantile(bs[:, 1] - br[:, 1], [0.025, 0.975])
             dd = s_rates["regressions_stopped"] - r["regressions_stopped"]
             df = s_rates["noise_rolled_back"] - r["noise_rolled_back"]
-            e_lo, e_hi = np.quantile(be - boot_early(p), [0.025, 0.975])
+            e_lo, e_hi = np.quantile(be - boot_early(bp), [0.025, 0.975])
             de = s_rates["regressions_stopped_by_5pct"] - r["regressions_stopped_by_5pct"]
-            decisions.append({"pool": pool, "rule": p, "stopped_diff": dd, "stopped_diff_lo": d_lo,
+            decisions.append({"pool": pool, "block": block, "rule": p, "stopped_diff": dd, "stopped_diff_lo": d_lo,
                               "stopped_diff_hi": d_hi, "noise_rolled_back_diff": df, "noise_diff_lo": f_lo,
                               "noise_diff_hi": f_hi, "verdict": _verdict(d_lo, d_hi, f_lo, f_hi, dd, df),
                               "stopped_by_5pct_diff": de, "by_5pct_lo": e_lo, "by_5pct_hi": e_hi})

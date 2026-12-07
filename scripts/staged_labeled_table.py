@@ -1,8 +1,10 @@
-"""D110/D111: Table tab:realverdict as a results table (the student's choice, 7 Dec).
+"""D110, D110b: Table tab:realverdict, staged rollouts on the labeled real changes.
 
-Reads results/iter5r_s9_change/staged_labeled_{summary,decisions}.csv and writes the LaTeX
-table in the style of Table tab:per1000: one row per policy, one block per dataset, no
-intervals in the cells; the chance check goes in a note, built from the decisions file.
+Reads results/iter5r_s9_change/staged_labeled_runs.csv and writes the LaTeX table in the
+style of Table tab:realnoise (the student's choices, 7 Dec): one row per policy, grouped by
+dataset and then by what the policies read (the blocks of Table tab:per1000); no intervals in
+the cells; notes define the columns only. The chance check (decisions file) is printed for the
+text, not put in the table.
 
     uv run python scripts/staged_labeled_table.py [--out PATH]
 """
@@ -16,8 +18,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results" / "iter5r_s9_change"
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else ROOT / "paper" / "tables" / "realdata_verdicts.tex"
-BLOCKS = {"pooled (T6, T6b, T8)": "Mozilla and Rust, 2025--26", "held out (T6h)": "Mozilla, 2023--24"}
-ORDER = ["Belief threshold", "CUSUM", "SPRT", "SARSOP"]
+POOLS = {"pooled (T6, T6b, T8)": "Mozilla and Rust, 2025--26", "held out (T6h)": "Mozilla, 2023--24"}
+BLOCKS = [("9", "9-symbol set", ["Belief threshold", "CUSUM", "SPRT", "SARSOP"]),
+          ("16", "16-symbol set", ["CUSUM", "SPRT", "SARSOP"]),
+          ("raw", "Raw numbers", ["CUSUM", "SPRT"])]
 COLS = [("regressions_stopped", "max", "pct"), ("regressions_stopped_by_5pct", "max", "pct"),
         ("noise_rolled_back", "min", "pct"), ("minutes_to_ship_noise", "min", "min")]
 
@@ -27,18 +31,14 @@ def cell(v: float, kind: str, best: bool) -> str:
     return f"\\textbf{{{s}}}" if best else s
 
 
-def clear(dec: pd.DataFrame, lo: str, hi: str) -> pd.Series:
-    return (dec[lo] > 0) | (dec[hi] < 0)
-
-
 def summary(runs: pd.DataFrame) -> pd.DataFrame:
     """Exact shares from the runs (the summary file is rounded to 4 significant digits)."""
     out = []
     for pool, g in {"pooled (T6, T6b, T8)": runs[runs.test != "T6h"], "held out (T6h)": runs[runs.test == "T6h"]}.items():
-        for p, gp in g.groupby("policy"):
+        for (b, p), gp in g.groupby(["block", "policy"]):
             bad, noise = gp[gp.label == "bad"], gp[gp.label == "noise"]
             stop = bad.outcome == "rolled back"
-            out.append({"pool": pool, "policy": p, "regressions_stopped": stop.mean(),
+            out.append({"pool": pool, "block": str(b), "policy": p, "regressions_stopped": stop.mean(),
                         "regressions_stopped_by_5pct": (stop & (bad.stage <= 1)).mean(),
                         "noise_rolled_back": (noise.outcome == "rolled back").mean(),
                         "minutes_to_ship_noise": 5 * noise[noise.outcome == "shipped"].steps.mean(),
@@ -47,42 +47,33 @@ def summary(runs: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    s = summary(pd.read_csv(RES / "staged_labeled_runs.csv"))
-    d = pd.read_csv(RES / "staged_labeled_decisions.csv")
+    s = summary(pd.read_csv(RES / "staged_labeled_runs.csv", dtype={"block": str}))
     rows = []
-    for pool, name in BLOCKS.items():
-        g = s[s["pool"] == pool].set_index("policy").loc[ORDER]
-        n_r, n_n = int(g.n_regressions.iloc[0]), int(g.n_noise.iloc[0])
+    for pool, name in POOLS.items():
+        sp = s[s["pool"] == pool]
+        n_r, n_n = int(sp.n_regressions.iloc[0]), int(sp.n_noise.iloc[0])
         rows.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{name}: {n_r} real regressions, {n_n} noise cases}}}} \\\\")
-        for p in ORDER:
-            cells = []
-            for col, how, kind in COLS:
-                vals = g[col].round(3 if kind == "pct" else 0)
-                best = vals[p] == (vals.max() if how == "max" else vals.min())
-                cells.append(cell(g.loc[p, col], kind, best))
-            rows.append(f"\\quad {p} & " + " & ".join(cells) + " \\\\")
+        for block, title, order in BLOCKS:
+            g = sp[sp.block == block].set_index("policy").loc[order]
+            rows.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\quad {title}}} \\\\")
+            for p in order:
+                cells = []
+                for col, how, kind in COLS:
+                    vals = g[col].round(3 if kind == "pct" else 0)
+                    best = vals[p] == (vals.max() if how == "max" else vals.min())
+                    cells.append(cell(g.loc[p, col], kind, best))
+                rows.append(f"\\qquad {p} & " + " & ".join(cells) + " \\\\")
         rows.append("\\addlinespace[3pt]")
     rows.pop()
-    # chance check, stated only where the decisions file supports it
-    dp, dh = (d[d["pool"] == k] for k in BLOCKS)
-    assert clear(d, "noise_diff_lo", "noise_diff_hi").all() and (d.noise_rolled_back_diff > 0).all()
-    assert clear(dp, "stopped_diff_lo", "stopped_diff_hi").all() and (dp.stopped_diff > 0).all()
-    assert not clear(dh, "stopped_diff_lo", "stopped_diff_hi").any()
-    assert clear(d, "by_5pct_lo", "by_5pct_hi").all() and (d.stopped_by_5pct_diff < 0).all()
-    agree_note = ("SARSOP rolls back more noise cases and stops fewer regressions at 1\\% or 5\\% than every rule "
-                  "in both datasets; it stops more regressions than every rule in 2025--26. "
-                  "These gaps are larger than chance (95\\% bootstrap intervals). "
-                  "In 2023--24 its extra stops are within chance.")
     notes = [
-        "Each labeled real change drives a rollout through every stage; the changes and their noise are real, "
-        "the stages and request counts simulated. Settings from simulation; 9-symbol set, latency only. Post hoc.",
+        "Latency only. Bold: best in its group. Post hoc.",
         "$^a$Rolled back before 100\\%; share of real regressions.",
         "$^b$Share of real regressions rolled back at the 1\\% or 5\\% stage.",
         "$^c$Share of changes that developers marked as noise.",
         "$^d$From the 1\\% stage to 100\\%, 5 minutes per check, so at least 30.",
-    ]  # the chance check (agree_note) stays out of the table: the student removed it (7 Dec); the text says it
+    ]
     tex = [
-        "% Generated by scripts/staged_labeled_table.py from results/iter5r_s9_change/staged_labeled_*.csv (D110, D111).",
+        "% Generated by scripts/staged_labeled_table.py from results/iter5r_s9_change/staged_labeled_runs.csv (D110, D110b).",
         "\\begin{tabular}{@{}lrrrr@{}}",
         "\\toprule",
         " & Real & Stopped & Noise & Minutes \\\\",
@@ -98,6 +89,10 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(tex), encoding="utf-8")
     print(f"wrote {OUT}")
+    d = pd.read_csv(RES / "staged_labeled_decisions.csv", dtype={"block": str})
+    pd.set_option("display.width", 250)
+    print(d[["pool", "block", "rule", "stopped_diff_lo", "stopped_diff_hi", "noise_diff_lo", "noise_diff_hi",
+             "verdict"]].round(3).to_string())
 
 
 if __name__ == "__main__":

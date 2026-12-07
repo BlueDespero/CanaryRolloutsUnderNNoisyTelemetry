@@ -16,9 +16,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "results" / "iter5r" / "staged_real_noise.csv"
 OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else ROOT / "paper" / "tables" / "realnoise.tex"
-BLOCKS = [("9", "Each reads the 9-symbol set", ["Belief threshold", "CUSUM", "SPRT", "SARSOP"]),
-          ("16", "Each reads the 16-symbol set", ["CUSUM", "SPRT", "SARSOP"]),
-          ("raw", "Rules read the raw numbers",
+BLOCKS = [("9", "9-symbol set", ["Belief threshold", "CUSUM", "SPRT", "SARSOP"]),
+          ("16", "16-symbol set", ["CUSUM", "SPRT", "SARSOP"]),
+          ("raw", "Raw numbers",
            ["CUSUM", "SPRT", "Argo gate"])]
 REF = {"9": "9", "16": "16", "raw": "16"}  # whose SARSOP each block is compared with
 
@@ -43,7 +43,7 @@ def main() -> None:
     rows, clear, unclear = [], [], []
     for block, title, order in BLOCKS:
         g = d[d.block == block].set_index("policy").loc[order]
-        rows.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\")
+        rows.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\quad {title}}} \\\\")
         best = {c: g[c].round(3 if c != "minutes_to_ship" else 0).min()
                 for c in ("healthy_rolled_back", "regression_shipped", "minutes_to_ship", "bad_requests_per_release")}
         for p in order:
@@ -59,20 +59,18 @@ def main() -> None:
                 cells += [signed(r.sarsop_minus_policy)]
                 name = f"{p} ({block}{'' if block == 'raw' else '-symbol'})".replace("(raw)", "(raw numbers)")
                 (clear if (r.sarsop_minus_policy_lo > 0 or r.sarsop_minus_policy_hi < 0) else unclear).append(name)
-            rows.append(f"\\quad {p} & " + " & ".join(cells) + " \\\\")
+            rows.append(f"\\qquad {p} & " + " & ".join(cells) + " \\\\")
         rows.append("\\addlinespace[3pt]")
     rows.pop()
     n = int(d.rollouts_per_health.iloc[0])
-    notes = [  # Table IV's approach (7 Dec): what the test is and what each column counts, no results
-        "Simulated releases; each 5-minute check reads the next window of Wikimedia's canary minus main latency "
-        "\\cite{data_wikimedia} from two weeks not used for fitting, minus the canary's median over the previous "
-        f"24 hours. Health, bugs, errors and stages from the model; {n:,} rollouts per health, weighted by the "
-        "initial belief. Settings from simulation. Post hoc.",
+    rows.insert(0, f"\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{Wikimedia, two weeks not used for fitting: {n:,} rollouts per health}}}} \\\\")
+    notes = [  # columns only, plus "Post hoc." (the student's choice, 7 Dec): the prose explains the test
+        "Bold: best in its group. Post hoc.",
         "$^a$Share of healthy releases.",
         "$^b$Reaching every user; share of mild-bug releases.",
         "$^c$Mean over healthy releases, 5 minutes per check; a rolled-back release counts until its rollback.",
-        "$^d$Bad requests per release.",
-        "$^e$The objective of Eq.~(\\ref{eq:objective}) times $C$, minus SARSOP's in the same block; "
+        "$^d$Bad requests per release, weighted by the initial belief.",
+        "$^e$The objective of Eq.~(\\ref{eq:objective}) times $C$, minus SARSOP's in the same group; "
         "for the raw numbers, SARSOP's on the 16-symbol set.",
     ]
     tex = [
