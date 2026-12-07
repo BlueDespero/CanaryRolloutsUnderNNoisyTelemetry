@@ -1,0 +1,3877 @@
+test,case,label,policy,outcome,steps,stage,points
+T6,54748,bad,SARSOP,shipped,6,4,40
+T6,54748,bad,SPRT,shipped,6,4,40
+T6,54748,bad,CUSUM,shipped,6,4,40
+T6,54748,bad,Belief threshold,shipped,6,4,40
+T6,50664,bad,SARSOP,rolled back,10,4,27
+T6,50664,bad,SPRT,rolled back,11,3,27
+T6,50664,bad,CUSUM,rolled back,11,3,27
+T6,50664,bad,Belief threshold,rolled back,6,4,27
+T6,50387,bad,SARSOP,rolled back,4,2,19
+T6,50387,bad,SPRT,rolled back,10,0,19
+T6,50387,bad,CUSUM,rolled back,5,1,19
+T6,50387,bad,Belief threshold,rolled back,3,1,19
+T6,47434,bad,SARSOP,shipped,6,4,40
+T6,47434,bad,SPRT,shipped,6,4,40
+T6,47434,bad,CUSUM,shipped,6,4,40
+T6,47434,bad,Belief threshold,shipped,6,4,40
+T6,53822,bad,SARSOP,rolled back,5,3,16
+T6,53822,bad,SPRT,truncated,16,4,16
+T6,53822,bad,CUSUM,shipped,11,4,16
+T6,53822,bad,Belief threshold,rolled back,4,2,16
+T6,51988,bad,SARSOP,rolled back,14,4,46
+T6,51988,bad,SPRT,shipped,28,4,46
+T6,51988,bad,CUSUM,shipped,10,4,46
+T6,51988,bad,Belief threshold,shipped,6,4,46
+T6,51267,bad,SARSOP,shipped,6,4,33
+T6,51267,bad,SPRT,shipped,6,4,33
+T6,51267,bad,CUSUM,shipped,6,4,33
+T6,51267,bad,Belief threshold,shipped,6,4,33
+T6,50754,bad,SARSOP,rolled back,4,2,66
+T6,50754,bad,SPRT,rolled back,6,0,66
+T6,50754,bad,CUSUM,rolled back,5,1,66
+T6,50754,bad,Belief threshold,rolled back,3,1,66
+T6,50320,bad,SARSOP,rolled back,4,2,59
+T6,50320,bad,SPRT,rolled back,9,0,59
+T6,50320,bad,CUSUM,rolled back,5,1,59
+T6,50320,bad,Belief threshold,rolled back,3,1,59
+T6,50288,bad,SARSOP,rolled back,3,0,40
+T6,50288,bad,SPRT,rolled back,3,0,40
+T6,50288,bad,CUSUM,rolled back,3,0,40
+T6,50288,bad,Belief threshold,rolled back,2,0,40
+T6,49808,bad,SARSOP,rolled back,4,2,20
+T6,49808,bad,SPRT,rolled back,6,0,20
+T6,49808,bad,CUSUM,rolled back,5,1,20
+T6,49808,bad,Belief threshold,rolled back,3,1,20
+T6,49490,bad,SARSOP,rolled back,3,0,31
+T6,49490,bad,SPRT,rolled back,3,0,31
+T6,49490,bad,CUSUM,rolled back,3,0,31
+T6,49490,bad,Belief threshold,rolled back,2,0,31
+T6,48974,bad,SARSOP,rolled back,4,1,53
+T6,48974,bad,SPRT,rolled back,3,0,53
+T6,48974,bad,CUSUM,rolled back,3,1,53
+T6,48974,bad,Belief threshold,rolled back,3,1,53
+T6,48386,bad,SARSOP,rolled back,3,0,19
+T6,48386,bad,SPRT,rolled back,3,0,19
+T6,48386,bad,CUSUM,rolled back,3,0,19
+T6,48386,bad,Belief threshold,rolled back,2,0,19
+T6,48111,bad,SARSOP,rolled back,5,3,24
+T6,48111,bad,SPRT,rolled back,5,1,24
+T6,48111,bad,CUSUM,rolled back,5,1,24
+T6,48111,bad,Belief threshold,rolled back,4,2,24
+T6,48077,bad,SARSOP,rolled back,4,2,17
+T6,48077,bad,SPRT,rolled back,6,0,17
+T6,48077,bad,CUSUM,rolled back,5,1,17
+T6,48077,bad,Belief threshold,rolled back,3,1,17
+T6,47663,bad,SARSOP,rolled back,4,1,36
+T6,47663,bad,SPRT,rolled back,3,0,36
+T6,47663,bad,CUSUM,rolled back,3,1,36
+T6,47663,bad,Belief threshold,rolled back,3,1,36
+T6,47262,bad,SARSOP,rolled back,3,0,15
+T6,47262,bad,SPRT,rolled back,3,0,15
+T6,47262,bad,CUSUM,rolled back,3,0,15
+T6,47262,bad,Belief threshold,rolled back,2,0,15
+T6,46978,bad,SARSOP,rolled back,6,3,14
+T6,46978,bad,SPRT,rolled back,13,1,14
+T6,46978,bad,CUSUM,rolled back,9,2,14
+T6,46978,bad,Belief threshold,rolled back,4,2,14
+T6,46941,bad,SARSOP,shipped,15,4,34
+T6,46941,bad,SPRT,shipped,10,4,34
+T6,46941,bad,CUSUM,shipped,8,4,34
+T6,46941,bad,Belief threshold,shipped,6,4,34
+T6,46547,bad,SARSOP,rolled back,9,4,28
+T6,46547,bad,SPRT,rolled back,10,3,28
+T6,46547,bad,CUSUM,rolled back,9,4,28
+T6,46547,bad,Belief threshold,shipped,6,4,28
+T6,46370,bad,SARSOP,rolled back,5,3,30
+T6,46370,bad,SPRT,rolled back,5,1,30
+T6,46370,bad,CUSUM,rolled back,5,1,30
+T6,46370,bad,Belief threshold,rolled back,4,2,30
+T6,54777,noise,SARSOP,shipped,6,4,40
+T6,54777,noise,SPRT,shipped,6,4,40
+T6,54777,noise,CUSUM,shipped,6,4,40
+T6,54777,noise,Belief threshold,shipped,6,4,40
+T6,54775,noise,SARSOP,shipped,13,4,55
+T6,54775,noise,SPRT,shipped,10,4,55
+T6,54775,noise,CUSUM,shipped,8,4,55
+T6,54775,noise,Belief threshold,shipped,6,4,55
+T6,54672,noise,SARSOP,shipped,6,4,57
+T6,54672,noise,SPRT,shipped,6,4,57
+T6,54672,noise,CUSUM,shipped,6,4,57
+T6,54672,noise,Belief threshold,shipped,6,4,57
+T6,54530,noise,SARSOP,shipped,6,4,22
+T6,54530,noise,SPRT,shipped,6,4,22
+T6,54530,noise,CUSUM,shipped,6,4,22
+T6,54530,noise,Belief threshold,shipped,6,4,22
+T6,54498,noise,SARSOP,rolled back,10,4,21
+T6,54498,noise,SPRT,rolled back,11,3,21
+T6,54498,noise,CUSUM,shipped,8,4,21
+T6,54498,noise,Belief threshold,shipped,6,4,21
+T6,54475,noise,SARSOP,shipped,6,4,27
+T6,54475,noise,SPRT,shipped,6,4,27
+T6,54475,noise,CUSUM,shipped,6,4,27
+T6,54475,noise,Belief threshold,shipped,6,4,27
+T6,54474,noise,SARSOP,shipped,6,4,34
+T6,54474,noise,SPRT,shipped,6,4,34
+T6,54474,noise,CUSUM,shipped,6,4,34
+T6,54474,noise,Belief threshold,shipped,6,4,34
+T6,54425,noise,SARSOP,shipped,6,4,10
+T6,54425,noise,SPRT,shipped,6,4,10
+T6,54425,noise,CUSUM,shipped,6,4,10
+T6,54425,noise,Belief threshold,shipped,6,4,10
+T6,54400,noise,SARSOP,shipped,6,4,18
+T6,54400,noise,SPRT,shipped,6,4,18
+T6,54400,noise,CUSUM,shipped,6,4,18
+T6,54400,noise,Belief threshold,shipped,6,4,18
+T6,54398,noise,SARSOP,shipped,11,4,35
+T6,54398,noise,SPRT,shipped,10,4,35
+T6,54398,noise,CUSUM,shipped,6,4,35
+T6,54398,noise,Belief threshold,shipped,6,4,35
+T6,54397,noise,SARSOP,rolled back,5,3,16
+T6,54397,noise,SPRT,shipped,14,4,16
+T6,54397,noise,CUSUM,shipped,13,4,16
+T6,54397,noise,Belief threshold,rolled back,4,2,16
+T6,54389,noise,SARSOP,rolled back,7,4,21
+T6,54389,noise,SPRT,rolled back,10,2,21
+T6,54389,noise,CUSUM,rolled back,10,2,21
+T6,54389,noise,Belief threshold,rolled back,6,4,21
+T6,54085,noise,SARSOP,rolled back,8,4,10
+T6,54085,noise,SPRT,rolled back,8,4,10
+T6,54085,noise,CUSUM,rolled back,8,4,10
+T6,54085,noise,Belief threshold,shipped,6,4,10
+T6,54045,noise,SARSOP,shipped,6,4,22
+T6,54045,noise,SPRT,shipped,6,4,22
+T6,54045,noise,CUSUM,shipped,6,4,22
+T6,54045,noise,Belief threshold,shipped,6,4,22
+T6,53883,noise,SARSOP,rolled back,6,3,8
+T6,53883,noise,SPRT,truncated,8,0,8
+T6,53883,noise,CUSUM,rolled back,8,2,8
+T6,53883,noise,Belief threshold,rolled back,4,2,8
+T6,53859,noise,SARSOP,shipped,15,4,17
+T6,53859,noise,SPRT,shipped,10,4,17
+T6,53859,noise,CUSUM,shipped,8,4,17
+T6,53859,noise,Belief threshold,shipped,6,4,17
+T6,53808,noise,SARSOP,rolled back,6,3,54
+T6,53808,noise,SPRT,rolled back,14,1,54
+T6,53808,noise,CUSUM,rolled back,13,2,54
+T6,53808,noise,Belief threshold,rolled back,4,2,54
+T6,53725,noise,SARSOP,rolled back,12,3,25
+T6,53725,noise,SPRT,rolled back,21,3,25
+T6,53725,noise,CUSUM,shipped,8,4,25
+T6,53725,noise,Belief threshold,rolled back,5,3,25
+T6,53519,noise,SARSOP,rolled back,3,0,43
+T6,53519,noise,SPRT,rolled back,3,0,43
+T6,53519,noise,CUSUM,rolled back,3,0,43
+T6,53519,noise,Belief threshold,rolled back,2,0,43
+T6,53514,noise,SARSOP,shipped,6,4,18
+T6,53514,noise,SPRT,shipped,6,4,18
+T6,53514,noise,CUSUM,shipped,6,4,18
+T6,53514,noise,Belief threshold,shipped,6,4,18
+T6,53343,noise,SARSOP,shipped,6,4,10
+T6,53343,noise,SPRT,shipped,6,4,10
+T6,53343,noise,CUSUM,shipped,6,4,10
+T6,53343,noise,Belief threshold,shipped,6,4,10
+T6,53163,noise,SARSOP,shipped,6,4,35
+T6,53163,noise,SPRT,shipped,6,4,35
+T6,53163,noise,CUSUM,shipped,6,4,35
+T6,53163,noise,Belief threshold,shipped,6,4,35
+T6,53162,noise,SARSOP,shipped,6,4,37
+T6,53162,noise,SPRT,shipped,6,4,37
+T6,53162,noise,CUSUM,shipped,6,4,37
+T6,53162,noise,Belief threshold,shipped,6,4,37
+T6,53141,noise,SARSOP,rolled back,20,4,44
+T6,53141,noise,SPRT,shipped,18,4,44
+T6,53141,noise,CUSUM,shipped,6,4,44
+T6,53141,noise,Belief threshold,shipped,6,4,44
+T6,53001,noise,SARSOP,rolled back,35,4,50
+T6,53001,noise,SPRT,shipped,10,4,50
+T6,53001,noise,CUSUM,shipped,10,4,50
+T6,53001,noise,Belief threshold,shipped,6,4,50
+T6,52746,noise,SARSOP,truncated,60,4,60
+T6,52746,noise,SPRT,shipped,10,4,60
+T6,52746,noise,CUSUM,shipped,8,4,60
+T6,52746,noise,Belief threshold,shipped,6,4,60
+T6,52688,noise,SARSOP,shipped,6,4,28
+T6,52688,noise,SPRT,shipped,6,4,28
+T6,52688,noise,CUSUM,shipped,6,4,28
+T6,52688,noise,Belief threshold,shipped,6,4,28
+T6,52679,noise,SARSOP,rolled back,4,2,40
+T6,52679,noise,SPRT,rolled back,8,0,40
+T6,52679,noise,CUSUM,rolled back,5,1,40
+T6,52679,noise,Belief threshold,rolled back,3,1,40
+T6,52625,noise,SARSOP,rolled back,5,3,7
+T6,52625,noise,SPRT,truncated,7,0,7
+T6,52625,noise,CUSUM,rolled back,6,2,7
+T6,52625,noise,Belief threshold,rolled back,4,2,7
+T6,52622,noise,SARSOP,shipped,6,4,13
+T6,52622,noise,SPRT,shipped,6,4,13
+T6,52622,noise,CUSUM,shipped,6,4,13
+T6,52622,noise,Belief threshold,shipped,6,4,13
+T6,52621,noise,SARSOP,rolled back,4,2,28
+T6,52621,noise,SPRT,rolled back,22,0,28
+T6,52621,noise,CUSUM,rolled back,6,1,28
+T6,52621,noise,Belief threshold,rolled back,3,1,28
+T6,52616,noise,SARSOP,shipped,6,4,33
+T6,52616,noise,SPRT,shipped,6,4,33
+T6,52616,noise,CUSUM,shipped,6,4,33
+T6,52616,noise,Belief threshold,shipped,6,4,33
+T6,52615,noise,SARSOP,rolled back,5,3,31
+T6,52615,noise,SPRT,truncated,31,1,31
+T6,52615,noise,CUSUM,shipped,19,4,31
+T6,52615,noise,Belief threshold,rolled back,4,2,31
+T6,52614,noise,SARSOP,rolled back,4,2,30
+T6,52614,noise,SPRT,rolled back,9,0,30
+T6,52614,noise,CUSUM,rolled back,5,1,30
+T6,52614,noise,Belief threshold,rolled back,3,1,30
+T6,52547,noise,SARSOP,shipped,6,4,71
+T6,52547,noise,SPRT,shipped,6,4,71
+T6,52547,noise,CUSUM,shipped,6,4,71
+T6,52547,noise,Belief threshold,shipped,6,4,71
+T6,52546,noise,SARSOP,shipped,23,4,85
+T6,52546,noise,SPRT,shipped,15,4,85
+T6,52546,noise,CUSUM,shipped,11,4,85
+T6,52546,noise,Belief threshold,rolled back,6,4,85
+T6,52536,noise,SARSOP,shipped,6,4,80
+T6,52536,noise,SPRT,shipped,6,4,80
+T6,52536,noise,CUSUM,shipped,6,4,80
+T6,52536,noise,Belief threshold,shipped,6,4,80
+T6,52514,noise,SARSOP,shipped,6,4,27
+T6,52514,noise,SPRT,shipped,6,4,27
+T6,52514,noise,CUSUM,shipped,6,4,27
+T6,52514,noise,Belief threshold,shipped,6,4,27
+T6,52511,noise,SARSOP,shipped,6,4,74
+T6,52511,noise,SPRT,shipped,6,4,74
+T6,52511,noise,CUSUM,shipped,6,4,74
+T6,52511,noise,Belief threshold,shipped,6,4,74
+T6,52436,noise,SARSOP,shipped,6,4,104
+T6,52436,noise,SPRT,shipped,6,4,104
+T6,52436,noise,CUSUM,shipped,6,4,104
+T6,52436,noise,Belief threshold,shipped,6,4,104
+T6,52425,noise,SARSOP,shipped,6,4,42
+T6,52425,noise,SPRT,shipped,6,4,42
+T6,52425,noise,CUSUM,shipped,6,4,42
+T6,52425,noise,Belief threshold,shipped,6,4,42
+T6,52421,noise,SARSOP,rolled back,9,4,109
+T6,52421,noise,SPRT,rolled back,9,4,109
+T6,52421,noise,CUSUM,rolled back,9,4,109
+T6,52421,noise,Belief threshold,shipped,6,4,109
+T6,52419,noise,SARSOP,shipped,6,4,89
+T6,52419,noise,SPRT,shipped,6,4,89
+T6,52419,noise,CUSUM,shipped,6,4,89
+T6,52419,noise,Belief threshold,shipped,6,4,89
+T6,52418,noise,SARSOP,rolled back,5,3,145
+T6,52418,noise,SPRT,rolled back,5,1,145
+T6,52418,noise,CUSUM,rolled back,5,1,145
+T6,52418,noise,Belief threshold,rolled back,4,2,145
+T6,52417,noise,SARSOP,shipped,6,4,157
+T6,52417,noise,SPRT,shipped,6,4,157
+T6,52417,noise,CUSUM,shipped,6,4,157
+T6,52417,noise,Belief threshold,shipped,6,4,157
+T6,52336,noise,SARSOP,rolled back,5,3,12
+T6,52336,noise,SPRT,rolled back,5,1,12
+T6,52336,noise,CUSUM,rolled back,5,1,12
+T6,52336,noise,Belief threshold,rolled back,4,2,12
+T6,52335,noise,SARSOP,shipped,6,4,168
+T6,52335,noise,SPRT,shipped,6,4,168
+T6,52335,noise,CUSUM,shipped,6,4,168
+T6,52335,noise,Belief threshold,shipped,6,4,168
+T6,52334,noise,SARSOP,shipped,6,4,166
+T6,52334,noise,SPRT,shipped,6,4,166
+T6,52334,noise,CUSUM,shipped,6,4,166
+T6,52334,noise,Belief threshold,shipped,6,4,166
+T6,52329,noise,SARSOP,shipped,6,4,163
+T6,52329,noise,SPRT,shipped,6,4,163
+T6,52329,noise,CUSUM,shipped,6,4,163
+T6,52329,noise,Belief threshold,shipped,6,4,163
+T6,52328,noise,SARSOP,shipped,6,4,161
+T6,52328,noise,SPRT,shipped,6,4,161
+T6,52328,noise,CUSUM,shipped,6,4,161
+T6,52328,noise,Belief threshold,shipped,6,4,161
+T6,52327,noise,SARSOP,shipped,6,4,160
+T6,52327,noise,SPRT,shipped,6,4,160
+T6,52327,noise,CUSUM,shipped,6,4,160
+T6,52327,noise,Belief threshold,shipped,6,4,160
+T6,52255,noise,SARSOP,shipped,24,4,26
+T6,52255,noise,SPRT,shipped,14,4,26
+T6,52255,noise,CUSUM,shipped,10,4,26
+T6,52255,noise,Belief threshold,shipped,6,4,26
+T6,51813,noise,SARSOP,shipped,6,4,57
+T6,51813,noise,SPRT,shipped,6,4,57
+T6,51813,noise,CUSUM,shipped,6,4,57
+T6,51813,noise,Belief threshold,shipped,6,4,57
+T6,51780,noise,SARSOP,rolled back,5,3,46
+T6,51780,noise,SPRT,rolled back,5,1,46
+T6,51780,noise,CUSUM,rolled back,5,1,46
+T6,51780,noise,Belief threshold,rolled back,4,2,46
+T6,51737,noise,SARSOP,shipped,6,4,12
+T6,51737,noise,SPRT,shipped,6,4,12
+T6,51737,noise,CUSUM,shipped,6,4,12
+T6,51737,noise,Belief threshold,shipped,6,4,12
+T6,51612,noise,SARSOP,truncated,18,4,18
+T6,51612,noise,SPRT,shipped,15,4,18
+T6,51612,noise,CUSUM,shipped,12,4,18
+T6,51612,noise,Belief threshold,shipped,6,4,18
+T6,51569,noise,SARSOP,shipped,6,4,30
+T6,51569,noise,SPRT,shipped,6,4,30
+T6,51569,noise,CUSUM,shipped,6,4,30
+T6,51569,noise,Belief threshold,shipped,6,4,30
+T6,51500,noise,SARSOP,rolled back,4,2,23
+T6,51500,noise,SPRT,shipped,18,4,23
+T6,51500,noise,CUSUM,rolled back,5,1,23
+T6,51500,noise,Belief threshold,rolled back,3,1,23
+T6,51488,noise,SARSOP,shipped,15,4,21
+T6,51488,noise,SPRT,shipped,10,4,21
+T6,51488,noise,CUSUM,shipped,8,4,21
+T6,51488,noise,Belief threshold,shipped,6,4,21
+T6,51482,noise,SARSOP,shipped,6,4,28
+T6,51482,noise,SPRT,shipped,6,4,28
+T6,51482,noise,CUSUM,shipped,6,4,28
+T6,51482,noise,Belief threshold,shipped,6,4,28
+T6,51454,noise,SARSOP,shipped,6,4,47
+T6,51454,noise,SPRT,shipped,6,4,47
+T6,51454,noise,CUSUM,shipped,6,4,47
+T6,51454,noise,Belief threshold,shipped,6,4,47
+T6,51453,noise,SARSOP,shipped,6,4,28
+T6,51453,noise,SPRT,shipped,6,4,28
+T6,51453,noise,CUSUM,shipped,6,4,28
+T6,51453,noise,Belief threshold,shipped,6,4,28
+T6,51382,noise,SARSOP,rolled back,4,2,26
+T6,51382,noise,SPRT,truncated,26,0,26
+T6,51382,noise,CUSUM,rolled back,5,1,26
+T6,51382,noise,Belief threshold,rolled back,3,1,26
+T6,51373,noise,SARSOP,shipped,13,4,60
+T6,51373,noise,SPRT,shipped,10,4,60
+T6,51373,noise,CUSUM,shipped,8,4,60
+T6,51373,noise,Belief threshold,shipped,6,4,60
+T6,51370,noise,SARSOP,shipped,6,4,28
+T6,51370,noise,SPRT,shipped,6,4,28
+T6,51370,noise,CUSUM,shipped,6,4,28
+T6,51370,noise,Belief threshold,shipped,6,4,28
+T6,51365,noise,SARSOP,rolled back,13,4,25
+T6,51365,noise,SPRT,truncated,25,3,25
+T6,51365,noise,CUSUM,rolled back,13,2,25
+T6,51365,noise,Belief threshold,rolled back,4,2,25
+T6,51350,noise,SARSOP,shipped,6,4,56
+T6,51350,noise,SPRT,shipped,6,4,56
+T6,51350,noise,CUSUM,shipped,6,4,56
+T6,51350,noise,Belief threshold,shipped,6,4,56
+T6,51349,noise,SARSOP,rolled back,7,4,47
+T6,51349,noise,SPRT,rolled back,8,2,47
+T6,51349,noise,CUSUM,rolled back,7,2,47
+T6,51349,noise,Belief threshold,rolled back,6,4,47
+T6,51346,noise,SARSOP,shipped,6,4,46
+T6,51346,noise,SPRT,shipped,6,4,46
+T6,51346,noise,CUSUM,shipped,6,4,46
+T6,51346,noise,Belief threshold,shipped,6,4,46
+T6,51313,noise,SARSOP,shipped,6,4,112
+T6,51313,noise,SPRT,shipped,6,4,112
+T6,51313,noise,CUSUM,shipped,6,4,112
+T6,51313,noise,Belief threshold,shipped,6,4,112
+T6,51307,noise,SARSOP,shipped,6,4,22
+T6,51307,noise,SPRT,shipped,6,4,22
+T6,51307,noise,CUSUM,shipped,6,4,22
+T6,51307,noise,Belief threshold,shipped,6,4,22
+T6,51305,noise,SARSOP,shipped,6,4,16
+T6,51305,noise,SPRT,shipped,6,4,16
+T6,51305,noise,CUSUM,shipped,6,4,16
+T6,51305,noise,Belief threshold,shipped,6,4,16
+T6,51304,noise,SARSOP,shipped,6,4,20
+T6,51304,noise,SPRT,shipped,6,4,20
+T6,51304,noise,CUSUM,shipped,6,4,20
+T6,51304,noise,Belief threshold,shipped,6,4,20
+T6,51303,noise,SARSOP,shipped,6,4,94
+T6,51303,noise,SPRT,shipped,6,4,94
+T6,51303,noise,CUSUM,shipped,6,4,94
+T6,51303,noise,Belief threshold,shipped,6,4,94
+T6,51302,noise,SARSOP,rolled back,12,4,109
+T6,51302,noise,SPRT,shipped,24,4,109
+T6,51302,noise,CUSUM,shipped,8,4,109
+T6,51302,noise,Belief threshold,shipped,6,4,109
+T6,51301,noise,SARSOP,shipped,6,4,30
+T6,51301,noise,SPRT,shipped,6,4,30
+T6,51301,noise,CUSUM,shipped,6,4,30
+T6,51301,noise,Belief threshold,shipped,6,4,30
+T6,51295,noise,SARSOP,shipped,6,4,16
+T6,51295,noise,SPRT,shipped,6,4,16
+T6,51295,noise,CUSUM,shipped,6,4,16
+T6,51295,noise,Belief threshold,shipped,6,4,16
+T6,51294,noise,SARSOP,shipped,6,4,68
+T6,51294,noise,SPRT,shipped,6,4,68
+T6,51294,noise,CUSUM,shipped,6,4,68
+T6,51294,noise,Belief threshold,shipped,6,4,68
+T6,51278,noise,SARSOP,rolled back,3,0,14
+T6,51278,noise,SPRT,rolled back,3,0,14
+T6,51278,noise,CUSUM,rolled back,3,0,14
+T6,51278,noise,Belief threshold,rolled back,2,0,14
+T6,51271,noise,SARSOP,shipped,6,4,35
+T6,51271,noise,SPRT,shipped,6,4,35
+T6,51271,noise,CUSUM,shipped,6,4,35
+T6,51271,noise,Belief threshold,shipped,6,4,35
+T6,51269,noise,SARSOP,rolled back,13,4,31
+T6,51269,noise,SPRT,rolled back,13,3,31
+T6,51269,noise,CUSUM,shipped,11,4,31
+T6,51269,noise,Belief threshold,shipped,6,4,31
+T6,51266,noise,SARSOP,shipped,6,4,72
+T6,51266,noise,SPRT,shipped,6,4,72
+T6,51266,noise,CUSUM,shipped,6,4,72
+T6,51266,noise,Belief threshold,shipped,6,4,72
+T6,51257,noise,SARSOP,shipped,6,4,77
+T6,51257,noise,SPRT,shipped,6,4,77
+T6,51257,noise,CUSUM,shipped,6,4,77
+T6,51257,noise,Belief threshold,shipped,6,4,77
+T6,51243,noise,SARSOP,rolled back,6,3,105
+T6,51243,noise,SPRT,rolled back,17,0,105
+T6,51243,noise,CUSUM,rolled back,11,1,105
+T6,51243,noise,Belief threshold,rolled back,3,1,105
+T6,51201,noise,SARSOP,rolled back,9,4,78
+T6,51201,noise,SPRT,rolled back,10,2,78
+T6,51201,noise,CUSUM,rolled back,10,4,78
+T6,51201,noise,Belief threshold,shipped,6,4,78
+T6,51195,noise,SARSOP,rolled back,9,3,13
+T6,51195,noise,SPRT,truncated,13,2,13
+T6,51195,noise,CUSUM,truncated,13,2,13
+T6,51195,noise,Belief threshold,rolled back,5,3,13
+T6,51142,noise,SARSOP,rolled back,5,3,81
+T6,51142,noise,SPRT,rolled back,32,4,81
+T6,51142,noise,CUSUM,rolled back,6,1,81
+T6,51142,noise,Belief threshold,rolled back,3,1,81
+T6,51141,noise,SARSOP,shipped,11,4,67
+T6,51141,noise,SPRT,shipped,10,4,67
+T6,51141,noise,CUSUM,shipped,6,4,67
+T6,51141,noise,Belief threshold,shipped,6,4,67
+T6,51120,noise,SARSOP,rolled back,20,4,23
+T6,51120,noise,SPRT,shipped,10,4,23
+T6,51120,noise,CUSUM,shipped,8,4,23
+T6,51120,noise,Belief threshold,shipped,6,4,23
+T6,51119,noise,SARSOP,shipped,23,4,68
+T6,51119,noise,SPRT,shipped,10,4,68
+T6,51119,noise,CUSUM,shipped,8,4,68
+T6,51119,noise,Belief threshold,shipped,6,4,68
+T6,51118,noise,SARSOP,truncated,22,4,22
+T6,51118,noise,SPRT,shipped,15,4,22
+T6,51118,noise,CUSUM,shipped,12,4,22
+T6,51118,noise,Belief threshold,shipped,6,4,22
+T6,51117,noise,SARSOP,rolled back,24,4,76
+T6,51117,noise,SPRT,shipped,19,4,76
+T6,51117,noise,CUSUM,shipped,12,4,76
+T6,51117,noise,Belief threshold,shipped,6,4,76
+T6,51086,noise,SARSOP,shipped,6,4,32
+T6,51086,noise,SPRT,shipped,6,4,32
+T6,51086,noise,CUSUM,shipped,6,4,32
+T6,51086,noise,Belief threshold,shipped,6,4,32
+T6,50980,noise,SARSOP,shipped,6,4,9
+T6,50980,noise,SPRT,shipped,6,4,9
+T6,50980,noise,CUSUM,shipped,6,4,9
+T6,50980,noise,Belief threshold,shipped,6,4,9
+T6,50861,noise,SARSOP,shipped,6,4,21
+T6,50861,noise,SPRT,shipped,6,4,21
+T6,50861,noise,CUSUM,shipped,6,4,21
+T6,50861,noise,Belief threshold,shipped,6,4,21
+T6,50830,noise,SARSOP,rolled back,4,2,24
+T6,50830,noise,SPRT,rolled back,11,0,24
+T6,50830,noise,CUSUM,rolled back,6,1,24
+T6,50830,noise,Belief threshold,rolled back,3,1,24
+T6,50757,noise,SARSOP,rolled back,10,4,48
+T6,50757,noise,SPRT,rolled back,13,1,48
+T6,50757,noise,CUSUM,shipped,6,4,48
+T6,50757,noise,Belief threshold,shipped,6,4,48
+T6,50709,noise,SARSOP,truncated,23,4,23
+T6,50709,noise,SPRT,shipped,15,4,23
+T6,50709,noise,CUSUM,shipped,12,4,23
+T6,50709,noise,Belief threshold,rolled back,4,2,23
+T6,50708,noise,SARSOP,shipped,6,4,41
+T6,50708,noise,SPRT,shipped,6,4,41
+T6,50708,noise,CUSUM,shipped,6,4,41
+T6,50708,noise,Belief threshold,shipped,6,4,41
+T6,50697,noise,SARSOP,rolled back,15,4,33
+T6,50697,noise,SPRT,rolled back,17,3,33
+T6,50697,noise,CUSUM,shipped,12,4,33
+T6,50697,noise,Belief threshold,rolled back,4,2,33
+T6,50695,noise,SARSOP,shipped,6,4,49
+T6,50695,noise,SPRT,shipped,6,4,49
+T6,50695,noise,CUSUM,shipped,6,4,49
+T6,50695,noise,Belief threshold,shipped,6,4,49
+T6,50694,noise,SARSOP,rolled back,10,3,48
+T6,50694,noise,SPRT,rolled back,20,0,48
+T6,50694,noise,CUSUM,rolled back,20,1,48
+T6,50694,noise,Belief threshold,rolled back,3,1,48
+T6,50691,noise,SARSOP,shipped,6,4,40
+T6,50691,noise,SPRT,shipped,6,4,40
+T6,50691,noise,CUSUM,shipped,6,4,40
+T6,50691,noise,Belief threshold,shipped,6,4,40
+T6,50671,noise,SARSOP,rolled back,9,4,53
+T6,50671,noise,SPRT,shipped,28,4,53
+T6,50671,noise,CUSUM,shipped,17,4,53
+T6,50671,noise,Belief threshold,shipped,6,4,53
+T6,50670,noise,SARSOP,rolled back,9,4,65
+T6,50670,noise,SPRT,rolled back,10,3,65
+T6,50670,noise,CUSUM,rolled back,10,3,65
+T6,50670,noise,Belief threshold,shipped,6,4,65
+T6,50663,noise,SARSOP,rolled back,4,2,34
+T6,50663,noise,SPRT,shipped,22,4,34
+T6,50663,noise,CUSUM,rolled back,6,1,34
+T6,50663,noise,Belief threshold,rolled back,3,1,34
+T6,50659,noise,SARSOP,rolled back,4,2,29
+T6,50659,noise,SPRT,rolled back,8,0,29
+T6,50659,noise,CUSUM,rolled back,5,1,29
+T6,50659,noise,Belief threshold,rolled back,3,1,29
+T6,50653,noise,SARSOP,rolled back,8,4,38
+T6,50653,noise,SPRT,rolled back,8,3,38
+T6,50653,noise,CUSUM,rolled back,8,3,38
+T6,50653,noise,Belief threshold,shipped,6,4,38
+T6,50652,noise,SARSOP,rolled back,6,3,82
+T6,50652,noise,SPRT,rolled back,13,1,82
+T6,50652,noise,CUSUM,rolled back,7,1,82
+T6,50652,noise,Belief threshold,rolled back,3,1,82
+T6,50651,noise,SARSOP,rolled back,20,4,38
+T6,50651,noise,SPRT,shipped,10,4,38
+T6,50651,noise,CUSUM,shipped,8,4,38
+T6,50651,noise,Belief threshold,shipped,6,4,38
+T6,50612,noise,SARSOP,shipped,6,4,24
+T6,50612,noise,SPRT,shipped,6,4,24
+T6,50612,noise,CUSUM,shipped,6,4,24
+T6,50612,noise,Belief threshold,shipped,6,4,24
+T6,50544,noise,SARSOP,rolled back,18,4,29
+T6,50544,noise,SPRT,shipped,14,4,29
+T6,50544,noise,CUSUM,shipped,10,4,29
+T6,50544,noise,Belief threshold,shipped,6,4,29
+T6,50543,noise,SARSOP,shipped,6,4,35
+T6,50543,noise,SPRT,shipped,6,4,35
+T6,50543,noise,CUSUM,shipped,6,4,35
+T6,50543,noise,Belief threshold,shipped,6,4,35
+T6,50541,noise,SARSOP,rolled back,17,4,36
+T6,50541,noise,SPRT,rolled back,25,4,36
+T6,50541,noise,CUSUM,shipped,6,4,36
+T6,50541,noise,Belief threshold,shipped,6,4,36
+T6,50540,noise,SARSOP,shipped,6,4,28
+T6,50540,noise,SPRT,shipped,6,4,28
+T6,50540,noise,CUSUM,shipped,6,4,28
+T6,50540,noise,Belief threshold,shipped,6,4,28
+T6,50537,noise,SARSOP,rolled back,6,3,33
+T6,50537,noise,SPRT,rolled back,15,0,33
+T6,50537,noise,CUSUM,rolled back,13,2,33
+T6,50537,noise,Belief threshold,rolled back,4,2,33
+T6,50536,noise,SARSOP,rolled back,9,3,26
+T6,50536,noise,SPRT,rolled back,12,1,26
+T6,50536,noise,CUSUM,rolled back,10,1,26
+T6,50536,noise,Belief threshold,rolled back,3,1,26
+T6,50535,noise,SARSOP,rolled back,14,4,28
+T6,50535,noise,SPRT,rolled back,16,3,28
+T6,50535,noise,CUSUM,shipped,6,4,28
+T6,50535,noise,Belief threshold,shipped,6,4,28
+T6,50530,noise,SARSOP,rolled back,5,3,30
+T6,50530,noise,SPRT,rolled back,9,1,30
+T6,50530,noise,CUSUM,rolled back,7,1,30
+T6,50530,noise,Belief threshold,rolled back,3,1,30
+T6,50352,noise,SARSOP,shipped,19,4,136
+T6,50352,noise,SPRT,shipped,14,4,136
+T6,50352,noise,CUSUM,shipped,10,4,136
+T6,50352,noise,Belief threshold,rolled back,3,1,136
+T6,50350,noise,SARSOP,rolled back,5,3,138
+T6,50350,noise,SPRT,shipped,41,4,138
+T6,50350,noise,CUSUM,rolled back,7,1,138
+T6,50350,noise,Belief threshold,rolled back,3,1,138
+T6,50341,noise,SARSOP,shipped,6,4,82
+T6,50341,noise,SPRT,shipped,6,4,82
+T6,50341,noise,CUSUM,shipped,6,4,82
+T6,50341,noise,Belief threshold,shipped,6,4,82
+T6,50292,noise,SARSOP,shipped,6,4,65
+T6,50292,noise,SPRT,shipped,6,4,65
+T6,50292,noise,CUSUM,shipped,6,4,65
+T6,50292,noise,Belief threshold,shipped,6,4,65
+T6,50196,noise,SARSOP,rolled back,17,4,56
+T6,50196,noise,SPRT,shipped,23,4,56
+T6,50196,noise,CUSUM,shipped,6,4,56
+T6,50196,noise,Belief threshold,shipped,6,4,56
+T6,50194,noise,SARSOP,shipped,6,4,60
+T6,50194,noise,SPRT,shipped,6,4,60
+T6,50194,noise,CUSUM,shipped,6,4,60
+T6,50194,noise,Belief threshold,shipped,6,4,60
+T6,50182,noise,SARSOP,shipped,6,4,20
+T6,50182,noise,SPRT,shipped,6,4,20
+T6,50182,noise,CUSUM,shipped,6,4,20
+T6,50182,noise,Belief threshold,shipped,6,4,20
+T6,50181,noise,SARSOP,shipped,6,4,32
+T6,50181,noise,SPRT,shipped,6,4,32
+T6,50181,noise,CUSUM,shipped,6,4,32
+T6,50181,noise,Belief threshold,shipped,6,4,32
+T6,50163,noise,SARSOP,shipped,13,4,77
+T6,50163,noise,SPRT,shipped,10,4,77
+T6,50163,noise,CUSUM,shipped,8,4,77
+T6,50163,noise,Belief threshold,shipped,6,4,77
+T6,50162,noise,SARSOP,shipped,23,4,80
+T6,50162,noise,SPRT,shipped,10,4,80
+T6,50162,noise,CUSUM,shipped,8,4,80
+T6,50162,noise,Belief threshold,rolled back,6,4,80
+T6,50161,noise,SARSOP,shipped,6,4,81
+T6,50161,noise,SPRT,shipped,6,4,81
+T6,50161,noise,CUSUM,shipped,6,4,81
+T6,50161,noise,Belief threshold,shipped,6,4,81
+T6,50140,noise,SARSOP,rolled back,4,1,39
+T6,50140,noise,SPRT,rolled back,3,0,39
+T6,50140,noise,CUSUM,rolled back,3,1,39
+T6,50140,noise,Belief threshold,rolled back,3,1,39
+T6,50103,noise,SARSOP,shipped,6,4,53
+T6,50103,noise,SPRT,shipped,6,4,53
+T6,50103,noise,CUSUM,shipped,6,4,53
+T6,50103,noise,Belief threshold,shipped,6,4,53
+T6,50101,noise,SARSOP,rolled back,6,3,70
+T6,50101,noise,SPRT,rolled back,3,0,70
+T6,50101,noise,CUSUM,rolled back,11,1,70
+T6,50101,noise,Belief threshold,rolled back,3,1,70
+T6,49832,noise,SARSOP,rolled back,12,3,29
+T6,49832,noise,SPRT,rolled back,14,0,29
+T6,49832,noise,CUSUM,shipped,8,4,29
+T6,49832,noise,Belief threshold,rolled back,5,3,29
+T6,49760,noise,SARSOP,rolled back,5,3,53
+T6,49760,noise,SPRT,rolled back,8,1,53
+T6,49760,noise,CUSUM,rolled back,8,1,53
+T6,49760,noise,Belief threshold,rolled back,4,2,53
+T6,49594,noise,SARSOP,rolled back,5,3,21
+T6,49594,noise,SPRT,rolled back,5,1,21
+T6,49594,noise,CUSUM,rolled back,5,1,21
+T6,49594,noise,Belief threshold,rolled back,4,2,21
+T6,49480,noise,SARSOP,rolled back,13,4,35
+T6,49480,noise,SPRT,rolled back,4,0,35
+T6,49480,noise,CUSUM,rolled back,4,0,35
+T6,49480,noise,Belief threshold,rolled back,2,0,35
+T6,48734,noise,SARSOP,rolled back,6,3,21
+T6,48734,noise,SPRT,rolled back,6,2,21
+T6,48734,noise,CUSUM,rolled back,6,2,21
+T6,48734,noise,Belief threshold,rolled back,5,3,21
+T6,48728,noise,SARSOP,rolled back,4,2,21
+T6,48728,noise,SPRT,rolled back,13,0,21
+T6,48728,noise,CUSUM,rolled back,6,1,21
+T6,48728,noise,Belief threshold,rolled back,3,1,21
+T6,48727,noise,SARSOP,rolled back,16,4,31
+T6,48727,noise,SPRT,shipped,14,4,31
+T6,48727,noise,CUSUM,shipped,10,4,31
+T6,48727,noise,Belief threshold,shipped,6,4,31
+T6,48725,noise,SARSOP,rolled back,15,4,31
+T6,48725,noise,SPRT,shipped,14,4,31
+T6,48725,noise,CUSUM,shipped,10,4,31
+T6,48725,noise,Belief threshold,shipped,6,4,31
+T6,48598,noise,SARSOP,rolled back,4,1,53
+T6,48598,noise,SPRT,rolled back,3,0,53
+T6,48598,noise,CUSUM,rolled back,3,1,53
+T6,48598,noise,Belief threshold,rolled back,3,1,53
+T6,48496,noise,SARSOP,rolled back,6,1,50
+T6,48496,noise,SPRT,rolled back,3,0,50
+T6,48496,noise,CUSUM,rolled back,3,0,50
+T6,48496,noise,Belief threshold,rolled back,2,0,50
+T6,48495,noise,SARSOP,rolled back,4,0,86
+T6,48495,noise,SPRT,rolled back,3,0,86
+T6,48495,noise,CUSUM,rolled back,3,0,86
+T6,48495,noise,Belief threshold,rolled back,2,0,86
+T6,48410,noise,SARSOP,rolled back,3,0,103
+T6,48410,noise,SPRT,rolled back,3,0,103
+T6,48410,noise,CUSUM,rolled back,3,0,103
+T6,48410,noise,Belief threshold,rolled back,2,0,103
+T6,48318,noise,SARSOP,rolled back,6,2,88
+T6,48318,noise,SPRT,rolled back,3,0,88
+T6,48318,noise,CUSUM,rolled back,3,0,88
+T6,48318,noise,Belief threshold,rolled back,2,0,88
+T6,47922,noise,SARSOP,shipped,14,4,39
+T6,47922,noise,SPRT,shipped,10,4,39
+T6,47922,noise,CUSUM,shipped,8,4,39
+T6,47922,noise,Belief threshold,shipped,6,4,39
+T6,51166,bad,SARSOP,rolled back,11,3,22
+T6,51166,bad,SPRT,truncated,22,2,22
+T6,51166,bad,CUSUM,truncated,22,3,22
+T6,51166,bad,Belief threshold,rolled back,5,3,22
+T6,51090,bad,SARSOP,shipped,6,4,23
+T6,51090,bad,SPRT,shipped,6,4,23
+T6,51090,bad,CUSUM,shipped,6,4,23
+T6,51090,bad,Belief threshold,shipped,6,4,23
+T6,50657,bad,SARSOP,rolled back,5,1,30
+T6,50657,bad,SPRT,rolled back,3,0,30
+T6,50657,bad,CUSUM,rolled back,3,1,30
+T6,50657,bad,Belief threshold,rolled back,3,1,30
+T6,50461,bad,SARSOP,shipped,6,4,44
+T6,50461,bad,SPRT,shipped,6,4,44
+T6,50461,bad,CUSUM,shipped,6,4,44
+T6,50461,bad,Belief threshold,shipped,6,4,44
+T6,50077,bad,SARSOP,shipped,6,4,38
+T6,50077,bad,SPRT,shipped,6,4,38
+T6,50077,bad,CUSUM,shipped,6,4,38
+T6,50077,bad,Belief threshold,shipped,6,4,38
+T6,49942,bad,SARSOP,rolled back,4,2,117
+T6,49942,bad,SPRT,rolled back,15,1,117
+T6,49942,bad,CUSUM,rolled back,5,1,117
+T6,49942,bad,Belief threshold,rolled back,3,1,117
+T6,48507,bad,SARSOP,rolled back,4,2,17
+T6,48507,bad,SPRT,rolled back,6,0,17
+T6,48507,bad,CUSUM,rolled back,5,1,17
+T6,48507,bad,Belief threshold,rolled back,3,1,17
+T6,48127,bad,SARSOP,rolled back,10,4,32
+T6,48127,bad,SPRT,rolled back,11,3,32
+T6,48127,bad,CUSUM,rolled back,11,3,32
+T6,48127,bad,Belief threshold,shipped,6,4,32
+T6,48123,bad,SARSOP,truncated,30,4,30
+T6,48123,bad,SPRT,shipped,10,4,30
+T6,48123,bad,CUSUM,shipped,8,4,30
+T6,48123,bad,Belief threshold,shipped,6,4,30
+T6,47726,bad,SARSOP,rolled back,6,3,34
+T6,47726,bad,SPRT,rolled back,17,0,34
+T6,47726,bad,CUSUM,rolled back,7,3,34
+T6,47726,bad,Belief threshold,rolled back,5,3,34
+T6,47687,bad,SARSOP,shipped,6,4,31
+T6,47687,bad,SPRT,shipped,6,4,31
+T6,47687,bad,CUSUM,shipped,6,4,31
+T6,47687,bad,Belief threshold,shipped,6,4,31
+T6,47496,bad,SARSOP,rolled back,35,4,54
+T6,47496,bad,SPRT,shipped,10,4,54
+T6,47496,bad,CUSUM,shipped,8,4,54
+T6,47496,bad,Belief threshold,shipped,6,4,54
+T6,47463,bad,SARSOP,rolled back,4,2,45
+T6,47463,bad,SPRT,rolled back,25,0,45
+T6,47463,bad,CUSUM,rolled back,7,1,45
+T6,47463,bad,Belief threshold,rolled back,3,1,45
+T6,47289,bad,SARSOP,shipped,6,4,36
+T6,47289,bad,SPRT,shipped,6,4,36
+T6,47289,bad,CUSUM,shipped,6,4,36
+T6,47289,bad,Belief threshold,shipped,6,4,36
+T6,47284,bad,SARSOP,shipped,6,4,27
+T6,47284,bad,SPRT,shipped,6,4,27
+T6,47284,bad,CUSUM,shipped,6,4,27
+T6,47284,bad,Belief threshold,shipped,6,4,27
+T6,46659,bad,SARSOP,shipped,11,4,148
+T6,46659,bad,SPRT,shipped,10,4,148
+T6,46659,bad,CUSUM,shipped,6,4,148
+T6,46659,bad,Belief threshold,shipped,6,4,148
+T6,46358,bad,SARSOP,shipped,6,4,28
+T6,46358,bad,SPRT,shipped,6,4,28
+T6,46358,bad,CUSUM,shipped,6,4,28
+T6,46358,bad,Belief threshold,shipped,6,4,28
+T6,51297,bad,SARSOP,shipped,6,4,40
+T6,51297,bad,SPRT,shipped,6,4,40
+T6,51297,bad,CUSUM,shipped,6,4,40
+T6,51297,bad,Belief threshold,shipped,6,4,40
+T6,50829,bad,SARSOP,shipped,6,4,26
+T6,50829,bad,SPRT,shipped,6,4,26
+T6,50829,bad,CUSUM,shipped,6,4,26
+T6,50829,bad,Belief threshold,shipped,6,4,26
+T6,50783,bad,SARSOP,rolled back,5,3,21
+T6,50783,bad,SPRT,rolled back,5,1,21
+T6,50783,bad,CUSUM,rolled back,5,1,21
+T6,50783,bad,Belief threshold,rolled back,4,2,21
+T6,50685,bad,SARSOP,shipped,13,4,42
+T6,50685,bad,SPRT,shipped,10,4,42
+T6,50685,bad,CUSUM,shipped,8,4,42
+T6,50685,bad,Belief threshold,shipped,6,4,42
+T6,50507,bad,SARSOP,rolled back,16,4,34
+T6,50507,bad,SPRT,shipped,10,4,34
+T6,50507,bad,CUSUM,shipped,8,4,34
+T6,50507,bad,Belief threshold,rolled back,6,4,34
+T6,50483,bad,SARSOP,shipped,6,4,59
+T6,50483,bad,SPRT,shipped,6,4,59
+T6,50483,bad,CUSUM,shipped,6,4,59
+T6,50483,bad,Belief threshold,shipped,6,4,59
+T6,49519,bad,SARSOP,shipped,6,4,29
+T6,49519,bad,SPRT,shipped,6,4,29
+T6,49519,bad,CUSUM,shipped,6,4,29
+T6,49519,bad,Belief threshold,shipped,6,4,29
+T6,49357,bad,SARSOP,rolled back,8,4,44
+T6,49357,bad,SPRT,rolled back,8,3,44
+T6,49357,bad,CUSUM,rolled back,8,3,44
+T6,49357,bad,Belief threshold,rolled back,6,4,44
+T6,49332,bad,SARSOP,rolled back,4,2,34
+T6,49332,bad,SPRT,rolled back,3,0,34
+T6,49332,bad,CUSUM,rolled back,5,1,34
+T6,49332,bad,Belief threshold,rolled back,3,1,34
+T6,49216,bad,SARSOP,shipped,6,4,47
+T6,49216,bad,SPRT,shipped,6,4,47
+T6,49216,bad,CUSUM,shipped,6,4,47
+T6,49216,bad,Belief threshold,shipped,6,4,47
+T6,49063,bad,SARSOP,rolled back,17,4,51
+T6,49063,bad,SPRT,shipped,10,4,51
+T6,49063,bad,CUSUM,shipped,8,4,51
+T6,49063,bad,Belief threshold,shipped,6,4,51
+T6,48979,bad,SARSOP,rolled back,7,4,69
+T6,48979,bad,SPRT,rolled back,10,2,69
+T6,48979,bad,CUSUM,rolled back,9,3,69
+T6,48979,bad,Belief threshold,rolled back,6,4,69
+T6,48402,bad,SARSOP,shipped,6,4,31
+T6,48402,bad,SPRT,shipped,6,4,31
+T6,48402,bad,CUSUM,shipped,6,4,31
+T6,48402,bad,Belief threshold,shipped,6,4,31
+T6,48397,bad,SARSOP,shipped,6,4,24
+T6,48397,bad,SPRT,shipped,6,4,24
+T6,48397,bad,CUSUM,shipped,6,4,24
+T6,48397,bad,Belief threshold,shipped,6,4,24
+T6,48317,bad,SARSOP,shipped,6,4,68
+T6,48317,bad,SPRT,shipped,6,4,68
+T6,48317,bad,CUSUM,shipped,6,4,68
+T6,48317,bad,Belief threshold,shipped,6,4,68
+T6,48298,bad,SARSOP,rolled back,5,3,26
+T6,48298,bad,SPRT,rolled back,5,1,26
+T6,48298,bad,CUSUM,rolled back,5,1,26
+T6,48298,bad,Belief threshold,rolled back,4,2,26
+T6,48291,bad,SARSOP,rolled back,9,4,53
+T6,48291,bad,SPRT,rolled back,13,1,53
+T6,48291,bad,CUSUM,rolled back,13,1,53
+T6,48291,bad,Belief threshold,shipped,6,4,53
+T6,47820,bad,SARSOP,shipped,6,4,25
+T6,47820,bad,SPRT,shipped,6,4,25
+T6,47820,bad,CUSUM,shipped,6,4,25
+T6,47820,bad,Belief threshold,shipped,6,4,25
+T6,47554,bad,SARSOP,shipped,6,4,96
+T6,47554,bad,SPRT,shipped,6,4,96
+T6,47554,bad,CUSUM,shipped,6,4,96
+T6,47554,bad,Belief threshold,shipped,6,4,96
+T6,47499,bad,SARSOP,rolled back,4,2,34
+T6,47499,bad,SPRT,rolled back,8,0,34
+T6,47499,bad,CUSUM,rolled back,5,1,34
+T6,47499,bad,Belief threshold,rolled back,3,1,34
+T6,47445,bad,SARSOP,rolled back,4,2,67
+T6,47445,bad,SPRT,rolled back,12,0,67
+T6,47445,bad,CUSUM,rolled back,6,1,67
+T6,47445,bad,Belief threshold,rolled back,3,1,67
+T6,47428,bad,SARSOP,shipped,6,4,115
+T6,47428,bad,SPRT,shipped,6,4,115
+T6,47428,bad,CUSUM,shipped,6,4,115
+T6,47428,bad,Belief threshold,shipped,6,4,115
+T6,47411,bad,SARSOP,shipped,6,4,9
+T6,47411,bad,SPRT,shipped,6,4,9
+T6,47411,bad,CUSUM,shipped,6,4,9
+T6,47411,bad,Belief threshold,shipped,6,4,9
+T6,47369,bad,SARSOP,rolled back,3,0,29
+T6,47369,bad,SPRT,rolled back,3,0,29
+T6,47369,bad,CUSUM,rolled back,3,0,29
+T6,47369,bad,Belief threshold,rolled back,2,0,29
+T6,47333,bad,SARSOP,shipped,11,4,57
+T6,47333,bad,SPRT,shipped,10,4,57
+T6,47333,bad,CUSUM,shipped,6,4,57
+T6,47333,bad,Belief threshold,shipped,6,4,57
+T6,47216,bad,SARSOP,shipped,6,4,9
+T6,47216,bad,SPRT,shipped,6,4,9
+T6,47216,bad,CUSUM,shipped,6,4,9
+T6,47216,bad,Belief threshold,shipped,6,4,9
+T6,47207,bad,SARSOP,shipped,6,4,21
+T6,47207,bad,SPRT,shipped,6,4,21
+T6,47207,bad,CUSUM,shipped,6,4,21
+T6,47207,bad,Belief threshold,shipped,6,4,21
+T6,47045,bad,SARSOP,shipped,6,4,60
+T6,47045,bad,SPRT,shipped,6,4,60
+T6,47045,bad,CUSUM,shipped,6,4,60
+T6,47045,bad,Belief threshold,shipped,6,4,60
+T6,46914,bad,SARSOP,shipped,6,4,38
+T6,46914,bad,SPRT,shipped,6,4,38
+T6,46914,bad,CUSUM,shipped,6,4,38
+T6,46914,bad,Belief threshold,shipped,6,4,38
+T6,46902,bad,SARSOP,shipped,6,4,22
+T6,46902,bad,SPRT,shipped,6,4,22
+T6,46902,bad,CUSUM,shipped,6,4,22
+T6,46902,bad,Belief threshold,shipped,6,4,22
+T6,46861,bad,SARSOP,shipped,6,4,39
+T6,46861,bad,SPRT,shipped,6,4,39
+T6,46861,bad,CUSUM,shipped,6,4,39
+T6,46861,bad,Belief threshold,shipped,6,4,39
+T6,46829,bad,SARSOP,shipped,14,4,56
+T6,46829,bad,SPRT,shipped,10,4,56
+T6,46829,bad,CUSUM,shipped,8,4,56
+T6,46829,bad,Belief threshold,shipped,6,4,56
+T6,46826,bad,SARSOP,rolled back,4,2,32
+T6,46826,bad,SPRT,rolled back,6,0,32
+T6,46826,bad,CUSUM,rolled back,5,1,32
+T6,46826,bad,Belief threshold,rolled back,3,1,32
+T6,46813,bad,SARSOP,rolled back,9,4,27
+T6,46813,bad,SPRT,rolled back,26,3,27
+T6,46813,bad,CUSUM,rolled back,20,4,27
+T6,46813,bad,Belief threshold,shipped,6,4,27
+T6,46757,bad,SARSOP,rolled back,3,0,30
+T6,46757,bad,SPRT,rolled back,3,0,30
+T6,46757,bad,CUSUM,rolled back,3,0,30
+T6,46757,bad,Belief threshold,rolled back,2,0,30
+T6,46406,bad,SARSOP,shipped,6,4,68
+T6,46406,bad,SPRT,shipped,6,4,68
+T6,46406,bad,CUSUM,shipped,6,4,68
+T6,46406,bad,Belief threshold,shipped,6,4,68
+T6,46350,bad,SARSOP,rolled back,5,3,37
+T6,46350,bad,SPRT,rolled back,5,1,37
+T6,46350,bad,CUSUM,rolled back,5,1,37
+T6,46350,bad,Belief threshold,rolled back,4,2,37
+T6,46333,bad,SARSOP,rolled back,4,2,55
+T6,46333,bad,SPRT,rolled back,8,0,55
+T6,46333,bad,CUSUM,rolled back,5,1,55
+T6,46333,bad,Belief threshold,rolled back,3,1,55
+T6,54899,noise,SARSOP,shipped,13,4,30
+T6,54899,noise,SPRT,shipped,10,4,30
+T6,54899,noise,CUSUM,shipped,8,4,30
+T6,54899,noise,Belief threshold,shipped,6,4,30
+T6,54887,noise,SARSOP,rolled back,9,3,57
+T6,54887,noise,SPRT,rolled back,13,1,57
+T6,54887,noise,CUSUM,rolled back,10,1,57
+T6,54887,noise,Belief threshold,rolled back,3,1,57
+T6,54886,noise,SARSOP,shipped,6,4,23
+T6,54886,noise,SPRT,shipped,6,4,23
+T6,54886,noise,CUSUM,shipped,6,4,23
+T6,54886,noise,Belief threshold,shipped,6,4,23
+T6,54873,noise,SARSOP,shipped,6,4,11
+T6,54873,noise,SPRT,shipped,6,4,11
+T6,54873,noise,CUSUM,shipped,6,4,11
+T6,54873,noise,Belief threshold,shipped,6,4,11
+T6,54861,noise,SARSOP,rolled back,6,3,67
+T6,54861,noise,SPRT,rolled back,3,0,67
+T6,54861,noise,CUSUM,rolled back,3,1,67
+T6,54861,noise,Belief threshold,rolled back,3,1,67
+T6,54860,noise,SARSOP,rolled back,17,4,41
+T6,54860,noise,SPRT,rolled back,10,2,41
+T6,54860,noise,CUSUM,shipped,6,4,41
+T6,54860,noise,Belief threshold,shipped,6,4,41
+T6,54858,noise,SARSOP,shipped,11,4,42
+T6,54858,noise,SPRT,shipped,10,4,42
+T6,54858,noise,CUSUM,shipped,6,4,42
+T6,54858,noise,Belief threshold,shipped,6,4,42
+T6,54822,noise,SARSOP,shipped,6,4,21
+T6,54822,noise,SPRT,shipped,6,4,21
+T6,54822,noise,CUSUM,shipped,6,4,21
+T6,54822,noise,Belief threshold,shipped,6,4,21
+T6,54820,noise,SARSOP,shipped,14,4,38
+T6,54820,noise,SPRT,shipped,10,4,38
+T6,54820,noise,CUSUM,shipped,8,4,38
+T6,54820,noise,Belief threshold,shipped,6,4,38
+T6,54818,noise,SARSOP,shipped,6,4,13
+T6,54818,noise,SPRT,shipped,6,4,13
+T6,54818,noise,CUSUM,shipped,6,4,13
+T6,54818,noise,Belief threshold,shipped,6,4,13
+T6,54814,noise,SARSOP,rolled back,6,3,33
+T6,54814,noise,SPRT,shipped,29,4,33
+T6,54814,noise,CUSUM,rolled back,7,3,33
+T6,54814,noise,Belief threshold,rolled back,5,3,33
+T6,54812,noise,SARSOP,truncated,10,4,10
+T6,54812,noise,SPRT,truncated,10,3,10
+T6,54812,noise,CUSUM,shipped,8,4,10
+T6,54812,noise,Belief threshold,shipped,6,4,10
+T6,54806,noise,SARSOP,shipped,6,4,67
+T6,54806,noise,SPRT,shipped,6,4,67
+T6,54806,noise,CUSUM,shipped,6,4,67
+T6,54806,noise,Belief threshold,shipped,6,4,67
+T6,54805,noise,SARSOP,shipped,6,4,47
+T6,54805,noise,SPRT,shipped,6,4,47
+T6,54805,noise,CUSUM,shipped,6,4,47
+T6,54805,noise,Belief threshold,shipped,6,4,47
+T6,54804,noise,SARSOP,shipped,6,4,122
+T6,54804,noise,SPRT,shipped,6,4,122
+T6,54804,noise,CUSUM,shipped,6,4,122
+T6,54804,noise,Belief threshold,shipped,6,4,122
+T6,54749,noise,SARSOP,shipped,6,4,12
+T6,54749,noise,SPRT,shipped,6,4,12
+T6,54749,noise,CUSUM,shipped,6,4,12
+T6,54749,noise,Belief threshold,shipped,6,4,12
+T6,54727,noise,SARSOP,shipped,6,4,14
+T6,54727,noise,SPRT,shipped,6,4,14
+T6,54727,noise,CUSUM,shipped,6,4,14
+T6,54727,noise,Belief threshold,shipped,6,4,14
+T6,54713,noise,SARSOP,shipped,6,4,58
+T6,54713,noise,SPRT,shipped,6,4,58
+T6,54713,noise,CUSUM,shipped,6,4,58
+T6,54713,noise,Belief threshold,shipped,6,4,58
+T6,54681,noise,SARSOP,rolled back,14,4,84
+T6,54681,noise,SPRT,shipped,10,4,84
+T6,54681,noise,CUSUM,shipped,8,4,84
+T6,54681,noise,Belief threshold,shipped,6,4,84
+T6,54670,noise,SARSOP,shipped,6,4,135
+T6,54670,noise,SPRT,shipped,6,4,135
+T6,54670,noise,CUSUM,shipped,6,4,135
+T6,54670,noise,Belief threshold,shipped,6,4,135
+T6,54669,noise,SARSOP,shipped,6,4,129
+T6,54669,noise,SPRT,shipped,6,4,129
+T6,54669,noise,CUSUM,shipped,6,4,129
+T6,54669,noise,Belief threshold,shipped,6,4,129
+T6,54555,noise,SARSOP,shipped,6,4,27
+T6,54555,noise,SPRT,shipped,6,4,27
+T6,54555,noise,CUSUM,shipped,6,4,27
+T6,54555,noise,Belief threshold,shipped,6,4,27
+T6,54503,noise,SARSOP,shipped,6,4,42
+T6,54503,noise,SPRT,shipped,6,4,42
+T6,54503,noise,CUSUM,shipped,6,4,42
+T6,54503,noise,Belief threshold,shipped,6,4,42
+T6,54459,noise,SARSOP,rolled back,6,3,65
+T6,54459,noise,SPRT,rolled back,5,0,65
+T6,54459,noise,CUSUM,rolled back,4,0,65
+T6,54459,noise,Belief threshold,rolled back,2,0,65
+T6,54447,noise,SARSOP,shipped,6,4,106
+T6,54447,noise,SPRT,shipped,6,4,106
+T6,54447,noise,CUSUM,shipped,6,4,106
+T6,54447,noise,Belief threshold,shipped,6,4,106
+T6,54370,noise,SARSOP,shipped,6,4,39
+T6,54370,noise,SPRT,shipped,6,4,39
+T6,54370,noise,CUSUM,shipped,6,4,39
+T6,54370,noise,Belief threshold,shipped,6,4,39
+T6,54185,noise,SARSOP,shipped,6,4,128
+T6,54185,noise,SPRT,shipped,6,4,128
+T6,54185,noise,CUSUM,shipped,6,4,128
+T6,54185,noise,Belief threshold,shipped,6,4,128
+T6,54180,noise,SARSOP,shipped,6,4,23
+T6,54180,noise,SPRT,shipped,6,4,23
+T6,54180,noise,CUSUM,shipped,6,4,23
+T6,54180,noise,Belief threshold,shipped,6,4,23
+T6,54133,noise,SARSOP,shipped,6,4,80
+T6,54133,noise,SPRT,shipped,6,4,80
+T6,54133,noise,CUSUM,shipped,6,4,80
+T6,54133,noise,Belief threshold,shipped,6,4,80
+T6,54108,noise,SARSOP,shipped,6,4,19
+T6,54108,noise,SPRT,shipped,6,4,19
+T6,54108,noise,CUSUM,shipped,6,4,19
+T6,54108,noise,Belief threshold,shipped,6,4,19
+T6,54094,noise,SARSOP,shipped,6,4,51
+T6,54094,noise,SPRT,shipped,6,4,51
+T6,54094,noise,CUSUM,shipped,6,4,51
+T6,54094,noise,Belief threshold,shipped,6,4,51
+T6,54069,noise,SARSOP,shipped,6,4,56
+T6,54069,noise,SPRT,shipped,6,4,56
+T6,54069,noise,CUSUM,shipped,6,4,56
+T6,54069,noise,Belief threshold,shipped,6,4,56
+T6,54030,noise,SARSOP,shipped,11,4,40
+T6,54030,noise,SPRT,shipped,10,4,40
+T6,54030,noise,CUSUM,shipped,6,4,40
+T6,54030,noise,Belief threshold,shipped,6,4,40
+T6,54027,noise,SARSOP,shipped,6,4,40
+T6,54027,noise,SPRT,shipped,6,4,40
+T6,54027,noise,CUSUM,shipped,6,4,40
+T6,54027,noise,Belief threshold,shipped,6,4,40
+T6,54003,noise,SARSOP,shipped,6,4,83
+T6,54003,noise,SPRT,shipped,6,4,83
+T6,54003,noise,CUSUM,shipped,6,4,83
+T6,54003,noise,Belief threshold,shipped,6,4,83
+T6,53977,noise,SARSOP,shipped,6,4,22
+T6,53977,noise,SPRT,shipped,6,4,22
+T6,53977,noise,CUSUM,shipped,6,4,22
+T6,53977,noise,Belief threshold,shipped,6,4,22
+T6,53924,noise,SARSOP,shipped,6,4,39
+T6,53924,noise,SPRT,shipped,6,4,39
+T6,53924,noise,CUSUM,shipped,6,4,39
+T6,53924,noise,Belief threshold,shipped,6,4,39
+T6,53904,noise,SARSOP,shipped,6,4,43
+T6,53904,noise,SPRT,shipped,6,4,43
+T6,53904,noise,CUSUM,shipped,6,4,43
+T6,53904,noise,Belief threshold,shipped,6,4,43
+T6,53742,noise,SARSOP,shipped,6,4,34
+T6,53742,noise,SPRT,shipped,6,4,34
+T6,53742,noise,CUSUM,shipped,6,4,34
+T6,53742,noise,Belief threshold,shipped,6,4,34
+T6,53708,noise,SARSOP,rolled back,7,3,42
+T6,53708,noise,SPRT,rolled back,14,0,42
+T6,53708,noise,CUSUM,rolled back,14,0,42
+T6,53708,noise,Belief threshold,rolled back,2,0,42
+T6,53704,noise,SARSOP,shipped,11,4,23
+T6,53704,noise,SPRT,shipped,10,4,23
+T6,53704,noise,CUSUM,shipped,6,4,23
+T6,53704,noise,Belief threshold,shipped,6,4,23
+T6,53684,noise,SARSOP,shipped,6,4,42
+T6,53684,noise,SPRT,shipped,6,4,42
+T6,53684,noise,CUSUM,shipped,6,4,42
+T6,53684,noise,Belief threshold,shipped,6,4,42
+T6,53683,noise,SARSOP,shipped,6,4,35
+T6,53683,noise,SPRT,shipped,6,4,35
+T6,53683,noise,CUSUM,shipped,6,4,35
+T6,53683,noise,Belief threshold,shipped,6,4,35
+T6,53679,noise,SARSOP,shipped,6,4,30
+T6,53679,noise,SPRT,shipped,6,4,30
+T6,53679,noise,CUSUM,shipped,6,4,30
+T6,53679,noise,Belief threshold,shipped,6,4,30
+T6,53650,noise,SARSOP,shipped,6,4,39
+T6,53650,noise,SPRT,shipped,6,4,39
+T6,53650,noise,CUSUM,shipped,6,4,39
+T6,53650,noise,Belief threshold,shipped,6,4,39
+T6,53645,noise,SARSOP,rolled back,3,0,19
+T6,53645,noise,SPRT,rolled back,3,0,19
+T6,53645,noise,CUSUM,rolled back,3,0,19
+T6,53645,noise,Belief threshold,rolled back,2,0,19
+T6,53643,noise,SARSOP,rolled back,3,0,32
+T6,53643,noise,SPRT,rolled back,3,0,32
+T6,53643,noise,CUSUM,rolled back,3,0,32
+T6,53643,noise,Belief threshold,rolled back,2,0,32
+T6,53640,noise,SARSOP,shipped,6,4,131
+T6,53640,noise,SPRT,shipped,6,4,131
+T6,53640,noise,CUSUM,shipped,6,4,131
+T6,53640,noise,Belief threshold,shipped,6,4,131
+T6,53634,noise,SARSOP,shipped,6,4,47
+T6,53634,noise,SPRT,shipped,6,4,47
+T6,53634,noise,CUSUM,shipped,6,4,47
+T6,53634,noise,Belief threshold,shipped,6,4,47
+T6,53626,noise,SARSOP,rolled back,4,2,33
+T6,53626,noise,SPRT,rolled back,10,0,33
+T6,53626,noise,CUSUM,rolled back,5,1,33
+T6,53626,noise,Belief threshold,rolled back,3,1,33
+T6,53620,noise,SARSOP,shipped,6,4,36
+T6,53620,noise,SPRT,shipped,6,4,36
+T6,53620,noise,CUSUM,shipped,6,4,36
+T6,53620,noise,Belief threshold,shipped,6,4,36
+T6,53602,noise,SARSOP,shipped,6,4,50
+T6,53602,noise,SPRT,shipped,6,4,50
+T6,53602,noise,CUSUM,shipped,6,4,50
+T6,53602,noise,Belief threshold,shipped,6,4,50
+T6,53596,noise,SARSOP,shipped,6,4,38
+T6,53596,noise,SPRT,shipped,6,4,38
+T6,53596,noise,CUSUM,shipped,6,4,38
+T6,53596,noise,Belief threshold,shipped,6,4,38
+T6,53534,noise,SARSOP,shipped,6,4,73
+T6,53534,noise,SPRT,shipped,6,4,73
+T6,53534,noise,CUSUM,shipped,6,4,73
+T6,53534,noise,Belief threshold,shipped,6,4,73
+T6,53502,noise,SARSOP,rolled back,7,4,10
+T6,53502,noise,SPRT,rolled back,6,2,10
+T6,53502,noise,CUSUM,rolled back,6,2,10
+T6,53502,noise,Belief threshold,rolled back,6,4,10
+T6,53495,noise,SARSOP,shipped,6,4,72
+T6,53495,noise,SPRT,shipped,6,4,72
+T6,53495,noise,CUSUM,shipped,6,4,72
+T6,53495,noise,Belief threshold,shipped,6,4,72
+T6,53474,noise,SARSOP,shipped,6,4,19
+T6,53474,noise,SPRT,shipped,6,4,19
+T6,53474,noise,CUSUM,shipped,6,4,19
+T6,53474,noise,Belief threshold,shipped,6,4,19
+T6,53311,noise,SARSOP,shipped,6,4,61
+T6,53311,noise,SPRT,shipped,6,4,61
+T6,53311,noise,CUSUM,shipped,6,4,61
+T6,53311,noise,Belief threshold,shipped,6,4,61
+T6,53300,noise,SARSOP,shipped,6,4,34
+T6,53300,noise,SPRT,shipped,6,4,34
+T6,53300,noise,CUSUM,shipped,6,4,34
+T6,53300,noise,Belief threshold,shipped,6,4,34
+T6,53292,noise,SARSOP,shipped,6,4,13
+T6,53292,noise,SPRT,shipped,6,4,13
+T6,53292,noise,CUSUM,shipped,6,4,13
+T6,53292,noise,Belief threshold,shipped,6,4,13
+T6,53278,noise,SARSOP,shipped,6,4,33
+T6,53278,noise,SPRT,shipped,6,4,33
+T6,53278,noise,CUSUM,shipped,6,4,33
+T6,53278,noise,Belief threshold,shipped,6,4,33
+T6,53268,noise,SARSOP,shipped,6,4,17
+T6,53268,noise,SPRT,shipped,6,4,17
+T6,53268,noise,CUSUM,shipped,6,4,17
+T6,53268,noise,Belief threshold,shipped,6,4,17
+T6,53260,noise,SARSOP,shipped,11,4,37
+T6,53260,noise,SPRT,shipped,10,4,37
+T6,53260,noise,CUSUM,shipped,6,4,37
+T6,53260,noise,Belief threshold,shipped,6,4,37
+T6,53251,noise,SARSOP,shipped,6,4,40
+T6,53251,noise,SPRT,shipped,6,4,40
+T6,53251,noise,CUSUM,shipped,6,4,40
+T6,53251,noise,Belief threshold,shipped,6,4,40
+T6,53238,noise,SARSOP,shipped,11,4,21
+T6,53238,noise,SPRT,shipped,10,4,21
+T6,53238,noise,CUSUM,shipped,6,4,21
+T6,53238,noise,Belief threshold,shipped,6,4,21
+T6,53228,noise,SARSOP,shipped,6,4,70
+T6,53228,noise,SPRT,shipped,6,4,70
+T6,53228,noise,CUSUM,shipped,6,4,70
+T6,53228,noise,Belief threshold,shipped,6,4,70
+T6,53219,noise,SARSOP,shipped,6,4,10
+T6,53219,noise,SPRT,shipped,6,4,10
+T6,53219,noise,CUSUM,shipped,6,4,10
+T6,53219,noise,Belief threshold,shipped,6,4,10
+T6,53135,noise,SARSOP,shipped,6,4,64
+T6,53135,noise,SPRT,shipped,6,4,64
+T6,53135,noise,CUSUM,shipped,6,4,64
+T6,53135,noise,Belief threshold,shipped,6,4,64
+T6,53099,noise,SARSOP,shipped,6,4,66
+T6,53099,noise,SPRT,shipped,6,4,66
+T6,53099,noise,CUSUM,shipped,6,4,66
+T6,53099,noise,Belief threshold,shipped,6,4,66
+T6,53094,noise,SARSOP,shipped,6,4,17
+T6,53094,noise,SPRT,shipped,6,4,17
+T6,53094,noise,CUSUM,shipped,6,4,17
+T6,53094,noise,Belief threshold,shipped,6,4,17
+T6,53046,noise,SARSOP,rolled back,9,4,94
+T6,53046,noise,SPRT,rolled back,11,3,94
+T6,53046,noise,CUSUM,rolled back,11,3,94
+T6,53046,noise,Belief threshold,rolled back,6,4,94
+T6,52947,noise,SARSOP,shipped,14,4,49
+T6,52947,noise,SPRT,shipped,10,4,49
+T6,52947,noise,CUSUM,shipped,8,4,49
+T6,52947,noise,Belief threshold,shipped,6,4,49
+T6,52727,noise,SARSOP,shipped,6,4,25
+T6,52727,noise,SPRT,shipped,6,4,25
+T6,52727,noise,CUSUM,shipped,6,4,25
+T6,52727,noise,Belief threshold,shipped,6,4,25
+T6,52715,noise,SARSOP,shipped,6,4,62
+T6,52715,noise,SPRT,shipped,6,4,62
+T6,52715,noise,CUSUM,shipped,6,4,62
+T6,52715,noise,Belief threshold,shipped,6,4,62
+T6,52699,noise,SARSOP,shipped,6,4,18
+T6,52699,noise,SPRT,shipped,6,4,18
+T6,52699,noise,CUSUM,shipped,6,4,18
+T6,52699,noise,Belief threshold,shipped,6,4,18
+T6,52697,noise,SARSOP,rolled back,4,1,22
+T6,52697,noise,SPRT,rolled back,3,0,22
+T6,52697,noise,CUSUM,rolled back,3,1,22
+T6,52697,noise,Belief threshold,rolled back,3,1,22
+T6,52538,noise,SARSOP,shipped,6,4,18
+T6,52538,noise,SPRT,shipped,6,4,18
+T6,52538,noise,CUSUM,shipped,6,4,18
+T6,52538,noise,Belief threshold,shipped,6,4,18
+T6,52492,noise,SARSOP,shipped,6,4,19
+T6,52492,noise,SPRT,shipped,6,4,19
+T6,52492,noise,CUSUM,shipped,6,4,19
+T6,52492,noise,Belief threshold,shipped,6,4,19
+T6,52467,noise,SARSOP,rolled back,7,4,13
+T6,52467,noise,SPRT,rolled back,8,2,13
+T6,52467,noise,CUSUM,rolled back,7,2,13
+T6,52467,noise,Belief threshold,rolled back,6,4,13
+T6,52463,noise,SARSOP,shipped,6,4,17
+T6,52463,noise,SPRT,shipped,6,4,17
+T6,52463,noise,CUSUM,shipped,6,4,17
+T6,52463,noise,Belief threshold,shipped,6,4,17
+T6,52461,noise,SARSOP,rolled back,4,2,27
+T6,52461,noise,SPRT,truncated,27,0,27
+T6,52461,noise,CUSUM,rolled back,6,1,27
+T6,52461,noise,Belief threshold,rolled back,3,1,27
+T6,52323,noise,SARSOP,shipped,6,4,79
+T6,52323,noise,SPRT,shipped,6,4,79
+T6,52323,noise,CUSUM,shipped,6,4,79
+T6,52323,noise,Belief threshold,shipped,6,4,79
+T6,52322,noise,SARSOP,shipped,6,4,40
+T6,52322,noise,SPRT,shipped,6,4,40
+T6,52322,noise,CUSUM,shipped,6,4,40
+T6,52322,noise,Belief threshold,shipped,6,4,40
+T6,52271,noise,SARSOP,rolled back,9,4,63
+T6,52271,noise,SPRT,rolled back,9,4,63
+T6,52271,noise,CUSUM,rolled back,9,4,63
+T6,52271,noise,Belief threshold,shipped,6,4,63
+T6,52020,noise,SARSOP,shipped,6,4,21
+T6,52020,noise,SPRT,shipped,6,4,21
+T6,52020,noise,CUSUM,shipped,6,4,21
+T6,52020,noise,Belief threshold,shipped,6,4,21
+T6,51970,noise,SARSOP,shipped,6,4,17
+T6,51970,noise,SPRT,shipped,6,4,17
+T6,51970,noise,CUSUM,shipped,6,4,17
+T6,51970,noise,Belief threshold,shipped,6,4,17
+T6,51967,noise,SARSOP,shipped,6,4,38
+T6,51967,noise,SPRT,shipped,6,4,38
+T6,51967,noise,CUSUM,shipped,6,4,38
+T6,51967,noise,Belief threshold,shipped,6,4,38
+T6,51905,noise,SARSOP,shipped,6,4,62
+T6,51905,noise,SPRT,shipped,6,4,62
+T6,51905,noise,CUSUM,shipped,6,4,62
+T6,51905,noise,Belief threshold,shipped,6,4,62
+T6,51886,noise,SARSOP,rolled back,7,3,70
+T6,51886,noise,SPRT,rolled back,8,2,70
+T6,51886,noise,CUSUM,rolled back,7,2,70
+T6,51886,noise,Belief threshold,rolled back,5,3,70
+T6,51856,noise,SARSOP,rolled back,5,3,47
+T6,51856,noise,SPRT,rolled back,27,2,47
+T6,51856,noise,CUSUM,rolled back,13,4,47
+T6,51856,noise,Belief threshold,rolled back,3,1,47
+T6,51750,noise,SARSOP,rolled back,5,3,24
+T6,51750,noise,SPRT,rolled back,14,0,24
+T6,51750,noise,CUSUM,rolled back,7,1,24
+T6,51750,noise,Belief threshold,rolled back,3,1,24
+T6,51744,noise,SARSOP,shipped,6,4,27
+T6,51744,noise,SPRT,shipped,6,4,27
+T6,51744,noise,CUSUM,shipped,6,4,27
+T6,51744,noise,Belief threshold,shipped,6,4,27
+T6,51648,noise,SARSOP,shipped,6,4,53
+T6,51648,noise,SPRT,shipped,6,4,53
+T6,51648,noise,CUSUM,shipped,6,4,53
+T6,51648,noise,Belief threshold,shipped,6,4,53
+T6,51617,noise,SARSOP,shipped,6,4,25
+T6,51617,noise,SPRT,shipped,6,4,25
+T6,51617,noise,CUSUM,shipped,6,4,25
+T6,51617,noise,Belief threshold,shipped,6,4,25
+T6,51563,noise,SARSOP,shipped,11,4,26
+T6,51563,noise,SPRT,shipped,10,4,26
+T6,51563,noise,CUSUM,shipped,6,4,26
+T6,51563,noise,Belief threshold,shipped,6,4,26
+T6,51518,noise,SARSOP,rolled back,5,3,19
+T6,51518,noise,SPRT,rolled back,5,1,19
+T6,51518,noise,CUSUM,rolled back,5,1,19
+T6,51518,noise,Belief threshold,rolled back,4,2,19
+T6,51508,noise,SARSOP,shipped,6,4,33
+T6,51508,noise,SPRT,shipped,6,4,33
+T6,51508,noise,CUSUM,shipped,6,4,33
+T6,51508,noise,Belief threshold,shipped,6,4,33
+T6,51460,noise,SARSOP,shipped,6,4,15
+T6,51460,noise,SPRT,shipped,6,4,15
+T6,51460,noise,CUSUM,shipped,6,4,15
+T6,51460,noise,Belief threshold,shipped,6,4,15
+T6,51459,noise,SARSOP,truncated,34,4,34
+T6,51459,noise,SPRT,shipped,19,4,34
+T6,51459,noise,CUSUM,shipped,16,4,34
+T6,51459,noise,Belief threshold,rolled back,6,4,34
+T6,51394,noise,SARSOP,shipped,6,4,25
+T6,51394,noise,SPRT,shipped,6,4,25
+T6,51394,noise,CUSUM,shipped,6,4,25
+T6,51394,noise,Belief threshold,shipped,6,4,25
+T6,51389,noise,SARSOP,rolled back,10,3,14
+T6,51389,noise,SPRT,truncated,14,1,14
+T6,51389,noise,CUSUM,truncated,14,3,14
+T6,51389,noise,Belief threshold,rolled back,5,3,14
+T6,51333,noise,SARSOP,shipped,6,4,33
+T6,51333,noise,SPRT,shipped,6,4,33
+T6,51333,noise,CUSUM,shipped,6,4,33
+T6,51333,noise,Belief threshold,shipped,6,4,33
+T6,51168,noise,SARSOP,rolled back,4,1,12
+T6,51168,noise,SPRT,rolled back,3,0,12
+T6,51168,noise,CUSUM,rolled back,3,1,12
+T6,51168,noise,Belief threshold,rolled back,3,1,12
+T6,51137,noise,SARSOP,shipped,6,4,15
+T6,51137,noise,SPRT,shipped,6,4,15
+T6,51137,noise,CUSUM,shipped,6,4,15
+T6,51137,noise,Belief threshold,shipped,6,4,15
+T6,51131,noise,SARSOP,shipped,6,4,18
+T6,51131,noise,SPRT,shipped,6,4,18
+T6,51131,noise,CUSUM,shipped,6,4,18
+T6,51131,noise,Belief threshold,shipped,6,4,18
+T6,51124,noise,SARSOP,shipped,6,4,15
+T6,51124,noise,SPRT,shipped,6,4,15
+T6,51124,noise,CUSUM,shipped,6,4,15
+T6,51124,noise,Belief threshold,shipped,6,4,15
+T6,51093,noise,SARSOP,shipped,6,4,53
+T6,51093,noise,SPRT,shipped,6,4,53
+T6,51093,noise,CUSUM,shipped,6,4,53
+T6,51093,noise,Belief threshold,shipped,6,4,53
+T6,50921,noise,SARSOP,shipped,6,4,79
+T6,50921,noise,SPRT,shipped,6,4,79
+T6,50921,noise,CUSUM,shipped,6,4,79
+T6,50921,noise,Belief threshold,shipped,6,4,79
+T6,50738,noise,SARSOP,shipped,6,4,39
+T6,50738,noise,SPRT,shipped,6,4,39
+T6,50738,noise,CUSUM,shipped,6,4,39
+T6,50738,noise,Belief threshold,shipped,6,4,39
+T6,50656,noise,SARSOP,shipped,6,4,14
+T6,50656,noise,SPRT,shipped,6,4,14
+T6,50656,noise,CUSUM,shipped,6,4,14
+T6,50656,noise,Belief threshold,shipped,6,4,14
+T6,50618,noise,SARSOP,shipped,6,4,53
+T6,50618,noise,SPRT,shipped,6,4,53
+T6,50618,noise,CUSUM,shipped,6,4,53
+T6,50618,noise,Belief threshold,shipped,6,4,53
+T6,50528,noise,SARSOP,shipped,11,4,18
+T6,50528,noise,SPRT,shipped,10,4,18
+T6,50528,noise,CUSUM,shipped,6,4,18
+T6,50528,noise,Belief threshold,shipped,6,4,18
+T6,50493,noise,SARSOP,truncated,20,4,20
+T6,50493,noise,SPRT,shipped,18,4,20
+T6,50493,noise,CUSUM,shipped,12,4,20
+T6,50493,noise,Belief threshold,rolled back,6,4,20
+T6,50453,noise,SARSOP,shipped,6,4,55
+T6,50453,noise,SPRT,shipped,6,4,55
+T6,50453,noise,CUSUM,shipped,6,4,55
+T6,50453,noise,Belief threshold,shipped,6,4,55
+T6,50434,noise,SARSOP,shipped,6,4,57
+T6,50434,noise,SPRT,shipped,6,4,57
+T6,50434,noise,CUSUM,shipped,6,4,57
+T6,50434,noise,Belief threshold,shipped,6,4,57
+T6,50421,noise,SARSOP,shipped,6,4,34
+T6,50421,noise,SPRT,shipped,6,4,34
+T6,50421,noise,CUSUM,shipped,6,4,34
+T6,50421,noise,Belief threshold,shipped,6,4,34
+T6,50418,noise,SARSOP,shipped,6,4,39
+T6,50418,noise,SPRT,shipped,6,4,39
+T6,50418,noise,CUSUM,shipped,6,4,39
+T6,50418,noise,Belief threshold,shipped,6,4,39
+T6,50404,noise,SARSOP,shipped,6,4,34
+T6,50404,noise,SPRT,shipped,6,4,34
+T6,50404,noise,CUSUM,shipped,6,4,34
+T6,50404,noise,Belief threshold,shipped,6,4,34
+T6,50403,noise,SARSOP,shipped,6,4,70
+T6,50403,noise,SPRT,shipped,6,4,70
+T6,50403,noise,CUSUM,shipped,6,4,70
+T6,50403,noise,Belief threshold,shipped,6,4,70
+T6,50388,noise,SARSOP,shipped,6,4,70
+T6,50388,noise,SPRT,shipped,6,4,70
+T6,50388,noise,CUSUM,shipped,6,4,70
+T6,50388,noise,Belief threshold,shipped,6,4,70
+T6,50307,noise,SARSOP,shipped,6,4,14
+T6,50307,noise,SPRT,shipped,6,4,14
+T6,50307,noise,CUSUM,shipped,6,4,14
+T6,50307,noise,Belief threshold,shipped,6,4,14
+T6,50207,noise,SARSOP,shipped,6,4,17
+T6,50207,noise,SPRT,shipped,6,4,17
+T6,50207,noise,CUSUM,shipped,6,4,17
+T6,50207,noise,Belief threshold,shipped,6,4,17
+T6,50135,noise,SARSOP,shipped,6,4,39
+T6,50135,noise,SPRT,shipped,6,4,39
+T6,50135,noise,CUSUM,shipped,6,4,39
+T6,50135,noise,Belief threshold,shipped,6,4,39
+T6,50076,noise,SARSOP,shipped,6,4,21
+T6,50076,noise,SPRT,shipped,6,4,21
+T6,50076,noise,CUSUM,shipped,6,4,21
+T6,50076,noise,Belief threshold,shipped,6,4,21
+T6,49967,noise,SARSOP,shipped,6,4,12
+T6,49967,noise,SPRT,shipped,6,4,12
+T6,49967,noise,CUSUM,shipped,6,4,12
+T6,49967,noise,Belief threshold,shipped,6,4,12
+T6,49966,noise,SARSOP,shipped,6,4,19
+T6,49966,noise,SPRT,shipped,6,4,19
+T6,49966,noise,CUSUM,shipped,6,4,19
+T6,49966,noise,Belief threshold,shipped,6,4,19
+T6,49955,noise,SARSOP,shipped,6,4,87
+T6,49955,noise,SPRT,shipped,6,4,87
+T6,49955,noise,CUSUM,shipped,6,4,87
+T6,49955,noise,Belief threshold,shipped,6,4,87
+T6,49943,noise,SARSOP,shipped,6,4,87
+T6,49943,noise,SPRT,shipped,6,4,87
+T6,49943,noise,CUSUM,shipped,6,4,87
+T6,49943,noise,Belief threshold,shipped,6,4,87
+T6,49933,noise,SARSOP,shipped,6,4,50
+T6,49933,noise,SPRT,shipped,6,4,50
+T6,49933,noise,CUSUM,shipped,6,4,50
+T6,49933,noise,Belief threshold,shipped,6,4,50
+T6,49929,noise,SARSOP,shipped,11,4,45
+T6,49929,noise,SPRT,shipped,14,4,45
+T6,49929,noise,CUSUM,shipped,6,4,45
+T6,49929,noise,Belief threshold,shipped,6,4,45
+T6,49927,noise,SARSOP,shipped,6,4,43
+T6,49927,noise,SPRT,shipped,6,4,43
+T6,49927,noise,CUSUM,shipped,6,4,43
+T6,49927,noise,Belief threshold,shipped,6,4,43
+T6,49921,noise,SARSOP,rolled back,10,4,25
+T6,49921,noise,SPRT,rolled back,11,4,25
+T6,49921,noise,CUSUM,shipped,8,4,25
+T6,49921,noise,Belief threshold,shipped,6,4,25
+T6,49918,noise,SARSOP,rolled back,4,2,145
+T6,49918,noise,SPRT,shipped,14,4,145
+T6,49918,noise,CUSUM,rolled back,6,1,145
+T6,49918,noise,Belief threshold,rolled back,3,1,145
+T6,49916,noise,SARSOP,shipped,6,4,43
+T6,49916,noise,SPRT,shipped,6,4,43
+T6,49916,noise,CUSUM,shipped,6,4,43
+T6,49916,noise,Belief threshold,shipped,6,4,43
+T6,49914,noise,SARSOP,shipped,6,4,57
+T6,49914,noise,SPRT,shipped,6,4,57
+T6,49914,noise,CUSUM,shipped,6,4,57
+T6,49914,noise,Belief threshold,shipped,6,4,57
+T6,49909,noise,SARSOP,truncated,10,4,10
+T6,49909,noise,SPRT,shipped,10,4,10
+T6,49909,noise,CUSUM,shipped,6,4,10
+T6,49909,noise,Belief threshold,shipped,6,4,10
+T6,49868,noise,SARSOP,shipped,6,4,15
+T6,49868,noise,SPRT,shipped,6,4,15
+T6,49868,noise,CUSUM,shipped,6,4,15
+T6,49868,noise,Belief threshold,shipped,6,4,15
+T6,49818,noise,SARSOP,shipped,6,4,11
+T6,49818,noise,SPRT,shipped,6,4,11
+T6,49818,noise,CUSUM,shipped,6,4,11
+T6,49818,noise,Belief threshold,shipped,6,4,11
+T6,49798,noise,SARSOP,shipped,11,4,39
+T6,49798,noise,SPRT,shipped,10,4,39
+T6,49798,noise,CUSUM,shipped,6,4,39
+T6,49798,noise,Belief threshold,shipped,6,4,39
+T6,49796,noise,SARSOP,shipped,6,4,54
+T6,49796,noise,SPRT,shipped,6,4,54
+T6,49796,noise,CUSUM,shipped,6,4,54
+T6,49796,noise,Belief threshold,shipped,6,4,54
+T6,49791,noise,SARSOP,shipped,6,4,17
+T6,49791,noise,SPRT,shipped,6,4,17
+T6,49791,noise,CUSUM,shipped,6,4,17
+T6,49791,noise,Belief threshold,shipped,6,4,17
+T6,49788,noise,SARSOP,rolled back,6,3,21
+T6,49788,noise,SPRT,truncated,21,3,21
+T6,49788,noise,CUSUM,rolled back,7,3,21
+T6,49788,noise,Belief threshold,rolled back,5,3,21
+T6,49776,noise,SARSOP,shipped,6,4,70
+T6,49776,noise,SPRT,shipped,6,4,70
+T6,49776,noise,CUSUM,shipped,6,4,70
+T6,49776,noise,Belief threshold,shipped,6,4,70
+T6,49737,noise,SARSOP,shipped,6,4,14
+T6,49737,noise,SPRT,shipped,6,4,14
+T6,49737,noise,CUSUM,shipped,6,4,14
+T6,49737,noise,Belief threshold,shipped,6,4,14
+T6,49729,noise,SARSOP,shipped,6,4,121
+T6,49729,noise,SPRT,shipped,6,4,121
+T6,49729,noise,CUSUM,shipped,6,4,121
+T6,49729,noise,Belief threshold,shipped,6,4,121
+T6,49725,noise,SARSOP,rolled back,5,3,15
+T6,49725,noise,SPRT,rolled back,5,1,15
+T6,49725,noise,CUSUM,rolled back,5,1,15
+T6,49725,noise,Belief threshold,rolled back,4,2,15
+T6,49717,noise,SARSOP,rolled back,5,3,35
+T6,49717,noise,SPRT,rolled back,8,1,35
+T6,49717,noise,CUSUM,rolled back,8,1,35
+T6,49717,noise,Belief threshold,rolled back,4,2,35
+T6,49701,noise,SARSOP,shipped,11,4,114
+T6,49701,noise,SPRT,shipped,10,4,114
+T6,49701,noise,CUSUM,shipped,6,4,114
+T6,49701,noise,Belief threshold,shipped,6,4,114
+T6,49696,noise,SARSOP,shipped,6,4,20
+T6,49696,noise,SPRT,shipped,6,4,20
+T6,49696,noise,CUSUM,shipped,6,4,20
+T6,49696,noise,Belief threshold,shipped,6,4,20
+T6,49695,noise,SARSOP,rolled back,7,3,15
+T6,49695,noise,SPRT,truncated,15,2,15
+T6,49695,noise,CUSUM,rolled back,7,2,15
+T6,49695,noise,Belief threshold,rolled back,5,3,15
+T6,49685,noise,SARSOP,rolled back,9,3,43
+T6,49685,noise,SPRT,shipped,14,4,43
+T6,49685,noise,CUSUM,shipped,11,4,43
+T6,49685,noise,Belief threshold,rolled back,4,2,43
+T6,49674,noise,SARSOP,shipped,6,4,109
+T6,49674,noise,SPRT,shipped,6,4,109
+T6,49674,noise,CUSUM,shipped,6,4,109
+T6,49674,noise,Belief threshold,shipped,6,4,109
+T6,49673,noise,SARSOP,shipped,6,4,120
+T6,49673,noise,SPRT,shipped,6,4,120
+T6,49673,noise,CUSUM,shipped,6,4,120
+T6,49673,noise,Belief threshold,shipped,6,4,120
+T6,49671,noise,SARSOP,rolled back,9,4,55
+T6,49671,noise,SPRT,shipped,25,4,55
+T6,49671,noise,CUSUM,shipped,6,4,55
+T6,49671,noise,Belief threshold,shipped,6,4,55
+T6,49660,noise,SARSOP,shipped,6,4,28
+T6,49660,noise,SPRT,shipped,6,4,28
+T6,49660,noise,CUSUM,shipped,6,4,28
+T6,49660,noise,Belief threshold,shipped,6,4,28
+T6,49658,noise,SARSOP,shipped,6,4,11
+T6,49658,noise,SPRT,shipped,6,4,11
+T6,49658,noise,CUSUM,shipped,6,4,11
+T6,49658,noise,Belief threshold,shipped,6,4,11
+T6,49656,noise,SARSOP,shipped,6,4,20
+T6,49656,noise,SPRT,shipped,6,4,20
+T6,49656,noise,CUSUM,shipped,6,4,20
+T6,49656,noise,Belief threshold,shipped,6,4,20
+T6,49645,noise,SARSOP,shipped,6,4,88
+T6,49645,noise,SPRT,shipped,6,4,88
+T6,49645,noise,CUSUM,shipped,6,4,88
+T6,49645,noise,Belief threshold,shipped,6,4,88
+T6,49644,noise,SARSOP,shipped,6,4,53
+T6,49644,noise,SPRT,shipped,6,4,53
+T6,49644,noise,CUSUM,shipped,6,4,53
+T6,49644,noise,Belief threshold,shipped,6,4,53
+T6,49643,noise,SARSOP,shipped,11,4,72
+T6,49643,noise,SPRT,shipped,10,4,72
+T6,49643,noise,CUSUM,shipped,6,4,72
+T6,49643,noise,Belief threshold,shipped,6,4,72
+T6,49642,noise,SARSOP,shipped,6,4,77
+T6,49642,noise,SPRT,shipped,6,4,77
+T6,49642,noise,CUSUM,shipped,6,4,77
+T6,49642,noise,Belief threshold,shipped,6,4,77
+T6,49632,noise,SARSOP,shipped,6,4,149
+T6,49632,noise,SPRT,shipped,6,4,149
+T6,49632,noise,CUSUM,shipped,6,4,149
+T6,49632,noise,Belief threshold,shipped,6,4,149
+T6,49629,noise,SARSOP,shipped,6,4,172
+T6,49629,noise,SPRT,shipped,6,4,172
+T6,49629,noise,CUSUM,shipped,6,4,172
+T6,49629,noise,Belief threshold,shipped,6,4,172
+T6,49626,noise,SARSOP,shipped,6,4,154
+T6,49626,noise,SPRT,shipped,6,4,154
+T6,49626,noise,CUSUM,shipped,6,4,154
+T6,49626,noise,Belief threshold,shipped,6,4,154
+T6,49624,noise,SARSOP,shipped,6,4,185
+T6,49624,noise,SPRT,shipped,6,4,185
+T6,49624,noise,CUSUM,shipped,6,4,185
+T6,49624,noise,Belief threshold,shipped,6,4,185
+T6,49620,noise,SARSOP,shipped,6,4,111
+T6,49620,noise,SPRT,shipped,6,4,111
+T6,49620,noise,CUSUM,shipped,6,4,111
+T6,49620,noise,Belief threshold,shipped,6,4,111
+T6,49615,noise,SARSOP,shipped,6,4,162
+T6,49615,noise,SPRT,shipped,6,4,162
+T6,49615,noise,CUSUM,shipped,6,4,162
+T6,49615,noise,Belief threshold,shipped,6,4,162
+T6,49613,noise,SARSOP,shipped,6,4,154
+T6,49613,noise,SPRT,shipped,6,4,154
+T6,49613,noise,CUSUM,shipped,6,4,154
+T6,49613,noise,Belief threshold,shipped,6,4,154
+T6,49604,noise,SARSOP,shipped,6,4,181
+T6,49604,noise,SPRT,shipped,6,4,181
+T6,49604,noise,CUSUM,shipped,6,4,181
+T6,49604,noise,Belief threshold,shipped,6,4,181
+T6,49601,noise,SARSOP,shipped,6,4,22
+T6,49601,noise,SPRT,shipped,6,4,22
+T6,49601,noise,CUSUM,shipped,6,4,22
+T6,49601,noise,Belief threshold,shipped,6,4,22
+T6,49562,noise,SARSOP,shipped,6,4,91
+T6,49562,noise,SPRT,shipped,6,4,91
+T6,49562,noise,CUSUM,shipped,6,4,91
+T6,49562,noise,Belief threshold,shipped,6,4,91
+T6,49515,noise,SARSOP,rolled back,5,3,11
+T6,49515,noise,SPRT,rolled back,5,1,11
+T6,49515,noise,CUSUM,rolled back,5,1,11
+T6,49515,noise,Belief threshold,rolled back,4,2,11
+T6,49488,noise,SARSOP,shipped,6,4,37
+T6,49488,noise,SPRT,shipped,6,4,37
+T6,49488,noise,CUSUM,shipped,6,4,37
+T6,49488,noise,Belief threshold,shipped,6,4,37
+T6,49474,noise,SARSOP,shipped,11,4,31
+T6,49474,noise,SPRT,shipped,10,4,31
+T6,49474,noise,CUSUM,shipped,6,4,31
+T6,49474,noise,Belief threshold,shipped,6,4,31
+T6,49459,noise,SARSOP,shipped,6,4,61
+T6,49459,noise,SPRT,shipped,6,4,61
+T6,49459,noise,CUSUM,shipped,6,4,61
+T6,49459,noise,Belief threshold,shipped,6,4,61
+T6,49455,noise,SARSOP,shipped,6,4,33
+T6,49455,noise,SPRT,shipped,6,4,33
+T6,49455,noise,CUSUM,shipped,6,4,33
+T6,49455,noise,Belief threshold,shipped,6,4,33
+T6,49454,noise,SARSOP,rolled back,14,4,68
+T6,49454,noise,SPRT,shipped,23,4,68
+T6,49454,noise,CUSUM,shipped,8,4,68
+T6,49454,noise,Belief threshold,shipped,6,4,68
+T6,49451,noise,SARSOP,shipped,6,4,71
+T6,49451,noise,SPRT,shipped,6,4,71
+T6,49451,noise,CUSUM,shipped,6,4,71
+T6,49451,noise,Belief threshold,shipped,6,4,71
+T6,49378,noise,SARSOP,shipped,14,4,49
+T6,49378,noise,SPRT,shipped,10,4,49
+T6,49378,noise,CUSUM,shipped,8,4,49
+T6,49378,noise,Belief threshold,shipped,6,4,49
+T6,49347,noise,SARSOP,shipped,6,4,68
+T6,49347,noise,SPRT,shipped,6,4,68
+T6,49347,noise,CUSUM,shipped,6,4,68
+T6,49347,noise,Belief threshold,shipped,6,4,68
+T6,49339,noise,SARSOP,shipped,6,4,70
+T6,49339,noise,SPRT,shipped,6,4,70
+T6,49339,noise,CUSUM,shipped,6,4,70
+T6,49339,noise,Belief threshold,shipped,6,4,70
+T6,49202,noise,SARSOP,shipped,6,4,51
+T6,49202,noise,SPRT,shipped,6,4,51
+T6,49202,noise,CUSUM,shipped,6,4,51
+T6,49202,noise,Belief threshold,shipped,6,4,51
+T6,49095,noise,SARSOP,rolled back,11,4,73
+T6,49095,noise,SPRT,rolled back,9,2,73
+T6,49095,noise,CUSUM,rolled back,9,3,73
+T6,49095,noise,Belief threshold,shipped,6,4,73
+T6,49086,noise,SARSOP,shipped,13,4,36
+T6,49086,noise,SPRT,shipped,10,4,36
+T6,49086,noise,CUSUM,shipped,8,4,36
+T6,49086,noise,Belief threshold,shipped,6,4,36
+T6,49077,noise,SARSOP,shipped,6,4,95
+T6,49077,noise,SPRT,shipped,6,4,95
+T6,49077,noise,CUSUM,shipped,6,4,95
+T6,49077,noise,Belief threshold,shipped,6,4,95
+T6,49075,noise,SARSOP,shipped,6,4,95
+T6,49075,noise,SPRT,shipped,6,4,95
+T6,49075,noise,CUSUM,shipped,6,4,95
+T6,49075,noise,Belief threshold,shipped,6,4,95
+T6,49073,noise,SARSOP,shipped,6,4,101
+T6,49073,noise,SPRT,shipped,6,4,101
+T6,49073,noise,CUSUM,shipped,6,4,101
+T6,49073,noise,Belief threshold,shipped,6,4,101
+T6,49072,noise,SARSOP,shipped,11,4,94
+T6,49072,noise,SPRT,shipped,10,4,94
+T6,49072,noise,CUSUM,shipped,6,4,94
+T6,49072,noise,Belief threshold,shipped,6,4,94
+T6,49066,noise,SARSOP,shipped,6,4,32
+T6,49066,noise,SPRT,shipped,6,4,32
+T6,49066,noise,CUSUM,shipped,6,4,32
+T6,49066,noise,Belief threshold,shipped,6,4,32
+T6,49030,noise,SARSOP,rolled back,5,3,51
+T6,49030,noise,SPRT,rolled back,5,1,51
+T6,49030,noise,CUSUM,rolled back,5,1,51
+T6,49030,noise,Belief threshold,rolled back,4,2,51
+T6,48947,noise,SARSOP,shipped,6,4,44
+T6,48947,noise,SPRT,shipped,6,4,44
+T6,48947,noise,CUSUM,shipped,6,4,44
+T6,48947,noise,Belief threshold,shipped,6,4,44
+T6,48878,noise,SARSOP,rolled back,19,4,84
+T6,48878,noise,SPRT,shipped,14,4,84
+T6,48878,noise,CUSUM,shipped,8,4,84
+T6,48878,noise,Belief threshold,shipped,6,4,84
+T6,48762,noise,SARSOP,shipped,6,4,26
+T6,48762,noise,SPRT,shipped,6,4,26
+T6,48762,noise,CUSUM,shipped,6,4,26
+T6,48762,noise,Belief threshold,shipped,6,4,26
+T6,48758,noise,SARSOP,shipped,6,4,53
+T6,48758,noise,SPRT,shipped,6,4,53
+T6,48758,noise,CUSUM,shipped,6,4,53
+T6,48758,noise,Belief threshold,shipped,6,4,53
+T6,48705,noise,SARSOP,rolled back,11,4,33
+T6,48705,noise,SPRT,rolled back,12,4,33
+T6,48705,noise,CUSUM,shipped,8,4,33
+T6,48705,noise,Belief threshold,shipped,6,4,33
+T6,48613,noise,SARSOP,shipped,6,4,42
+T6,48613,noise,SPRT,shipped,6,4,42
+T6,48613,noise,CUSUM,shipped,6,4,42
+T6,48613,noise,Belief threshold,shipped,6,4,42
+T6,48257,noise,SARSOP,shipped,6,4,10
+T6,48257,noise,SPRT,shipped,6,4,10
+T6,48257,noise,CUSUM,shipped,6,4,10
+T6,48257,noise,Belief threshold,shipped,6,4,10
+T6,48253,noise,SARSOP,shipped,6,4,37
+T6,48253,noise,SPRT,shipped,6,4,37
+T6,48253,noise,CUSUM,shipped,6,4,37
+T6,48253,noise,Belief threshold,shipped,6,4,37
+T6,48058,noise,SARSOP,rolled back,7,3,40
+T6,48058,noise,SPRT,rolled back,10,2,40
+T6,48058,noise,CUSUM,rolled back,7,2,40
+T6,48058,noise,Belief threshold,rolled back,5,3,40
+T6,48050,noise,SARSOP,shipped,6,4,49
+T6,48050,noise,SPRT,shipped,6,4,49
+T6,48050,noise,CUSUM,shipped,6,4,49
+T6,48050,noise,Belief threshold,shipped,6,4,49
+T6,48009,noise,SARSOP,rolled back,4,2,40
+T6,48009,noise,SPRT,rolled back,6,0,40
+T6,48009,noise,CUSUM,rolled back,5,1,40
+T6,48009,noise,Belief threshold,rolled back,3,1,40
+T6,47944,noise,SARSOP,rolled back,3,0,39
+T6,47944,noise,SPRT,rolled back,3,0,39
+T6,47944,noise,CUSUM,rolled back,3,0,39
+T6,47944,noise,Belief threshold,rolled back,2,0,39
+T6,47941,noise,SARSOP,shipped,23,4,29
+T6,47941,noise,SPRT,shipped,14,4,29
+T6,47941,noise,CUSUM,shipped,8,4,29
+T6,47941,noise,Belief threshold,shipped,6,4,29
+T6,47940,noise,SARSOP,shipped,6,4,49
+T6,47940,noise,SPRT,shipped,6,4,49
+T6,47940,noise,CUSUM,shipped,6,4,49
+T6,47940,noise,Belief threshold,shipped,6,4,49
+T6,47939,noise,SARSOP,shipped,6,4,49
+T6,47939,noise,SPRT,shipped,6,4,49
+T6,47939,noise,CUSUM,shipped,6,4,49
+T6,47939,noise,Belief threshold,shipped,6,4,49
+T6,47938,noise,SARSOP,shipped,14,4,64
+T6,47938,noise,SPRT,shipped,10,4,64
+T6,47938,noise,CUSUM,shipped,8,4,64
+T6,47938,noise,Belief threshold,shipped,6,4,64
+T6,47936,noise,SARSOP,shipped,6,4,49
+T6,47936,noise,SPRT,shipped,6,4,49
+T6,47936,noise,CUSUM,shipped,6,4,49
+T6,47936,noise,Belief threshold,shipped,6,4,49
+T6,47934,noise,SARSOP,shipped,6,4,57
+T6,47934,noise,SPRT,shipped,6,4,57
+T6,47934,noise,CUSUM,shipped,6,4,57
+T6,47934,noise,Belief threshold,shipped,6,4,57
+T6,47933,noise,SARSOP,shipped,6,4,58
+T6,47933,noise,SPRT,shipped,6,4,58
+T6,47933,noise,CUSUM,shipped,6,4,58
+T6,47933,noise,Belief threshold,shipped,6,4,58
+T6,47710,noise,SARSOP,shipped,6,4,35
+T6,47710,noise,SPRT,shipped,6,4,35
+T6,47710,noise,CUSUM,shipped,6,4,35
+T6,47710,noise,Belief threshold,shipped,6,4,35
+T6,47703,noise,SARSOP,shipped,6,4,52
+T6,47703,noise,SPRT,shipped,6,4,52
+T6,47703,noise,CUSUM,shipped,6,4,52
+T6,47703,noise,Belief threshold,shipped,6,4,52
+T6b,54305,bad,SARSOP,shipped,6,4,290
+T6b,54305,bad,SPRT,shipped,6,4,290
+T6b,54305,bad,CUSUM,shipped,6,4,290
+T6b,54305,bad,Belief threshold,shipped,6,4,290
+T6b,49621,bad,SARSOP,shipped,6,4,120
+T6b,49621,bad,SPRT,shipped,6,4,120
+T6b,49621,bad,CUSUM,shipped,6,4,120
+T6b,49621,bad,Belief threshold,shipped,6,4,120
+T6b,49553,bad,SARSOP,rolled back,8,4,352
+T6b,49553,bad,SPRT,rolled back,8,4,352
+T6b,49553,bad,CUSUM,rolled back,8,4,352
+T6b,49553,bad,Belief threshold,shipped,6,4,352
+T6b,49414,bad,SARSOP,shipped,20,4,171
+T6b,49414,bad,SPRT,shipped,14,4,171
+T6b,49414,bad,CUSUM,shipped,6,4,171
+T6b,49414,bad,Belief threshold,shipped,6,4,171
+T6b,46867,bad,SARSOP,shipped,6,4,59
+T6b,46867,bad,SPRT,shipped,6,4,59
+T6b,46867,bad,CUSUM,shipped,6,4,59
+T6b,46867,bad,Belief threshold,shipped,6,4,59
+T6b,46450,bad,SARSOP,shipped,13,4,255
+T6b,46450,bad,SPRT,shipped,10,4,255
+T6b,46450,bad,CUSUM,shipped,8,4,255
+T6b,46450,bad,Belief threshold,shipped,6,4,255
+T6b,46416,bad,SARSOP,shipped,6,4,25
+T6b,46416,bad,SPRT,shipped,6,4,25
+T6b,46416,bad,CUSUM,shipped,6,4,25
+T6b,46416,bad,Belief threshold,shipped,6,4,25
+T6b,50481,bad,SARSOP,shipped,6,4,179
+T6b,50481,bad,SPRT,shipped,6,4,179
+T6b,50481,bad,CUSUM,shipped,6,4,179
+T6b,50481,bad,Belief threshold,shipped,6,4,179
+T6b,49727,bad,SARSOP,rolled back,7,4,315
+T6b,49727,bad,SPRT,rolled back,14,3,315
+T6b,49727,bad,CUSUM,rolled back,9,4,315
+T6b,49727,bad,Belief threshold,rolled back,6,4,315
+T6b,47173,bad,SARSOP,shipped,6,4,40
+T6b,47173,bad,SPRT,shipped,6,4,40
+T6b,47173,bad,CUSUM,shipped,6,4,40
+T6b,47173,bad,Belief threshold,shipped,6,4,40
+T6b,47150,bad,SARSOP,rolled back,4,2,104
+T6b,47150,bad,SPRT,rolled back,6,0,104
+T6b,47150,bad,CUSUM,rolled back,5,1,104
+T6b,47150,bad,Belief threshold,rolled back,3,1,104
+T6b,46328,bad,SARSOP,shipped,6,4,180
+T6b,46328,bad,SPRT,shipped,6,4,180
+T6b,46328,bad,CUSUM,shipped,6,4,180
+T6b,46328,bad,Belief threshold,shipped,6,4,180
+T6b,53980,noise,SARSOP,shipped,6,4,34
+T6b,53980,noise,SPRT,shipped,6,4,34
+T6b,53980,noise,CUSUM,shipped,6,4,34
+T6b,53980,noise,Belief threshold,shipped,6,4,34
+T6b,53839,noise,SARSOP,shipped,6,4,37
+T6b,53839,noise,SPRT,shipped,6,4,37
+T6b,53839,noise,CUSUM,shipped,6,4,37
+T6b,53839,noise,Belief threshold,shipped,6,4,37
+T6b,53804,noise,SARSOP,shipped,6,4,164
+T6b,53804,noise,SPRT,shipped,6,4,164
+T6b,53804,noise,CUSUM,shipped,6,4,164
+T6b,53804,noise,Belief threshold,shipped,6,4,164
+T6b,53797,noise,SARSOP,shipped,6,4,161
+T6b,53797,noise,SPRT,shipped,6,4,161
+T6b,53797,noise,CUSUM,shipped,6,4,161
+T6b,53797,noise,Belief threshold,shipped,6,4,161
+T6b,53778,noise,SARSOP,shipped,6,4,128
+T6b,53778,noise,SPRT,shipped,6,4,128
+T6b,53778,noise,CUSUM,shipped,6,4,128
+T6b,53778,noise,Belief threshold,shipped,6,4,128
+T6b,53727,noise,SARSOP,shipped,6,4,77
+T6b,53727,noise,SPRT,shipped,6,4,77
+T6b,53727,noise,CUSUM,shipped,6,4,77
+T6b,53727,noise,Belief threshold,shipped,6,4,77
+T6b,53573,noise,SARSOP,shipped,6,4,216
+T6b,53573,noise,SPRT,shipped,6,4,216
+T6b,53573,noise,CUSUM,shipped,6,4,216
+T6b,53573,noise,Belief threshold,shipped,6,4,216
+T6b,53464,noise,SARSOP,shipped,6,4,85
+T6b,53464,noise,SPRT,shipped,6,4,85
+T6b,53464,noise,CUSUM,shipped,6,4,85
+T6b,53464,noise,Belief threshold,shipped,6,4,85
+T6b,53222,noise,SARSOP,shipped,6,4,94
+T6b,53222,noise,SPRT,shipped,6,4,94
+T6b,53222,noise,CUSUM,shipped,6,4,94
+T6b,53222,noise,Belief threshold,shipped,6,4,94
+T6b,52813,noise,SARSOP,shipped,6,4,28
+T6b,52813,noise,SPRT,shipped,6,4,28
+T6b,52813,noise,CUSUM,shipped,6,4,28
+T6b,52813,noise,Belief threshold,shipped,6,4,28
+T6b,52761,noise,SARSOP,shipped,6,4,165
+T6b,52761,noise,SPRT,shipped,6,4,165
+T6b,52761,noise,CUSUM,shipped,6,4,165
+T6b,52761,noise,Belief threshold,shipped,6,4,165
+T6b,52589,noise,SARSOP,rolled back,3,0,16
+T6b,52589,noise,SPRT,rolled back,3,0,16
+T6b,52589,noise,CUSUM,rolled back,3,0,16
+T6b,52589,noise,Belief threshold,rolled back,2,0,16
+T6b,52266,noise,SARSOP,rolled back,3,0,91
+T6b,52266,noise,SPRT,rolled back,3,0,91
+T6b,52266,noise,CUSUM,rolled back,3,0,91
+T6b,52266,noise,Belief threshold,rolled back,2,0,91
+T6b,52217,noise,SARSOP,shipped,6,4,111
+T6b,52217,noise,SPRT,shipped,6,4,111
+T6b,52217,noise,CUSUM,shipped,6,4,111
+T6b,52217,noise,Belief threshold,shipped,6,4,111
+T6b,52006,noise,SARSOP,rolled back,3,0,96
+T6b,52006,noise,SPRT,rolled back,3,0,96
+T6b,52006,noise,CUSUM,rolled back,3,0,96
+T6b,52006,noise,Belief threshold,rolled back,2,0,96
+T6b,51917,noise,SARSOP,shipped,6,4,56
+T6b,51917,noise,SPRT,shipped,6,4,56
+T6b,51917,noise,CUSUM,shipped,6,4,56
+T6b,51917,noise,Belief threshold,shipped,6,4,56
+T6b,51904,noise,SARSOP,rolled back,3,0,106
+T6b,51904,noise,SPRT,rolled back,3,0,106
+T6b,51904,noise,CUSUM,rolled back,3,0,106
+T6b,51904,noise,Belief threshold,rolled back,2,0,106
+T6b,51902,noise,SARSOP,rolled back,9,4,29
+T6b,51902,noise,SPRT,rolled back,6,0,29
+T6b,51902,noise,CUSUM,rolled back,6,0,29
+T6b,51902,noise,Belief threshold,rolled back,2,0,29
+T6b,51896,noise,SARSOP,shipped,6,4,39
+T6b,51896,noise,SPRT,shipped,6,4,39
+T6b,51896,noise,CUSUM,shipped,6,4,39
+T6b,51896,noise,Belief threshold,shipped,6,4,39
+T6b,51883,noise,SARSOP,rolled back,3,0,127
+T6b,51883,noise,SPRT,rolled back,3,0,127
+T6b,51883,noise,CUSUM,rolled back,3,0,127
+T6b,51883,noise,Belief threshold,rolled back,2,0,127
+T6b,51877,noise,SARSOP,shipped,6,4,76
+T6b,51877,noise,SPRT,shipped,6,4,76
+T6b,51877,noise,CUSUM,shipped,6,4,76
+T6b,51877,noise,Belief threshold,shipped,6,4,76
+T6b,51869,noise,SARSOP,rolled back,5,2,153
+T6b,51869,noise,SPRT,rolled back,6,0,153
+T6b,51869,noise,CUSUM,rolled back,5,1,153
+T6b,51869,noise,Belief threshold,rolled back,3,1,153
+T6b,51838,noise,SARSOP,rolled back,3,0,225
+T6b,51838,noise,SPRT,rolled back,3,0,225
+T6b,51838,noise,CUSUM,rolled back,3,0,225
+T6b,51838,noise,Belief threshold,rolled back,2,0,225
+T6b,51187,noise,SARSOP,shipped,6,4,48
+T6b,51187,noise,SPRT,shipped,6,4,48
+T6b,51187,noise,CUSUM,shipped,6,4,48
+T6b,51187,noise,Belief threshold,shipped,6,4,48
+T6b,50982,noise,SARSOP,rolled back,8,4,67
+T6b,50982,noise,SPRT,rolled back,7,3,67
+T6b,50982,noise,CUSUM,rolled back,7,3,67
+T6b,50982,noise,Belief threshold,rolled back,6,4,67
+T6b,50254,noise,SARSOP,shipped,6,4,66
+T6b,50254,noise,SPRT,shipped,6,4,66
+T6b,50254,noise,CUSUM,shipped,6,4,66
+T6b,50254,noise,Belief threshold,shipped,6,4,66
+T6b,50189,noise,SARSOP,rolled back,3,0,60
+T6b,50189,noise,SPRT,rolled back,3,0,60
+T6b,50189,noise,CUSUM,rolled back,3,0,60
+T6b,50189,noise,Belief threshold,rolled back,2,0,60
+T6b,49211,noise,SARSOP,rolled back,3,0,13
+T6b,49211,noise,SPRT,rolled back,3,0,13
+T6b,49211,noise,CUSUM,rolled back,3,0,13
+T6b,49211,noise,Belief threshold,rolled back,2,0,13
+T6b,48962,noise,SARSOP,shipped,6,4,142
+T6b,48962,noise,SPRT,shipped,6,4,142
+T6b,48962,noise,CUSUM,shipped,6,4,142
+T6b,48962,noise,Belief threshold,shipped,6,4,142
+T6b,48874,noise,SARSOP,shipped,11,4,86
+T6b,48874,noise,SPRT,shipped,10,4,86
+T6b,48874,noise,CUSUM,shipped,6,4,86
+T6b,48874,noise,Belief threshold,shipped,6,4,86
+T6b,47691,noise,SARSOP,shipped,6,4,130
+T6b,47691,noise,SPRT,shipped,6,4,130
+T6b,47691,noise,CUSUM,shipped,6,4,130
+T6b,47691,noise,Belief threshold,shipped,6,4,130
+T6b,51014,bad,SARSOP,rolled back,5,3,41
+T6b,51014,bad,SPRT,rolled back,5,1,41
+T6b,51014,bad,CUSUM,rolled back,5,1,41
+T6b,51014,bad,Belief threshold,rolled back,4,2,41
+T6b,48349,bad,SARSOP,shipped,6,4,27
+T6b,48349,bad,SPRT,shipped,6,4,27
+T6b,48349,bad,CUSUM,shipped,6,4,27
+T6b,48349,bad,Belief threshold,shipped,6,4,27
+T6b,46987,bad,SARSOP,rolled back,8,3,25
+T6b,46987,bad,SPRT,rolled back,6,2,25
+T6b,46987,bad,CUSUM,rolled back,6,2,25
+T6b,46987,bad,Belief threshold,rolled back,5,3,25
+T6b,46469,bad,SARSOP,shipped,6,4,17
+T6b,46469,bad,SPRT,shipped,6,4,17
+T6b,46469,bad,CUSUM,shipped,6,4,17
+T6b,46469,bad,Belief threshold,shipped,6,4,17
+T6b,53379,noise,SARSOP,shipped,6,4,76
+T6b,53379,noise,SPRT,shipped,6,4,76
+T6b,53379,noise,CUSUM,shipped,6,4,76
+T6b,53379,noise,Belief threshold,shipped,6,4,76
+T6b,47963,noise,SARSOP,rolled back,7,4,15
+T6b,47963,noise,SPRT,rolled back,8,2,15
+T6b,47963,noise,CUSUM,rolled back,7,2,15
+T6b,47963,noise,Belief threshold,rolled back,6,4,15
+T6b,54384,bad,SARSOP,shipped,6,4,26
+T6b,54384,bad,SPRT,shipped,6,4,26
+T6b,54384,bad,CUSUM,shipped,6,4,26
+T6b,54384,bad,Belief threshold,shipped,6,4,26
+T6b,54349,bad,SARSOP,shipped,6,4,22
+T6b,54349,bad,SPRT,shipped,6,4,22
+T6b,54349,bad,CUSUM,shipped,6,4,22
+T6b,54349,bad,Belief threshold,shipped,6,4,22
+T6b,50595,bad,SARSOP,rolled back,5,1,16
+T6b,50595,bad,SPRT,rolled back,3,0,16
+T6b,50595,bad,CUSUM,rolled back,3,1,16
+T6b,50595,bad,Belief threshold,rolled back,3,1,16
+T6b,48210,bad,SARSOP,rolled back,9,4,105
+T6b,48210,bad,SPRT,rolled back,36,4,105
+T6b,48210,bad,CUSUM,rolled back,11,4,105
+T6b,48210,bad,Belief threshold,shipped,6,4,105
+T6b,47456,bad,SARSOP,rolled back,6,3,27
+T6b,47456,bad,SPRT,rolled back,9,1,27
+T6b,47456,bad,CUSUM,rolled back,9,1,27
+T6b,47456,bad,Belief threshold,rolled back,5,3,27
+T6b,47447,bad,SARSOP,shipped,6,4,91
+T6b,47447,bad,SPRT,shipped,6,4,91
+T6b,47447,bad,CUSUM,shipped,6,4,91
+T6b,47447,bad,Belief threshold,shipped,6,4,91
+T6b,46570,bad,SARSOP,rolled back,5,3,49
+T6b,46570,bad,SPRT,rolled back,18,2,49
+T6b,46570,bad,CUSUM,rolled back,7,1,49
+T6b,46570,bad,Belief threshold,rolled back,3,1,49
+T6b,50360,bad,SARSOP,shipped,6,4,49
+T6b,50360,bad,SPRT,shipped,6,4,49
+T6b,50360,bad,CUSUM,shipped,6,4,49
+T6b,50360,bad,Belief threshold,shipped,6,4,49
+T6b,48159,bad,SARSOP,rolled back,4,2,45
+T6b,48159,bad,SPRT,rolled back,6,0,45
+T6b,48159,bad,CUSUM,rolled back,5,1,45
+T6b,48159,bad,Belief threshold,rolled back,3,1,45
+T6b,48019,bad,SARSOP,shipped,6,4,36
+T6b,48019,bad,SPRT,shipped,6,4,36
+T6b,48019,bad,CUSUM,shipped,6,4,36
+T6b,48019,bad,Belief threshold,shipped,6,4,36
+T6b,47918,bad,SARSOP,rolled back,5,3,54
+T6b,47918,bad,SPRT,rolled back,20,0,54
+T6b,47918,bad,CUSUM,rolled back,6,2,54
+T6b,47918,bad,Belief threshold,rolled back,4,2,54
+T6b,46932,bad,SARSOP,shipped,6,4,72
+T6b,46932,bad,SPRT,shipped,6,4,72
+T6b,46932,bad,CUSUM,shipped,6,4,72
+T6b,46932,bad,Belief threshold,shipped,6,4,72
+T6b,46890,bad,SARSOP,rolled back,3,0,31
+T6b,46890,bad,SPRT,rolled back,3,0,31
+T6b,46890,bad,CUSUM,rolled back,3,0,31
+T6b,46890,bad,Belief threshold,rolled back,2,0,31
+T6b,46768,bad,SARSOP,rolled back,6,3,9
+T6b,46768,bad,SPRT,rolled back,7,1,9
+T6b,46768,bad,CUSUM,rolled back,7,1,9
+T6b,46768,bad,Belief threshold,rolled back,4,2,9
+T6b,46454,bad,SARSOP,shipped,6,4,107
+T6b,46454,bad,SPRT,shipped,6,4,107
+T6b,46454,bad,CUSUM,shipped,6,4,107
+T6b,46454,bad,Belief threshold,shipped,6,4,107
+T6b,54774,noise,SARSOP,shipped,6,4,135
+T6b,54774,noise,SPRT,shipped,6,4,135
+T6b,54774,noise,CUSUM,shipped,6,4,135
+T6b,54774,noise,Belief threshold,shipped,6,4,135
+T6b,54694,noise,SARSOP,shipped,6,4,45
+T6b,54694,noise,SPRT,shipped,6,4,45
+T6b,54694,noise,CUSUM,shipped,6,4,45
+T6b,54694,noise,Belief threshold,shipped,6,4,45
+T6b,54571,noise,SARSOP,shipped,6,4,17
+T6b,54571,noise,SPRT,shipped,6,4,17
+T6b,54571,noise,CUSUM,shipped,6,4,17
+T6b,54571,noise,Belief threshold,shipped,6,4,17
+T6b,54568,noise,SARSOP,truncated,12,4,12
+T6b,54568,noise,SPRT,shipped,10,4,12
+T6b,54568,noise,CUSUM,shipped,8,4,12
+T6b,54568,noise,Belief threshold,shipped,6,4,12
+T6b,54559,noise,SARSOP,shipped,6,4,99
+T6b,54559,noise,SPRT,shipped,6,4,99
+T6b,54559,noise,CUSUM,shipped,6,4,99
+T6b,54559,noise,Belief threshold,shipped,6,4,99
+T6b,54558,noise,SARSOP,shipped,6,4,97
+T6b,54558,noise,SPRT,shipped,6,4,97
+T6b,54558,noise,CUSUM,shipped,6,4,97
+T6b,54558,noise,Belief threshold,shipped,6,4,97
+T6b,54529,noise,SARSOP,shipped,6,4,60
+T6b,54529,noise,SPRT,shipped,6,4,60
+T6b,54529,noise,CUSUM,shipped,6,4,60
+T6b,54529,noise,Belief threshold,shipped,6,4,60
+T6b,54526,noise,SARSOP,shipped,6,4,91
+T6b,54526,noise,SPRT,shipped,6,4,91
+T6b,54526,noise,CUSUM,shipped,6,4,91
+T6b,54526,noise,Belief threshold,shipped,6,4,91
+T6b,54525,noise,SARSOP,shipped,6,4,83
+T6b,54525,noise,SPRT,shipped,6,4,83
+T6b,54525,noise,CUSUM,shipped,6,4,83
+T6b,54525,noise,Belief threshold,shipped,6,4,83
+T6b,54396,noise,SARSOP,shipped,6,4,30
+T6b,54396,noise,SPRT,shipped,6,4,30
+T6b,54396,noise,CUSUM,shipped,6,4,30
+T6b,54396,noise,Belief threshold,shipped,6,4,30
+T6b,54366,noise,SARSOP,shipped,6,4,189
+T6b,54366,noise,SPRT,shipped,6,4,189
+T6b,54366,noise,CUSUM,shipped,6,4,189
+T6b,54366,noise,Belief threshold,shipped,6,4,189
+T6b,54321,noise,SARSOP,shipped,6,4,26
+T6b,54321,noise,SPRT,shipped,6,4,26
+T6b,54321,noise,CUSUM,shipped,6,4,26
+T6b,54321,noise,Belief threshold,shipped,6,4,26
+T6b,54312,noise,SARSOP,shipped,6,4,94
+T6b,54312,noise,SPRT,shipped,6,4,94
+T6b,54312,noise,CUSUM,shipped,6,4,94
+T6b,54312,noise,Belief threshold,shipped,6,4,94
+T6b,54154,noise,SARSOP,shipped,6,4,70
+T6b,54154,noise,SPRT,shipped,6,4,70
+T6b,54154,noise,CUSUM,shipped,6,4,70
+T6b,54154,noise,Belief threshold,shipped,6,4,70
+T6b,54078,noise,SARSOP,shipped,6,4,40
+T6b,54078,noise,SPRT,shipped,6,4,40
+T6b,54078,noise,CUSUM,shipped,6,4,40
+T6b,54078,noise,Belief threshold,shipped,6,4,40
+T6b,54040,noise,SARSOP,shipped,6,4,155
+T6b,54040,noise,SPRT,shipped,6,4,155
+T6b,54040,noise,CUSUM,shipped,6,4,155
+T6b,54040,noise,Belief threshold,shipped,6,4,155
+T6b,54009,noise,SARSOP,shipped,6,4,42
+T6b,54009,noise,SPRT,shipped,6,4,42
+T6b,54009,noise,CUSUM,shipped,6,4,42
+T6b,54009,noise,Belief threshold,shipped,6,4,42
+T6b,53961,noise,SARSOP,rolled back,4,2,157
+T6b,53961,noise,SPRT,rolled back,10,0,157
+T6b,53961,noise,CUSUM,rolled back,9,1,157
+T6b,53961,noise,Belief threshold,rolled back,3,1,157
+T6b,53853,noise,SARSOP,shipped,6,4,31
+T6b,53853,noise,SPRT,shipped,6,4,31
+T6b,53853,noise,CUSUM,shipped,6,4,31
+T6b,53853,noise,Belief threshold,shipped,6,4,31
+T6b,53838,noise,SARSOP,shipped,24,4,41
+T6b,53838,noise,SPRT,shipped,14,4,41
+T6b,53838,noise,CUSUM,shipped,8,4,41
+T6b,53838,noise,Belief threshold,shipped,6,4,41
+T6b,53701,noise,SARSOP,shipped,6,4,20
+T6b,53701,noise,SPRT,shipped,6,4,20
+T6b,53701,noise,CUSUM,shipped,6,4,20
+T6b,53701,noise,Belief threshold,shipped,6,4,20
+T6b,53696,noise,SARSOP,shipped,6,4,83
+T6b,53696,noise,SPRT,shipped,6,4,83
+T6b,53696,noise,CUSUM,shipped,6,4,83
+T6b,53696,noise,Belief threshold,shipped,6,4,83
+T6b,53621,noise,SARSOP,shipped,6,4,37
+T6b,53621,noise,SPRT,shipped,6,4,37
+T6b,53621,noise,CUSUM,shipped,6,4,37
+T6b,53621,noise,Belief threshold,shipped,6,4,37
+T6b,53561,noise,SARSOP,shipped,11,4,77
+T6b,53561,noise,SPRT,shipped,10,4,77
+T6b,53561,noise,CUSUM,shipped,6,4,77
+T6b,53561,noise,Belief threshold,shipped,6,4,77
+T6b,53557,noise,SARSOP,shipped,23,4,78
+T6b,53557,noise,SPRT,shipped,10,4,78
+T6b,53557,noise,CUSUM,shipped,8,4,78
+T6b,53557,noise,Belief threshold,shipped,6,4,78
+T6b,53555,noise,SARSOP,rolled back,5,3,23
+T6b,53555,noise,SPRT,rolled back,5,1,23
+T6b,53555,noise,CUSUM,rolled back,5,1,23
+T6b,53555,noise,Belief threshold,rolled back,4,2,23
+T6b,53526,noise,SARSOP,shipped,6,4,22
+T6b,53526,noise,SPRT,shipped,6,4,22
+T6b,53526,noise,CUSUM,shipped,6,4,22
+T6b,53526,noise,Belief threshold,shipped,6,4,22
+T6b,53525,noise,SARSOP,shipped,6,4,28
+T6b,53525,noise,SPRT,shipped,6,4,28
+T6b,53525,noise,CUSUM,shipped,6,4,28
+T6b,53525,noise,Belief threshold,shipped,6,4,28
+T6b,53524,noise,SARSOP,shipped,6,4,29
+T6b,53524,noise,SPRT,shipped,6,4,29
+T6b,53524,noise,CUSUM,shipped,6,4,29
+T6b,53524,noise,Belief threshold,shipped,6,4,29
+T6b,53523,noise,SARSOP,shipped,6,4,23
+T6b,53523,noise,SPRT,shipped,6,4,23
+T6b,53523,noise,CUSUM,shipped,6,4,23
+T6b,53523,noise,Belief threshold,shipped,6,4,23
+T6b,53503,noise,SARSOP,shipped,6,4,30
+T6b,53503,noise,SPRT,shipped,6,4,30
+T6b,53503,noise,CUSUM,shipped,6,4,30
+T6b,53503,noise,Belief threshold,shipped,6,4,30
+T6b,53173,noise,SARSOP,rolled back,6,3,37
+T6b,53173,noise,SPRT,rolled back,6,2,37
+T6b,53173,noise,CUSUM,rolled back,6,2,37
+T6b,53173,noise,Belief threshold,rolled back,5,3,37
+T6b,53166,noise,SARSOP,shipped,6,4,100
+T6b,53166,noise,SPRT,shipped,6,4,100
+T6b,53166,noise,CUSUM,shipped,6,4,100
+T6b,53166,noise,Belief threshold,shipped,6,4,100
+T6b,53165,noise,SARSOP,shipped,6,4,91
+T6b,53165,noise,SPRT,shipped,6,4,91
+T6b,53165,noise,CUSUM,shipped,6,4,91
+T6b,53165,noise,Belief threshold,shipped,6,4,91
+T6b,53164,noise,SARSOP,shipped,6,4,74
+T6b,53164,noise,SPRT,shipped,6,4,74
+T6b,53164,noise,CUSUM,shipped,6,4,74
+T6b,53164,noise,Belief threshold,shipped,6,4,74
+T6b,52634,noise,SARSOP,shipped,6,4,71
+T6b,52634,noise,SPRT,shipped,6,4,71
+T6b,52634,noise,CUSUM,shipped,6,4,71
+T6b,52634,noise,Belief threshold,shipped,6,4,71
+T6b,52631,noise,SARSOP,shipped,6,4,88
+T6b,52631,noise,SPRT,shipped,6,4,88
+T6b,52631,noise,CUSUM,shipped,6,4,88
+T6b,52631,noise,Belief threshold,shipped,6,4,88
+T6b,52249,noise,SARSOP,truncated,18,4,18
+T6b,52249,noise,SPRT,truncated,18,0,18
+T6b,52249,noise,CUSUM,shipped,9,4,18
+T6b,52249,noise,Belief threshold,rolled back,4,2,18
+T6b,51961,noise,SARSOP,shipped,6,4,18
+T6b,51961,noise,SPRT,shipped,6,4,18
+T6b,51961,noise,CUSUM,shipped,6,4,18
+T6b,51961,noise,Belief threshold,shipped,6,4,18
+T6b,51292,noise,SARSOP,shipped,6,4,37
+T6b,51292,noise,SPRT,shipped,6,4,37
+T6b,51292,noise,CUSUM,shipped,6,4,37
+T6b,51292,noise,Belief threshold,shipped,6,4,37
+T6b,51262,noise,SARSOP,shipped,6,4,62
+T6b,51262,noise,SPRT,shipped,6,4,62
+T6b,51262,noise,CUSUM,shipped,6,4,62
+T6b,51262,noise,Belief threshold,shipped,6,4,62
+T6b,51233,noise,SARSOP,shipped,6,4,16
+T6b,51233,noise,SPRT,shipped,6,4,16
+T6b,51233,noise,CUSUM,shipped,6,4,16
+T6b,51233,noise,Belief threshold,shipped,6,4,16
+T6b,50379,noise,SARSOP,shipped,6,4,32
+T6b,50379,noise,SPRT,shipped,6,4,32
+T6b,50379,noise,CUSUM,shipped,6,4,32
+T6b,50379,noise,Belief threshold,shipped,6,4,32
+T6b,50370,noise,SARSOP,rolled back,5,3,50
+T6b,50370,noise,SPRT,rolled back,5,1,50
+T6b,50370,noise,CUSUM,rolled back,5,1,50
+T6b,50370,noise,Belief threshold,rolled back,4,2,50
+T6b,48542,noise,SARSOP,shipped,6,4,63
+T6b,48542,noise,SPRT,shipped,6,4,63
+T6b,48542,noise,CUSUM,shipped,6,4,63
+T6b,48542,noise,Belief threshold,shipped,6,4,63
+T6b,48539,noise,SARSOP,rolled back,5,2,44
+T6b,48539,noise,SPRT,rolled back,4,0,44
+T6b,48539,noise,CUSUM,rolled back,4,1,44
+T6b,48539,noise,Belief threshold,rolled back,3,1,44
+T6b,47433,bad,SARSOP,shipped,6,4,50
+T6b,47433,bad,SPRT,shipped,6,4,50
+T6b,47433,bad,CUSUM,shipped,6,4,50
+T6b,47433,bad,Belief threshold,shipped,6,4,50
+T6b,50386,bad,SARSOP,rolled back,6,3,32
+T6b,50386,bad,SPRT,rolled back,11,1,32
+T6b,50386,bad,CUSUM,rolled back,7,1,32
+T6b,50386,bad,Belief threshold,rolled back,3,1,32
+T6b,50363,bad,SARSOP,rolled back,5,3,18
+T6b,50363,bad,SPRT,rolled back,5,1,18
+T6b,50363,bad,CUSUM,rolled back,5,1,18
+T6b,50363,bad,Belief threshold,rolled back,4,2,18
+T6b,48061,bad,SARSOP,rolled back,4,2,25
+T6b,48061,bad,SPRT,rolled back,14,0,25
+T6b,48061,bad,CUSUM,rolled back,5,1,25
+T6b,48061,bad,Belief threshold,rolled back,3,1,25
+T6b,47343,bad,SARSOP,rolled back,4,2,17
+T6b,47343,bad,SPRT,rolled back,6,0,17
+T6b,47343,bad,CUSUM,rolled back,5,1,17
+T6b,47343,bad,Belief threshold,rolled back,3,1,17
+T6b,47029,bad,SARSOP,rolled back,4,2,11
+T6b,47029,bad,SPRT,rolled back,5,0,11
+T6b,47029,bad,CUSUM,rolled back,5,1,11
+T6b,47029,bad,Belief threshold,rolled back,3,1,11
+T6b,46927,bad,SARSOP,rolled back,4,0,21
+T6b,46927,bad,SPRT,rolled back,3,0,21
+T6b,46927,bad,CUSUM,rolled back,3,0,21
+T6b,46927,bad,Belief threshold,rolled back,2,0,21
+T6b,54752,noise,SARSOP,rolled back,3,0,39
+T6b,54752,noise,SPRT,rolled back,3,0,39
+T6b,54752,noise,CUSUM,rolled back,3,0,39
+T6b,54752,noise,Belief threshold,rolled back,2,0,39
+T6b,54642,noise,SARSOP,shipped,6,4,58
+T6b,54642,noise,SPRT,shipped,6,4,58
+T6b,54642,noise,CUSUM,shipped,6,4,58
+T6b,54642,noise,Belief threshold,shipped,6,4,58
+T6b,54627,noise,SARSOP,shipped,6,4,68
+T6b,54627,noise,SPRT,shipped,6,4,68
+T6b,54627,noise,CUSUM,shipped,6,4,68
+T6b,54627,noise,Belief threshold,shipped,6,4,68
+T6b,54626,noise,SARSOP,shipped,6,4,69
+T6b,54626,noise,SPRT,shipped,6,4,69
+T6b,54626,noise,CUSUM,shipped,6,4,69
+T6b,54626,noise,Belief threshold,shipped,6,4,69
+T6b,54625,noise,SARSOP,shipped,6,4,71
+T6b,54625,noise,SPRT,shipped,6,4,71
+T6b,54625,noise,CUSUM,shipped,6,4,71
+T6b,54625,noise,Belief threshold,shipped,6,4,71
+T6b,52588,noise,SARSOP,rolled back,6,3,10
+T6b,52588,noise,SPRT,rolled back,4,1,10
+T6b,52588,noise,CUSUM,rolled back,4,1,10
+T6b,52588,noise,Belief threshold,rolled back,5,3,10
+T6b,51839,noise,SARSOP,rolled back,3,0,34
+T6b,51839,noise,SPRT,rolled back,3,0,34
+T6b,51839,noise,CUSUM,rolled back,3,0,34
+T6b,51839,noise,Belief threshold,rolled back,2,0,34
+T6b,51770,noise,SARSOP,rolled back,4,1,11
+T6b,51770,noise,SPRT,rolled back,3,0,11
+T6b,51770,noise,CUSUM,rolled back,3,1,11
+T6b,51770,noise,Belief threshold,rolled back,3,1,11
+T6b,50721,noise,SARSOP,shipped,6,4,28
+T6b,50721,noise,SPRT,shipped,6,4,28
+T6b,50721,noise,CUSUM,shipped,6,4,28
+T6b,50721,noise,Belief threshold,shipped,6,4,28
+T6b,49044,noise,SARSOP,rolled back,5,1,8
+T6b,49044,noise,SPRT,rolled back,3,0,8
+T6b,49044,noise,CUSUM,rolled back,3,1,8
+T6b,49044,noise,Belief threshold,rolled back,3,1,8
+T6b,48959,noise,SARSOP,rolled back,4,2,22
+T6b,48959,noise,SPRT,rolled back,6,0,22
+T6b,48959,noise,CUSUM,rolled back,5,1,22
+T6b,48959,noise,Belief threshold,rolled back,3,1,22
+T6b,48537,noise,SARSOP,rolled back,3,0,41
+T6b,48537,noise,SPRT,rolled back,3,0,41
+T6b,48537,noise,CUSUM,rolled back,3,0,41
+T6b,48537,noise,Belief threshold,rolled back,2,0,41
+T6b,48065,noise,SARSOP,shipped,6,4,53
+T6b,48065,noise,SPRT,shipped,6,4,53
+T6b,48065,noise,CUSUM,shipped,6,4,53
+T6b,48065,noise,Belief threshold,shipped,6,4,53
+T6h,9,noise,SARSOP,shipped,6,4,46
+T6h,9,noise,SPRT,shipped,6,4,46
+T6h,9,noise,CUSUM,shipped,6,4,46
+T6h,9,noise,Belief threshold,shipped,6,4,46
+T6h,39,noise,SARSOP,rolled back,11,4,29
+T6h,39,noise,SPRT,rolled back,13,4,29
+T6h,39,noise,CUSUM,shipped,8,4,29
+T6h,39,noise,Belief threshold,shipped,6,4,29
+T6h,59,noise,SARSOP,rolled back,3,0,50
+T6h,59,noise,SPRT,rolled back,3,0,50
+T6h,59,noise,CUSUM,rolled back,3,0,50
+T6h,59,noise,Belief threshold,rolled back,2,0,50
+T6h,42342,noise,SARSOP,shipped,6,4,48
+T6h,42342,noise,SPRT,shipped,6,4,48
+T6h,42342,noise,CUSUM,shipped,6,4,48
+T6h,42342,noise,Belief threshold,shipped,6,4,48
+T6h,63,noise,SARSOP,shipped,11,4,30
+T6h,63,noise,SPRT,shipped,10,4,30
+T6h,63,noise,CUSUM,shipped,6,4,30
+T6h,63,noise,Belief threshold,shipped,6,4,30
+T6h,84,noise,SARSOP,shipped,6,4,34
+T6h,84,noise,SPRT,shipped,6,4,34
+T6h,84,noise,CUSUM,shipped,6,4,34
+T6h,84,noise,Belief threshold,shipped,6,4,34
+T6h,85,noise,SARSOP,shipped,6,4,34
+T6h,85,noise,SPRT,shipped,6,4,34
+T6h,85,noise,CUSUM,shipped,6,4,34
+T6h,85,noise,Belief threshold,shipped,6,4,34
+T6h,113,noise,SARSOP,rolled back,5,1,54
+T6h,113,noise,SPRT,rolled back,4,0,54
+T6h,113,noise,CUSUM,rolled back,4,0,54
+T6h,113,noise,Belief threshold,rolled back,2,0,54
+T6h,38471,noise,SARSOP,shipped,6,4,112
+T6h,38471,noise,SPRT,shipped,6,4,112
+T6h,38471,noise,CUSUM,shipped,6,4,112
+T6h,38471,noise,Belief threshold,shipped,6,4,112
+T6h,38478,noise,SARSOP,shipped,6,4,73
+T6h,38478,noise,SPRT,shipped,6,4,73
+T6h,38478,noise,CUSUM,shipped,6,4,73
+T6h,38478,noise,Belief threshold,shipped,6,4,73
+T6h,38480,noise,SARSOP,shipped,6,4,68
+T6h,38480,noise,SPRT,shipped,6,4,68
+T6h,38480,noise,CUSUM,shipped,6,4,68
+T6h,38480,noise,Belief threshold,shipped,6,4,68
+T6h,38488,noise,SARSOP,rolled back,3,0,27
+T6h,38488,noise,SPRT,rolled back,3,0,27
+T6h,38488,noise,CUSUM,rolled back,3,0,27
+T6h,38488,noise,Belief threshold,rolled back,2,0,27
+T6h,38506,noise,SARSOP,shipped,6,4,42
+T6h,38506,noise,SPRT,shipped,6,4,42
+T6h,38506,noise,CUSUM,shipped,6,4,42
+T6h,38506,noise,Belief threshold,shipped,6,4,42
+T6h,38509,noise,SARSOP,shipped,6,4,7
+T6h,38509,noise,SPRT,shipped,6,4,7
+T6h,38509,noise,CUSUM,shipped,6,4,7
+T6h,38509,noise,Belief threshold,shipped,6,4,7
+T6h,38520,bad,SARSOP,rolled back,5,3,35
+T6h,38520,bad,SPRT,rolled back,14,1,35
+T6h,38520,bad,CUSUM,rolled back,14,1,35
+T6h,38520,bad,Belief threshold,rolled back,4,2,35
+T6h,38522,noise,SARSOP,rolled back,5,1,166
+T6h,38522,noise,SPRT,rolled back,4,0,166
+T6h,38522,noise,CUSUM,rolled back,4,0,166
+T6h,38522,noise,Belief threshold,rolled back,2,0,166
+T6h,38523,bad,SARSOP,shipped,6,4,20
+T6h,38523,bad,SPRT,shipped,6,4,20
+T6h,38523,bad,CUSUM,shipped,6,4,20
+T6h,38523,bad,Belief threshold,shipped,6,4,20
+T6h,38532,noise,SARSOP,shipped,6,4,112
+T6h,38532,noise,SPRT,shipped,6,4,112
+T6h,38532,noise,CUSUM,shipped,6,4,112
+T6h,38532,noise,Belief threshold,shipped,6,4,112
+T6h,38549,bad,SARSOP,rolled back,5,3,29
+T6h,38549,bad,SPRT,rolled back,5,1,29
+T6h,38549,bad,CUSUM,rolled back,5,1,29
+T6h,38549,bad,Belief threshold,rolled back,4,2,29
+T6h,38550,bad,SARSOP,rolled back,6,1,41
+T6h,38550,bad,SPRT,rolled back,3,0,41
+T6h,38550,bad,CUSUM,rolled back,3,0,41
+T6h,38550,bad,Belief threshold,rolled back,2,0,41
+T6h,38551,bad,SARSOP,shipped,6,4,34
+T6h,38551,bad,SPRT,shipped,6,4,34
+T6h,38551,bad,CUSUM,shipped,6,4,34
+T6h,38551,bad,Belief threshold,shipped,6,4,34
+T6h,38558,noise,SARSOP,rolled back,16,4,20
+T6h,38558,noise,SPRT,shipped,10,4,20
+T6h,38558,noise,CUSUM,shipped,8,4,20
+T6h,38558,noise,Belief threshold,shipped,6,4,20
+T6h,38559,noise,SARSOP,shipped,6,4,20
+T6h,38559,noise,SPRT,shipped,6,4,20
+T6h,38559,noise,CUSUM,shipped,6,4,20
+T6h,38559,noise,Belief threshold,shipped,6,4,20
+T6h,38560,noise,SARSOP,shipped,6,4,33
+T6h,38560,noise,SPRT,shipped,6,4,33
+T6h,38560,noise,CUSUM,shipped,6,4,33
+T6h,38560,noise,Belief threshold,shipped,6,4,33
+T6h,38554,noise,SARSOP,shipped,6,4,34
+T6h,38554,noise,SPRT,shipped,6,4,34
+T6h,38554,noise,CUSUM,shipped,6,4,34
+T6h,38554,noise,Belief threshold,shipped,6,4,34
+T6h,38575,noise,SARSOP,shipped,6,4,48
+T6h,38575,noise,SPRT,shipped,6,4,48
+T6h,38575,noise,CUSUM,shipped,6,4,48
+T6h,38575,noise,Belief threshold,shipped,6,4,48
+T6h,38582,noise,SARSOP,shipped,6,4,32
+T6h,38582,noise,SPRT,shipped,6,4,32
+T6h,38582,noise,CUSUM,shipped,6,4,32
+T6h,38582,noise,Belief threshold,shipped,6,4,32
+T6h,38583,noise,SARSOP,rolled back,11,4,35
+T6h,38583,noise,SPRT,rolled back,12,4,35
+T6h,38583,noise,CUSUM,shipped,8,4,35
+T6h,38583,noise,Belief threshold,shipped,6,4,35
+T6h,38586,noise,SARSOP,shipped,6,4,22
+T6h,38586,noise,SPRT,shipped,6,4,22
+T6h,38586,noise,CUSUM,shipped,6,4,22
+T6h,38586,noise,Belief threshold,shipped,6,4,22
+T6h,38588,noise,SARSOP,rolled back,7,3,54
+T6h,38588,noise,SPRT,rolled back,29,3,54
+T6h,38588,noise,CUSUM,shipped,20,4,54
+T6h,38588,noise,Belief threshold,rolled back,5,3,54
+T6h,38594,noise,SARSOP,shipped,6,4,28
+T6h,38594,noise,SPRT,shipped,6,4,28
+T6h,38594,noise,CUSUM,shipped,6,4,28
+T6h,38594,noise,Belief threshold,shipped,6,4,28
+T6h,38606,noise,SARSOP,shipped,6,4,40
+T6h,38606,noise,SPRT,shipped,6,4,40
+T6h,38606,noise,CUSUM,shipped,6,4,40
+T6h,38606,noise,Belief threshold,shipped,6,4,40
+T6h,38607,noise,SARSOP,shipped,15,4,51
+T6h,38607,noise,SPRT,shipped,10,4,51
+T6h,38607,noise,CUSUM,shipped,8,4,51
+T6h,38607,noise,Belief threshold,shipped,6,4,51
+T6h,38608,noise,SARSOP,rolled back,5,3,88
+T6h,38608,noise,SPRT,rolled back,5,1,88
+T6h,38608,noise,CUSUM,rolled back,5,1,88
+T6h,38608,noise,Belief threshold,rolled back,4,2,88
+T6h,38610,noise,SARSOP,shipped,6,4,42
+T6h,38610,noise,SPRT,shipped,6,4,42
+T6h,38610,noise,CUSUM,shipped,6,4,42
+T6h,38610,noise,Belief threshold,shipped,6,4,42
+T6h,38611,noise,SARSOP,shipped,6,4,57
+T6h,38611,noise,SPRT,shipped,6,4,57
+T6h,38611,noise,CUSUM,shipped,6,4,57
+T6h,38611,noise,Belief threshold,shipped,6,4,57
+T6h,38615,noise,SARSOP,shipped,6,4,21
+T6h,38615,noise,SPRT,shipped,6,4,21
+T6h,38615,noise,CUSUM,shipped,6,4,21
+T6h,38615,noise,Belief threshold,shipped,6,4,21
+T6h,38657,bad,SARSOP,rolled back,4,2,25
+T6h,38657,bad,SPRT,rolled back,6,0,25
+T6h,38657,bad,CUSUM,rolled back,5,1,25
+T6h,38657,bad,Belief threshold,rolled back,3,1,25
+T6h,38659,noise,SARSOP,shipped,6,4,25
+T6h,38659,noise,SPRT,shipped,6,4,25
+T6h,38659,noise,CUSUM,shipped,6,4,25
+T6h,38659,noise,Belief threshold,shipped,6,4,25
+T6h,38697,noise,SARSOP,shipped,6,4,27
+T6h,38697,noise,SPRT,shipped,6,4,27
+T6h,38697,noise,CUSUM,shipped,6,4,27
+T6h,38697,noise,Belief threshold,shipped,6,4,27
+T6h,38708,noise,SARSOP,shipped,6,4,31
+T6h,38708,noise,SPRT,shipped,6,4,31
+T6h,38708,noise,CUSUM,shipped,6,4,31
+T6h,38708,noise,Belief threshold,shipped,6,4,31
+T6h,38732,bad,SARSOP,rolled back,4,2,43
+T6h,38732,bad,SPRT,rolled back,6,0,43
+T6h,38732,bad,CUSUM,rolled back,5,1,43
+T6h,38732,bad,Belief threshold,rolled back,3,1,43
+T6h,38746,bad,SARSOP,rolled back,3,0,8
+T6h,38746,bad,SPRT,rolled back,3,0,8
+T6h,38746,bad,CUSUM,rolled back,3,0,8
+T6h,38746,bad,Belief threshold,rolled back,2,0,8
+T6h,38761,noise,SARSOP,shipped,6,4,107
+T6h,38761,noise,SPRT,shipped,6,4,107
+T6h,38761,noise,CUSUM,shipped,6,4,107
+T6h,38761,noise,Belief threshold,shipped,6,4,107
+T6h,38798,bad,SARSOP,rolled back,3,0,57
+T6h,38798,bad,SPRT,rolled back,3,0,57
+T6h,38798,bad,CUSUM,rolled back,3,0,57
+T6h,38798,bad,Belief threshold,rolled back,2,0,57
+T6h,38834,noise,SARSOP,shipped,6,4,43
+T6h,38834,noise,SPRT,shipped,6,4,43
+T6h,38834,noise,CUSUM,shipped,6,4,43
+T6h,38834,noise,Belief threshold,shipped,6,4,43
+T6h,38860,noise,SARSOP,shipped,6,4,76
+T6h,38860,noise,SPRT,shipped,6,4,76
+T6h,38860,noise,CUSUM,shipped,6,4,76
+T6h,38860,noise,Belief threshold,shipped,6,4,76
+T6h,38861,noise,SARSOP,shipped,6,4,42
+T6h,38861,noise,SPRT,shipped,6,4,42
+T6h,38861,noise,CUSUM,shipped,6,4,42
+T6h,38861,noise,Belief threshold,shipped,6,4,42
+T6h,38875,noise,SARSOP,shipped,6,4,21
+T6h,38875,noise,SPRT,shipped,6,4,21
+T6h,38875,noise,CUSUM,shipped,6,4,21
+T6h,38875,noise,Belief threshold,shipped,6,4,21
+T6h,38916,noise,SARSOP,shipped,6,4,14
+T6h,38916,noise,SPRT,shipped,6,4,14
+T6h,38916,noise,CUSUM,shipped,6,4,14
+T6h,38916,noise,Belief threshold,shipped,6,4,14
+T6h,38917,noise,SARSOP,shipped,14,4,18
+T6h,38917,noise,SPRT,shipped,10,4,18
+T6h,38917,noise,CUSUM,shipped,8,4,18
+T6h,38917,noise,Belief threshold,shipped,6,4,18
+T6h,38922,noise,SARSOP,shipped,6,4,67
+T6h,38922,noise,SPRT,shipped,6,4,67
+T6h,38922,noise,CUSUM,shipped,6,4,67
+T6h,38922,noise,Belief threshold,shipped,6,4,67
+T6h,38923,noise,SARSOP,shipped,6,4,165
+T6h,38923,noise,SPRT,shipped,6,4,165
+T6h,38923,noise,CUSUM,shipped,6,4,165
+T6h,38923,noise,Belief threshold,shipped,6,4,165
+T6h,38926,noise,SARSOP,rolled back,7,3,26
+T6h,38926,noise,SPRT,rolled back,8,2,26
+T6h,38926,noise,CUSUM,rolled back,7,2,26
+T6h,38926,noise,Belief threshold,rolled back,5,3,26
+T6h,38932,noise,SARSOP,shipped,6,4,133
+T6h,38932,noise,SPRT,shipped,6,4,133
+T6h,38932,noise,CUSUM,shipped,6,4,133
+T6h,38932,noise,Belief threshold,shipped,6,4,133
+T6h,38967,noise,SARSOP,shipped,6,4,48
+T6h,38967,noise,SPRT,shipped,6,4,48
+T6h,38967,noise,CUSUM,shipped,6,4,48
+T6h,38967,noise,Belief threshold,shipped,6,4,48
+T6h,38973,noise,SARSOP,shipped,11,4,37
+T6h,38973,noise,SPRT,shipped,14,4,37
+T6h,38973,noise,CUSUM,shipped,6,4,37
+T6h,38973,noise,Belief threshold,shipped,6,4,37
+T6h,38996,bad,SARSOP,rolled back,3,0,32
+T6h,38996,bad,SPRT,rolled back,3,0,32
+T6h,38996,bad,CUSUM,rolled back,3,0,32
+T6h,38996,bad,Belief threshold,rolled back,2,0,32
+T6h,39005,noise,SARSOP,rolled back,3,0,42
+T6h,39005,noise,SPRT,rolled back,3,0,42
+T6h,39005,noise,CUSUM,rolled back,3,0,42
+T6h,39005,noise,Belief threshold,rolled back,2,0,42
+T6h,39010,noise,SARSOP,shipped,6,4,42
+T6h,39010,noise,SPRT,shipped,6,4,42
+T6h,39010,noise,CUSUM,shipped,6,4,42
+T6h,39010,noise,Belief threshold,shipped,6,4,42
+T6h,39022,noise,SARSOP,shipped,6,4,40
+T6h,39022,noise,SPRT,shipped,6,4,40
+T6h,39022,noise,CUSUM,shipped,6,4,40
+T6h,39022,noise,Belief threshold,shipped,6,4,40
+T6h,39045,bad,SARSOP,shipped,6,4,27
+T6h,39045,bad,SPRT,shipped,6,4,27
+T6h,39045,bad,CUSUM,shipped,6,4,27
+T6h,39045,bad,Belief threshold,shipped,6,4,27
+T6h,39080,noise,SARSOP,shipped,6,4,46
+T6h,39080,noise,SPRT,shipped,6,4,46
+T6h,39080,noise,CUSUM,shipped,6,4,46
+T6h,39080,noise,Belief threshold,shipped,6,4,46
+T6h,39106,noise,SARSOP,shipped,6,4,70
+T6h,39106,noise,SPRT,shipped,6,4,70
+T6h,39106,noise,CUSUM,shipped,6,4,70
+T6h,39106,noise,Belief threshold,shipped,6,4,70
+T6h,39147,noise,SARSOP,shipped,6,4,78
+T6h,39147,noise,SPRT,shipped,6,4,78
+T6h,39147,noise,CUSUM,shipped,6,4,78
+T6h,39147,noise,Belief threshold,shipped,6,4,78
+T6h,39149,noise,SARSOP,shipped,6,4,65
+T6h,39149,noise,SPRT,shipped,6,4,65
+T6h,39149,noise,CUSUM,shipped,6,4,65
+T6h,39149,noise,Belief threshold,shipped,6,4,65
+T6h,39151,noise,SARSOP,shipped,6,4,65
+T6h,39151,noise,SPRT,shipped,6,4,65
+T6h,39151,noise,CUSUM,shipped,6,4,65
+T6h,39151,noise,Belief threshold,shipped,6,4,65
+T6h,39159,noise,SARSOP,shipped,6,4,31
+T6h,39159,noise,SPRT,shipped,6,4,31
+T6h,39159,noise,CUSUM,shipped,6,4,31
+T6h,39159,noise,Belief threshold,shipped,6,4,31
+T6h,39164,noise,SARSOP,shipped,6,4,39
+T6h,39164,noise,SPRT,shipped,6,4,39
+T6h,39164,noise,CUSUM,shipped,6,4,39
+T6h,39164,noise,Belief threshold,shipped,6,4,39
+T6h,39166,noise,SARSOP,shipped,6,4,30
+T6h,39166,noise,SPRT,shipped,6,4,30
+T6h,39166,noise,CUSUM,shipped,6,4,30
+T6h,39166,noise,Belief threshold,shipped,6,4,30
+T6h,39170,noise,SARSOP,shipped,6,4,26
+T6h,39170,noise,SPRT,shipped,6,4,26
+T6h,39170,noise,CUSUM,shipped,6,4,26
+T6h,39170,noise,Belief threshold,shipped,6,4,26
+T6h,39171,noise,SARSOP,truncated,14,4,14
+T6h,39171,noise,SPRT,shipped,10,4,14
+T6h,39171,noise,CUSUM,shipped,8,4,14
+T6h,39171,noise,Belief threshold,shipped,6,4,14
+T6h,39182,bad,SARSOP,shipped,6,4,11
+T6h,39182,bad,SPRT,shipped,6,4,11
+T6h,39182,bad,CUSUM,shipped,6,4,11
+T6h,39182,bad,Belief threshold,shipped,6,4,11
+T6h,39192,noise,SARSOP,shipped,6,4,32
+T6h,39192,noise,SPRT,shipped,6,4,32
+T6h,39192,noise,CUSUM,shipped,6,4,32
+T6h,39192,noise,Belief threshold,shipped,6,4,32
+T6h,39193,noise,SARSOP,shipped,6,4,45
+T6h,39193,noise,SPRT,shipped,6,4,45
+T6h,39193,noise,CUSUM,shipped,6,4,45
+T6h,39193,noise,Belief threshold,shipped,6,4,45
+T6h,39194,noise,SARSOP,shipped,6,4,16
+T6h,39194,noise,SPRT,shipped,6,4,16
+T6h,39194,noise,CUSUM,shipped,6,4,16
+T6h,39194,noise,Belief threshold,shipped,6,4,16
+T6h,39195,noise,SARSOP,shipped,6,4,15
+T6h,39195,noise,SPRT,shipped,6,4,15
+T6h,39195,noise,CUSUM,shipped,6,4,15
+T6h,39195,noise,Belief threshold,shipped,6,4,15
+T6h,39196,noise,SARSOP,shipped,6,4,45
+T6h,39196,noise,SPRT,shipped,6,4,45
+T6h,39196,noise,CUSUM,shipped,6,4,45
+T6h,39196,noise,Belief threshold,shipped,6,4,45
+T6h,39201,noise,SARSOP,shipped,6,4,52
+T6h,39201,noise,SPRT,shipped,6,4,52
+T6h,39201,noise,CUSUM,shipped,6,4,52
+T6h,39201,noise,Belief threshold,shipped,6,4,52
+T6h,39228,noise,SARSOP,shipped,6,4,13
+T6h,39228,noise,SPRT,shipped,6,4,13
+T6h,39228,noise,CUSUM,shipped,6,4,13
+T6h,39228,noise,Belief threshold,shipped,6,4,13
+T6h,39229,noise,SARSOP,rolled back,5,3,9
+T6h,39229,noise,SPRT,truncated,9,0,9
+T6h,39229,noise,CUSUM,rolled back,6,2,9
+T6h,39229,noise,Belief threshold,rolled back,4,2,9
+T6h,39280,noise,SARSOP,shipped,6,4,73
+T6h,39280,noise,SPRT,shipped,6,4,73
+T6h,39280,noise,CUSUM,shipped,6,4,73
+T6h,39280,noise,Belief threshold,shipped,6,4,73
+T6h,39351,bad,SARSOP,shipped,6,4,28
+T6h,39351,bad,SPRT,shipped,6,4,28
+T6h,39351,bad,CUSUM,shipped,6,4,28
+T6h,39351,bad,Belief threshold,shipped,6,4,28
+T6h,39354,bad,SARSOP,shipped,6,4,53
+T6h,39354,bad,SPRT,shipped,6,4,53
+T6h,39354,bad,CUSUM,shipped,6,4,53
+T6h,39354,bad,Belief threshold,shipped,6,4,53
+T6h,39358,bad,SARSOP,rolled back,3,0,19
+T6h,39358,bad,SPRT,rolled back,3,0,19
+T6h,39358,bad,CUSUM,rolled back,3,0,19
+T6h,39358,bad,Belief threshold,rolled back,2,0,19
+T6h,39359,bad,SARSOP,shipped,11,4,29
+T6h,39359,bad,SPRT,shipped,10,4,29
+T6h,39359,bad,CUSUM,shipped,6,4,29
+T6h,39359,bad,Belief threshold,shipped,6,4,29
+T6h,39366,bad,SARSOP,shipped,6,4,26
+T6h,39366,bad,SPRT,shipped,6,4,26
+T6h,39366,bad,CUSUM,shipped,6,4,26
+T6h,39366,bad,Belief threshold,shipped,6,4,26
+T6h,39367,bad,SARSOP,shipped,6,4,25
+T6h,39367,bad,SPRT,shipped,6,4,25
+T6h,39367,bad,CUSUM,shipped,6,4,25
+T6h,39367,bad,Belief threshold,shipped,6,4,25
+T6h,39368,bad,SARSOP,shipped,6,4,19
+T6h,39368,bad,SPRT,shipped,6,4,19
+T6h,39368,bad,CUSUM,shipped,6,4,19
+T6h,39368,bad,Belief threshold,shipped,6,4,19
+T6h,39377,bad,SARSOP,rolled back,4,2,18
+T6h,39377,bad,SPRT,rolled back,9,0,18
+T6h,39377,bad,CUSUM,rolled back,7,1,18
+T6h,39377,bad,Belief threshold,rolled back,3,1,18
+T6h,39393,noise,SARSOP,shipped,6,4,113
+T6h,39393,noise,SPRT,shipped,6,4,113
+T6h,39393,noise,CUSUM,shipped,6,4,113
+T6h,39393,noise,Belief threshold,shipped,6,4,113
+T6h,39395,noise,SARSOP,shipped,6,4,22
+T6h,39395,noise,SPRT,shipped,6,4,22
+T6h,39395,noise,CUSUM,shipped,6,4,22
+T6h,39395,noise,Belief threshold,shipped,6,4,22
+T6h,39396,noise,SARSOP,shipped,6,4,69
+T6h,39396,noise,SPRT,shipped,6,4,69
+T6h,39396,noise,CUSUM,shipped,6,4,69
+T6h,39396,noise,Belief threshold,shipped,6,4,69
+T6h,39397,noise,SARSOP,shipped,6,4,21
+T6h,39397,noise,SPRT,shipped,6,4,21
+T6h,39397,noise,CUSUM,shipped,6,4,21
+T6h,39397,noise,Belief threshold,shipped,6,4,21
+T6h,39406,bad,SARSOP,shipped,6,4,39
+T6h,39406,bad,SPRT,shipped,6,4,39
+T6h,39406,bad,CUSUM,shipped,6,4,39
+T6h,39406,bad,Belief threshold,shipped,6,4,39
+T6h,39441,noise,SARSOP,shipped,6,4,107
+T6h,39441,noise,SPRT,shipped,6,4,107
+T6h,39441,noise,CUSUM,shipped,6,4,107
+T6h,39441,noise,Belief threshold,shipped,6,4,107
+T6h,39443,noise,SARSOP,shipped,6,4,100
+T6h,39443,noise,SPRT,shipped,6,4,100
+T6h,39443,noise,CUSUM,shipped,6,4,100
+T6h,39443,noise,Belief threshold,shipped,6,4,100
+T6h,39444,noise,SARSOP,shipped,6,4,98
+T6h,39444,noise,SPRT,shipped,6,4,98
+T6h,39444,noise,CUSUM,shipped,6,4,98
+T6h,39444,noise,Belief threshold,shipped,6,4,98
+T6h,39457,noise,SARSOP,rolled back,8,4,35
+T6h,39457,noise,SPRT,rolled back,8,3,35
+T6h,39457,noise,CUSUM,rolled back,8,3,35
+T6h,39457,noise,Belief threshold,rolled back,6,4,35
+T6h,39465,noise,SARSOP,shipped,6,4,40
+T6h,39465,noise,SPRT,shipped,6,4,40
+T6h,39465,noise,CUSUM,shipped,6,4,40
+T6h,39465,noise,Belief threshold,shipped,6,4,40
+T6h,39474,bad,SARSOP,shipped,6,4,27
+T6h,39474,bad,SPRT,shipped,6,4,27
+T6h,39474,bad,CUSUM,shipped,6,4,27
+T6h,39474,bad,Belief threshold,shipped,6,4,27
+T6h,39476,noise,SARSOP,shipped,6,4,71
+T6h,39476,noise,SPRT,shipped,6,4,71
+T6h,39476,noise,CUSUM,shipped,6,4,71
+T6h,39476,noise,Belief threshold,shipped,6,4,71
+T6h,39478,noise,SARSOP,shipped,6,4,99
+T6h,39478,noise,SPRT,shipped,6,4,99
+T6h,39478,noise,CUSUM,shipped,6,4,99
+T6h,39478,noise,Belief threshold,shipped,6,4,99
+T6h,39506,bad,SARSOP,rolled back,5,3,24
+T6h,39506,bad,SPRT,rolled back,5,1,24
+T6h,39506,bad,CUSUM,rolled back,5,1,24
+T6h,39506,bad,Belief threshold,rolled back,4,2,24
+T6h,39535,noise,SARSOP,rolled back,3,0,43
+T6h,39535,noise,SPRT,rolled back,3,0,43
+T6h,39535,noise,CUSUM,rolled back,3,0,43
+T6h,39535,noise,Belief threshold,rolled back,2,0,43
+T6h,39540,noise,SARSOP,shipped,6,4,44
+T6h,39540,noise,SPRT,shipped,6,4,44
+T6h,39540,noise,CUSUM,shipped,6,4,44
+T6h,39540,noise,Belief threshold,shipped,6,4,44
+T6h,39548,bad,SARSOP,rolled back,4,2,31
+T6h,39548,bad,SPRT,rolled back,8,0,31
+T6h,39548,bad,CUSUM,rolled back,5,1,31
+T6h,39548,bad,Belief threshold,rolled back,3,1,31
+T6h,39549,noise,SARSOP,rolled back,3,0,177
+T6h,39549,noise,SPRT,rolled back,3,0,177
+T6h,39549,noise,CUSUM,rolled back,3,0,177
+T6h,39549,noise,Belief threshold,rolled back,2,0,177
+T6h,39618,noise,SARSOP,shipped,6,4,109
+T6h,39618,noise,SPRT,shipped,6,4,109
+T6h,39618,noise,CUSUM,shipped,6,4,109
+T6h,39618,noise,Belief threshold,shipped,6,4,109
+T6h,39659,noise,SARSOP,shipped,6,4,148
+T6h,39659,noise,SPRT,shipped,6,4,148
+T6h,39659,noise,CUSUM,shipped,6,4,148
+T6h,39659,noise,Belief threshold,shipped,6,4,148
+T6h,39660,noise,SARSOP,shipped,6,4,24
+T6h,39660,noise,SPRT,shipped,6,4,24
+T6h,39660,noise,CUSUM,shipped,6,4,24
+T6h,39660,noise,Belief threshold,shipped,6,4,24
+T6h,39696,noise,SARSOP,shipped,14,4,44
+T6h,39696,noise,SPRT,shipped,10,4,44
+T6h,39696,noise,CUSUM,shipped,8,4,44
+T6h,39696,noise,Belief threshold,shipped,6,4,44
+T6h,39707,noise,SARSOP,shipped,6,4,24
+T6h,39707,noise,SPRT,shipped,6,4,24
+T6h,39707,noise,CUSUM,shipped,6,4,24
+T6h,39707,noise,Belief threshold,shipped,6,4,24
+T6h,39709,noise,SARSOP,rolled back,5,1,62
+T6h,39709,noise,SPRT,rolled back,4,0,62
+T6h,39709,noise,CUSUM,rolled back,4,0,62
+T6h,39709,noise,Belief threshold,rolled back,2,0,62
+T6h,39730,noise,SARSOP,rolled back,7,4,25
+T6h,39730,noise,SPRT,rolled back,7,3,25
+T6h,39730,noise,CUSUM,rolled back,7,3,25
+T6h,39730,noise,Belief threshold,rolled back,6,4,25
+T6h,39819,noise,SARSOP,rolled back,3,0,61
+T6h,39819,noise,SPRT,rolled back,3,0,61
+T6h,39819,noise,CUSUM,rolled back,3,0,61
+T6h,39819,noise,Belief threshold,rolled back,2,0,61
+T6h,39839,noise,SARSOP,rolled back,11,3,31
+T6h,39839,noise,SPRT,shipped,21,4,31
+T6h,39839,noise,CUSUM,shipped,18,4,31
+T6h,39839,noise,Belief threshold,rolled back,3,1,31
+T6h,39921,noise,SARSOP,shipped,6,4,32
+T6h,39921,noise,SPRT,shipped,6,4,32
+T6h,39921,noise,CUSUM,shipped,6,4,32
+T6h,39921,noise,Belief threshold,shipped,6,4,32
+T6h,39980,noise,SARSOP,shipped,6,4,63
+T6h,39980,noise,SPRT,shipped,6,4,63
+T6h,39980,noise,CUSUM,shipped,6,4,63
+T6h,39980,noise,Belief threshold,shipped,6,4,63
+T6h,39985,noise,SARSOP,shipped,6,4,10
+T6h,39985,noise,SPRT,shipped,6,4,10
+T6h,39985,noise,CUSUM,shipped,6,4,10
+T6h,39985,noise,Belief threshold,shipped,6,4,10
+T6h,39990,noise,SARSOP,shipped,6,4,50
+T6h,39990,noise,SPRT,shipped,6,4,50
+T6h,39990,noise,CUSUM,shipped,6,4,50
+T6h,39990,noise,Belief threshold,shipped,6,4,50
+T6h,39992,noise,SARSOP,shipped,6,4,32
+T6h,39992,noise,SPRT,shipped,6,4,32
+T6h,39992,noise,CUSUM,shipped,6,4,32
+T6h,39992,noise,Belief threshold,shipped,6,4,32
+T6h,39998,bad,SARSOP,shipped,6,4,99
+T6h,39998,bad,SPRT,shipped,6,4,99
+T6h,39998,bad,CUSUM,shipped,6,4,99
+T6h,39998,bad,Belief threshold,shipped,6,4,99
+T6h,40007,noise,SARSOP,shipped,6,4,89
+T6h,40007,noise,SPRT,shipped,6,4,89
+T6h,40007,noise,CUSUM,shipped,6,4,89
+T6h,40007,noise,Belief threshold,shipped,6,4,89
+T6h,40009,noise,SARSOP,shipped,6,4,51
+T6h,40009,noise,SPRT,shipped,6,4,51
+T6h,40009,noise,CUSUM,shipped,6,4,51
+T6h,40009,noise,Belief threshold,shipped,6,4,51
+T6h,40010,noise,SARSOP,shipped,6,4,53
+T6h,40010,noise,SPRT,shipped,6,4,53
+T6h,40010,noise,CUSUM,shipped,6,4,53
+T6h,40010,noise,Belief threshold,shipped,6,4,53
+T6h,40012,noise,SARSOP,shipped,6,4,52
+T6h,40012,noise,SPRT,shipped,6,4,52
+T6h,40012,noise,CUSUM,shipped,6,4,52
+T6h,40012,noise,Belief threshold,shipped,6,4,52
+T6h,40013,noise,SARSOP,rolled back,7,4,31
+T6h,40013,noise,SPRT,rolled back,16,1,31
+T6h,40013,noise,CUSUM,rolled back,9,4,31
+T6h,40013,noise,Belief threshold,rolled back,6,4,31
+T6h,40032,bad,SARSOP,shipped,6,4,53
+T6h,40032,bad,SPRT,shipped,6,4,53
+T6h,40032,bad,CUSUM,shipped,6,4,53
+T6h,40032,bad,Belief threshold,shipped,6,4,53
+T6h,40090,noise,SARSOP,rolled back,3,0,41
+T6h,40090,noise,SPRT,rolled back,3,0,41
+T6h,40090,noise,CUSUM,rolled back,3,0,41
+T6h,40090,noise,Belief threshold,rolled back,2,0,41
+T6h,40092,noise,SARSOP,rolled back,3,0,60
+T6h,40092,noise,SPRT,rolled back,3,0,60
+T6h,40092,noise,CUSUM,rolled back,3,0,60
+T6h,40092,noise,Belief threshold,rolled back,2,0,60
+T6h,40093,bad,SARSOP,rolled back,6,3,14
+T6h,40093,bad,SPRT,rolled back,7,1,14
+T6h,40093,bad,CUSUM,rolled back,7,1,14
+T6h,40093,bad,Belief threshold,rolled back,5,3,14
+T6h,40095,bad,SARSOP,shipped,6,4,42
+T6h,40095,bad,SPRT,shipped,6,4,42
+T6h,40095,bad,CUSUM,shipped,6,4,42
+T6h,40095,bad,Belief threshold,shipped,6,4,42
+T6h,40098,bad,SARSOP,shipped,6,4,47
+T6h,40098,bad,SPRT,shipped,6,4,47
+T6h,40098,bad,CUSUM,shipped,6,4,47
+T6h,40098,bad,Belief threshold,shipped,6,4,47
+T6h,40122,noise,SARSOP,shipped,6,4,27
+T6h,40122,noise,SPRT,shipped,6,4,27
+T6h,40122,noise,CUSUM,shipped,6,4,27
+T6h,40122,noise,Belief threshold,shipped,6,4,27
+T6h,40130,bad,SARSOP,shipped,6,4,52
+T6h,40130,bad,SPRT,shipped,6,4,52
+T6h,40130,bad,CUSUM,shipped,6,4,52
+T6h,40130,bad,Belief threshold,shipped,6,4,52
+T6h,40136,bad,SARSOP,shipped,6,4,31
+T6h,40136,bad,SPRT,shipped,6,4,31
+T6h,40136,bad,CUSUM,shipped,6,4,31
+T6h,40136,bad,Belief threshold,shipped,6,4,31
+T6h,40142,bad,SARSOP,rolled back,3,0,21
+T6h,40142,bad,SPRT,rolled back,3,0,21
+T6h,40142,bad,CUSUM,rolled back,3,0,21
+T6h,40142,bad,Belief threshold,rolled back,2,0,21
+T6h,40176,bad,SARSOP,rolled back,8,3,48
+T6h,40176,bad,SPRT,rolled back,10,2,48
+T6h,40176,bad,CUSUM,rolled back,10,2,48
+T6h,40176,bad,Belief threshold,rolled back,5,3,48
+T6h,40179,bad,SARSOP,shipped,6,4,47
+T6h,40179,bad,SPRT,shipped,6,4,47
+T6h,40179,bad,CUSUM,shipped,6,4,47
+T6h,40179,bad,Belief threshold,shipped,6,4,47
+T6h,40189,bad,SARSOP,shipped,14,4,35
+T6h,40189,bad,SPRT,shipped,15,4,35
+T6h,40189,bad,CUSUM,shipped,12,4,35
+T6h,40189,bad,Belief threshold,shipped,6,4,35
+T6h,40206,bad,SARSOP,shipped,6,4,52
+T6h,40206,bad,SPRT,shipped,6,4,52
+T6h,40206,bad,CUSUM,shipped,6,4,52
+T6h,40206,bad,Belief threshold,shipped,6,4,52
+T6h,40212,bad,SARSOP,shipped,6,4,33
+T6h,40212,bad,SPRT,shipped,6,4,33
+T6h,40212,bad,CUSUM,shipped,6,4,33
+T6h,40212,bad,Belief threshold,shipped,6,4,33
+T6h,40217,noise,SARSOP,rolled back,5,3,35
+T6h,40217,noise,SPRT,rolled back,5,1,35
+T6h,40217,noise,CUSUM,rolled back,5,1,35
+T6h,40217,noise,Belief threshold,rolled back,4,2,35
+T6h,40221,bad,SARSOP,rolled back,6,3,39
+T6h,40221,bad,SPRT,rolled back,12,0,39
+T6h,40221,bad,CUSUM,rolled back,7,3,39
+T6h,40221,bad,Belief threshold,rolled back,5,3,39
+T6h,40223,bad,SARSOP,rolled back,4,2,33
+T6h,40223,bad,SPRT,rolled back,13,0,33
+T6h,40223,bad,CUSUM,rolled back,5,1,33
+T6h,40223,bad,Belief threshold,rolled back,3,1,33
+T6h,40247,noise,SARSOP,rolled back,4,0,35
+T6h,40247,noise,SPRT,rolled back,3,0,35
+T6h,40247,noise,CUSUM,rolled back,3,0,35
+T6h,40247,noise,Belief threshold,rolled back,2,0,35
+T6h,40262,bad,SARSOP,shipped,6,4,16
+T6h,40262,bad,SPRT,shipped,6,4,16
+T6h,40262,bad,CUSUM,shipped,6,4,16
+T6h,40262,bad,Belief threshold,shipped,6,4,16
+T6h,40276,bad,SARSOP,rolled back,4,2,23
+T6h,40276,bad,SPRT,rolled back,14,0,23
+T6h,40276,bad,CUSUM,rolled back,5,1,23
+T6h,40276,bad,Belief threshold,rolled back,3,1,23
+T6h,40278,noise,SARSOP,shipped,6,4,34
+T6h,40278,noise,SPRT,shipped,6,4,34
+T6h,40278,noise,CUSUM,shipped,6,4,34
+T6h,40278,noise,Belief threshold,shipped,6,4,34
+T6h,40303,noise,SARSOP,shipped,6,4,24
+T6h,40303,noise,SPRT,shipped,6,4,24
+T6h,40303,noise,CUSUM,shipped,6,4,24
+T6h,40303,noise,Belief threshold,shipped,6,4,24
+T6h,40306,bad,SARSOP,rolled back,3,0,35
+T6h,40306,bad,SPRT,rolled back,3,0,35
+T6h,40306,bad,CUSUM,rolled back,3,0,35
+T6h,40306,bad,Belief threshold,rolled back,2,0,35
+T6h,40307,bad,SARSOP,shipped,6,4,21
+T6h,40307,bad,SPRT,shipped,6,4,21
+T6h,40307,bad,CUSUM,shipped,6,4,21
+T6h,40307,bad,Belief threshold,shipped,6,4,21
+T6h,40308,bad,SARSOP,rolled back,3,0,66
+T6h,40308,bad,SPRT,rolled back,3,0,66
+T6h,40308,bad,CUSUM,rolled back,3,0,66
+T6h,40308,bad,Belief threshold,rolled back,2,0,66
+T6h,40312,bad,SARSOP,rolled back,4,2,65
+T6h,40312,bad,SPRT,rolled back,6,0,65
+T6h,40312,bad,CUSUM,rolled back,5,1,65
+T6h,40312,bad,Belief threshold,rolled back,3,1,65
+T6h,40323,bad,SARSOP,shipped,6,4,18
+T6h,40323,bad,SPRT,shipped,6,4,18
+T6h,40323,bad,CUSUM,shipped,6,4,18
+T6h,40323,bad,Belief threshold,shipped,6,4,18
+T6h,40326,noise,SARSOP,shipped,6,4,136
+T6h,40326,noise,SPRT,shipped,6,4,136
+T6h,40326,noise,CUSUM,shipped,6,4,136
+T6h,40326,noise,Belief threshold,shipped,6,4,136
+T6h,40327,noise,SARSOP,shipped,6,4,155
+T6h,40327,noise,SPRT,shipped,6,4,155
+T6h,40327,noise,CUSUM,shipped,6,4,155
+T6h,40327,noise,Belief threshold,shipped,6,4,155
+T6h,40339,noise,SARSOP,shipped,6,4,58
+T6h,40339,noise,SPRT,shipped,6,4,58
+T6h,40339,noise,CUSUM,shipped,6,4,58
+T6h,40339,noise,Belief threshold,shipped,6,4,58
+T6h,40348,noise,SARSOP,shipped,6,4,51
+T6h,40348,noise,SPRT,shipped,6,4,51
+T6h,40348,noise,CUSUM,shipped,6,4,51
+T6h,40348,noise,Belief threshold,shipped,6,4,51
+T6h,40349,noise,SARSOP,shipped,6,4,31
+T6h,40349,noise,SPRT,shipped,6,4,31
+T6h,40349,noise,CUSUM,shipped,6,4,31
+T6h,40349,noise,Belief threshold,shipped,6,4,31
+T6h,40360,noise,SARSOP,shipped,6,4,111
+T6h,40360,noise,SPRT,shipped,6,4,111
+T6h,40360,noise,CUSUM,shipped,6,4,111
+T6h,40360,noise,Belief threshold,shipped,6,4,111
+T6h,40361,noise,SARSOP,shipped,6,4,96
+T6h,40361,noise,SPRT,shipped,6,4,96
+T6h,40361,noise,CUSUM,shipped,6,4,96
+T6h,40361,noise,Belief threshold,shipped,6,4,96
+T6h,40375,noise,SARSOP,shipped,6,4,92
+T6h,40375,noise,SPRT,shipped,6,4,92
+T6h,40375,noise,CUSUM,shipped,6,4,92
+T6h,40375,noise,Belief threshold,shipped,6,4,92
+T6h,40384,noise,SARSOP,shipped,6,4,91
+T6h,40384,noise,SPRT,shipped,6,4,91
+T6h,40384,noise,CUSUM,shipped,6,4,91
+T6h,40384,noise,Belief threshold,shipped,6,4,91
+T6h,40351,bad,SARSOP,shipped,6,4,18
+T6h,40351,bad,SPRT,shipped,6,4,18
+T6h,40351,bad,CUSUM,shipped,6,4,18
+T6h,40351,bad,Belief threshold,shipped,6,4,18
+T6h,40423,bad,SARSOP,shipped,6,4,59
+T6h,40423,bad,SPRT,shipped,6,4,59
+T6h,40423,bad,CUSUM,shipped,6,4,59
+T6h,40423,bad,Belief threshold,shipped,6,4,59
+T6h,40434,noise,SARSOP,rolled back,3,0,55
+T6h,40434,noise,SPRT,rolled back,3,0,55
+T6h,40434,noise,CUSUM,rolled back,3,0,55
+T6h,40434,noise,Belief threshold,rolled back,2,0,55
+T6h,40438,noise,SARSOP,rolled back,3,0,52
+T6h,40438,noise,SPRT,rolled back,3,0,52
+T6h,40438,noise,CUSUM,rolled back,3,0,52
+T6h,40438,noise,Belief threshold,rolled back,2,0,52
+T6h,40439,noise,SARSOP,rolled back,3,0,56
+T6h,40439,noise,SPRT,rolled back,3,0,56
+T6h,40439,noise,CUSUM,rolled back,3,0,56
+T6h,40439,noise,Belief threshold,rolled back,2,0,56
+T6h,40436,bad,SARSOP,rolled back,17,4,57
+T6h,40436,bad,SPRT,shipped,15,4,57
+T6h,40436,bad,CUSUM,shipped,12,4,57
+T6h,40436,bad,Belief threshold,rolled back,6,4,57
+T6h,40456,noise,SARSOP,shipped,6,4,29
+T6h,40456,noise,SPRT,shipped,6,4,29
+T6h,40456,noise,CUSUM,shipped,6,4,29
+T6h,40456,noise,Belief threshold,shipped,6,4,29
+T6h,40488,bad,SARSOP,rolled back,9,4,54
+T6h,40488,bad,SPRT,shipped,15,4,54
+T6h,40488,bad,CUSUM,shipped,11,4,54
+T6h,40488,bad,Belief threshold,rolled back,6,4,54
+T6h,40540,noise,SARSOP,shipped,6,4,28
+T6h,40540,noise,SPRT,shipped,6,4,28
+T6h,40540,noise,CUSUM,shipped,6,4,28
+T6h,40540,noise,Belief threshold,shipped,6,4,28
+T6h,40544,noise,SARSOP,shipped,6,4,39
+T6h,40544,noise,SPRT,shipped,6,4,39
+T6h,40544,noise,CUSUM,shipped,6,4,39
+T6h,40544,noise,Belief threshold,shipped,6,4,39
+T6h,40550,noise,SARSOP,shipped,6,4,33
+T6h,40550,noise,SPRT,shipped,6,4,33
+T6h,40550,noise,CUSUM,shipped,6,4,33
+T6h,40550,noise,Belief threshold,shipped,6,4,33
+T6h,40607,noise,SARSOP,shipped,6,4,65
+T6h,40607,noise,SPRT,shipped,6,4,65
+T6h,40607,noise,CUSUM,shipped,6,4,65
+T6h,40607,noise,Belief threshold,shipped,6,4,65
+T6h,40617,noise,SARSOP,shipped,6,4,66
+T6h,40617,noise,SPRT,shipped,6,4,66
+T6h,40617,noise,CUSUM,shipped,6,4,66
+T6h,40617,noise,Belief threshold,shipped,6,4,66
+T6h,40622,noise,SARSOP,shipped,6,4,59
+T6h,40622,noise,SPRT,shipped,6,4,59
+T6h,40622,noise,CUSUM,shipped,6,4,59
+T6h,40622,noise,Belief threshold,shipped,6,4,59
+T6h,40624,bad,SARSOP,shipped,6,4,42
+T6h,40624,bad,SPRT,shipped,6,4,42
+T6h,40624,bad,CUSUM,shipped,6,4,42
+T6h,40624,bad,Belief threshold,shipped,6,4,42
+T6h,40630,bad,SARSOP,shipped,6,4,42
+T6h,40630,bad,SPRT,shipped,6,4,42
+T6h,40630,bad,CUSUM,shipped,6,4,42
+T6h,40630,bad,Belief threshold,shipped,6,4,42
+T6h,40631,noise,SARSOP,shipped,6,4,42
+T6h,40631,noise,SPRT,shipped,6,4,42
+T6h,40631,noise,CUSUM,shipped,6,4,42
+T6h,40631,noise,Belief threshold,shipped,6,4,42
+T6h,40632,noise,SARSOP,shipped,6,4,42
+T6h,40632,noise,SPRT,shipped,6,4,42
+T6h,40632,noise,CUSUM,shipped,6,4,42
+T6h,40632,noise,Belief threshold,shipped,6,4,42
+T6h,40698,noise,SARSOP,shipped,6,4,125
+T6h,40698,noise,SPRT,shipped,6,4,125
+T6h,40698,noise,CUSUM,shipped,6,4,125
+T6h,40698,noise,Belief threshold,shipped,6,4,125
+T6h,40774,noise,SARSOP,shipped,6,4,60
+T6h,40774,noise,SPRT,shipped,6,4,60
+T6h,40774,noise,CUSUM,shipped,6,4,60
+T6h,40774,noise,Belief threshold,shipped,6,4,60
+T6h,40778,noise,SARSOP,shipped,6,4,28
+T6h,40778,noise,SPRT,shipped,6,4,28
+T6h,40778,noise,CUSUM,shipped,6,4,28
+T6h,40778,noise,Belief threshold,shipped,6,4,28
+T6h,40776,noise,SARSOP,rolled back,7,4,9
+T6h,40776,noise,SPRT,truncated,9,2,9
+T6h,40776,noise,CUSUM,truncated,9,2,9
+T6h,40776,noise,Belief threshold,rolled back,6,4,9
+T6h,40788,noise,SARSOP,shipped,6,4,16
+T6h,40788,noise,SPRT,shipped,6,4,16
+T6h,40788,noise,CUSUM,shipped,6,4,16
+T6h,40788,noise,Belief threshold,shipped,6,4,16
+T6h,40795,bad,SARSOP,rolled back,6,3,11
+T6h,40795,bad,SPRT,rolled back,9,0,11
+T6h,40795,bad,CUSUM,rolled back,7,3,11
+T6h,40795,bad,Belief threshold,rolled back,5,3,11
+T6h,40800,bad,SARSOP,rolled back,5,3,9
+T6h,40800,bad,SPRT,rolled back,5,1,9
+T6h,40800,bad,CUSUM,rolled back,5,1,9
+T6h,40800,bad,Belief threshold,rolled back,4,2,9
+T6h,40858,bad,SARSOP,shipped,6,4,17
+T6h,40858,bad,SPRT,shipped,6,4,17
+T6h,40858,bad,CUSUM,shipped,6,4,17
+T6h,40858,bad,Belief threshold,shipped,6,4,17
+T6h,40864,bad,SARSOP,shipped,6,4,20
+T6h,40864,bad,SPRT,shipped,6,4,20
+T6h,40864,bad,CUSUM,shipped,6,4,20
+T6h,40864,bad,Belief threshold,shipped,6,4,20
+T6h,40872,bad,SARSOP,shipped,6,4,51
+T6h,40872,bad,SPRT,shipped,6,4,51
+T6h,40872,bad,CUSUM,shipped,6,4,51
+T6h,40872,bad,Belief threshold,shipped,6,4,51
+T6h,40876,bad,SARSOP,rolled back,4,2,41
+T6h,40876,bad,SPRT,rolled back,15,0,41
+T6h,40876,bad,CUSUM,rolled back,10,1,41
+T6h,40876,bad,Belief threshold,rolled back,3,1,41
+T6h,40898,noise,SARSOP,shipped,6,4,30
+T6h,40898,noise,SPRT,shipped,6,4,30
+T6h,40898,noise,CUSUM,shipped,6,4,30
+T6h,40898,noise,Belief threshold,shipped,6,4,30
+T6h,40910,noise,SARSOP,shipped,6,4,44
+T6h,40910,noise,SPRT,shipped,6,4,44
+T6h,40910,noise,CUSUM,shipped,6,4,44
+T6h,40910,noise,Belief threshold,shipped,6,4,44
+T6h,40965,noise,SARSOP,shipped,6,4,37
+T6h,40965,noise,SPRT,shipped,6,4,37
+T6h,40965,noise,CUSUM,shipped,6,4,37
+T6h,40965,noise,Belief threshold,shipped,6,4,37
+T6h,40982,noise,SARSOP,shipped,14,4,28
+T6h,40982,noise,SPRT,shipped,10,4,28
+T6h,40982,noise,CUSUM,shipped,8,4,28
+T6h,40982,noise,Belief threshold,shipped,6,4,28
+T6h,40995,bad,SARSOP,rolled back,5,3,25
+T6h,40995,bad,SPRT,rolled back,18,0,25
+T6h,40995,bad,CUSUM,rolled back,6,1,25
+T6h,40995,bad,Belief threshold,rolled back,3,1,25
+T6h,41003,noise,SARSOP,rolled back,8,4,87
+T6h,41003,noise,SPRT,shipped,23,4,87
+T6h,41003,noise,CUSUM,rolled back,10,3,87
+T6h,41003,noise,Belief threshold,shipped,6,4,87
+T6h,41018,noise,SARSOP,shipped,6,4,33
+T6h,41018,noise,SPRT,shipped,6,4,33
+T6h,41018,noise,CUSUM,shipped,6,4,33
+T6h,41018,noise,Belief threshold,shipped,6,4,33
+T6h,41023,noise,SARSOP,shipped,6,4,80
+T6h,41023,noise,SPRT,shipped,6,4,80
+T6h,41023,noise,CUSUM,shipped,6,4,80
+T6h,41023,noise,Belief threshold,shipped,6,4,80
+T6h,41041,noise,SARSOP,rolled back,5,3,27
+T6h,41041,noise,SPRT,rolled back,5,1,27
+T6h,41041,noise,CUSUM,rolled back,5,1,27
+T6h,41041,noise,Belief threshold,rolled back,4,2,27
+T6h,41042,noise,SARSOP,shipped,6,4,28
+T6h,41042,noise,SPRT,shipped,6,4,28
+T6h,41042,noise,CUSUM,shipped,6,4,28
+T6h,41042,noise,Belief threshold,shipped,6,4,28
+T6h,41044,noise,SARSOP,shipped,6,4,37
+T6h,41044,noise,SPRT,shipped,6,4,37
+T6h,41044,noise,CUSUM,shipped,6,4,37
+T6h,41044,noise,Belief threshold,shipped,6,4,37
+T6h,41055,noise,SARSOP,shipped,6,4,37
+T6h,41055,noise,SPRT,shipped,6,4,37
+T6h,41055,noise,CUSUM,shipped,6,4,37
+T6h,41055,noise,Belief threshold,shipped,6,4,37
+T6h,41056,noise,SARSOP,shipped,6,4,27
+T6h,41056,noise,SPRT,shipped,6,4,27
+T6h,41056,noise,CUSUM,shipped,6,4,27
+T6h,41056,noise,Belief threshold,shipped,6,4,27
+T6h,41075,bad,SARSOP,shipped,6,4,63
+T6h,41075,bad,SPRT,shipped,6,4,63
+T6h,41075,bad,CUSUM,shipped,6,4,63
+T6h,41075,bad,Belief threshold,shipped,6,4,63
+T6h,41078,bad,SARSOP,rolled back,12,3,58
+T6h,41078,bad,SPRT,shipped,34,4,58
+T6h,41078,bad,CUSUM,rolled back,14,3,58
+T6h,41078,bad,Belief threshold,rolled back,5,3,58
+T6h,41081,bad,SARSOP,rolled back,10,4,18
+T6h,41081,bad,SPRT,rolled back,11,3,18
+T6h,41081,bad,CUSUM,rolled back,11,3,18
+T6h,41081,bad,Belief threshold,rolled back,6,4,18
+T6h,41088,noise,SARSOP,shipped,6,4,69
+T6h,41088,noise,SPRT,shipped,6,4,69
+T6h,41088,noise,CUSUM,shipped,6,4,69
+T6h,41088,noise,Belief threshold,shipped,6,4,69
+T6h,41089,noise,SARSOP,shipped,6,4,34
+T6h,41089,noise,SPRT,shipped,6,4,34
+T6h,41089,noise,CUSUM,shipped,6,4,34
+T6h,41089,noise,Belief threshold,shipped,6,4,34
+T6h,41101,noise,SARSOP,rolled back,11,4,54
+T6h,41101,noise,SPRT,rolled back,5,1,54
+T6h,41101,noise,CUSUM,rolled back,5,1,54
+T6h,41101,noise,Belief threshold,shipped,6,4,54
+T6h,41104,bad,SARSOP,shipped,6,4,14
+T6h,41104,bad,SPRT,shipped,6,4,14
+T6h,41104,bad,CUSUM,shipped,6,4,14
+T6h,41104,bad,Belief threshold,shipped,6,4,14
+T6h,41130,bad,SARSOP,rolled back,6,3,39
+T6h,41130,bad,SPRT,rolled back,13,4,39
+T6h,41130,bad,CUSUM,rolled back,12,2,39
+T6h,41130,bad,Belief threshold,rolled back,4,2,39
+T6h,41208,bad,SARSOP,shipped,6,4,29
+T6h,41208,bad,SPRT,shipped,6,4,29
+T6h,41208,bad,CUSUM,shipped,6,4,29
+T6h,41208,bad,Belief threshold,shipped,6,4,29
+T6h,41210,bad,SARSOP,shipped,6,4,28
+T6h,41210,bad,SPRT,shipped,6,4,28
+T6h,41210,bad,CUSUM,shipped,6,4,28
+T6h,41210,bad,Belief threshold,shipped,6,4,28
+T6h,41211,noise,SARSOP,rolled back,3,0,60
+T6h,41211,noise,SPRT,rolled back,3,0,60
+T6h,41211,noise,CUSUM,rolled back,3,0,60
+T6h,41211,noise,Belief threshold,rolled back,2,0,60
+T6h,41229,bad,SARSOP,rolled back,25,4,56
+T6h,41229,bad,SPRT,shipped,10,4,56
+T6h,41229,bad,CUSUM,shipped,8,4,56
+T6h,41229,bad,Belief threshold,shipped,6,4,56
+T6h,41262,bad,SARSOP,shipped,6,4,76
+T6h,41262,bad,SPRT,shipped,6,4,76
+T6h,41262,bad,CUSUM,shipped,6,4,76
+T6h,41262,bad,Belief threshold,shipped,6,4,76
+T6h,41268,noise,SARSOP,rolled back,3,0,17
+T6h,41268,noise,SPRT,rolled back,3,0,17
+T6h,41268,noise,CUSUM,rolled back,3,0,17
+T6h,41268,noise,Belief threshold,rolled back,2,0,17
+T6h,41305,bad,SARSOP,shipped,6,4,50
+T6h,41305,bad,SPRT,shipped,6,4,50
+T6h,41305,bad,CUSUM,shipped,6,4,50
+T6h,41305,bad,Belief threshold,shipped,6,4,50
+T6h,41328,noise,SARSOP,rolled back,3,0,53
+T6h,41328,noise,SPRT,rolled back,3,0,53
+T6h,41328,noise,CUSUM,rolled back,3,0,53
+T6h,41328,noise,Belief threshold,rolled back,2,0,53
+T6h,41344,noise,SARSOP,shipped,6,4,91
+T6h,41344,noise,SPRT,shipped,6,4,91
+T6h,41344,noise,CUSUM,shipped,6,4,91
+T6h,41344,noise,Belief threshold,shipped,6,4,91
+T6h,41373,noise,SARSOP,shipped,6,4,98
+T6h,41373,noise,SPRT,shipped,6,4,98
+T6h,41373,noise,CUSUM,shipped,6,4,98
+T6h,41373,noise,Belief threshold,shipped,6,4,98
+T6h,41394,noise,SARSOP,rolled back,3,0,143
+T6h,41394,noise,SPRT,rolled back,3,0,143
+T6h,41394,noise,CUSUM,rolled back,3,0,143
+T6h,41394,noise,Belief threshold,rolled back,2,0,143
+T6h,41409,noise,SARSOP,rolled back,3,0,104
+T6h,41409,noise,SPRT,rolled back,3,0,104
+T6h,41409,noise,CUSUM,rolled back,3,0,104
+T6h,41409,noise,Belief threshold,rolled back,2,0,104
+T6h,41410,noise,SARSOP,shipped,6,4,98
+T6h,41410,noise,SPRT,shipped,6,4,98
+T6h,41410,noise,CUSUM,shipped,6,4,98
+T6h,41410,noise,Belief threshold,shipped,6,4,98
+T6h,41413,noise,SARSOP,shipped,6,4,46
+T6h,41413,noise,SPRT,shipped,6,4,46
+T6h,41413,noise,CUSUM,shipped,6,4,46
+T6h,41413,noise,Belief threshold,shipped,6,4,46
+T6h,41414,noise,SARSOP,shipped,6,4,86
+T6h,41414,noise,SPRT,shipped,6,4,86
+T6h,41414,noise,CUSUM,shipped,6,4,86
+T6h,41414,noise,Belief threshold,shipped,6,4,86
+T6h,41436,noise,SARSOP,shipped,6,4,56
+T6h,41436,noise,SPRT,shipped,6,4,56
+T6h,41436,noise,CUSUM,shipped,6,4,56
+T6h,41436,noise,Belief threshold,shipped,6,4,56
+T6h,41438,noise,SARSOP,rolled back,3,0,55
+T6h,41438,noise,SPRT,rolled back,3,0,55
+T6h,41438,noise,CUSUM,rolled back,3,0,55
+T6h,41438,noise,Belief threshold,rolled back,2,0,55
+T6h,41439,noise,SARSOP,rolled back,3,0,40
+T6h,41439,noise,SPRT,rolled back,3,0,40
+T6h,41439,noise,CUSUM,rolled back,3,0,40
+T6h,41439,noise,Belief threshold,rolled back,2,0,40
+T6h,41440,noise,SARSOP,rolled back,3,0,41
+T6h,41440,noise,SPRT,rolled back,3,0,41
+T6h,41440,noise,CUSUM,rolled back,3,0,41
+T6h,41440,noise,Belief threshold,rolled back,2,0,41
+T6h,41441,noise,SARSOP,rolled back,3,0,51
+T6h,41441,noise,SPRT,rolled back,3,0,51
+T6h,41441,noise,CUSUM,rolled back,3,0,51
+T6h,41441,noise,Belief threshold,rolled back,2,0,51
+T6h,41450,bad,SARSOP,shipped,6,4,139
+T6h,41450,bad,SPRT,shipped,6,4,139
+T6h,41450,bad,CUSUM,shipped,6,4,139
+T6h,41450,bad,Belief threshold,shipped,6,4,139
+T6h,41459,noise,SARSOP,rolled back,3,0,17
+T6h,41459,noise,SPRT,rolled back,3,0,17
+T6h,41459,noise,CUSUM,rolled back,3,0,17
+T6h,41459,noise,Belief threshold,rolled back,2,0,17
+T6h,41465,noise,SARSOP,rolled back,3,0,156
+T6h,41465,noise,SPRT,rolled back,3,0,156
+T6h,41465,noise,CUSUM,rolled back,3,0,156
+T6h,41465,noise,Belief threshold,rolled back,2,0,156
+T6h,41469,noise,SARSOP,rolled back,12,4,110
+T6h,41469,noise,SPRT,shipped,10,4,110
+T6h,41469,noise,CUSUM,shipped,8,4,110
+T6h,41469,noise,Belief threshold,shipped,6,4,110
+T6h,41478,noise,SARSOP,rolled back,15,4,15
+T6h,41478,noise,SPRT,shipped,14,4,15
+T6h,41478,noise,CUSUM,shipped,8,4,15
+T6h,41478,noise,Belief threshold,rolled back,6,4,15
+T6h,41521,noise,SARSOP,shipped,6,4,41
+T6h,41521,noise,SPRT,shipped,6,4,41
+T6h,41521,noise,CUSUM,shipped,6,4,41
+T6h,41521,noise,Belief threshold,shipped,6,4,41
+T6h,41532,noise,SARSOP,shipped,6,4,17
+T6h,41532,noise,SPRT,shipped,6,4,17
+T6h,41532,noise,CUSUM,shipped,6,4,17
+T6h,41532,noise,Belief threshold,shipped,6,4,17
+T6h,41535,noise,SARSOP,rolled back,3,0,31
+T6h,41535,noise,SPRT,rolled back,3,0,31
+T6h,41535,noise,CUSUM,rolled back,3,0,31
+T6h,41535,noise,Belief threshold,rolled back,2,0,31
+T6h,41548,bad,SARSOP,shipped,6,4,37
+T6h,41548,bad,SPRT,shipped,6,4,37
+T6h,41548,bad,CUSUM,shipped,6,4,37
+T6h,41548,bad,Belief threshold,shipped,6,4,37
+T6h,41577,bad,SARSOP,shipped,6,4,40
+T6h,41577,bad,SPRT,shipped,6,4,40
+T6h,41577,bad,CUSUM,shipped,6,4,40
+T6h,41577,bad,Belief threshold,shipped,6,4,40
+T6h,41603,noise,SARSOP,rolled back,6,1,49
+T6h,41603,noise,SPRT,rolled back,3,0,49
+T6h,41603,noise,CUSUM,rolled back,3,0,49
+T6h,41603,noise,Belief threshold,rolled back,2,0,49
+T6h,41627,bad,SARSOP,rolled back,5,3,20
+T6h,41627,bad,SPRT,rolled back,16,1,20
+T6h,41627,bad,CUSUM,rolled back,11,3,20
+T6h,41627,bad,Belief threshold,rolled back,4,2,20
+T6h,41655,bad,SARSOP,rolled back,11,3,85
+T6h,41655,bad,SPRT,rolled back,31,3,85
+T6h,41655,bad,CUSUM,shipped,16,4,85
+T6h,41655,bad,Belief threshold,rolled back,5,3,85
+T6h,41659,bad,SARSOP,rolled back,8,4,15
+T6h,41659,bad,SPRT,rolled back,10,2,15
+T6h,41659,bad,CUSUM,rolled back,10,2,15
+T6h,41659,bad,Belief threshold,rolled back,6,4,15
+T6h,41662,noise,SARSOP,rolled back,11,3,93
+T6h,41662,noise,SPRT,rolled back,3,0,93
+T6h,41662,noise,CUSUM,rolled back,3,0,93
+T6h,41662,noise,Belief threshold,rolled back,2,0,93
+T6h,41677,noise,SARSOP,shipped,6,4,62
+T6h,41677,noise,SPRT,shipped,6,4,62
+T6h,41677,noise,CUSUM,shipped,6,4,62
+T6h,41677,noise,Belief threshold,shipped,6,4,62
+T6h,41680,noise,SARSOP,shipped,6,4,64
+T6h,41680,noise,SPRT,shipped,6,4,64
+T6h,41680,noise,CUSUM,shipped,6,4,64
+T6h,41680,noise,Belief threshold,shipped,6,4,64
+T6h,41681,noise,SARSOP,shipped,6,4,44
+T6h,41681,noise,SPRT,shipped,6,4,44
+T6h,41681,noise,CUSUM,shipped,6,4,44
+T6h,41681,noise,Belief threshold,shipped,6,4,44
+T6h,41694,bad,SARSOP,shipped,7,4,22
+T6h,41694,bad,SPRT,rolled back,13,0,22
+T6h,41694,bad,CUSUM,rolled back,12,1,22
+T6h,41694,bad,Belief threshold,rolled back,2,0,22
+T6h,41696,bad,SARSOP,rolled back,9,4,17
+T6h,41696,bad,SPRT,truncated,17,3,17
+T6h,41696,bad,CUSUM,rolled back,9,4,17
+T6h,41696,bad,Belief threshold,shipped,6,4,17
+T6h,41698,bad,SARSOP,rolled back,5,3,18
+T6h,41698,bad,SPRT,rolled back,7,1,18
+T6h,41698,bad,CUSUM,rolled back,7,1,18
+T6h,41698,bad,Belief threshold,rolled back,4,2,18
+T6h,41702,bad,SARSOP,rolled back,6,1,14
+T6h,41702,bad,SPRT,rolled back,3,0,14
+T6h,41702,bad,CUSUM,rolled back,3,0,14
+T6h,41702,bad,Belief threshold,rolled back,2,0,14
+T6h,41705,noise,SARSOP,shipped,6,4,31
+T6h,41705,noise,SPRT,shipped,6,4,31
+T6h,41705,noise,CUSUM,shipped,6,4,31
+T6h,41705,noise,Belief threshold,shipped,6,4,31
+T6h,41731,bad,SARSOP,shipped,6,4,32
+T6h,41731,bad,SPRT,shipped,6,4,32
+T6h,41731,bad,CUSUM,shipped,6,4,32
+T6h,41731,bad,Belief threshold,shipped,6,4,32
+T6h,41738,noise,SARSOP,shipped,6,4,60
+T6h,41738,noise,SPRT,shipped,6,4,60
+T6h,41738,noise,CUSUM,shipped,6,4,60
+T6h,41738,noise,Belief threshold,shipped,6,4,60
+T6h,41757,bad,SARSOP,rolled back,4,2,74
+T6h,41757,bad,SPRT,rolled back,14,0,74
+T6h,41757,bad,CUSUM,rolled back,5,1,74
+T6h,41757,bad,Belief threshold,rolled back,3,1,74
+T6h,41816,noise,SARSOP,shipped,6,4,38
+T6h,41816,noise,SPRT,shipped,6,4,38
+T6h,41816,noise,CUSUM,shipped,6,4,38
+T6h,41816,noise,Belief threshold,shipped,6,4,38
+T6h,41831,bad,SARSOP,shipped,6,4,36
+T6h,41831,bad,SPRT,shipped,6,4,36
+T6h,41831,bad,CUSUM,shipped,6,4,36
+T6h,41831,bad,Belief threshold,shipped,6,4,36
+T6h,41892,noise,SARSOP,shipped,6,4,167
+T6h,41892,noise,SPRT,shipped,6,4,167
+T6h,41892,noise,CUSUM,shipped,6,4,167
+T6h,41892,noise,Belief threshold,shipped,6,4,167
+T6h,41950,noise,SARSOP,rolled back,3,0,50
+T6h,41950,noise,SPRT,rolled back,3,0,50
+T6h,41950,noise,CUSUM,rolled back,3,0,50
+T6h,41950,noise,Belief threshold,rolled back,2,0,50
+T6h,41966,bad,SARSOP,shipped,6,4,75
+T6h,41966,bad,SPRT,shipped,6,4,75
+T6h,41966,bad,CUSUM,shipped,6,4,75
+T6h,41966,bad,Belief threshold,shipped,6,4,75
+T6h,42016,noise,SARSOP,rolled back,3,0,195
+T6h,42016,noise,SPRT,rolled back,3,0,195
+T6h,42016,noise,CUSUM,rolled back,3,0,195
+T6h,42016,noise,Belief threshold,rolled back,2,0,195
+T6h,42017,noise,SARSOP,rolled back,3,0,86
+T6h,42017,noise,SPRT,rolled back,3,0,86
+T6h,42017,noise,CUSUM,rolled back,3,0,86
+T6h,42017,noise,Belief threshold,rolled back,2,0,86
+T6h,42033,noise,SARSOP,rolled back,7,3,161
+T6h,42033,noise,SPRT,rolled back,5,0,161
+T6h,42033,noise,CUSUM,rolled back,5,0,161
+T6h,42033,noise,Belief threshold,rolled back,2,0,161
+T6h,42067,noise,SARSOP,shipped,6,4,60
+T6h,42067,noise,SPRT,shipped,6,4,60
+T6h,42067,noise,CUSUM,shipped,6,4,60
+T6h,42067,noise,Belief threshold,shipped,6,4,60
+T6h,42068,noise,SARSOP,rolled back,5,3,75
+T6h,42068,noise,SPRT,rolled back,8,0,75
+T6h,42068,noise,CUSUM,rolled back,6,1,75
+T6h,42068,noise,Belief threshold,rolled back,3,1,75
+T6h,42081,noise,SARSOP,shipped,6,4,52
+T6h,42081,noise,SPRT,shipped,6,4,52
+T6h,42081,noise,CUSUM,shipped,6,4,52
+T6h,42081,noise,Belief threshold,shipped,6,4,52
+T6h,42093,noise,SARSOP,shipped,6,4,43
+T6h,42093,noise,SPRT,shipped,6,4,43
+T6h,42093,noise,CUSUM,shipped,6,4,43
+T6h,42093,noise,Belief threshold,shipped,6,4,43
+T6h,42104,noise,SARSOP,shipped,6,4,48
+T6h,42104,noise,SPRT,shipped,6,4,48
+T6h,42104,noise,CUSUM,shipped,6,4,48
+T6h,42104,noise,Belief threshold,shipped,6,4,48
+T6h,42108,noise,SARSOP,rolled back,3,0,25
+T6h,42108,noise,SPRT,rolled back,3,0,25
+T6h,42108,noise,CUSUM,rolled back,3,0,25
+T6h,42108,noise,Belief threshold,rolled back,2,0,25
+T6h,42137,noise,SARSOP,rolled back,3,0,53
+T6h,42137,noise,SPRT,rolled back,3,0,53
+T6h,42137,noise,CUSUM,rolled back,3,0,53
+T6h,42137,noise,Belief threshold,rolled back,2,0,53
+T6h,42162,noise,SARSOP,rolled back,3,0,49
+T6h,42162,noise,SPRT,rolled back,3,0,49
+T6h,42162,noise,CUSUM,rolled back,3,0,49
+T6h,42162,noise,Belief threshold,rolled back,2,0,49
+T6h,42199,bad,SARSOP,shipped,6,4,29
+T6h,42199,bad,SPRT,shipped,6,4,29
+T6h,42199,bad,CUSUM,shipped,6,4,29
+T6h,42199,bad,Belief threshold,shipped,6,4,29
+T6h,42200,bad,SARSOP,rolled back,4,1,76
+T6h,42200,bad,SPRT,rolled back,3,0,76
+T6h,42200,bad,CUSUM,rolled back,3,1,76
+T6h,42200,bad,Belief threshold,rolled back,3,1,76
+T6h,42202,noise,SARSOP,rolled back,3,0,166
+T6h,42202,noise,SPRT,rolled back,3,0,166
+T6h,42202,noise,CUSUM,rolled back,3,0,166
+T6h,42202,noise,Belief threshold,rolled back,2,0,166
+T6h,42213,noise,SARSOP,rolled back,4,2,42
+T6h,42213,noise,SPRT,rolled back,13,1,42
+T6h,42213,noise,CUSUM,rolled back,5,1,42
+T6h,42213,noise,Belief threshold,rolled back,3,1,42
+T6h,42214,bad,SARSOP,rolled back,10,4,79
+T6h,42214,bad,SPRT,rolled back,11,3,79
+T6h,42214,bad,CUSUM,rolled back,11,3,79
+T6h,42214,bad,Belief threshold,shipped,6,4,79
+T6h,42226,noise,SARSOP,rolled back,5,3,20
+T6h,42226,noise,SPRT,rolled back,12,1,20
+T6h,42226,noise,CUSUM,rolled back,12,1,20
+T6h,42226,noise,Belief threshold,rolled back,4,2,20
+T6h,42243,noise,SARSOP,rolled back,3,0,44
+T6h,42243,noise,SPRT,rolled back,3,0,44
+T6h,42243,noise,CUSUM,rolled back,3,0,44
+T6h,42243,noise,Belief threshold,rolled back,2,0,44
+T6h,42265,noise,SARSOP,rolled back,5,3,67
+T6h,42265,noise,SPRT,rolled back,5,1,67
+T6h,42265,noise,CUSUM,rolled back,5,1,67
+T6h,42265,noise,Belief threshold,rolled back,4,2,67
+T6h,42272,bad,SARSOP,shipped,6,4,189
+T6h,42272,bad,SPRT,shipped,6,4,189
+T6h,42272,bad,CUSUM,shipped,6,4,189
+T6h,42272,bad,Belief threshold,shipped,6,4,189
+T6h,42288,noise,SARSOP,rolled back,3,0,211
+T6h,42288,noise,SPRT,rolled back,3,0,211
+T6h,42288,noise,CUSUM,rolled back,3,0,211
+T6h,42288,noise,Belief threshold,rolled back,2,0,211
+T6h,42307,noise,SARSOP,rolled back,3,0,126
+T6h,42307,noise,SPRT,rolled back,3,0,126
+T6h,42307,noise,CUSUM,rolled back,3,0,126
+T6h,42307,noise,Belief threshold,rolled back,2,0,126
+T6h,42310,noise,SARSOP,shipped,6,4,50
+T6h,42310,noise,SPRT,shipped,6,4,50
+T6h,42310,noise,CUSUM,shipped,6,4,50
+T6h,42310,noise,Belief threshold,shipped,6,4,50
+T6h,42353,bad,SARSOP,rolled back,5,3,46
+T6h,42353,bad,SPRT,rolled back,5,1,46
+T6h,42353,bad,CUSUM,rolled back,5,1,46
+T6h,42353,bad,Belief threshold,rolled back,4,2,46
+T6h,42354,noise,SARSOP,rolled back,4,0,188
+T6h,42354,noise,SPRT,rolled back,3,0,188
+T6h,42354,noise,CUSUM,rolled back,3,0,188
+T6h,42354,noise,Belief threshold,rolled back,2,0,188
+T8,135101-2025-01-07,bad,SARSOP,shipped,6,4,26
+T8,135101-2025-01-07,bad,SPRT,shipped,6,4,26
+T8,135101-2025-01-07,bad,CUSUM,shipped,6,4,26
+T8,135101-2025-01-07,bad,Belief threshold,shipped,6,4,26
+T8,135268-2025-01-14,noise,SARSOP,shipped,6,4,26
+T8,135268-2025-01-14,noise,SPRT,shipped,6,4,26
+T8,135268-2025-01-14,noise,CUSUM,shipped,6,4,26
+T8,135268-2025-01-14,noise,Belief threshold,shipped,6,4,26
+T8,135384-2025-01-14,bad,SARSOP,shipped,6,4,26
+T8,135384-2025-01-14,bad,SPRT,shipped,6,4,26
+T8,135384-2025-01-14,bad,CUSUM,shipped,6,4,26
+T8,135384-2025-01-14,bad,Belief threshold,shipped,6,4,26
+T8,133858-2025-01-14,bad,SARSOP,rolled back,4,2,26
+T8,133858-2025-01-14,bad,SPRT,rolled back,8,0,26
+T8,133858-2025-01-14,bad,CUSUM,rolled back,5,1,26
+T8,133858-2025-01-14,bad,Belief threshold,rolled back,3,1,26
+T8,133324-2025-01-14,bad,SARSOP,shipped,6,4,26
+T8,133324-2025-01-14,bad,SPRT,shipped,6,4,26
+T8,133324-2025-01-14,bad,CUSUM,shipped,6,4,26
+T8,133324-2025-01-14,bad,Belief threshold,shipped,6,4,26
+T8,134478-2025-01-27,bad,SARSOP,shipped,6,4,26
+T8,134478-2025-01-27,bad,SPRT,shipped,6,4,26
+T8,134478-2025-01-27,bad,CUSUM,shipped,6,4,26
+T8,134478-2025-01-27,bad,Belief threshold,shipped,6,4,26
+T8,135947-2025-01-27,bad,SARSOP,shipped,6,4,26
+T8,135947-2025-01-27,bad,SPRT,shipped,6,4,26
+T8,135947-2025-01-27,bad,CUSUM,shipped,6,4,26
+T8,135947-2025-01-27,bad,Belief threshold,shipped,6,4,26
+T8,135789-2025-01-27,noise,SARSOP,shipped,6,4,26
+T8,135789-2025-01-27,noise,SPRT,shipped,6,4,26
+T8,135789-2025-01-27,noise,CUSUM,shipped,6,4,26
+T8,135789-2025-01-27,noise,Belief threshold,shipped,6,4,26
+T8,135978-2025-01-27,bad,SARSOP,rolled back,5,3,26
+T8,135978-2025-01-27,bad,SPRT,rolled back,7,1,26
+T8,135978-2025-01-27,bad,CUSUM,rolled back,7,1,26
+T8,135978-2025-01-27,bad,Belief threshold,rolled back,4,2,26
+T8,136318-2025-02-04,bad,SARSOP,shipped,6,4,26
+T8,136318-2025-02-04,bad,SPRT,shipped,6,4,26
+T8,136318-2025-02-04,bad,CUSUM,shipped,6,4,26
+T8,136318-2025-02-04,bad,Belief threshold,shipped,6,4,26
+T8,136332-2025-02-04,bad,SARSOP,rolled back,3,0,26
+T8,136332-2025-02-04,bad,SPRT,rolled back,3,0,26
+T8,136332-2025-02-04,bad,CUSUM,rolled back,3,0,26
+T8,136332-2025-02-04,bad,Belief threshold,rolled back,2,0,26
+T8,136389-2025-02-04,bad,SARSOP,shipped,6,4,26
+T8,136389-2025-02-04,bad,SPRT,shipped,6,4,26
+T8,136389-2025-02-04,bad,CUSUM,shipped,6,4,26
+T8,136389-2025-02-04,bad,Belief threshold,shipped,6,4,26
+T8,136918-2025-02-18,bad,SARSOP,shipped,6,4,26
+T8,136918-2025-02-18,bad,SPRT,shipped,6,4,26
+T8,136918-2025-02-18,bad,CUSUM,shipped,6,4,26
+T8,136918-2025-02-18,bad,Belief threshold,shipped,6,4,26
+T8,136943-2025-02-18,bad,SARSOP,shipped,6,4,26
+T8,136943-2025-02-18,bad,SPRT,shipped,6,4,26
+T8,136943-2025-02-18,bad,CUSUM,shipped,6,4,26
+T8,136943-2025-02-18,bad,Belief threshold,shipped,6,4,26
+T8,137001-2025-02-18,bad,SARSOP,shipped,6,4,26
+T8,137001-2025-02-18,bad,SPRT,shipped,6,4,26
+T8,137001-2025-02-18,bad,CUSUM,shipped,6,4,26
+T8,137001-2025-02-18,bad,Belief threshold,shipped,6,4,26
+T8,135701-2025-02-18,bad,SARSOP,shipped,6,4,26
+T8,135701-2025-02-18,bad,SPRT,shipped,6,4,26
+T8,135701-2025-02-18,bad,CUSUM,shipped,6,4,26
+T8,135701-2025-02-18,bad,Belief threshold,shipped,6,4,26
+T8,133436-2025-02-25,bad,SARSOP,shipped,6,4,26
+T8,133436-2025-02-25,bad,SPRT,shipped,6,4,26
+T8,133436-2025-02-25,bad,CUSUM,shipped,6,4,26
+T8,133436-2025-02-25,bad,Belief threshold,shipped,6,4,26
+T8,133852-2025-02-25,bad,SARSOP,shipped,6,4,26
+T8,133852-2025-02-25,bad,SPRT,shipped,6,4,26
+T8,133852-2025-02-25,bad,CUSUM,shipped,6,4,26
+T8,133852-2025-02-25,bad,Belief threshold,shipped,6,4,26
+T8,137295-2025-02-25,bad,SARSOP,shipped,6,4,26
+T8,137295-2025-02-25,bad,SPRT,shipped,6,4,26
+T8,137295-2025-02-25,bad,CUSUM,shipped,6,4,26
+T8,137295-2025-02-25,bad,Belief threshold,shipped,6,4,26
+T8,137058-2025-02-25,bad,SARSOP,shipped,6,4,26
+T8,137058-2025-02-25,bad,SPRT,shipped,6,4,26
+T8,137058-2025-02-25,bad,CUSUM,shipped,6,4,26
+T8,137058-2025-02-25,bad,Belief threshold,shipped,6,4,26
+T8,138021-2025-03-11,bad,SARSOP,shipped,6,4,26
+T8,138021-2025-03-11,bad,SPRT,shipped,6,4,26
+T8,138021-2025-03-11,bad,CUSUM,shipped,6,4,26
+T8,138021-2025-03-11,bad,Belief threshold,shipped,6,4,26
+T8,138267-2025-03-11,bad,SARSOP,rolled back,6,3,26
+T8,138267-2025-03-11,bad,SPRT,truncated,26,3,26
+T8,138267-2025-03-11,bad,CUSUM,rolled back,7,3,26
+T8,138267-2025-03-11,bad,Belief threshold,rolled back,5,3,26
+T8,138058-2025-03-11,bad,SARSOP,shipped,6,4,26
+T8,138058-2025-03-11,bad,SPRT,shipped,6,4,26
+T8,138058-2025-03-11,bad,CUSUM,shipped,6,4,26
+T8,138058-2025-03-11,bad,Belief threshold,shipped,6,4,26
+T8,138114-2025-03-11,bad,SARSOP,rolled back,3,0,26
+T8,138114-2025-03-11,bad,SPRT,rolled back,3,0,26
+T8,138114-2025-03-11,bad,CUSUM,rolled back,3,0,26
+T8,138114-2025-03-11,bad,Belief threshold,rolled back,2,0,26
+T8,137500-2025-03-11,bad,SARSOP,shipped,6,4,26
+T8,137500-2025-03-11,bad,SPRT,shipped,6,4,26
+T8,137500-2025-03-11,bad,CUSUM,shipped,6,4,26
+T8,137500-2025-03-11,bad,Belief threshold,shipped,6,4,26
+T8,136932-2025-03-18,bad,SARSOP,shipped,6,4,26
+T8,136932-2025-03-18,bad,SPRT,shipped,6,4,26
+T8,136932-2025-03-18,bad,CUSUM,shipped,6,4,26
+T8,136932-2025-03-18,bad,Belief threshold,shipped,6,4,26
+T8,137152-2025-03-18,bad,SARSOP,shipped,6,4,26
+T8,137152-2025-03-18,bad,SPRT,shipped,6,4,26
+T8,137152-2025-03-18,bad,CUSUM,shipped,6,4,26
+T8,137152-2025-03-18,bad,Belief threshold,shipped,6,4,26
+T8,138611-2025-03-18,bad,SARSOP,shipped,6,4,26
+T8,138611-2025-03-18,bad,SPRT,shipped,6,4,26
+T8,138611-2025-03-18,bad,CUSUM,shipped,6,4,26
+T8,138611-2025-03-18,bad,Belief threshold,shipped,6,4,26
+T8,120706-2025-04-08,bad,SARSOP,shipped,6,4,26
+T8,120706-2025-04-08,bad,SPRT,shipped,6,4,26
+T8,120706-2025-04-08,bad,CUSUM,shipped,6,4,26
+T8,120706-2025-04-08,bad,Belief threshold,shipped,6,4,26
+T8,133781-2025-04-08,bad,SARSOP,rolled back,11,4,26
+T8,133781-2025-04-08,bad,SPRT,shipped,10,4,26
+T8,133781-2025-04-08,bad,CUSUM,rolled back,12,4,26
+T8,133781-2025-04-08,bad,Belief threshold,shipped,6,4,26
+T8,138478-2025-04-08,bad,SARSOP,rolled back,4,2,26
+T8,138478-2025-04-08,bad,SPRT,rolled back,3,0,26
+T8,138478-2025-04-08,bad,CUSUM,rolled back,5,1,26
+T8,138478-2025-04-08,bad,Belief threshold,rolled back,3,1,26
+T8,139257-2025-04-08,bad,SARSOP,shipped,6,4,26
+T8,139257-2025-04-08,bad,SPRT,shipped,6,4,26
+T8,139257-2025-04-08,bad,CUSUM,shipped,6,4,26
+T8,139257-2025-04-08,bad,Belief threshold,shipped,6,4,26
+T8,138591-2025-04-29,noise,SARSOP,shipped,6,4,26
+T8,138591-2025-04-29,noise,SPRT,shipped,6,4,26
+T8,138591-2025-04-29,noise,CUSUM,shipped,6,4,26
+T8,138591-2025-04-29,noise,Belief threshold,shipped,6,4,26
+T8,123948-2025-04-29,bad,SARSOP,shipped,6,4,26
+T8,123948-2025-04-29,bad,SPRT,shipped,6,4,26
+T8,123948-2025-04-29,bad,CUSUM,shipped,6,4,26
+T8,123948-2025-04-29,bad,Belief threshold,shipped,6,4,26
+T8,140256-2025-04-29,noise,SARSOP,shipped,6,4,26
+T8,140256-2025-04-29,noise,SPRT,shipped,6,4,26
+T8,140256-2025-04-29,noise,CUSUM,shipped,6,4,26
+T8,140256-2025-04-29,noise,Belief threshold,shipped,6,4,26
+T8,140557-2025-05-20,bad,SARSOP,shipped,6,4,26
+T8,140557-2025-05-20,bad,SPRT,shipped,6,4,26
+T8,140557-2025-05-20,bad,CUSUM,shipped,6,4,26
+T8,140557-2025-05-20,bad,Belief threshold,shipped,6,4,26
+T8,138023-2025-05-20,noise,SARSOP,shipped,6,4,26
+T8,138023-2025-05-20,noise,SPRT,shipped,6,4,26
+T8,138023-2025-05-20,noise,CUSUM,shipped,6,4,26
+T8,138023-2025-05-20,noise,Belief threshold,shipped,6,4,26
+T8,136264-2025-05-20,noise,SARSOP,truncated,26,4,26
+T8,136264-2025-05-20,noise,SPRT,shipped,10,4,26
+T8,136264-2025-05-20,noise,CUSUM,shipped,8,4,26
+T8,136264-2025-05-20,noise,Belief threshold,shipped,6,4,26
+T8,138023-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,138023-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,138023-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,138023-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,140932-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,140932-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,140932-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,140932-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,140553-2025-05-27,bad,SARSOP,shipped,6,4,26
+T8,140553-2025-05-27,bad,SPRT,shipped,6,4,26
+T8,140553-2025-05-27,bad,CUSUM,shipped,6,4,26
+T8,140553-2025-05-27,bad,Belief threshold,shipped,6,4,26
+T8,141567-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,141567-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,141567-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,141567-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,141463-2025-05-27,bad,SARSOP,shipped,6,4,26
+T8,141463-2025-05-27,bad,SPRT,shipped,6,4,26
+T8,141463-2025-05-27,bad,CUSUM,shipped,6,4,26
+T8,141463-2025-05-27,bad,Belief threshold,shipped,6,4,26
+T8,141421-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,141421-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,141421-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,141421-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,141506-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,141506-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,141506-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,141506-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,141372-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,141372-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,141372-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,141372-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,141086-2025-05-27,noise,SARSOP,shipped,6,4,26
+T8,141086-2025-05-27,noise,SPRT,shipped,6,4,26
+T8,141086-2025-05-27,noise,CUSUM,shipped,6,4,26
+T8,141086-2025-05-27,noise,Belief threshold,shipped,6,4,26
+T8,142299-2025-06-17,bad,SARSOP,shipped,6,4,26
+T8,142299-2025-06-17,bad,SPRT,shipped,6,4,26
+T8,142299-2025-06-17,bad,CUSUM,shipped,6,4,26
+T8,142299-2025-06-17,bad,Belief threshold,shipped,6,4,26
+T8,138164-2025-06-17,bad,SARSOP,shipped,6,4,26
+T8,138164-2025-06-17,bad,SPRT,shipped,6,4,26
+T8,138164-2025-06-17,bad,CUSUM,shipped,6,4,26
+T8,138164-2025-06-17,bad,Belief threshold,shipped,6,4,26
+T8,142443-2025-06-17,bad,SARSOP,shipped,6,4,26
+T8,142443-2025-06-17,bad,SPRT,shipped,6,4,26
+T8,142443-2025-06-17,bad,CUSUM,shipped,6,4,26
+T8,142443-2025-06-17,bad,Belief threshold,shipped,6,4,26
+T8,141451-2025-06-17,noise,SARSOP,shipped,6,4,26
+T8,141451-2025-06-17,noise,SPRT,shipped,6,4,26
+T8,141451-2025-06-17,noise,CUSUM,shipped,6,4,26
+T8,141451-2025-06-17,noise,Belief threshold,shipped,6,4,26
+T8,137944-2025-06-24,bad,SARSOP,shipped,6,4,26
+T8,137944-2025-06-24,bad,SPRT,shipped,6,4,26
+T8,137944-2025-06-24,bad,CUSUM,shipped,6,4,26
+T8,137944-2025-06-24,bad,Belief threshold,shipped,6,4,26
+T8,138165-2025-06-24,bad,SARSOP,shipped,6,4,26
+T8,138165-2025-06-24,bad,SPRT,shipped,6,4,26
+T8,138165-2025-06-24,bad,CUSUM,shipped,6,4,26
+T8,138165-2025-06-24,bad,Belief threshold,shipped,6,4,26
+T8,142794-2025-06-24,bad,SARSOP,shipped,6,4,26
+T8,142794-2025-06-24,bad,SPRT,shipped,6,4,26
+T8,142794-2025-06-24,bad,CUSUM,shipped,6,4,26
+T8,142794-2025-06-24,bad,Belief threshold,shipped,6,4,26
+T8,142814-2025-06-24,noise,SARSOP,shipped,6,4,26
+T8,142814-2025-06-24,noise,SPRT,shipped,6,4,26
+T8,142814-2025-06-24,noise,CUSUM,shipped,6,4,26
+T8,142814-2025-06-24,noise,Belief threshold,shipped,6,4,26
+T8,142826-2025-06-24,bad,SARSOP,shipped,6,4,26
+T8,142826-2025-06-24,bad,SPRT,shipped,6,4,26
+T8,142826-2025-06-24,bad,CUSUM,shipped,6,4,26
+T8,142826-2025-06-24,bad,Belief threshold,shipped,6,4,26
+T8,142546-2025-06-24,noise,SARSOP,shipped,6,4,26
+T8,142546-2025-06-24,noise,SPRT,shipped,6,4,26
+T8,142546-2025-06-24,noise,CUSUM,shipped,6,4,26
+T8,142546-2025-06-24,noise,Belief threshold,shipped,6,4,26
+T8,142508-2025-06-24,noise,SARSOP,shipped,6,4,26
+T8,142508-2025-06-24,noise,SPRT,shipped,6,4,26
+T8,142508-2025-06-24,noise,CUSUM,shipped,6,4,26
+T8,142508-2025-06-24,noise,Belief threshold,shipped,6,4,26
+T8,142906-2025-06-24,bad,SARSOP,shipped,6,4,26
+T8,142906-2025-06-24,bad,SPRT,shipped,6,4,26
+T8,142906-2025-06-24,bad,CUSUM,shipped,6,4,26
+T8,142906-2025-06-24,bad,Belief threshold,shipped,6,4,26
+T8,143645-2025-07-15,bad,SARSOP,shipped,6,4,26
+T8,143645-2025-07-15,bad,SPRT,shipped,6,4,26
+T8,143645-2025-07-15,bad,CUSUM,shipped,6,4,26
+T8,143645-2025-07-15,bad,Belief threshold,shipped,6,4,26
+T8,143731-2025-07-15,bad,SARSOP,shipped,6,4,26
+T8,143731-2025-07-15,bad,SPRT,shipped,6,4,26
+T8,143731-2025-07-15,bad,CUSUM,shipped,6,4,26
+T8,143731-2025-07-15,bad,Belief threshold,shipped,6,4,26
+T8,143888-2025-07-15,bad,SARSOP,rolled back,15,4,26
+T8,143888-2025-07-15,bad,SPRT,rolled back,19,3,26
+T8,143888-2025-07-15,bad,CUSUM,rolled back,18,4,26
+T8,143888-2025-07-15,bad,Belief threshold,shipped,6,4,26
+T8,143433-2025-07-15,bad,SARSOP,shipped,6,4,26
+T8,143433-2025-07-15,bad,SPRT,shipped,6,4,26
+T8,143433-2025-07-15,bad,CUSUM,shipped,6,4,26
+T8,143433-2025-07-15,bad,Belief threshold,shipped,6,4,26
+T8,140525-2025-07-15,noise,SARSOP,shipped,6,4,26
+T8,140525-2025-07-15,noise,SPRT,shipped,6,4,26
+T8,140525-2025-07-15,noise,CUSUM,shipped,6,4,26
+T8,140525-2025-07-15,noise,Belief threshold,shipped,6,4,26
+T8,143667-2025-07-15,bad,SARSOP,shipped,6,4,26
+T8,143667-2025-07-15,bad,SPRT,shipped,6,4,26
+T8,143667-2025-07-15,bad,CUSUM,shipped,6,4,26
+T8,143667-2025-07-15,bad,Belief threshold,shipped,6,4,26
+T8,144019-2025-07-22,noise,SARSOP,shipped,6,4,26
+T8,144019-2025-07-22,noise,SPRT,shipped,6,4,26
+T8,144019-2025-07-22,noise,CUSUM,shipped,6,4,26
+T8,144019-2025-07-22,noise,Belief threshold,shipped,6,4,26
+T8,140399-2025-07-22,bad,SARSOP,shipped,6,4,26
+T8,140399-2025-07-22,bad,SPRT,shipped,6,4,26
+T8,140399-2025-07-22,bad,CUSUM,shipped,6,4,26
+T8,140399-2025-07-22,bad,Belief threshold,shipped,6,4,26
+T8,143002-2025-07-22,noise,SARSOP,shipped,6,4,26
+T8,143002-2025-07-22,noise,SPRT,shipped,6,4,26
+T8,143002-2025-07-22,noise,CUSUM,shipped,6,4,26
+T8,143002-2025-07-22,noise,Belief threshold,shipped,6,4,26
+T8,143877-2025-07-22,bad,SARSOP,shipped,6,4,26
+T8,143877-2025-07-22,bad,SPRT,shipped,6,4,26
+T8,143877-2025-07-22,bad,CUSUM,shipped,6,4,26
+T8,143877-2025-07-22,bad,Belief threshold,shipped,6,4,26
+T8,143458-2025-07-22,noise,SARSOP,shipped,6,4,26
+T8,143458-2025-07-22,noise,SPRT,shipped,6,4,26
+T8,143458-2025-07-22,noise,CUSUM,shipped,6,4,26
+T8,143458-2025-07-22,noise,Belief threshold,shipped,6,4,26
+T8,144058-2025-07-22,bad,SARSOP,shipped,6,4,26
+T8,144058-2025-07-22,bad,SPRT,shipped,6,4,26
+T8,144058-2025-07-22,bad,CUSUM,shipped,6,4,26
+T8,144058-2025-07-22,bad,Belief threshold,shipped,6,4,26
+T8,143545-2025-07-22,bad,SARSOP,shipped,6,4,26
+T8,143545-2025-07-22,bad,SPRT,shipped,6,4,26
+T8,143545-2025-07-22,bad,CUSUM,shipped,6,4,26
+T8,143545-2025-07-22,bad,Belief threshold,shipped,6,4,26
+T8,144109-2025-07-22,bad,SARSOP,shipped,6,4,26
+T8,144109-2025-07-22,bad,SPRT,shipped,6,4,26
+T8,144109-2025-07-22,bad,CUSUM,shipped,6,4,26
+T8,144109-2025-07-22,bad,Belief threshold,shipped,6,4,26
+T8,143845-2025-07-22,bad,SARSOP,rolled back,7,3,26
+T8,143845-2025-07-22,bad,SPRT,rolled back,9,1,26
+T8,143845-2025-07-22,bad,CUSUM,rolled back,9,1,26
+T8,143845-2025-07-22,bad,Belief threshold,rolled back,5,3,26
+T8,143784-2025-07-22,bad,SARSOP,shipped,6,4,26
+T8,143784-2025-07-22,bad,SPRT,shipped,6,4,26
+T8,143784-2025-07-22,bad,CUSUM,shipped,6,4,26
+T8,143784-2025-07-22,bad,Belief threshold,shipped,6,4,26
+T8,145116-2025-08-12,noise,SARSOP,shipped,6,4,26
+T8,145116-2025-08-12,noise,SPRT,shipped,6,4,26
+T8,145116-2025-08-12,noise,CUSUM,shipped,6,4,26
+T8,145116-2025-08-12,noise,Belief threshold,shipped,6,4,26
+T8,145236-2025-08-12,bad,SARSOP,shipped,6,4,26
+T8,145236-2025-08-12,bad,SPRT,shipped,6,4,26
+T8,145236-2025-08-12,bad,CUSUM,shipped,6,4,26
+T8,145236-2025-08-12,bad,Belief threshold,shipped,6,4,26
+T8,143679-2025-08-12,bad,SARSOP,rolled back,3,0,26
+T8,143679-2025-08-12,bad,SPRT,rolled back,3,0,26
+T8,143679-2025-08-12,bad,CUSUM,rolled back,3,0,26
+T8,143679-2025-08-12,bad,Belief threshold,rolled back,2,0,26
+T8,145020-2025-08-12,bad,SARSOP,shipped,6,4,26
+T8,145020-2025-08-12,bad,SPRT,shipped,6,4,26
+T8,145020-2025-08-12,bad,CUSUM,shipped,6,4,26
+T8,145020-2025-08-12,bad,Belief threshold,shipped,6,4,26
+T8,145014-2025-08-12,bad,SARSOP,rolled back,10,4,26
+T8,145014-2025-08-12,bad,SPRT,shipped,19,4,26
+T8,145014-2025-08-12,bad,CUSUM,rolled back,10,4,26
+T8,145014-2025-08-12,bad,Belief threshold,shipped,6,4,26
+T8,145074-2025-08-12,bad,SARSOP,shipped,6,4,26
+T8,145074-2025-08-12,bad,SPRT,shipped,6,4,26
+T8,145074-2025-08-12,bad,CUSUM,shipped,6,4,26
+T8,145074-2025-08-12,bad,Belief threshold,shipped,6,4,26
+T8,145077-2025-08-12,noise,SARSOP,shipped,6,4,26
+T8,145077-2025-08-12,noise,SPRT,shipped,6,4,26
+T8,145077-2025-08-12,noise,CUSUM,shipped,6,4,26
+T8,145077-2025-08-12,noise,Belief threshold,shipped,6,4,26
+T8,145086-2025-08-12,bad,SARSOP,shipped,6,4,26
+T8,145086-2025-08-12,bad,SPRT,shipped,6,4,26
+T8,145086-2025-08-12,bad,CUSUM,shipped,6,4,26
+T8,145086-2025-08-12,bad,Belief threshold,shipped,6,4,26
+T8,143290-2025-09-02,bad,SARSOP,shipped,6,4,26
+T8,143290-2025-09-02,bad,SPRT,shipped,6,4,26
+T8,143290-2025-09-02,bad,CUSUM,shipped,6,4,26
+T8,143290-2025-09-02,bad,Belief threshold,shipped,6,4,26
+T8,140737-2025-09-02,bad,SARSOP,shipped,6,4,26
+T8,140737-2025-09-02,bad,SPRT,shipped,6,4,26
+T8,140737-2025-09-02,bad,CUSUM,shipped,6,4,26
+T8,140737-2025-09-02,bad,Belief threshold,shipped,6,4,26
+T8,145877-2025-09-02,noise,SARSOP,shipped,6,4,26
+T8,145877-2025-09-02,noise,SPRT,shipped,6,4,26
+T8,145877-2025-09-02,noise,CUSUM,shipped,6,4,26
+T8,145877-2025-09-02,noise,Belief threshold,shipped,6,4,26
+T8,145925-2025-09-02,bad,SARSOP,shipped,6,4,26
+T8,145925-2025-09-02,bad,SPRT,shipped,6,4,26
+T8,145925-2025-09-02,bad,CUSUM,shipped,6,4,26
+T8,145925-2025-09-02,bad,Belief threshold,shipped,6,4,26
+T8,146698-2025-09-23,bad,SARSOP,shipped,6,4,26
+T8,146698-2025-09-23,bad,SPRT,shipped,6,4,26
+T8,146698-2025-09-23,bad,CUSUM,shipped,6,4,26
+T8,146698-2025-09-23,bad,Belief threshold,shipped,6,4,26
+T8,146614-2025-09-23,bad,SARSOP,rolled back,9,4,26
+T8,146614-2025-09-23,bad,SPRT,rolled back,10,3,26
+T8,146614-2025-09-23,bad,CUSUM,rolled back,9,4,26
+T8,146614-2025-09-23,bad,Belief threshold,shipped,6,4,26
+T8,142915-2025-09-23,bad,SARSOP,shipped,6,4,26
+T8,142915-2025-09-23,bad,SPRT,shipped,6,4,26
+T8,142915-2025-09-23,bad,CUSUM,shipped,6,4,26
+T8,142915-2025-09-23,bad,Belief threshold,shipped,6,4,26
+T8,146830-2025-09-23,bad,SARSOP,shipped,6,4,26
+T8,146830-2025-09-23,bad,SPRT,shipped,6,4,26
+T8,146830-2025-09-23,bad,CUSUM,shipped,6,4,26
+T8,146830-2025-09-23,bad,Belief threshold,shipped,6,4,26
+T8,146879-2025-09-23,noise,SARSOP,shipped,6,4,26
+T8,146879-2025-09-23,noise,SPRT,shipped,6,4,26
+T8,146879-2025-09-23,noise,CUSUM,shipped,6,4,26
+T8,146879-2025-09-23,noise,Belief threshold,shipped,6,4,26
+T8,147512-2025-10-13,noise,SARSOP,shipped,6,4,26
+T8,147512-2025-10-13,noise,SPRT,shipped,6,4,26
+T8,147512-2025-10-13,noise,CUSUM,shipped,6,4,26
+T8,147512-2025-10-13,noise,Belief threshold,shipped,6,4,26
+T8,146096-2025-10-13,bad,SARSOP,rolled back,5,3,26
+T8,146096-2025-10-13,bad,SPRT,rolled back,5,1,26
+T8,146096-2025-10-13,bad,CUSUM,rolled back,5,1,26
+T8,146096-2025-10-13,bad,Belief threshold,rolled back,4,2,26
+T8,145608-2025-10-13,bad,SARSOP,shipped,6,4,26
+T8,145608-2025-10-13,bad,SPRT,shipped,6,4,26
+T8,145608-2025-10-13,bad,CUSUM,shipped,6,4,26
+T8,145608-2025-10-13,bad,Belief threshold,shipped,6,4,26
+T8,142390-2025-10-13,bad,SARSOP,shipped,6,4,26
+T8,142390-2025-10-13,bad,SPRT,shipped,6,4,26
+T8,142390-2025-10-13,bad,CUSUM,shipped,6,4,26
+T8,142390-2025-10-13,bad,Belief threshold,shipped,6,4,26
+T8,146186-2025-11-03,bad,SARSOP,shipped,11,4,26
+T8,146186-2025-11-03,bad,SPRT,shipped,10,4,26
+T8,146186-2025-11-03,bad,CUSUM,shipped,6,4,26
+T8,146186-2025-11-03,bad,Belief threshold,shipped,6,4,26
+T8,148241-2025-11-03,noise,SARSOP,shipped,6,4,26
+T8,148241-2025-11-03,noise,SPRT,shipped,6,4,26
+T8,148241-2025-11-03,noise,CUSUM,shipped,6,4,26
+T8,148241-2025-11-03,noise,Belief threshold,shipped,6,4,26
+T8,148305-2025-11-03,noise,SARSOP,shipped,6,4,26
+T8,148305-2025-11-03,noise,SPRT,shipped,6,4,26
+T8,148305-2025-11-03,noise,CUSUM,shipped,6,4,26
+T8,148305-2025-11-03,noise,Belief threshold,shipped,6,4,26
+T8,148035-2025-11-03,noise,SARSOP,shipped,6,4,26
+T8,148035-2025-11-03,noise,SPRT,shipped,6,4,26
+T8,148035-2025-11-03,noise,CUSUM,shipped,6,4,26
+T8,148035-2025-11-03,noise,Belief threshold,shipped,6,4,26
+T8,148193-2025-11-03,noise,SARSOP,shipped,6,4,26
+T8,148193-2025-11-03,noise,SPRT,shipped,6,4,26
+T8,148193-2025-11-03,noise,CUSUM,shipped,6,4,26
+T8,148193-2025-11-03,noise,Belief threshold,shipped,6,4,26
+T8,148337-2025-11-03,bad,SARSOP,shipped,6,4,26
+T8,148337-2025-11-03,bad,SPRT,shipped,6,4,26
+T8,148337-2025-11-03,bad,CUSUM,shipped,6,4,26
+T8,148337-2025-11-03,bad,Belief threshold,shipped,6,4,26
+T8,148436-2025-11-03,bad,SARSOP,shipped,6,4,26
+T8,148436-2025-11-03,bad,SPRT,shipped,6,4,26
+T8,148436-2025-11-03,bad,CUSUM,shipped,6,4,26
+T8,148436-2025-11-03,bad,Belief threshold,shipped,6,4,26
+T8,147804-2025-11-25,bad,SARSOP,shipped,6,4,26
+T8,147804-2025-11-25,bad,SPRT,shipped,6,4,26
+T8,147804-2025-11-25,bad,CUSUM,shipped,6,4,26
+T8,147804-2025-11-25,bad,Belief threshold,shipped,6,4,26
+T8,149037-2025-11-25,noise,SARSOP,shipped,6,4,26
+T8,149037-2025-11-25,noise,SPRT,shipped,6,4,26
+T8,149037-2025-11-25,noise,CUSUM,shipped,6,4,26
+T8,149037-2025-11-25,noise,Belief threshold,shipped,6,4,26
+T8,89917-2025-11-25,bad,SARSOP,shipped,6,4,26
+T8,89917-2025-11-25,bad,SPRT,shipped,6,4,26
+T8,89917-2025-11-25,bad,CUSUM,shipped,6,4,26
+T8,89917-2025-11-25,bad,Belief threshold,shipped,6,4,26
+T8,149109-2025-11-25,noise,SARSOP,shipped,6,4,26
+T8,149109-2025-11-25,noise,SPRT,shipped,6,4,26
+T8,149109-2025-11-25,noise,CUSUM,shipped,6,4,26
+T8,149109-2025-11-25,noise,Belief threshold,shipped,6,4,26
+T8,147827-2025-11-25,bad,SARSOP,shipped,6,4,26
+T8,147827-2025-11-25,bad,SPRT,shipped,6,4,26
+T8,147827-2025-11-25,bad,CUSUM,shipped,6,4,26
+T8,147827-2025-11-25,bad,Belief threshold,shipped,6,4,26
+T8,149891-2025-12-16,bad,SARSOP,shipped,6,4,26
+T8,149891-2025-12-16,bad,SPRT,shipped,6,4,26
+T8,149891-2025-12-16,bad,CUSUM,shipped,6,4,26
+T8,149891-2025-12-16,bad,Belief threshold,shipped,6,4,26
+T8,147572-2025-12-16,noise,SARSOP,shipped,6,4,26
+T8,147572-2025-12-16,noise,SPRT,shipped,6,4,26
+T8,147572-2025-12-16,noise,CUSUM,shipped,6,4,26
+T8,147572-2025-12-16,noise,Belief threshold,shipped,6,4,26
+T8,149757-2025-12-16,bad,SARSOP,shipped,6,4,26
+T8,149757-2025-12-16,bad,SPRT,shipped,6,4,26
+T8,149757-2025-12-16,bad,CUSUM,shipped,6,4,26
+T8,149757-2025-12-16,bad,Belief threshold,shipped,6,4,26
+T8,149818-2025-12-16,bad,SARSOP,shipped,6,4,26
+T8,149818-2025-12-16,bad,SPRT,shipped,6,4,26
+T8,149818-2025-12-16,bad,CUSUM,shipped,6,4,26
+T8,149818-2025-12-16,bad,Belief threshold,shipped,6,4,26
+T8,149709-2025-12-16,bad,SARSOP,truncated,26,4,26
+T8,149709-2025-12-16,bad,SPRT,shipped,14,4,26
+T8,149709-2025-12-16,bad,CUSUM,shipped,8,4,26
+T8,149709-2025-12-16,bad,Belief threshold,shipped,6,4,26

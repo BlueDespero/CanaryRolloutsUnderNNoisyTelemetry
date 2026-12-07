@@ -1,0 +1,9 @@
+pool,policy,regressions_stopped,noise_rolled_back,regressions_stopped_by_5pct,regressions_shipped,truncated,minutes_to_ship_noise,median_stop_stage_regressions,n_regressions,n_noise
+"pooled (T6, T6b, T8)",Belief threshold,0.2821,0.008282,0.005128,0.7179,0,30,3,195,483
+"pooled (T6, T6b, T8)",CUSUM,0.2564,0,0.02564,0.7436,0,30.84,3,195,483
+"pooled (T6, T6b, T8)",SARSOP,0.6051,0,0,0.359,0.01622,34.04,4,195,483
+"pooled (T6, T6b, T8)",SPRT,0.3538,0,0.06154,0.6,0.01475,32.17,3,195,483
+held out (T6h),Belief threshold,0.2955,0.01478,0.01136,0.7045,0,30,3,88,203
+held out (T6h),CUSUM,0.25,0,0.03409,0.7159,0.01031,31.38,3,88,203
+held out (T6h),SARSOP,0.5341,0.004926,0,0.4205,0.01718,34.65,4,88,203
+held out (T6h),SPRT,0.2727,0,0.04545,0.6477,0.02749,32.67,3,88,203

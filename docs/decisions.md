@@ -1068,3 +1068,23 @@ The student asked whether SARSOP is "worse, just faster" and approved four analy
   - **Measures:** real regressions stopped before 100% (and the stage), noise cases rolled back, minutes to ship a noise case, truncated share. No total cost (these regressions have no failed requests).
   - **Verdict:** SARSOP minus the tuned SPRT, the D68 rule on (stopped, noise rolled back), bootstrap within test x class (2,000, seed 110); case-weighted pool (T6, T6b, T8) and held out (T6h). Fitted drift only.
   - **Scope:** real effect sizes and real noise, simulated stages and exposure. Reported whatever it shows; if used, it replaces the single-stage rows of Table `tab:realverdict` (the student's choice).
+- **Outcome (2026-12-07; `results/iter5r_s9_change/staged_labeled_*.csv`):**
+  - **Cases:** pooled 195 regressions and 483 noise cases (T6 77/358, T6b 38/92, T8 80/33); held out 88 and 203 (T6h). Truncated rollouts: at most 2.2% (the SPRT, pooled).
+  - **Code check (`--check`, the model's own latency):** noise cases rolled back 0-1.5%, shipped in 30-35 minutes; SARSOP stops 60% of synthetic latency-only mild bugs, the SPRT 35%. The pipeline behaves as in simulation.
+  - **SARSOP minus the tuned SPRT, pooled:** regressions stopped +4.6 points [+2.1, +7.7] (37.9% against 33.3%); noise rolled back +6.6 [+4.6, +8.9] (26.7% against 20.1%). Held out: +4.5 [0.0, +10.2] (46.6% against 42.0%) and +3.4 [+1.0, +5.9] (31.0% against 27.6%).
+  - **Verdict:** no clear difference against the SPRT, CUSUM and the belief threshold, in both pools. SARSOP stops more regressions and rolls back more noise; neither trade dominates.
+  - **When it stops (descriptive, not in the verdict, added after the run):** regressions stopped at 1% or 5%: SARSOP 7.7% against the SPRT's 26.7% pooled (difference -19.0 [-24.6, -13.8]), 11.4% against 35.2% held out (-23.9 [-33.0, -14.8]). Median stop stage: SARSOP 25%, the SPRT 1%. SARSOP's extra catches come late, at 10-50%, so the regressions it stops reach more users first. The minutes to ship a noise case are about equal (34.5 against 36.9 pooled).
+  - **Agreement:** SARSOP and the SPRT reach the same outcome on 93.2% of the 969 cases (pooled and held out).
+  - **Reading:** with real effect sizes and noise in a staged rollout, the simulation's lead does not appear. The rules act on the first windows; SARSOP holds and decides later, which in simulation saves bad requests but here only trades earlier stops for a few more late ones.
+
+### D111. Only staged rollouts as evidence in the paper (2026-12-07, User; post hoc)
+- **Decided by:** the user ("Search if in our tests results are any other instances of rollouts which are not staged and rollout the change all at once. We should not use them and their data must be correctly modified as well.").
+- **Rule:** a test that compares policies in the paper must run each release through the stages (1, 5, 10, 25, 50, 100%), with the exposure of each stage. A replay held at one stage tests detection, not a canary rollout. Measurements of noise (not policy comparisons) may stay.
+- **Audit of every real-data and external test:**
+  - **Replaced by a staged version:** T6, T6b, T6h, T8 (Table `tab:realverdict`, D96 single stage) by D110; the Wikimedia noise check's staged version is D109.
+  - **Dropped, cannot be staged without new assumptions:** T7 (Firefox Nightly crash counts, one build per window, no usage counts); T3 (Firefox 151 hourly crash counts, no usage counts); T2 and E3 (IBM outages at fixed stages; already out, D95).
+  - **Not to be used, single stage:** E2 (Kayenta benchmark replayed at the fixed 10% stage); the D74 onset, pooling and operating curves; the D75-D77 matched budgets and held-out budget; the AUC rankings (GLR 0.706 against 0.611; raw numbers +0.057); D76 #4 injection; D82 equivalence bounds; D83 per-series drift; D86 heavy tails; `realdata_appendix.tex`. All are single-stage replays of the same labeled cases.
+  - **Kept, measurements and not rollouts:** T1 per-window flag rates on real noise (Wikimedia, Zenodo, NASA), T4 GitLab, T5 MongoDB and D65 .NET alert-noise shares (the introduction's motivation), the fitted noise parameters in Table `tab:model`, the Kubernetes illustration (D66, not in the paper).
+  - **Simulation:** every simulated comparison already runs the full stages.
+- **Paper consequences:** Table `tab:realverdict` is regenerated from D110 (`tables/realdata_verdicts.tex`); Section V ¶2 and the packs drop "the same call on 97%" and every single-stage verdict and AUC; the Discussion's "one stage hides planning" argument is no longer the explanation, since the staged tests show the same result.
+- **What would reopen it:** a labeled real test with real stage shares (none public was found, D62-D73).
