@@ -101,7 +101,7 @@ def week_series(week: str) -> tuple[np.ndarray, np.ndarray]:
 
 
 def episode(model, params, world, policy, health: int, start: int, L: np.ndarray, base: float,
-            check: bool) -> tuple[float, str, int, float]:
+            check: bool) -> tuple[float, str, int, float, int]:
     """One rollout reading real window start + t at step t. Mirrors ``simulate.run_episode``."""
     C = cm.n_stages(params)
     done, back = cm.done_stage(params), cm.rolled_back_stage(params)
@@ -119,7 +119,7 @@ def episode(model, params, world, policy, health: int, start: int, L: np.ndarray
         nxt = s_next % C
         if nxt in (done, back):
             policy.observe(a, terminal_index(model))
-            return total, ("complete" if nxt == done else "rollback"), t + 1, harm
+            return total, ("complete" if nxt == done else "rollback"), t + 1, harm, stage
         rng = np.random.default_rng((SEED, health, start, t))
         u_err = rng.random()
         z_rate, z_drift, z_lat = rng.standard_normal(3)
@@ -132,7 +132,7 @@ def episode(model, params, world, policy, health: int, start: int, L: np.ndarray
         policy.see_telemetry(obs.Telemetry(n, errors, shift))
         policy.observe(a, obs.classify(params.telemetry, share, errors, shift))
         s = s_next
-    return total, "truncated", len(L) - start, harm
+    return total, "truncated", len(L) - start, harm, s % C
 
 
 def job(args) -> pd.DataFrame:
@@ -148,20 +148,22 @@ def job(args) -> pd.DataFrame:
                 base = float(np.median(L[start - HISTORY:start])) if baseline and not check else 0.0
                 day = f"{week}:{int(times[start] // 86400)}"
                 for h in range(len(cm.HEALTH)):
-                    ret, outcome, steps, harm = episode(model, params, sol.params, pol, h, start, L, base, check)
-                    rows.append((weeks, block, label, h, week, start, day, ret, outcome, steps, harm))
+                    ret, outcome, steps, harm, stage = episode(model, params, sol.params, pol, h, start, L, base, check)
+                    rows.append((weeks, block, label, h, week, start, day, ret, outcome, steps, harm, stage))
     print(f"done {block:>3} {label}", flush=True)
     return pd.DataFrame(rows, columns=["weeks", "block", "policy", "health", "week", "start", "day", "ret",
-                                       "outcome", "steps", "harm"])
+                                       "outcome", "steps", "harm", "stage"])
 
 
-FIELDS = ("ret", "harm", "rollback", "complete", "truncated", "steps")
+FIELDS = ("ret", "harm", "rollback", "complete", "truncated", "steps", "early", "steps_complete")
 
 
 def day_sums(g: pd.DataFrame, days: np.ndarray) -> dict[str, np.ndarray]:
     """Per (health, day) episode counts and sums of each field, shape (health, day)."""
     x = g.assign(rollback=g.outcome == "rollback", complete=g.outcome == "complete",
-                 truncated=g.outcome == "truncated")
+                 truncated=g.outcome == "truncated",
+                 early=(g.outcome == "rollback") & (g.stage <= 1),  # stopped at the 1% or 5% stage
+                 steps_complete=g.steps * (g.outcome == "complete"))
     agg = x.groupby(["health", "day"])[list(FIELDS)].agg(["sum", "count"])
     idx = pd.MultiIndex.from_product([range(len(cm.HEALTH)), days])
     agg = agg.reindex(idx, fill_value=0)
@@ -183,6 +185,11 @@ def metrics(d: dict[str, np.ndarray], prior, w: np.ndarray) -> dict:
         out[f"{name}_shipped"] = m["complete"][h]
         out[f"{name}_truncated"] = m["truncated"][h]
     out["minutes_to_ship"] = 5 * m["steps"][0]
+    reg = cm.HEALTH.index("regression")
+    out["regression_stopped"] = m["rollback"][reg]
+    out["regression_stopped_by_5pct"] = m["early"][reg]
+    # as Table tab:realverdict: minutes over the healthy releases that ship (D110b alignment, 7 Dec)
+    out["minutes_to_ship_shipped"] = 5 * m["steps_complete"][0] / m["complete"][0] if m["complete"][0] else np.nan
     out["score_bad_per_release"] = float(np.dot(prior, m["ret"])) * BAD_PER_UNIT
     out["bad_requests_per_release"] = 100 * float(np.dot(prior, m["harm"])) * BAD_PER_MIN100
     return out
