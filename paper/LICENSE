@@ -1,0 +1,15 @@
+The paper in this directory -- "POMDP compared to static thresholds in canary
+rollouts management" by Cezary Troska (Stanford AA228/CS238 final project, 2026),
+its LaTeX source (main.tex), bibliography (refs.bib), tables (tables/), figures
+(figures/) and the PDF (main.pdf) -- is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0).
+
+You may share and adapt it for any purpose, provided you give appropriate credit,
+link to the licence and indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+The planning notes in this directory (SECTION-PLAN.md, CLAIMS.md, NUMBERS.md,
+AI-DISCLOSURE-FACTS.md, REPRODUCE.md) are covered by the same licence.
+Third-party datasets and tools cited in the paper keep their own terms.

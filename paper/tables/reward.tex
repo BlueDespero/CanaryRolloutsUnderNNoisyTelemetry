@@ -1,0 +1,14 @@
+% the reward R(s,a) for one 5-minute step; written by hand (decision D80), in bad requests (D89); checked against src/canary/models/canary.py
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Action & Healthy & Unhealthy release (health $h$) \\
+  \midrule
+  Progress & $-0.001\,C$ & $-0.001\,C - 0.005\,C - e_h n_{k+1}$ \\
+  Progress to 100\% & $+C/4 - 0.001\,C$ & $-C - 0.001\,C$ \\
+  Hold & $-0.001\,C$ & $-0.001\,C - 0.005\,C - e_h n_k$ \\
+  Roll back & $-0.03\,C$ & $-e_h n_k$ \\
+  \bottomrule
+  \multicolumn{3}{@{}p{0.95\columnwidth}@{}}{\scriptsize $C = (5\% - 0.1\%) \times 60~\text{min} \times 6{,}000$ requests/min $= 17{,}640$ bad requests: a critical bug serving every user for an hour (rates and traffic in Table~\ref{tab:model});
+    $e_h = p_h - p_{\text{healthy}}$: the release's extra failure rate;
+    $e_h n_k$: bad requests the failure rate causes in one check at stage $k$.}
+\end{tabular}
