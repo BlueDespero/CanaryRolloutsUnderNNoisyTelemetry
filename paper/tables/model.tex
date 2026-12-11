@@ -13,9 +13,9 @@ Element & Value & Based on & Also tested \\
 \addlinespace[2pt]
 \textbf{Silent bug} & telemetry identical to healthy & 21 of 30 injected faults in the RCAEval benchmark do not show in front-end metrics~\cite{pham2025rcaeval} & -- \\
 \addlinespace[4pt]
-\multicolumn{4}{@{}l}{\textit{Prior (before any window is seen)}} \\
+\multicolumn{4}{@{}l}{\textit{Initial belief $b_0$ (the prior, before any window is seen)}} \\
 \cmidrule(r){1-4}
-\textbf{Bad releases} & 5\% of releases; 30\% of them silent & 5\%: change-failure rate of elite teams~\cite{dora2024}. 30\%: assumed, below RCAEval's 70\% & bad: 1.7, 10, 15\%; silent: 0, 60, 70\% \\
+\textbf{Unhealthy releases} & 5\% of releases; 30\% of them silent & 5\%: change-failure rate of elite teams~\cite{dora2024}. 30\%: assumed, below RCAEval's 70\% & unhealthy: 1.7, 10, 15\%; silent: 0, 60, 70\% \\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{Telemetry (observation model)}} \\
 \cmidrule(r){1-4}
@@ -25,9 +25,9 @@ Element & Value & Based on & Also tested \\
 \addlinespace[2pt]
 \textbf{Error wobble $\kappa$} & 0.46 & Fitted: Wikimedia's canary against its main servers, 3,767 five-minute windows~\cite{data_wikimedia} & 0 to 0.93; IBM data centres show 0.5--1.1~\cite{data_ibm} \\
 \addlinespace[2pt]
-\textbf{Latency drift $\tau$} & 0.034 (3.4\%) & Fitted on the same Wikimedia windows~\cite{data_wikimedia} & 0 to 0.36; IBM data centres show 0.15--1.1~\cite{data_ibm} \\
+\textbf{Latency drift $\tau$} & 0.034 (3.4\%) & Fitted on the same Wikimedia windows~\cite{data_wikimedia}, from windows 5 minutes apart; revised post hoc; the pre-registered estimate (0.037) gives the same result & 0 to 0.36; IBM data centres show 0.15--1.1~\cite{data_ibm} \\
 \addlinespace[2pt]
-\textbf{Symbols} & the 9-symbol set; the 16-symbol set adds a slight level per signal & Cut-offs from the two-standard-deviation rule; the severe level mirrors Kayenta's allowed/critical split~\cite{kayenta} & the rules on 16 symbols and on raw numbers \\
+\textbf{Symbols} & the 9-symbol set; the 16-symbol set adds a slight level per signal (Table~\ref{tab:symbols}) & Elevated from two standard deviations above healthy (a one-sided 2.3\%, from the 68--95--99.7 rule); the severe level mirrors Kayenta's allowed/critical split~\cite{kayenta} & the rules on 16 symbols and on raw numbers \\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{Rewards (Table~\ref{tab:reward})}} \\
 \cmidrule(r){1-4}

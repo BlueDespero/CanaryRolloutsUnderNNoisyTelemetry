@@ -2,7 +2,7 @@
 % It contains structure only: headings, page budgets, keyword placeholders (\note), and
 % figure/table environments. Every sentence of the paper, captions included, is the
 % student's own (course rule, decision D7). The plan behind each \note is
-% paper/SECTION-PLAN.md (30 Nov, D77): audience, topics, data sources and what to leave
+% notes/archive/SECTION-PLAN.md (30 Nov, D77; archived 4 Dec, superseded by notes/packs/): audience, topics, data sources and what to leave
 % out, per section. Each result has one home section; the others only refer to it.
 %
 % Overleaf: upload this folder (main.tex, refs.bib, tables/, figures/). Figures are copied
@@ -15,82 +15,150 @@
 % count toward the limit (staff question 6). Going over them costs about 0.1 page per 100 words.
 \documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 
 \newif\iffinal
-\finalfalse
+\finaltrue
 \newcommand{\note}[1]{\iffinal\PackageError{notes}{Unresolved note: #1}{Remove every note before the final build}\else\textcolor{red}{[#1]}\fi}
 \graphicspath{{figures/}}
 
 \begin{document}
 
-\title{\note{title}}
-\author{\IEEEauthorblockN{\note{author}}
-\IEEEauthorblockA{\note{affiliation, email}}}
+\title{POMDP compared to static thresholds in canary rollouts management}
+\author{\IEEEauthorblockN{Cezary Troska}
+\IEEEauthorblockA{ctroska@stanford.edu}}
 \maketitle
 
 \begin{abstract}
-\note{Plan: Abstract (150 words, at most two numbers). Decision; POMDP + SARSOP vs tuned rules; +1.42 outage-equivalent min per 100 releases and mild bugs shipped 1.9\% vs 5.2\%; real data in one clause; cause in one clause; practical takeaway}
+
+During a canary rollout an operator must decide whether to push a release to more users, hold its progress or reverse the change. This decision is made based on the system's telemetry, noisy from activity other than just the change in question. This project models such a decision as a partially observable Markov decision process (POMDP) with the release's health as a hidden state, fits its noise to real canary telemetry, and solves it with SARSOP. The resulting policy is compared with static rules best tuned to the process. In the main simulated setting SARSOP does better than its static counterparts, but on labelled regressions no policy is a clear winner. A well-fitted sequential test captures most of the benefit; the POMDP's edge is small and depends on accurate telemetry modelling for each service.  
+
 \end{abstract}
 
 % Full-width floats go one section before their discussion: IEEE places a figure* at the top of
-% the next page at the earliest. Column floats go right after their first mention (SECTION-PLAN.md).
+% the next page at the earliest. Column floats go right after their first mention.
 
 % ---------------------------------------------------------------- 1. Introduction (about 350 words)
 \section{Introduction}
-% Fig. 1 (column width): the simulation ladder, cited here and discussed in §5.
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{overview.pdf}
-  \caption{\note{caption: what the bars and the dashed line are; per 1,000 releases}}
-  \label{fig:overview}
-\end{figure}
 
-\note{Plan §1: hook = share of alerts that are noise (four named projects); define canary and noise alert; why thresholds struggle; research question; why holding and stage dependence could beat a posterior threshold; three contributions = what was built or tested (not found), pointing to §2, §5, §6; novelty hedged. No result numbers}
+Canary rollouts gradually introduce changes to their user base while monitoring the telemetry to detect bugs early and without affecting all users at once~\cite{sre_workbook}. A rollout system, like Flagger~\cite{flagger} or Argo Rollouts~\cite{argorollouts}, makes a decision to continue, wait or undo the change. 
 
+Such a decision is often made based on constant, static thresholds. This approach suffers from sensitivity issues: a real regression signal at an early canary stage can have insufficient magnitude to meet the threshold while a random spike in metrics unrelated to rollout can cause an unnecessary rollback. This project aims to check if a POMDP policy can navigate these scenarios more reliably.
 
-% Fig. 2 (model diagram, discussed in §2)
+Canary rollout will be modelled as a POMDP with the release's health as its hidden state. Policy resulting from solving this POMDP will be compared to a variety of rules with static parameters, both in simulated environments as well as on real performance-test and production telemetry. To my knowledge, this approach has not yet been documented. 
+
+% Model diagram (Fig. 1 since D100), discussed in §2
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{model_diagram.pdf}
-  \caption{\note{caption: model diagram}}
+  \caption{High level representation of the canary rollout process}
   \label{fig:model}
 \end{figure*}
 
 % ---------------------------------------------------------------- 2. Formulation (about 450 words)
 \section{Problem Formulation}
-\note{Plan §2: tuple in textbook notation; why health is hidden and fixed; silent state; reward and the unit (defined only here); discount in one clause; observation model in two sentences and the symbols in two more; point to Table~I's Source column}
 
+The canary rollout processes have characteristics that allow for faithful representation as a POMDP~\cite{kaelbling1998pomdp}.
+
+The state space $\mathcal{S}$ tracks onto the stages of a canary rollout and can be extended with a hidden state of health of the rollout. In this project, possible rollout stages are \{1\%, 5\%, 10\%, 25\%, 50\%\} and two terminal stages \{shipped, rolled back\} (shipped corresponds to 100\% of the users using the change). Possible health states are $h \in$ \{healthy, mild bug, critical bug, silent bug\} and the health state is \textbf{hidden}, because we cannot observe directly if the new software version contains bugs and how severe they are. Product of these options leaves us with 28 possible states in the state space. A \textit{silent bug} health state was introduced for practical reasons --- it reflects the real production scenarios where a bug isn't caught by telemetry~\cite{pham2025rcaeval} and it urges the model to stay cautious. Quiet telemetry can never prove a release healthy, because a silent bug produces quiet telemetry too.
+
+The action space $\mathcal{A}$ corresponds to standard decisions which a canary rollout's policy can make of progressing to the next stage, staying at the current stage or rolling back the change. In this project possible actions $\mathcal{A}$ are represented as \{progress, hold, roll back\}.
+
+The observation space $\mathcal{O}$ stems from the telemetry, such as latency and error codes of the requests in the system. In this project observations are made discrete and represented as a symbol corresponding to a pair of (error rate, latency) where error rate $\in$ \{errors normal, errors elevated, errors severe\} and latency $\in$ \{latency normal, latency elevated, latency severe\}, which gives 9 possible observations. To verify if increasing the amount of buckets in the observation space influences the results some experiments extend the error rate states with \textit{slight errors} and latency states with \textit{slight latency}, which results in 16 possible observations.
+
+Observation function $O(o \mid a, s')$ maps each state to a probability distribution over observations in $\mathcal{O}$. In this project each 5-minute window consists of 30{,}000 requests and $O$ receives the share of requests proportional to the current canary stage (300 at 1\%, 1{,}500 at 5\%, etc.) denoted as $n_k$. Error count is sampled from $\mathrm{Binomial}(n_k, p_h \cdot e^\epsilon)$, with $\epsilon \sim \mathcal{N}(-\kappa^2/2, \kappa^2)$ ($\kappa$ in Table~\ref{tab:model}) and $p_h$ corresponding to true health of the state. The random factor $\epsilon$ is introduced to simulate the noisiness of the telemetry between windows. Latency shift is sampled from $\mathcal{N}(\delta_h, \sigma^2/n_k + \tau^2)$. $\delta_h = \ln(1 + l_h)$, where $l_h$ is the latency increase of health $h$. $\sigma$ represents noise, a latency spread of a single request, and $\tau$ is a baseline drift which still happens, even with a healthy change. $\tau$ is a kind of noise which is present throughout the rollout, $\sigma^2/n_k$ becomes less significant with every stage, as we add more requests (in line with the central limit theorem). $\tau$ is fitted to the production data (Table~\ref{tab:model}). The sampled values are turned into the observation symbols (Table~\ref{tab:symbols}). 
+
+Transition function $T(s' \mid s, a)$ is deterministic: guarantees moving to the next canary stage, staying at the current canary stage or reaching the terminal \textit{rolled back} stage by picking the corresponding action. Hidden health state stays the same throughout the rollout, because the software update being monitored doesn't change during the process. \textit{Progressing} from any state with rollout stage of 50\% transitions to the terminal state \textit{shipped}. 
+
+The reward function $R(s,a)$ is defined in Table~\ref{tab:reward}. It aims to punish holding and progressing with a faulty release, reward healthy releases for reaching the \textit{shipped} state quickly and punishes rollbacks of healthy releases. Project uses a standard POMDP objective~\cite{kochenderfer2022afdm} --- policy maximizes the expected discounted sum of rewards:
+
+\begin{equation}
+  \begin{gathered}
+  \pi^\ast = \arg\max_{\pi} \mathbb{E}\Big[\sum_{t=0}^{\infty} \gamma^{t} R(s_t, a_t)\Big],\; a_t = \pi(b_t),\; \gamma = 0.995\\
+  b_t(h) = \text{belief state at time step } t
+  \end{gathered}
+  \label{eq:objective}
+\end{equation}
+
+%Reward table
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{Reward $R(s,a)$ for one step}
+  \label{tab:reward}
+  \input{tables/reward.tex}
+\end{table}
+
+\begin{table*}[t]
+  \centering\footnotesize
+  \caption{Glossary and values for arbitrary data}
+  \label{tab:model}
+  \input{tables/model.tex}
+\end{table*}
 
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: model elements, values and where each comes from}}
-  \label{tab:model}
-  \input{tables/model.tex}
+  \caption{Observation symbols classification}
+  \label{tab:symbols}
+  \input{tables/symbols.tex}
 \end{table}
 
 % ---------------------------------------------------------------- 3. Solver and baselines (about 300 words)
 \section{Solution Method and Baselines}
-\note{Plan §3: why SARSOP~\cite{kurniawati2008sarsop} (small, offline, bounds); validity in one sentence without numbers; one clause per rule (SPRT, CUSUM, belief threshold, static gates, GLR); tuned on separate simulated releases, defaults shown. No grids, no Tiger numbers}
 
-% ---------------------------------------------------------------- 4. Protocol (about 250 words)
-\section{Calibration and Experimental Protocol}
-\note{Plan §4: calibration (pre-registered split; refit post hoc, same result); tuned and scored on separate simulated releases, paired; every metric once; [ ] = 95\% intervals; corrected for many comparisons; strict rule (conservative); status labels. No seeds or counts; repository link once}
+This project doesn't implement a custom POMDP solver and instead uses a known \textit{Successive Approximations of the Reachable Space under Optimal Policies} (SARSOP) solver~\cite{kurniawati2008sarsop,sarsopjll}. SARSOP is an offline solver --- this choice is suitable to the model constructed, because the states, action and observation spaces are small. To verify that the project is using the SARSOP solver correctly it was tasked with solving a Tiger problem~\cite{kaelbling1998pomdp} to which the answer is known. Implementation passed that test. From possible offline solvers SARSOP was chosen because the results were satisfactory --- it created policies at worst within 0.38\% of the upper bound for the model.
+
+SARSOP is forced to \textit{hold} as the first action, to observe some telemetry before taking further actions. Without it SARSOP gained a speed advantage by jumping to the 5\% stage right away at little cost. This change was made post hoc, and it reduces SARSOP's lead but it improves honesty of the results - otherwise I could effectively remove the 1\% stage of a canary rollout.
+
+Simpler approaches presented in \textit{Algorithms for Decision Making}~\cite{kochenderfer2022afdm} were struggling with some parts of the model. An \textit{Exact POMDP value iteration} would produce unworkable, excessive amounts of alpha vectors. \textit{QMDP} assumes the true state becomes known after one step, which is not the case here but the assumption led to the policy holding forever, assuming this will reveal the hidden state for a very little cost. Online planners weren't needed, because the model is small enough to solve offline.
+
+SARSOP results were compared with the following tuned rules, each with fixed parameters:
+\begin{itemize}
+    \item Sequential Probability Ratio Test (SPRT)~\cite{wald1945sprt} --- Each window adds $\log\big(P(o \mid \text{mild bug, critical bug}) / P(o \mid \text{healthy})\big)$ to the running evidence score. Above the upper limit it rolls back, below the lower limit it progresses, and in between it holds. The score restarts at each new stage.
+    \item CUSUM~\cite{page1954cusum} --- variation of SPRT where score never goes below 0: $S = \max(0, S + \text{evidence})$. Calm windows can't bank credit that would later hide a real problem.
+    \item Belief threshold --- rolls back if the sum of probabilities of an unhealthy state is above 30\%, otherwise moves to the next stage. Holds as the first action to simulate making the decision after seeing the telemetry, not before. Afterwards never holds. Has the same initial belief, observation model and belief updates as SARSOP.
+    \item tuned limits on error rate and latency; roll back after a tuned number of failed checks~\cite{flagger}. This rule corresponds to Flagger's approach to canary rollouts. 
+    \item a tuned limit on error rate; roll back after a tuned number of failures~\cite{argorollouts}. This rule corresponds to Argo Rollouts' approach to canary rollouts.
+    \item generalised likelihood ratio (GLR)~\cite{siegmund1995glr} for production data test only
+\end{itemize}
+
+The static parameters for the rules were fitted to 200 simulated releases per health state and scored on another 1{,}500 releases drawn from a different random seed. Picking settings and scoring on the same releases would flatter the rules, because the settings would fit that set's noise.
+
+To make the results comparable, SARSOP, SPRT, CUSUM and belief threshold operate on the same set of observation symbols (9 or 16, I never compare for example 9 symbols SARSOP with 16 symbols CUSUM). The exception is a set of tests comparing 16 symbol observation set SARSOP results with raw telemetry numbers provided to CUSUM and SPRT. Such comparison was made to check if the SARSOP limitation of requiring discrete observation space doesn't unfairly hamstring other rules. 
+
+Rules not mentioned in the previous paragraph were always provided with raw numbers instead of their discrete substitute. Thresholds for the 16 symbols observation spaces were chosen to optimize SARSOP scores on the 200 releases tuning set, separate from the evaluation set.
+
+Every policy is scored by Monte Carlo policy evaluation~\cite{kochenderfer2022afdm}.
+Within an evaluation run SARSOP and each tuned rule are given the same random telemetry.
+Results are averaged per health, then weighted by the initial belief of health state frequencies, so "per release" means a typical mix of releases.
+
+Each test is run on standard and doubled values of $\tau$. The doubled test reflects tendencies found in the production data of long stretches of time where the healthy baseline latency can rise multiple times. 
+
+Test results below fall into two categories: pre-registered and post hoc. Pre-registered tests were drafted before any measurements were taken, post hoc tests were added or changed as follow ups to the results of the pre-registered tests and further observations about the data. 
+
+The code, the results and the Wikimedia data used for the fit are available online~\cite{canary_code}.
 
 % ---------------------------------------------------------------- 5. Results in simulation (about 550 words)
 \section{Results in Simulation}
-\note{Plan §5.1 headline (Table~\ref{tab:per1000}): say the gain is mostly speed and fewer wrong rollbacks, not harm; the Argo exception}
-\note{Plan §5.2 fair comparison: SARSOP on the rules' 9 symbols, 91\% vs 82\%}
-\note{Plan §5.3 where the gain comes from: ladder (Fig.~\ref{fig:overview}, per-stage belief rules post hoc), then Fig.~\ref{fig:policy}: holding and per-stage thresholds; QMDP/FIB in one clause}
-\note{Plan §5.4 robustness (Fig.~\ref{fig:forest}): 69 of 72 = 36 settings at 2 drifts; two ties; the loss and why; the offset remedy (post hoc)}
+
+Simulation highlights two areas of interest for comparing SARSOP and tuned rules: speed and mild-bug detection. Critical bug detection is almost absolute with both correctly tuned approaches, so the analysis will focus on the factors that make them differ. 
+
+On the 9-symbol observation set SARSOP costs slightly less than tuned rules (Table~\ref{tab:per1000}), however the improvements are small, but not random. It causes a few fewer bad requests than CUSUM and about as many as SPRT, with about the same speed and number of mild bugs caught. Its lead comes mostly from speed against the SPRT and less harm against CUSUM.
+
+This analysis changes somewhat on the 16-symbol observation set. SARSOP is still slightly faster, however the SPRT gains a small advantage in terms of harm reduction and mild-bug detection. This however can be adjusted by modifying the reward function of SARSOP---if the weight of harm is increased, SARSOP ships as few mild bugs as the tuned rules while still staying about 15\% faster. In all the experiments (besides robustness experiments with latency) SARSOP managed to end up with the lowest cost.
+
+Analysis of the policy figure (Fig.~\ref{fig:policy}) reveals some details about the decision process of SARSOP. The current reward function encourages SARSOP to quickly reach later stages of the rollout, because then it can gather information quickly with higher request amounts. It never holds in the 5\% and 10\% stages, and at 1\% only for critical bugs. This leads to quick results and decisions --- SARSOP reaches high certainty quickly at high levels of traffic --- but also causes high percentages of users to experience a potential bug: 99.5\% of mild bugs reach 10\% of users, against 35 to 52\% under the tuned rules. The belief in an \textit{unhealthy} state needed to issue a rollback stays about the same across canary stages (not shown). This is because the cost of shipping an unhealthy release or rolling back a healthy one is constant across the canary stages.
+
+Besides tests in the simulation the policies were solved and tuned for, policies were evaluated in worlds with modified characteristics, to check their robustness. Holm's correction~\cite{holm1979} was applied to the results, to lessen the chance of accidental wins. Out of many modifications tested, SARSOP loses only where latency differs from its model (Table~\ref{tab:robustness}). This corresponds closely to the problems SARSOP will experience on real data, where the latency was not precisely modelled. 
 
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: per 1,000 releases; say that harm only and total cost differ}}
+  \caption{Results of testing in a simulated environment}
   \label{tab:per1000}
   \resizebox{\columnwidth}{!}{\input{tables/per1000.tex}}
 \end{table}
@@ -98,46 +166,66 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{policy_bands.pdf}
-  \caption{\note{caption: how to read the bands; what the dashed line is}}
+  \caption{Rates of SARSOP actions per stage, by health state}
   \label{fig:policy}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{margins_forest.pdf}
-  \caption{\note{caption: what one dot is; what the rows are}}
-  \label{fig:forest}
-\end{figure}
-
-% ---------------------------------------------------------------- 6. Real-data tests (about 400 words)
-\section{Tests on Real Data}
 \begin{table}[t]
   \centering\footnotesize
-  \caption{\note{caption: what each column compares; what the verdict rule is}}
+  \caption{Robustness comparison --- does SARSOP's lead hold in a world that differs from the main setting}
+  \label{tab:robustness}
+  \resizebox{\columnwidth}{!}{\input{tables/robustness.tex}}
+\end{table}
+
+% ---------------------------------------------------------------- 6. Real-data tests (about 400 words)
+\section{Tests on Real Data}\label{sec:real}
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{Results of testing on performance-test data with known health}
   \label{tab:realverdict}
   \resizebox{\columnwidth}{!}{\input{tables/realdata_verdicts.tex}}
 \end{table}
+\begin{table}[t]
+  \centering\footnotesize
+  \caption{Results of testing on production data with known noise}
+  \label{tab:realnoise}
+  \resizebox{\columnwidth}{!}{\input{tables/realnoise.tex}}
+\end{table}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{heldout_shift.pdf}
-  \caption{\note{caption: hollow = chosen, filled = held out; what moving right means}}
-  \label{fig:heldout}
-\end{figure}
+The data for the real tests came from Wikimedia~\cite{data_wikimedia} production telemetry plus Mozilla~\cite{data_perfherder,besbes2025mozilla} and Rust~\cite{data_rustperf} performance tests. Part of the Wikimedia data was used to fit the noise of the real production environment; a separate testing set was used for gathering results for the project. Healthy states are assumed to be unhealthy due to increased error rates about as often on the simulated data as on the real windows. The same cannot be said about the latency---real healthy windows are flagged 3 to 5 times as often as simulated ones. Reasons for that are discussed in the next section.
 
-\note{Plan §6: (1) does the simulator's noise look real (errors match, latency flags 3--5x); (2) IBM: equal detection, three times the false alarms; (3) labelled regressions vs noise and IBM vs the SPRT (Table~\ref{tab:realverdict}); define the onset model; say the tests have low power and single-stage replays cannot test planning; (4) chosen on one period, scored on another (Fig.~\ref{fig:heldout}); (5) the verdict, once. No test codes, no AUC}
+All policies use the same parameters they were tuned with on the simulated dataset.
+
+In order to address the lack of publicly available canary rollout data, some well-labeled after-change performance data was transformed to reflect introduction in canary stages. For Mozilla and Rust, policies received the amount of traffic corresponding to a stage of canary rollout with latency equal to the results of the performance test, with some noise on top. In these datasets the health status comes from labels on the test alerts. For Wikimedia the process is different---the noise is real production data and I artificially add health state and its consequences on top of it. 
+
+SARSOP rolls back fewer regressions at early stages than every other approach in all datasets (Tables~\ref{tab:realverdict} and~\ref{tab:realnoise}). On the Mozilla and Rust data it also rolls back more changes that were only noise. SARSOP stops more real regressions than every rule, but in most comparisons the difference might be attributed to chance. However, mostly due to SARSOP's larger user exposure to the bug before rollback and, on Mozilla and Rust, more rollbacks that are just noise, no policy is a clear winner.
+
+Initially I planned to use IBM Cloud outages data~\cite{data_ibm} as a canary rollout data substitute, but that idea was discarded---after comparing the test outcomes---there are so many reasons for an outage other than a faulty rollout that the results would be incomparable.
 
 % ---------------------------------------------------------------- 7. Discussion and limitations (about 300 words)
 \section{Discussion and Limitations}
-\note{Plan §7: why the lead does not carry over (single-stage replays; noisier latency); the evidence (GLR ranks best; raw numbers rank better, exploratory); prices barely move the operating point, a belief threshold is the dial (post hoc); limitations one line each; end on a limitation}
+
+SARSOP's lead on simulated data is small, and tuned rules were able to get very close to SARSOP's upper bound. That demonstrates that a well-tuned rule can resemble a POMDP very closely, and that the biggest benefit is correctly establishing the range of belief where the policy \textit{holds}.
+
+The lead doesn't show in the labeled real tests. Real latency has spikes that the normal distribution doesn't produce. Turning telemetry into observation symbols makes this worse, since symbols lose information because of discretization.
+
+The biggest limitation of the project was the low availability of public canary rollout data, especially well-labeled data. Two parameters (the silent-bug share and the traffic range) come from fault-injection benchmarks on demo services~\cite{pham2025rcaeval}, not from production. After thorough search across the web I am rather sure this data needs to be sourced from someplace else. As a follow-up, I will reach out to my employer with a request to use our internal canary services and telemetry to improve the simulation.
+
+Another aspect which larger amounts of well-labeled data would enable is incorporating more signals from the telemetry, such as resource utilization or error codes. This would further increase the observation space, so more fundamental changes in the approach might be needed to facilitate that, perhaps a switch to an online planner~\cite{kochenderfer2022afdm}. More varied telemetry would also make some silent bugs visible. From an engineering perspective, providing the POMDP with telemetry gathered by default by systems like Kubernetes~\cite{kubernetes} or Prometheus~\cite{prometheus} might be insightful, because it would show how well a POMDP can do without additional setup.
 
 % ---------------------------------------------------------------- 8. Related work (about 220 words)
 \section{Related Work}
-\note{Plan §8: five groups, one or two sentences each; end with the precise gap. No definitions, no novelty claim}
+
+The SARSOP POMDP solver~\cite{kurniawati2008sarsop,sarsopjll} is the backbone of this project, since it allows computing near optimal policies offline without aggressive reduction of state spaces. Using its pre-built binary allowed me to focus on experiments instead of implementing a solver from the ground up. However, for comparison to make sense, the static parameters alternatives must be applicable and practical. Here change detection algorithms like SPRT~\cite{wald1945sprt}, CUSUM~\cite{page1954cusum} or GLR~\cite{siegmund1995glr} filled this niche.
+
+\textit{The Site Reliability Workbook: Practical Ways to Implement SRE}~\cite{sre_workbook} was a good source of canary best practices and production experience, which was extremely helpful in choosing priors and reasonable arbitrary values. It was especially helpful since real production data was scarce and deriving these values experimentally was infeasible. Default values of services like Flagger~\cite{flagger} or Kayenta~\cite{kayenta} were useful for the same reason.
+
+Finally, fault-injection data from benchmarks like RCAEval~\cite{pham2025rcaeval} and Online Boutique runs stored on Zenodo~\cite{data_zenodo_boutique} helped greatly in creating a faithful simulation. 
 
 % ---------------------------------------------------------------- 9. Conclusion (about 100 words)
 \section{Conclusion}
-\note{Plan §9: the answer in words; the main limit; two sentences of future work. No numbers}
+
+The POMDP approach can achieve results comparable to, in some cases even better than, tuned rules, but does not win outright in an honest comparison. While it can be highly versatile and tailored to a project's needs by manipulating the reward function to prioritize certain aspects, it is also susceptible to inaccurate modeling of some key metrics, like latency. Based on the findings and problems encountered, future work should prioritize securing a larger amount of real production data. Once that's done, there might be potential in increasing the complexity of the reward function, the variety of telemetry data and testing different approaches of turning telemetry into observation symbols.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
@@ -171,6 +259,11 @@
 % key_results.pdf is not used: each of its rows is in a body float.
 
 \section*{AI Use Disclosure}
-\note{required at the end (syllabus); short; facts in paper/AI-DISCLOSURE-FACTS.md: tools (Claude Opus 5.5 main sessions, a Sonnet-class Claude model for subagents, Gemini for three data-search rounds), uses (research, code and tests, experiments, figures incl.\ their in-figure text, tables, critique), prose and captions your own, audit trail}
+Claude was used in many parts of this project, such as:
+\begin{itemize}
+    \item dataset searches across internet (with help from Gemini)
+    \item implementation of the SARSOP wrapping and experiments
+    \item tables and figures in the paper, reviews of my prose.
+\end{itemize}
 
 \end{document}

@@ -1,0 +1,14 @@
+% cut-offs of the observation symbols; written by hand, checked against canary.models.observation.thresholds (iter5r main model, 16-symbol set alphas 0.2 and 0.0228)
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Level & From & Errors & Latency \\
+  \midrule
+  Slight$^\ast$ & $p < 20\%$  & 0.67\% $\to$ 0.15\% & $+5.8\%$ $\to$ $+3.0\%$ \\
+  Elevated      & $p < 2.3\%$ & 1.0\% $\to$ 0.25\%  & $+14\%$ $\to$ $+7.3\%$ \\
+  Severe        & halfway$^\dagger$ & 1.2\%          & $+45\%$ \\
+  \bottomrule
+  \multicolumn{4}{@{}p{0.95\columnwidth}@{}}{\scriptsize $p$: one-sided p-value under ``healthy''.
+    Ranges run from the 1\% stage (300 requests per check) to the 50\% stage (15{,}000).
+    $^\dagger$Halfway, on a log scale, between a mild and a critical bug; never below elevated.
+    $^\ast$16-symbol set only.}
+\end{tabular}
